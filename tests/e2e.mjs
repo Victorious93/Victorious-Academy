@@ -53,7 +53,7 @@ await check('home loads with no console errors, CSP violations or failed request
 });
 
 await check('every route renders and nothing overflows horizontally (desktop + phone, light + dark)', async () => {
-  const routes = ['home', 'course', 'lesson/1', 'lesson/72', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'glossary', 'progress', 'guide', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
+  const routes = ['home', 'course', 'lesson/1', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/72', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'glossary', 'progress', 'guide', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
   for (const [label, opts] of [['desktop', {}], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
     for (const theme of ['dark', 'light']) {
       const page = await newPage(opts);

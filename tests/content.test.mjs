@@ -14,7 +14,7 @@ const legacy = JSON.parse(readFileSync(join(here, '..', 'legacy', 'course.v1.jso
 const noColgroup = html => html.replace(/<colgroup>[\s\S]*?<\/colgroup>\n?/g, '');
 
 // Lessons deliberately expanded since v1.0.0. Everything else must still match the shipped text exactly.
-const EXPANDED = new Set([1, 2, 3, 4, 5, 6]);
+const EXPANDED = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
 
 test('sources build without validation problems', () => {
   const { problems } = buildCourse(content);
@@ -42,7 +42,9 @@ test('untouched v1.0.0 lessons and labs are reproduced exactly', () => {
   for (const [i, l] of course.labs.entries()) {
     assert.equal(l.body, legacy.labs[i].body); assert.equal(l.html, noColgroup(legacy.labs[i].html).trimEnd());
   }
-  for (const k of ['levels', 'atlas', 'sources', 'catalog', 'glossary', 'finalExam']) assert.deepEqual(course[k], legacy[k], k);
+  for (const k of ['levels', 'atlas', 'catalog', 'glossary', 'finalExam']) assert.deepEqual(course[k], legacy[k], k);
+  // Sources may only grow: every v1 entry must be unchanged (ids are cited from lessons).
+  for (const [id, entry] of Object.entries(legacy.sources)) assert.deepEqual(course.sources[id], entry, `source ${id}`);
 });
 
 test('expanded lessons keep their original questions first and grow in substance', () => {
