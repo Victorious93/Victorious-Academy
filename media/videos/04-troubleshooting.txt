@@ -1,0 +1,15 @@
+Troubleshoot with evidence
+
+Synthetic voice narration. Original course script.
+
+Scene 1
+Start troubleshooting with a precise symptom. Instead of saying the network is broken, name the source, destination, action and time. A practice client timing out on a known HTTP route is a test case. Record the baseline before changing anything. Ask whether the service works locally, whether the source has the intended interface and address, which route is selected and whether replies can return. These questions narrow the problem without changing unrelated settings. A useful test distinguishes two explanations that otherwise fit the same symptom.
+
+Scene 2
+Suppose the router itself can serve a management page while transit traffic fails. Traffic delivered to the router uses a different filtering path from traffic through it. On Linux, input, forward and output refer to these distinct paths. A rule allowing local input on a port does not automatically allow a forwarded application flow. In the course lab, policy is applied only inside the named router namespace. Test an allowed request and a denied request, and use counters or captures to support the explanation. A timeout alone does not tell you which boundary dropped a packet.
+
+Scene 3
+Now compare two controlled failures. Remove the client's default route inside the isolated namespace, test the remote server, then restore the exact route. Next stop only the practice web server. The first failure concerns forwarding selection; the second concerns the application listener. Ping can remain successful during the second failure. That is why ping is not a complete health check. Captures near both ends can show where a request or response disappears. Keep the return path on the diagram, and be cautious about silent intermediate traceroute hops when later hops still respond.
+
+Scene 4
+After a correction, repeat the original user task and check known content. Then remove temporary changes and record recovery. A useful incident report separates observations, hypotheses, the supported mechanism and contributing conditions. A reboot followed by success is a sequence, not automatically a root cause. Your practice assignment is to produce two small incident records with competing hypotheses, a distinguishing test, a bounded fix and a successful retest. The goal is a conclusion another person can assess from the evidence, not the longest possible list of commands.

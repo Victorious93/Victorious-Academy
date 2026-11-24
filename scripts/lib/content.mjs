@@ -1,0 +1,109 @@
+// Victorious Framework: course content reading, validation and rendering.
+//
+// Source layout (content/):
+//   meta.json  levels.json  atlas.json  sources.json  catalog.json  glossary.json  final-exam.json
+//   intro.md   guide.md
+//   lessons/NN-slug.md   labs/NN-slug.md
+// A lesson/lab file is a JSON front-matter block between `---` lines, then a Markdown body.
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+
+export const LESSONS_PER_LEVEL = 6;
+
+export function parseSource(text, file) {
+  const m = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!m) throw new Error(`${file}: missing JSON front matter`);
+  let meta;
+  try { meta = JSON.parse(m[1]); } catch (e) { throw new Error(`${file}: front matter is not valid JSON (${e.message})`); }
+  return { meta, body: m[2].replace(/^\n+/, '').replace(/\s+$/, '') };
+}
+
+export function serializeSource(meta, body) {
+  return `---\n${JSON.stringify(meta, null, 2)}\n---\n\n${body.trim()}\n`;
+}
+
+/** Render Markdown with pandoc, matching the settings the original course was built with. */
+export function renderMarkdown(markdown) {
+  const r = spawnSync('pandoc', ['-f', 'markdown', '-t', 'html5', '--no-highlight'], { input: markdown, encoding: 'utf8', maxBuffer: 64 << 20 });
+  if (r.status !== 0) throw new Error(`pandoc failed: ${r.stderr}`);
+  // The page CSP forbids inline styles: drop pandoc's width hints and turn alignment into classes (see app.css).
+  return r.stdout
+    .replace(/<colgroup>[\s\S]*?<\/colgroup>\n?/g, '')
+    .replace(/ style="width:[^"]*"/g, '')
+    .replace(/ style="text-align: ?(left|center|right);?"/g, ' class="align-$1"')
+    .replace(/\n+$/, '');
+}
+
+export const countWords = body => body.split(/\s+/).filter(Boolean).length;
+
+const readJson = (root, name) => JSON.parse(readFileSync(join(root, name), 'utf8'));
+const listMd = dir => readdirSync(dir).filter(f => /^\d+-.*\.md$/.test(f)).sort();
+
+function figure(atlasEntry) {
+  const { src, title } = atlasEntry;
+  return `<figure><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${title}" loading="lazy"></a><figcaption>${title}</figcaption></figure>`;
+}
+
+/** Read every source file and return the course object the app loads, plus validation problems. */
+export function buildCourse(root) {
+  const problems = [];
+  const fail = msg => problems.push(msg);
+  const meta = readJson(root, 'meta.json');
+  const levels = readJson(root, 'levels.json');
+  const atlas = readJson(root, 'atlas.json');
+  const sources = readJson(root, 'sources.json');
+  const catalog = readJson(root, 'catalog.json');
+  const glossary = readJson(root, 'glossary.json');
+  const finalExam = readJson(root, 'final-exam.json');
+  const atlasById = Object.fromEntries(atlas.map(a => [a.id, a]));
+
+  const checkQuiz = (quiz, where, min, max) => {
+    if (!Array.isArray(quiz) || quiz.length < min || quiz.length > max) return fail(`${where}: needs ${min}-${max} questions`);
+    quiz.forEach((q, i) => {
+      const w = `${where} question ${i + 1}`;
+      if (!q.question?.trim()) fail(`${w}: empty question`);
+      if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 4) fail(`${w}: needs 2-4 options`);
+      else {
+        if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) fail(`${w}: answer index out of range`);
+        if (new Set(q.options.map(o => o.trim().toLowerCase())).size !== q.options.length) fail(`${w}: duplicate options`);
+      }
+      if (!q.explanation?.trim()) fail(`${w}: missing explanation`);
+    });
+  };
+
+  const lessons = listMd(join(root, 'lessons')).map(file => {
+    const { meta: m, body } = parseSource(readFileSync(join(root, 'lessons', file), 'utf8'), file);
+    const where = `lesson ${m.id} (${file})`;
+    if (!file.startsWith(String(m.id).padStart(2, '0') + '-')) fail(`${where}: file number does not match id`);
+    if (m.level !== Math.ceil(m.id / LESSONS_PER_LEVEL)) fail(`${where}: level ${m.level} does not match position`);
+    if (m.visual && !atlasById[m.visual]) fail(`${where}: unknown visual ${m.visual}`);
+    for (const r of m.references ?? []) if (!sources[r]) fail(`${where}: unknown reference ${r}`);
+    if (!m.references?.length) fail(`${where}: needs at least one reference`);
+    checkQuiz(m.quiz, where, 3, 12);
+    for (const [, n] of body.matchAll(/\(#lesson\/(\d+)\)/g)) if (Number(n) < 1 || Number(n) > 72) fail(`${where}: link to missing lesson ${n}`);
+    const html = (atlasById[m.visual] ? figure(atlasById[m.visual]) : '') + renderMarkdown(body);
+    return { id: m.id, title: m.title, level: m.level, body, html, words: countWords(body), quiz: m.quiz, references: m.references, visual: m.visual ?? null };
+  });
+  lessons.forEach((l, i) => { if (l.id !== i + 1) fail(`lessons must be numbered 1..N without gaps (found ${l.id} at position ${i + 1})`); });
+  if (lessons.length !== levels.length * LESSONS_PER_LEVEL) fail(`expected ${levels.length * LESSONS_PER_LEVEL} lessons, found ${lessons.length}`);
+
+  const labs = listMd(join(root, 'labs')).map(file => {
+    const { meta: m, body } = parseSource(readFileSync(join(root, 'labs', file), 'utf8'), file);
+    return { id: m.id, title: m.title, body, html: renderMarkdown(body), optionalPhysical: Boolean(m.optionalPhysical) };
+  });
+  labs.forEach((l, i) => { if (l.id !== i + 1) fail(`labs must be numbered 1..N without gaps (found ${l.id} at position ${i + 1})`); });
+
+  checkQuiz(finalExam, 'final exam', 30, 60);
+  glossary.forEach((g, i) => { if (!g.term?.trim() || !g.definition?.trim()) fail(`glossary entry ${i + 1} is incomplete`); });
+  if (new Set(glossary.map(g => g.term.toLowerCase())).size !== glossary.length) fail('glossary has duplicate terms');
+  for (const c of catalog) if (!sources[c.source]) fail(`catalog ${c.name}: unknown source ${c.source}`);
+
+  const intro = renderMarkdown(readFileSync(join(root, 'intro.md'), 'utf8'));
+  const guide = renderMarkdown(readFileSync(join(root, 'guide.md'), 'utf8'));
+
+  return {
+    problems,
+    course: { ...meta, levels, lessons, labs, finalExam, sources, atlas, catalog, glossary, introHtml: intro, guideHtml: guide },
+  };
+}

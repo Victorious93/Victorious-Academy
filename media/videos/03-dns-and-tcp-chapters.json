@@ -1,0 +1,22 @@
+[
+  {
+    "scene": 1,
+    "start_seconds": 0,
+    "visual": "08-dns"
+  },
+  {
+    "scene": 2,
+    "start_seconds": 40.333,
+    "visual": "08-dns"
+  },
+  {
+    "scene": 3,
+    "start_seconds": 84.917,
+    "visual": "09-tcp"
+  },
+  {
+    "scene": 4,
+    "start_seconds": 124.833,
+    "visual": "10-troubleshooting"
+  }
+]

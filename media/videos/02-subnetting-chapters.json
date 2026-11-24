@@ -1,0 +1,22 @@
+[
+  {
+    "scene": 1,
+    "start_seconds": 0,
+    "visual": "03-subnetting"
+  },
+  {
+    "scene": 2,
+    "start_seconds": 43.25,
+    "visual": "03-subnetting"
+  },
+  {
+    "scene": 3,
+    "start_seconds": 83.917,
+    "visual": "04-vlsm"
+  },
+  {
+    "scene": 4,
+    "start_seconds": 132.333,
+    "visual": "04-vlsm"
+  }
+]

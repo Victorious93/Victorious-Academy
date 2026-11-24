@@ -1,0 +1,258 @@
+[
+  {
+    "id": 1,
+    "name": "WiFi Pineapple TETRA",
+    "lesson": 62,
+    "status": "Legacy",
+    "source": "S118",
+    "goal": "Establish model-specific management and observe one owned test AP."
+  },
+  {
+    "id": 2,
+    "name": "WiFi Pineapple NANO",
+    "lesson": 62,
+    "status": "Legacy",
+    "source": "S120",
+    "goal": "Compare its actual bands, power and storage with the TETRA before setup."
+  },
+  {
+    "id": 3,
+    "name": "WiFi Pineapple Mark VII",
+    "lesson": 63,
+    "status": "Catalog family",
+    "source": "S121",
+    "goal": "Record firmware and separate management from bounded wireless observation."
+  },
+  {
+    "id": 4,
+    "name": "WiFi Pineapple Enterprise",
+    "lesson": 63,
+    "status": "Catalog family",
+    "source": "S122",
+    "goal": "Review its deployment and management requirements using its own documentation."
+  },
+  {
+    "id": 5,
+    "name": "WiFi Pineapple Pager",
+    "lesson": 63,
+    "status": "Catalog family",
+    "source": "S123",
+    "goal": "Use the Pager-specific interface and review payload compatibility."
+  },
+  {
+    "id": 6,
+    "name": "USB Rubber Ducky current and original generations",
+    "lesson": 64,
+    "status": "Generation-specific",
+    "source": "S124",
+    "goal": "Compile a visible editor marker for the correct device and layout."
+  },
+  {
+    "id": 7,
+    "name": "Bash Bunny and Mark II",
+    "lesson": 65,
+    "status": "Generation-specific",
+    "source": "S127",
+    "goal": "Explain device-side execution and select only the intended USB function."
+  },
+  {
+    "id": 8,
+    "name": "Shark Jack",
+    "lesson": 66,
+    "status": "Catalog family",
+    "source": "S130",
+    "goal": "Plan single-host inventory and preserve the actual result file."
+  },
+  {
+    "id": 9,
+    "name": "Shark Jack Cable",
+    "lesson": 66,
+    "status": "Catalog family",
+    "source": "S130",
+    "goal": "Verify cable power and management behavior rather than assuming a battery workflow."
+  },
+  {
+    "id": 10,
+    "name": "Shark Jack Display",
+    "lesson": 66,
+    "status": "Catalog family",
+    "source": "S129",
+    "goal": "Use its documented feedback and arming workflow for a bounded test."
+  },
+  {
+    "id": 11,
+    "name": "Packet Squirrel Mark I",
+    "lesson": 67,
+    "status": "Legacy",
+    "source": "S133",
+    "goal": "Use the repository legacy branch of examples and the matching manual."
+  },
+  {
+    "id": 12,
+    "name": "Packet Squirrel Mark II",
+    "lesson": 67,
+    "status": "Catalog family",
+    "source": "S132",
+    "goal": "Choose a reviewed inline mode and compare the path before and after insertion."
+  },
+  {
+    "id": 13,
+    "name": "Plunder Bug LAN Tap",
+    "lesson": 67,
+    "status": "Catalog family",
+    "source": "S134",
+    "goal": "Record its Ethernet class, USB interface and bounded observation point."
+  },
+  {
+    "id": 14,
+    "name": "LAN Turtle original",
+    "lesson": 68,
+    "status": "Earlier generation",
+    "source": "S137",
+    "goal": "Map host and network interfaces using legacy documentation."
+  },
+  {
+    "id": 15,
+    "name": "LAN Turtle 3G",
+    "lesson": 68,
+    "status": "Earlier variant",
+    "source": "S138",
+    "goal": "Include the cellular path and its separate management boundary in the map."
+  },
+  {
+    "id": 16,
+    "name": "LAN Turtle Hub",
+    "lesson": 68,
+    "status": "Catalog family",
+    "source": "S136",
+    "goal": "Review USB-C hub roles and its documented alternate management paths."
+  },
+  {
+    "id": 17,
+    "name": "Key Croc",
+    "lesson": 69,
+    "status": "Catalog family",
+    "source": "S139",
+    "goal": "Use a spare keyboard and explicitly non-sensitive marker text."
+  },
+  {
+    "id": 18,
+    "name": "Screen Crab",
+    "lesson": 69,
+    "status": "Catalog family",
+    "source": "S140",
+    "goal": "Capture only a timestamped practice slide and record display compatibility."
+  },
+  {
+    "id": 19,
+    "name": "O.MG Cable",
+    "lesson": 70,
+    "status": "Catalog family",
+    "source": "S142",
+    "goal": "Identify active end, connector variant, tier and programming workflow."
+  },
+  {
+    "id": 20,
+    "name": "O.MG Adapter",
+    "lesson": 70,
+    "status": "Catalog family",
+    "source": "S143",
+    "goal": "Review connector direction and exact feature tier before a visible marker."
+  },
+  {
+    "id": 21,
+    "name": "O.MG Plug",
+    "lesson": 70,
+    "status": "Catalog family",
+    "source": "S144",
+    "goal": "Identify host interaction and supported management for this form factor."
+  },
+  {
+    "id": 22,
+    "name": "O.MG UnBlocker",
+    "lesson": 70,
+    "status": "Catalog family",
+    "source": "S145",
+    "goal": "Explain why a data-blocker-like appearance is not a trust guarantee."
+  },
+  {
+    "id": 23,
+    "name": "Cloud C2",
+    "lesson": 71,
+    "status": "Software",
+    "source": "S147",
+    "goal": "Enroll one supported owned device privately and verify selective revocation."
+  },
+  {
+    "id": 24,
+    "name": "Payload Studio Community and Pro",
+    "lesson": 71,
+    "status": "Software",
+    "source": "S148",
+    "goal": "Select device and language target, inspect source and preserve build settings."
+  },
+  {
+    "id": 25,
+    "name": "Theme Studio Pro",
+    "lesson": 71,
+    "status": "Software",
+    "source": "S149",
+    "goal": "Treat theme authoring as a distinct task and check supported product targets."
+  },
+  {
+    "id": 26,
+    "name": "DuckyScript Course and vendor books",
+    "lesson": 71,
+    "status": "Learning products",
+    "source": "S125",
+    "goal": "Use as optional vendor references; paid content and licenses are not bundled."
+  },
+  {
+    "id": 27,
+    "name": "Signal Owl",
+    "lesson": 71,
+    "status": "Legacy family",
+    "source": "S153",
+    "goal": "Inventory actual interfaces, firmware provenance and recovery reference."
+  },
+  {
+    "id": 28,
+    "name": "Malicious Cable Detector",
+    "lesson": 71,
+    "status": "Workbench",
+    "source": "S150",
+    "goal": "Follow its exact test arrangement and report the bounded observation."
+  },
+  {
+    "id": 29,
+    "name": "Glytch Crash Kit",
+    "lesson": 71,
+    "status": "Workbench",
+    "source": "S151",
+    "goal": "Inventory soldering and hand tools; use electrical and thermal workbench practice."
+  },
+  {
+    "id": 30,
+    "name": "Glytch Pager Mods including GPS-related options",
+    "lesson": 71,
+    "status": "Accessories",
+    "source": "S152",
+    "goal": "Check host generation, connectors, power, firmware and accessory documentation."
+  },
+  {
+    "id": 31,
+    "name": "Essential Elite Red Team and O.MG field kits",
+    "lesson": 71,
+    "status": "Bundles",
+    "source": "S115",
+    "goal": "List exact contents and apply the appropriate per-component lesson."
+  },
+  {
+    "id": 32,
+    "name": "Cases cables antennas storage power and other accessories",
+    "lesson": 71,
+    "status": "Accessories",
+    "source": "S115",
+    "goal": "Check electrical, RF, connector, storage and model compatibility individually."
+  }
+]

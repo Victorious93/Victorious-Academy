@@ -1,0 +1,22 @@
+[
+  {
+    "scene": 1,
+    "start_seconds": 0,
+    "visual": "14-embedded"
+  },
+  {
+    "scene": 2,
+    "start_seconds": 45.5,
+    "visual": "15-iq-sampling"
+  },
+  {
+    "scene": 3,
+    "start_seconds": 86.0,
+    "visual": "16-rf-protection"
+  },
+  {
+    "scene": 4,
+    "start_seconds": 127.333,
+    "visual": "17-hak5-families"
+  }
+]

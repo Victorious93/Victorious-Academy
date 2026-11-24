@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#edf3f8" stroke="#edf3f8" stroke-width="2"/>
+<rect x="0" y="0" width="1600" height="160" rx="0" fill="#101e31" stroke="#101e31" stroke-width="2"/>
+<text x="60" y="77.32" font-family="DejaVu Sans, sans-serif" font-size="46" font-weight="700" fill="#ffffff">From a name to an answer</text>
+<text x="62" y="126.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#c4d8ea">Recursive resolvers and authoritative servers have different jobs.</text>
+<line x1="60" y1="940" x2="1540" y2="940" stroke="#b8cbdc" stroke-width="2"/>
+<text x="60" y="974.56" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#4b647a">Victorious Networking Academy  |  Original teaching diagram</text>
+<rect x="60" y="210" width="470" height="160" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="60" y="210" width="8" height="160" rx="3" fill="#087f74" stroke="#087f74" stroke-width="2"/>
+<text x="84" y="254.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#087f74">Client stub</text>
+<text x="84" y="305.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Asks its configured resolver</text>
+<rect x="930" y="210" width="610" height="160" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="930" y="210" width="8" height="160" rx="3" fill="#245fa8" stroke="#245fa8" stroke-width="2"/>
+<text x="954" y="254.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#245fa8">Recursive resolver</text>
+<text x="954" y="305.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Uses cache or follows referrals</text>
+<line x1="540" y1="290" x2="920" y2="290" stroke="#087f74" stroke-width="5"/>
+<polygon points="920.00,290.00 903.33,299.11 903.33,280.89" fill="#087f74"/>
+<text x="570" y="270.76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="400" fill="#172d43">course.test?</text>
+<rect x="60" y="465" width="470" height="220" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="60" y="465" width="8" height="220" rx="3" fill="#245fa8" stroke="#245fa8" stroke-width="2"/>
+<text x="84" y="509.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#245fa8">Root</text>
+<text x="84" y="560.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Refers toward the relevant</text>
+<text x="84" y="594.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">top-level domain</text>
+<rect x="560" y="465" width="470" height="220" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="560" y="465" width="8" height="220" rx="3" fill="#245fa8" stroke="#245fa8" stroke-width="2"/>
+<text x="584" y="509.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#245fa8">TLD</text>
+<text x="584" y="560.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Refers toward authoritative service</text>
+<rect x="1060" y="465" width="470" height="220" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="1060" y="465" width="8" height="220" rx="3" fill="#245fa8" stroke="#245fa8" stroke-width="2"/>
+<text x="1084" y="509.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#245fa8">Authoritative</text>
+<text x="1084" y="560.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Supplies data for the served zone</text>
+<text x="70" y="752.60" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="400" fill="#172d43">Then the resolver returns an answer and may cache data under its TTL rules.</text>
+<rect x="60" y="825" width="1480" height="92" rx="14" fill="#dceeea" stroke="#dceeea" stroke-width="2"/>
+<text x="84" y="865.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">DNS success is not service success. DNSSEC authenticates data; it does not encrypt the query.</text>
+</svg>

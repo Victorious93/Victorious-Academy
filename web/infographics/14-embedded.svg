@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#edf3f8" stroke="#edf3f8" stroke-width="2"/>
+<rect x="0" y="0" width="1600" height="160" rx="0" fill="#101e31" stroke="#101e31" stroke-width="2"/>
+<text x="60" y="77.32" font-family="DejaVu Sans, sans-serif" font-size="46" font-weight="700" fill="#ffffff">Build a small observable device system</text>
+<text x="62" y="126.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#c4d8ea">Network paths, application identity and electrical compatibility all matter.</text>
+<line x1="60" y1="940" x2="1540" y2="940" stroke="#b8cbdc" stroke-width="2"/>
+<text x="60" y="974.56" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#4b647a">Victorious Networking Academy  |  Original teaching diagram</text>
+<rect x="60" y="230" width="470" height="220" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="60" y="230" width="8" height="220" rx="3" fill="#aa5411" stroke="#aa5411" stroke-width="2"/>
+<text x="84" y="274.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#aa5411">ESP32 endpoint</text>
+<text x="84" y="325.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Board-specific firmware.</text>
+<text x="84" y="359.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Non-sensitive health marker.</text>
+<text x="84" y="393.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Visible reconnect state.</text>
+<rect x="560" y="230" width="470" height="220" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="560" y="230" width="8" height="220" rx="3" fill="#087f74" stroke="#087f74" stroke-width="2"/>
+<text x="584" y="274.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#087f74">Test access point</text>
+<text x="584" y="325.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Supported band, intended subnet</text>
+<text x="584" y="359.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">and controlled client policy.</text>
+<rect x="1060" y="230" width="470" height="220" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="1060" y="230" width="8" height="220" rx="3" fill="#245fa8" stroke="#245fa8" stroke-width="2"/>
+<text x="1084" y="274.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#245fa8">Pi or PC collector</text>
+<text x="1084" y="325.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Timeout, known content,</text>
+<text x="1084" y="359.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">timestamps and stale-data</text>
+<text x="1084" y="393.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">handling.</text>
+<line x1="535" y1="340" x2="555" y2="340" stroke="#087f74" stroke-width="5"/>
+<polygon points="555.00,340.00 538.33,349.11 538.33,330.89" fill="#087f74"/>
+<line x1="1035" y1="340" x2="1055" y2="340" stroke="#087f74" stroke-width="5"/>
+<polygon points="1055.00,340.00 1038.33,349.11 1038.33,330.89" fill="#087f74"/>
+<rect x="60" y="530" width="710" height="240" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="60" y="530" width="8" height="240" rx="3" fill="#aa5411" stroke="#aa5411" stroke-width="2"/>
+<text x="84" y="574.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#aa5411">Before connecting</text>
+<text x="84" y="625.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Verify exact model, supply, GPIO limits, connector</text>
+<text x="84" y="659.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">roles and recovery source.</text>
+<rect x="800" y="530" width="730" height="240" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="800" y="530" width="8" height="240" rx="3" fill="#245fa8" stroke="#245fa8" stroke-width="2"/>
+<text x="824" y="574.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#245fa8">Before calling it complete</text>
+<text x="824" y="625.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Observe success, disconnect, failure reporting and</text>
+<text x="824" y="659.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">recovery. Label simulations.</text>
+<rect x="60" y="825" width="1480" height="92" rx="14" fill="#dceeea" stroke="#dceeea" stroke-width="2"/>
+<text x="84" y="865.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">A telemetry reader does not need unrestricted shell authority. Keep observation and control permissions separate.</text>
+</svg>
