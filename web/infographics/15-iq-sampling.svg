@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#edf3f8" stroke="#edf3f8" stroke-width="2"/>
+<rect x="0" y="0" width="1600" height="160" rx="0" fill="#101e31" stroke="#101e31" stroke-width="2"/>
+<text x="60" y="77.32" font-family="DejaVu Sans, sans-serif" font-size="46" font-weight="700" fill="#ffffff">IQ data needs a format and a clock</text>
+<text x="62" y="126.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#c4d8ea">Signed 8-bit I plus signed 8-bit Q = two bytes per complex sample.</text>
+<line x1="60" y1="940" x2="1540" y2="940" stroke="#b8cbdc" stroke-width="2"/>
+<text x="60" y="974.56" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#4b647a">Victorious Networking Academy  |  Original teaching diagram</text>
+<rect x="60" y="210" width="710" height="190" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="60" y="210" width="8" height="190" rx="3" fill="#087f74" stroke="#087f74" stroke-width="2"/>
+<text x="84" y="254.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#087f74">Data rate</text>
+<text x="84" y="305.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">8 million complex samples per second = 16 million</text>
+<text x="84" y="339.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">bytes per second.</text>
+<rect x="800" y="210" width="730" height="190" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="800" y="210" width="8" height="190" rx="3" fill="#245fa8" stroke="#245fa8" stroke-width="2"/>
+<text x="824" y="254.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#245fa8">Storage</text>
+<text x="824" y="305.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">One second: about 16 MB. One minute: about 960 MB.</text>
+<text x="824" y="339.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Decimal units.</text>
+<rect x="70" y="475" width="1450" height="220" rx="14" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<line x1="130" y1="640" x2="1450" y2="640" stroke="#4b647a" stroke-width="3"/>
+<line x1="562" y1="635" x2="562" y2="500" stroke="#087f74" stroke-width="9"/>
+<text x="492" y="678.00" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#087f74">-180 kHz</text>
+<line x1="932" y1="635" x2="932" y2="500" stroke="#087f74" stroke-width="9"/>
+<text x="862" y="678.00" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#087f74">+100 kHz</text>
+<text x="90" y="463.92" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="400" fill="#172d43">Synthetic baseband tone offsets; illustrative spectrum, not measured power</text>
+<text x="750" y="731.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#4b647a">0 offset</text>
+<rect x="60" y="825" width="1480" height="92" rx="14" fill="#dceeea" stroke="#dceeea" stroke-width="2"/>
+<text x="84" y="865.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Record center frequency, sample rate, format, gain and duration. An uncalibrated plot is not absolute dBm.</text>
+</svg>

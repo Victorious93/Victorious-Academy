@@ -1,0 +1,15 @@
+Connect hardware without losing the model
+
+Synthetic voice narration. Original course script.
+
+Scene 1
+Hardware work adds electrical and firmware assumptions to the network model. A Raspberry Pi is a Linux computer, while an ESP32 usually runs constrained firmware directly. The exact board determines power, pin and radio capabilities. USB power support does not mean every GPIO accepts five-volt logic. Begin with the no-GPIO health endpoint, identify the observed address and retrieve its known marker. On a Pi, the course keeps the teaching service on loopback and uses authenticated SSH forwarding for remote access. A service needs logs, supervision and a recovery procedure as well as a successful first request.
+
+Scene 2
+An SDR adds a different data path. IQ means in-phase and quadrature samples. In the common HackRF raw format, signed eight-bit I and eight-bit Q use two bytes per complex sample. Eight million samples per second therefore produce about sixteen megabytes per second. Record rate, format, center frequency, gain and duration. An uncalibrated spectrum is not an absolute power meter. The course's synthetic tone tool teaches analysis without a radio, and a separate bounded receive exercise can be completed when compatible physical equipment is available.
+
+Scene 3
+Check input protection before connecting RF. HackRF One is half duplex, and its documented maximum input is minus five dBm. That limit belongs to that model and is not a desired operating level. A characterized ten-dBm source followed by forty dB of attenuation and one dB of cable loss gives an estimated minus thirty-one dBm at the receiver. Still verify uncertainty, frequency, impedance and component power ratings. Never connect a transmitter directly because the connectors fit. No transmission is required to complete this radio track.
+
+Scene 4
+Hak5 products observe different boundaries. Pineapples support wireless workflows; Rubber Ducky, Bunny and O.MG variants involve USB interaction; Squirrel, Plunder Bug, Shark Jack and Turtle serve different Ethernet and management roles. Key Croc and Screen Crab involve keyboard and video observation. Identify the actual generation before selecting firmware or instructions. TETRA is legacy, and a Pager guide is not a TETRA recovery procedure. The visible USB exercise types only a reviewed marker into an editor you manually focus. The final project should use tools for a clear purpose and label observed, simulated and unverified results honestly.

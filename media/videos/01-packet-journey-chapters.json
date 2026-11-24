@@ -1,0 +1,22 @@
+[
+  {
+    "scene": 1,
+    "start_seconds": 0,
+    "visual": "02-encapsulation"
+  },
+  {
+    "scene": 2,
+    "start_seconds": 49.917,
+    "visual": "05-routing-journey"
+  },
+  {
+    "scene": 3,
+    "start_seconds": 92.75,
+    "visual": "05-routing-journey"
+  },
+  {
+    "scene": 4,
+    "start_seconds": 129.833,
+    "visual": "18-evidence"
+  }
+]

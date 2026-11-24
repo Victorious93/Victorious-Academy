@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#edf3f8" stroke="#edf3f8" stroke-width="2"/>
+<rect x="0" y="0" width="1600" height="160" rx="0" fill="#101e31" stroke="#101e31" stroke-width="2"/>
+<text x="60" y="77.32" font-family="DejaVu Sans, sans-serif" font-size="46" font-weight="700" fill="#ffffff">One conversation several envelopes</text>
+<text x="62" y="126.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#c4d8ea">A common HTTPS example. Protocol stacks can differ.</text>
+<line x1="60" y1="940" x2="1540" y2="940" stroke="#b8cbdc" stroke-width="2"/>
+<text x="60" y="974.56" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#4b647a">Victorious Networking Academy  |  Original teaching diagram</text>
+<rect x="60" y="190" width="1480" height="100" rx="12" fill="#ffffff" stroke="#bdcfde" stroke-width="2"/>
+<text x="90" y="237.76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#087f74">Application</text>
+<text x="370" y="239.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#172d43">HTTP meaning: method, resource and response</text>
+<rect x="100" y="310" width="1400" height="100" rx="12" fill="#ffffff" stroke="#bdcfde" stroke-width="2"/>
+<text x="130" y="357.76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#087f74">Protection</text>
+<text x="410" y="359.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#172d43">TLS protects the application conversation</text>
+<rect x="140" y="430" width="1320" height="100" rx="12" fill="#ffffff" stroke="#bdcfde" stroke-width="2"/>
+<text x="170" y="477.76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#087f74">Transport</text>
+<text x="450" y="479.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#172d43">TCP carries an ordered byte stream</text>
+<rect x="180" y="550" width="1240" height="100" rx="12" fill="#ffffff" stroke="#bdcfde" stroke-width="2"/>
+<text x="210" y="597.76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#087f74">Network</text>
+<text x="490" y="599.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#172d43">IP addresses identify routed endpoints</text>
+<rect x="220" y="670" width="1160" height="100" rx="12" fill="#ffffff" stroke="#bdcfde" stroke-width="2"/>
+<text x="250" y="717.76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#087f74">Local link</text>
+<text x="530" y="719.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#172d43">Ethernet frame addresses identify this link&#x27;s next hop</text>
+<rect x="60" y="825" width="1480" height="92" rx="14" fill="#dceeea" stroke="#dceeea" stroke-width="2"/>
+<text x="84" y="865.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">At a normal routed hop: new link framing, reduced TTL/Hop Limit. NAT, tunnels and proxies add exceptions.</text>
+</svg>

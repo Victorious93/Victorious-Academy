@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#edf3f8" stroke="#edf3f8" stroke-width="2"/>
+<rect x="0" y="0" width="1600" height="160" rx="0" fill="#101e31" stroke="#101e31" stroke-width="2"/>
+<text x="60" y="77.32" font-family="DejaVu Sans, sans-serif" font-size="46" font-weight="700" fill="#ffffff">Use Kali tools to answer a defined question</text>
+<text x="62" y="126.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#c4d8ea">A repeatable workflow in a controlled practice environment</text>
+<line x1="60" y1="940" x2="1540" y2="940" stroke="#b8cbdc" stroke-width="2"/>
+<text x="60" y="974.56" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#4b647a">Victorious Networking Academy  |  Original teaching diagram</text>
+<rect x="60" y="210" width="470" height="245" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="60" y="210" width="8" height="245" rx="3" fill="#087f74" stroke="#087f74" stroke-width="2"/>
+<text x="84" y="254.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#087f74">Prepare</text>
+<text x="84" y="305.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Official image, versions, snapshot</text>
+<text x="84" y="339.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">and isolated adapters</text>
+<rect x="560" y="210" width="470" height="245" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="560" y="210" width="8" height="245" rx="3" fill="#087f74" stroke="#087f74" stroke-width="2"/>
+<text x="584" y="254.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#087f74">Scope</text>
+<text x="584" y="305.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">One owned target and explicit</text>
+<text x="584" y="339.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">permitted tests</text>
+<rect x="1060" y="210" width="470" height="245" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="1060" y="210" width="8" height="245" rx="3" fill="#087f74" stroke="#087f74" stroke-width="2"/>
+<text x="1084" y="254.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#087f74">Observe</text>
+<text x="1084" y="305.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Nmap, curl, dig, sockets and</text>
+<text x="1084" y="339.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">bounded captures</text>
+<rect x="60" y="490" width="470" height="245" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="60" y="490" width="8" height="245" rx="3" fill="#245fa8" stroke="#245fa8" stroke-width="2"/>
+<text x="84" y="534.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#245fa8">Correlate</text>
+<text x="84" y="585.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Compare client, path and server</text>
+<text x="84" y="619.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">evidence</text>
+<rect x="560" y="490" width="470" height="245" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="560" y="490" width="8" height="245" rx="3" fill="#245fa8" stroke="#245fa8" stroke-width="2"/>
+<text x="584" y="534.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#245fa8">Explain</text>
+<text x="584" y="585.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Separate exposure, vulnerability</text>
+<text x="584" y="619.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">and demonstrated impact</text>
+<rect x="1060" y="490" width="470" height="245" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="1060" y="490" width="8" height="245" rx="3" fill="#245fa8" stroke="#245fa8" stroke-width="2"/>
+<text x="1084" y="534.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#245fa8">Restore</text>
+<text x="1084" y="585.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Remove temporary services, trust</text>
+<text x="1084" y="619.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">and access</text>
+<rect x="60" y="825" width="1480" height="92" rx="14" fill="#dceeea" stroke="#dceeea" stroke-width="2"/>
+<text x="84" y="865.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Tool output is evidence with limits. A banner is not a confirmed vulnerability and a failed probe is not a cause.</text>
+</svg>

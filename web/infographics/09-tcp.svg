@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#edf3f8" stroke="#edf3f8" stroke-width="2"/>
+<rect x="0" y="0" width="1600" height="160" rx="0" fill="#101e31" stroke="#101e31" stroke-width="2"/>
+<text x="60" y="77.32" font-family="DejaVu Sans, sans-serif" font-size="46" font-weight="700" fill="#ffffff">Open a TCP conversation</text>
+<text x="62" y="126.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#c4d8ea">Illustrative initial sequence numbers. SYN consumes one sequence position.</text>
+<line x1="60" y1="940" x2="1540" y2="940" stroke="#b8cbdc" stroke-width="2"/>
+<text x="60" y="974.56" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#4b647a">Victorious Networking Academy  |  Original teaching diagram</text>
+<text x="140" y="236.28" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#087f74">CLIENT</text>
+<text x="1190" y="236.28" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#245fa8">SERVER</text>
+<line x1="260" y1="265" x2="260" y2="745" stroke="#aec5d7" stroke-width="3"/>
+<line x1="1300" y1="265" x2="1300" y2="745" stroke="#aec5d7" stroke-width="3"/>
+<line x1="280" y1="340" x2="1280" y2="340" stroke="#087f74" stroke-width="5"/>
+<polygon points="1280.00,340.00 1263.33,349.11 1263.33,330.89" fill="#087f74"/>
+<text x="420" y="318.68" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="400" fill="#172d43">SYN: seq 1000</text>
+<line x1="1280" y1="505" x2="280" y2="505" stroke="#245fa8" stroke-width="5"/>
+<polygon points="280.00,505.00 296.67,495.89 296.67,514.11" fill="#245fa8"/>
+<text x="420" y="483.68" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="400" fill="#172d43">SYN-ACK: seq 9000, ack 1001</text>
+<line x1="280" y1="670" x2="1280" y2="670" stroke="#087f74" stroke-width="5"/>
+<polygon points="1280.00,670.00 1263.33,679.11 1263.33,660.89" fill="#087f74"/>
+<text x="420" y="648.68" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="400" fill="#172d43">ACK: seq 1001, ack 9001</text>
+<rect x="60" y="825" width="1480" height="92" rx="14" fill="#dceeea" stroke="#dceeea" stroke-width="2"/>
+<text x="84" y="865.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">A transport acknowledgment does not prove application commit. TCP is a byte stream, not message framing.</text>
+</svg>

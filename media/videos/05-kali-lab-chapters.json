@@ -1,0 +1,22 @@
+[
+  {
+    "scene": 1,
+    "start_seconds": 0,
+    "visual": "13-kali-workflow"
+  },
+  {
+    "scene": 2,
+    "start_seconds": 37.25,
+    "visual": "13-kali-workflow"
+  },
+  {
+    "scene": 3,
+    "start_seconds": 74.417,
+    "visual": "09-tcp"
+  },
+  {
+    "scene": 4,
+    "start_seconds": 119.333,
+    "visual": "18-evidence"
+  }
+]

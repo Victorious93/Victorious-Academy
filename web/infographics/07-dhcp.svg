@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#edf3f8" stroke="#edf3f8" stroke-width="2"/>
+<rect x="0" y="0" width="1600" height="160" rx="0" fill="#101e31" stroke="#101e31" stroke-width="2"/>
+<text x="60" y="77.32" font-family="DejaVu Sans, sans-serif" font-size="46" font-weight="700" fill="#ffffff">A common initial DHCPv4 conversation</text>
+<text x="62" y="126.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#c4d8ea">Renewal and rebinding can follow other message patterns.</text>
+<line x1="60" y1="940" x2="1540" y2="940" stroke="#b8cbdc" stroke-width="2"/>
+<text x="60" y="974.56" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#4b647a">Victorious Networking Academy  |  Original teaching diagram</text>
+<text x="140" y="226.28" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#087f74">CLIENT</text>
+<text x="1170" y="226.28" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#245fa8">SERVER</text>
+<line x1="260" y1="260" x2="260" y2="760" stroke="#b2c7d8" stroke-width="3"/>
+<line x1="1300" y1="260" x2="1300" y2="760" stroke="#b2c7d8" stroke-width="3"/>
+<line x1="280" y1="310" x2="1280" y2="310" stroke="#087f74" stroke-width="5"/>
+<polygon points="1280.00,310.00 1263.33,319.11 1263.33,300.89" fill="#087f74"/>
+<text x="415" y="291.68" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="400" fill="#172d43">Discover: seek configuration</text>
+<line x1="1280" y1="435" x2="280" y2="435" stroke="#245fa8" stroke-width="5"/>
+<polygon points="280.00,435.00 296.67,425.89 296.67,444.11" fill="#245fa8"/>
+<text x="415" y="416.68" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="400" fill="#172d43">Offer: proposed lease</text>
+<line x1="280" y1="560" x2="1280" y2="560" stroke="#087f74" stroke-width="5"/>
+<polygon points="1280.00,560.00 1263.33,569.11 1263.33,550.89" fill="#087f74"/>
+<text x="415" y="541.68" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="400" fill="#172d43">Request: select the offer</text>
+<line x1="1280" y1="685" x2="280" y2="685" stroke="#245fa8" stroke-width="5"/>
+<polygon points="280.00,685.00 296.67,675.89 296.67,694.11" fill="#245fa8"/>
+<text x="415" y="666.68" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="400" fill="#172d43">Acknowledge: confirm configuration</text>
+<rect x="60" y="825" width="1480" height="92" rx="14" fill="#dceeea" stroke="#dceeea" stroke-width="2"/>
+<text x="84" y="865.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">A DHCP relay supports a specific cross-subnet exchange. Do not start an unplanned server on a normal LAN.</text>
+</svg>

@@ -1,0 +1,302 @@
+[
+  {
+    "question": "A decimal 750 MB file crosses a constant 50 Mb/s useful path. Ideal time?",
+    "options": [
+      "15 seconds",
+      "120 seconds",
+      "750 seconds"
+    ],
+    "answer": 1,
+    "explanation": "750 times 8 divided by 50 equals 120, excluding setup and variability."
+  },
+  {
+    "question": "Which block contains 10.4.8.200/27?",
+    "options": [
+      "10.4.8.192 through 10.4.8.223",
+      "10.4.8.200 through 10.4.8.231",
+      "10.4.8.128 through 10.4.8.255"
+    ],
+    "answer": 0,
+    "explanation": "A /27 has 32-address boundaries; the relevant start is 192."
+  },
+  {
+    "question": "Groups need 100 and 45 conventional usable addresses. Which pair fits without overlap in a /24?",
+    "options": [
+      "Two overlapping /25s",
+      "First /25 then an aligned /26 in remaining space",
+      "A /27 and a /28"
+    ],
+    "answer": 1,
+    "explanation": "The required usable capacities are 126 and 62 respectively."
+  },
+  {
+    "question": "Host A sends to a remote subnet. Which local neighbor does it normally resolve?",
+    "options": [
+      "All internet routers",
+      "The selected gateway",
+      "The remote application's DNS server in every case"
+    ],
+    "answer": 1,
+    "explanation": "Routing chooses a local next hop before Ethernet resolution."
+  },
+  {
+    "question": "Routes match /24, /16 and /0. Which is ordinarily most specific?",
+    "options": [
+      "/0",
+      "The route with the lowest-numbered name",
+      "/24"
+    ],
+    "answer": 2,
+    "explanation": "Destination prefix specificity is independent of a route's display name."
+  },
+  {
+    "question": "IPv4 works and IPv6 fails. What is the sound next approach?",
+    "options": [
+      "Disable every firewall without evidence",
+      "Declare the entire application healthy",
+      "Test IPv6 addressing, route, control messages and service path"
+    ],
+    "answer": 2,
+    "explanation": "Separate address families can fail independently."
+  },
+  {
+    "question": "A VLAN exists but has no gateway or DHCP scope. What follows?",
+    "options": [
+      "The VLAN is necessarily encrypted",
+      "Creating the VLAN did not create those services",
+      "DHCP is automatically present"
+    ],
+    "answer": 1,
+    "explanation": "Link-layer membership and IP services need separate configuration."
+  },
+  {
+    "question": "Two parallel switch cables form an unplanned loop. What should a design provide?",
+    "options": [
+      "Only a faster ISP plan",
+      "A different DNS suffix",
+      "Appropriate loop control or a correctly configured aggregate"
+    ],
+    "answer": 2,
+    "explanation": "The bridged topology must have a deliberate loop-free behavior."
+  },
+  {
+    "question": "A client associates to Wi-Fi but receives no intended lease. What should be investigated?",
+    "options": [
+      "VLAN, DHCP scope and relay path",
+      "Only the application password",
+      "Only TLS certificate names"
+    ],
+    "answer": 0,
+    "explanation": "Association success does not establish address provisioning."
+  },
+  {
+    "question": "A DNS query times out. Can you conclude the name does not exist?",
+    "options": [
+      "Only if the name ends in test",
+      "No",
+      "Yes"
+    ],
+    "answer": 1,
+    "explanation": "A timeout differs from an authoritative negative answer."
+  },
+  {
+    "question": "TCP opens but HTTPS reports a name mismatch. Which boundary is implicated?",
+    "options": [
+      "Only Ethernet duplex",
+      "The byte-to-bit conversion",
+      "TLS identity and service naming"
+    ],
+    "answer": 2,
+    "explanation": "The connection path can work while certificate identity is wrong."
+  },
+  {
+    "question": "A route is correct but replies disappear at a stateful boundary. What matters?",
+    "options": [
+      "Only the SSID",
+      "Only the request's content length",
+      "Return routing and connection-state policy"
+    ],
+    "answer": 2,
+    "explanation": "Forward and reverse paths and stateful handling must be correlated."
+  },
+  {
+    "question": "A display filter hides packets. Are they removed from the capture?",
+    "options": [
+      "Only for TCP",
+      "Yes",
+      "No"
+    ],
+    "answer": 2,
+    "explanation": "Display filtering changes the view, not the stored file."
+  },
+  {
+    "question": "Which evidence best supports an application outage recovery?",
+    "options": [
+      "A single local ping",
+      "Only a successful configuration save",
+      "Repeated known-content requests from affected viewpoints"
+    ],
+    "answer": 2,
+    "explanation": "The verification should exercise the actual failed service."
+  },
+  {
+    "question": "A VPN peer handshakes but cannot reach the Pi. What remains to inspect?",
+    "options": [
+      "Only cable color",
+      "Nothing; a handshake proves access",
+      "Routes, peer ranges, firewall and service binding"
+    ],
+    "answer": 2,
+    "explanation": "Tunnel establishment is only one dependency."
+  },
+  {
+    "question": "During an upload, RTT rises sharply while idle RTT is low. What is plausible?",
+    "options": [
+      "Proof of a broken certificate",
+      "Queueing at a bottleneck",
+      "Certain failure of DNSSEC"
+    ],
+    "answer": 1,
+    "explanation": "Loaded measurements can reveal queue behavior invisible at idle."
+  },
+  {
+    "question": "Two redundant devices share one supply. What is still a common failure domain?",
+    "options": [
+      "Power",
+      "Only the documentation font",
+      "TCP source port selection"
+    ],
+    "answer": 0,
+    "explanation": "Device count alone does not remove shared dependencies."
+  },
+  {
+    "question": "OSPF neighbors are healthy but an intended loopback route is missing. What must be checked?",
+    "options": [
+      "Only whether the LEDs are on",
+      "Only the host browser cache",
+      "Advertisement and route installation as well as adjacency"
+    ],
+    "answer": 2,
+    "explanation": "Control relationships and prefix reachability are different evidence."
+  },
+  {
+    "question": "A BGP policy permits one lab /32 and rejects other prefixes. Why test rejected routes?",
+    "options": [
+      "To prove BGP is encrypted",
+      "To increase the public AS path length",
+      "To verify the intended boundary and prevent leaks"
+    ],
+    "answer": 2,
+    "explanation": "A route filter needs positive and negative tests."
+  },
+  {
+    "question": "An overlay destination fails after a path MTU change. Which model helps?",
+    "options": [
+      "Only the user's password",
+      "Only the overlay name",
+      "Outer underlay and inner overlay packet paths"
+    ],
+    "answer": 2,
+    "explanation": "Encapsulation depends on the underlying size budget and reachability."
+  },
+  {
+    "question": "Kubernetes accepts a policy object. What additional evidence is needed?",
+    "options": [
+      "Actual enforcement tests with a supporting network implementation",
+      "Only the YAML filename",
+      "Only API response speed"
+    ],
+    "answer": 0,
+    "explanation": "Accepted configuration does not guarantee data-plane behavior."
+  },
+  {
+    "question": "A script gets a route-command success code. Is the service proven healthy?",
+    "options": [
+      "No, test the intended outcome",
+      "Only if run as root",
+      "Yes"
+    ],
+    "answer": 0,
+    "explanation": "Configuration success and user-visible success are separate."
+  },
+  {
+    "question": "An Nmap banner resembles an old release. What can a report claim immediately?",
+    "options": [
+      "The observed banner and its limits",
+      "That every patch is missing",
+      "A confirmed exploitable breach"
+    ],
+    "answer": 0,
+    "explanation": "Version and vulnerability claims require additional validation."
+  },
+  {
+    "question": "Why keep a proxy test CA out of a normal browser profile?",
+    "options": [
+      "It changes an important trust boundary",
+      "It disables every DNS record",
+      "It lowers the Wi-Fi rate"
+    ],
+    "answer": 0,
+    "explanation": "The dedicated profile limits which traffic and trust are affected."
+  },
+  {
+    "question": "An ESP32 board accepts USB power. Is every pin safe for 5 V logic?",
+    "options": [
+      "Yes",
+      "No",
+      "Only after a reboot"
+    ],
+    "answer": 1,
+    "explanation": "The board input and chip GPIO voltage limits differ."
+  },
+  {
+    "question": "At 2 Msps, two bytes per complex sample, ten seconds uses how much raw storage?",
+    "options": [
+      "20 bytes",
+      "400 GB",
+      "40 MB decimal"
+    ],
+    "answer": 2,
+    "explanation": "Two million times two times ten is forty million bytes."
+  },
+  {
+    "question": "Is an ordinary HackRF One a simultaneous full-duplex radio?",
+    "options": [
+      "No",
+      "Only at 915 MHz",
+      "Yes"
+    ],
+    "answer": 0,
+    "explanation": "Its documented half-duplex architecture permits one direction at a time."
+  },
+  {
+    "question": "Which firmware should be selected for a TETRA?",
+    "options": [
+      "A verified image explicitly intended for TETRA",
+      "Any Pineapple image",
+      "A Pager image with a renamed file"
+    ],
+    "answer": 0,
+    "explanation": "Hardware target and provenance are both required."
+  },
+  {
+    "question": "What is the bounded USB lesson's automated action?",
+    "options": [
+      "Collection of personal files",
+      "Visible text in a manually focused practice editor",
+      "A hidden remote-control installation"
+    ],
+    "answer": 1,
+    "explanation": "The exercise teaches HID context without unrelated host actions."
+  },
+  {
+    "question": "What makes the final portfolio honest?",
+    "options": [
+      "Separate observed, simulated, documented and unverified claims",
+      "Mark every listed product physically tested",
+      "Hide failed negative tests"
+    ],
+    "answer": 0,
+    "explanation": "Evidence labels and limitations must match actual work."
+  }
+]

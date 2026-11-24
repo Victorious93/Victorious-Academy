@@ -1,0 +1,15 @@
+From a name to a TCP conversation
+
+Synthetic voice narration. Original course script.
+
+Scene 1
+A name lookup and an application request are separate operations. A client commonly asks its configured recursive resolver for an answer. The resolver can use a cache or follow referrals toward authoritative servers. The authoritative service supplies data for its zone. The client does not necessarily query the root and every authority itself. The diagram separates these roles so you can ask which component actually answered. An A record supplies an IPv4 address, and an A A A A record supplies an IPv6 address. The answer still needs a usable network and application path.
+
+Scene 2
+Caching explains why clients can temporarily see different results after a change. Record the resolver and answer lifetime rather than assuming that every lookup reaches the authority. A timeout is not the same as an explicit name-does-not-exist answer. DNS can use both UDP and TCP, and encrypted DNS transport serves another part of the design. DNS security extensions authenticate data through their validation model; they do not encrypt the query itself. In the course lab, the local teaching responder lets you compare a positive answer, an explicit negative answer and an absent timely answer without changing your real resolver.
+
+Scene 3
+For the TCP example, the client sends a SYN with sequence number one thousand. The server replies with its SYN and an acknowledgment of one thousand one. The client acknowledges the server's sequence. The numbers in the diagram are deliberately simple teaching values. A SYN consumes one sequence position. After opening, TCP provides an ordered byte stream, not application message boundaries. An application must define its own framing. An acknowledgment means something about transport receipt; it is not a promise that the application committed a transaction to storage.
+
+Scene 4
+After TCP, HTTPS still needs the intended name, trust chain and sufficiently correct time. A certificate-name failure can occur on a working route and an open port. An HTTP error response can prove a server handled the request while still failing the user's task. Test the expected content. For your lab, find the three handshake packets in the synthetic file, then compare with an actual isolated capture if available. Clearly label which data was constructed and which was observed. Your final explanation should follow the whole path: name, route, transport, identity and application result.

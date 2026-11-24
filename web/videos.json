@@ -1,0 +1,106 @@
+[
+  {
+    "id": "01-packet-journey",
+    "title": "Follow a packet across a network",
+    "description": "Local links, routing, encapsulation and the return path.",
+    "src": "videos/01-packet-journey.mp4",
+    "captions": "videos/01-packet-journey.vtt",
+    "transcript": "videos/01-packet-journey.txt",
+    "poster": "infographics/02-encapsulation.png",
+    "durationSeconds": 173.58,
+    "durationText": "2 min 53 sec",
+    "lessons": [
+      1,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  {
+    "id": "02-subnetting",
+    "title": "Calculate a subnet and plan address space",
+    "description": "A worked /26, usable ranges, exceptions and VLSM.",
+    "src": "videos/02-subnetting.mp4",
+    "captions": "videos/02-subnetting.vtt",
+    "transcript": "videos/02-subnetting.txt",
+    "poster": "infographics/03-subnetting.png",
+    "durationSeconds": 172.67,
+    "durationText": "2 min 52 sec",
+    "lessons": [
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "id": "03-dns-and-tcp",
+    "title": "From a name to a TCP conversation",
+    "description": "Resolver roles, caching, handshake and application success.",
+    "src": "videos/03-dns-and-tcp.mp4",
+    "captions": "videos/03-dns-and-tcp.vtt",
+    "transcript": "videos/03-dns-and-tcp.txt",
+    "poster": "infographics/08-dns.png",
+    "durationSeconds": 168.33,
+    "durationText": "2 min 48 sec",
+    "lessons": [
+      19,
+      20,
+      21
+    ]
+  },
+  {
+    "id": "04-troubleshooting",
+    "title": "Troubleshoot with evidence",
+    "description": "Choose distinguishing tests and verify the user's actual task.",
+    "src": "videos/04-troubleshooting.mp4",
+    "captions": "videos/04-troubleshooting.vtt",
+    "transcript": "videos/04-troubleshooting.txt",
+    "poster": "infographics/10-troubleshooting.png",
+    "durationSeconds": 159.92,
+    "durationText": "2 min 39 sec",
+    "lessons": [
+      6,
+      23,
+      24,
+      39
+    ]
+  },
+  {
+    "id": "05-kali-lab",
+    "title": "Build a bounded Kali workflow",
+    "description": "VM scope, Nmap, packet evidence and web request inspection.",
+    "src": "videos/05-kali-lab.mp4",
+    "captions": "videos/05-kali-lab.vtt",
+    "transcript": "videos/05-kali-lab.txt",
+    "poster": "infographics/13-kali-workflow.png",
+    "durationSeconds": 162.0,
+    "durationText": "2 min 41 sec",
+    "lessons": [
+      43,
+      44,
+      45,
+      46,
+      48
+    ]
+  },
+  {
+    "id": "06-hardware-boundaries",
+    "title": "Connect hardware without losing the model",
+    "description": "Pi, ESP32, HackRF and Hak5: roles, limits and honest verification.",
+    "src": "videos/06-hardware-boundaries.mp4",
+    "captions": "videos/06-hardware-boundaries.vtt",
+    "transcript": "videos/06-hardware-boundaries.txt",
+    "poster": "infographics/14-embedded.png",
+    "durationSeconds": 173.67,
+    "durationText": "2 min 53 sec",
+    "lessons": [
+      49,
+      51,
+      54,
+      57,
+      61,
+      72
+    ]
+  }
+]

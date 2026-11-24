@@ -1,0 +1,15 @@
+Calculate a subnet and plan address space
+
+Synthetic voice narration. Original course script.
+
+Scene 1
+An IPv4 address has thirty-two bits. A slash twenty-six prefix assigns twenty-six leading bits to the network and leaves six variable bits. Two to the power of six gives sixty-four total addresses. In a conventional multi-access IPv4 subnet, two are reserved for the subnet identifier and directed broadcast, leaving sixty-two usable. Do not apply that subtraction blindly. A supported point-to-point slash thirty-one can use both addresses, and a slash thirty-two represents a single address. IPv6 has different rules and no broadcast. Always state the address family and use case.
+
+Scene 2
+Work the example: one hundred ninety-two dot one hundred sixty-eight dot fifty dot seventy-seven, slash twenty-six. A sixty-four-address block begins at a multiple of sixty-four in the final octet. The relevant block starts at sixty-four and ends at one hundred twenty-seven. The network is dot sixty-four, the broadcast is dot one hundred twenty-seven, and the conventional usable range is dot sixty-five through dot one hundred twenty-six. The gateway may use an appropriate usable address; it is not universally required to be dot one. Pause and calculate the range yourself before using a tool.
+
+Scene 3
+Variable length subnet masking allocates different block sizes to different needs. Suppose the groups require fifty, twenty-five and twelve usable addresses, including gateways. Allocate the largest first. A slash twenty-six fits fifty, a slash twenty-seven fits twenty-five and a slash twenty-eight fits twelve. In this example the ranges occupy zero through sixty-three, sixty-four through ninety-five, and ninety-six through one hundred eleven. Check alignment, parent containment and overlap. Then reserve growth space deliberately. A plan can be mathematically correct but operationally too small if printers, gateways and future devices were omitted from the requirements.
+
+Scene 4
+Summaries also need care. A covering route can include unused or unreachable subnets and attract their traffic. Do not advertise a broad prefix merely because its notation looks tidy. For practice, calculate ten dot four dot eight dot two hundred, slash twenty-seven. The network ends in one hundred ninety-two and the broadcast ends in two hundred twenty-three. Check your manual work with the app calculator or the Python tool. Explain the method, not just the answer. Your passing evidence is an aligned non-overlapping plan with documented gateway choices and assumptions.
