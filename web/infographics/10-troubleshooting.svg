@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#edf3f8" stroke="#edf3f8" stroke-width="2"/>
+<rect x="0" y="0" width="1600" height="160" rx="0" fill="#101e31" stroke="#101e31" stroke-width="2"/>
+<text x="60" y="77.32" font-family="DejaVu Sans, sans-serif" font-size="46" font-weight="700" fill="#ffffff">Find the first stage that fails</text>
+<text x="62" y="126.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#c4d8ea">Start with the exact user task and preserve a baseline.</text>
+<line x1="60" y1="940" x2="1540" y2="940" stroke="#b8cbdc" stroke-width="2"/>
+<text x="60" y="974.56" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#4b647a">Victorious Networking Academy  |  Original teaching diagram</text>
+<rect x="60" y="190" width="1480" height="105" rx="12" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<text x="85" y="238.92" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#087f74">Local service</text>
+<text x="460" y="242.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Does the known-content request work on the server?</text>
+<rect x="60" y="314" width="1480" height="105" rx="12" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<text x="85" y="362.92" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#087f74">Interface and route</text>
+<text x="460" y="366.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Are addressing, next hop and return path correct?</text>
+<rect x="60" y="438" width="1480" height="105" rx="12" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<text x="85" y="486.92" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#087f74">Name and identity</text>
+<text x="460" y="490.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Are DNS, intended host name, trust and time correct?</text>
+<rect x="60" y="562" width="1480" height="105" rx="12" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<text x="85" y="610.92" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#087f74">Policy and capture</text>
+<text x="460" y="614.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Where do the request and response actually stop?</text>
+<rect x="60" y="686" width="1480" height="105" rx="12" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<text x="85" y="734.92" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#087f74">Retest and recover</text>
+<text x="460" y="738.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Repeat the original task and restore temporary changes.</text>
+<rect x="60" y="825" width="1480" height="92" rx="14" fill="#dceeea" stroke="#dceeea" stroke-width="2"/>
+<text x="84" y="865.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Ping, traceroute and a listening socket answer different questions. Match each conclusion to its evidence.</text>
+</svg>

@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "title": "Connections",
+    "description": "Start with devices, messages and evidence."
+  },
+  {
+    "id": 2,
+    "title": "Addressing",
+    "description": "Calculate and trace IPv4 and IPv6 paths."
+  },
+  {
+    "id": 3,
+    "title": "Local networks",
+    "description": "Understand the local Ethernet and wireless network."
+  },
+  {
+    "id": 4,
+    "title": "Applications",
+    "description": "Follow names and packets into applications."
+  },
+  {
+    "id": 5,
+    "title": "Operations",
+    "description": "Apply policy, observe health and restore service."
+  },
+  {
+    "id": 6,
+    "title": "Advanced networks",
+    "description": "Reason about routing, overlays, cloud and automation."
+  },
+  {
+    "id": 7,
+    "title": "Engineering",
+    "description": "Design and document a complete working network."
+  },
+  {
+    "id": 8,
+    "title": "Kali Linux",
+    "description": "Choose bounded tools and explain their evidence."
+  },
+  {
+    "id": 9,
+    "title": "Pi and ESP32",
+    "description": "Connect boards and services with visible recovery."
+  },
+  {
+    "id": 10,
+    "title": "Radio and HackRF",
+    "description": "Read IQ data and respect physical receiver limits."
+  },
+  {
+    "id": 11,
+    "title": "Hak5 foundations",
+    "description": "Identify models and prepare reviewed workflows."
+  },
+  {
+    "id": 12,
+    "title": "Hak5 practice",
+    "description": "Complete a bounded mixed-hardware portfolio."
+  }
+]

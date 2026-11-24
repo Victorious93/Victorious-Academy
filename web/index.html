@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c1420">
+  <meta name="description" content="A complete self-study networking course with 72 lessons, labs, quizzes, hardware tracks and companion videos.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Victorious Networking Academy</title>
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <script src="theme-init.js"></script>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+    <button class="side-close" id="close-menu">Close menu</button>
+    <a class="brand" href="#home" aria-label="Victorious Networking Academy home"><span class="brand-mark">V</span><span>VICTORIOUS<small>NETWORKING ACADEMY</small></span></a>
+    <div class="side-label">YOUR LEARNING SPACE</div>
+    <nav id="main-nav">
+      <a href="#home" data-section="home">Overview</a>
+      <a href="#course" data-section="course">Course library <span>72</span></a>
+      <a href="#review" data-section="review">Review and flashcards <span id="review-badge" class="nav-badge" hidden></span></a>
+      <a href="#drills" data-section="drills">Subnet drills</a>
+      <a href="#simulator" data-section="simulator">Packet simulator</a>
+      <a href="#labs" data-section="labs">Practice labs <span>24</span></a>
+      <a href="#atlas" data-section="atlas">Visual atlas <span>18</span></a>
+      <a href="#videos" data-section="videos">Video lessons <span>6</span></a>
+      <a href="#hardware" data-section="hardware">Hardware field guide</a>
+      <a href="#toolkit" data-section="toolkit">Calculators</a>
+      <a href="#glossary" data-section="glossary">Glossary and references</a>
+      <a href="#progress" data-section="progress">My progress</a>
+      <a href="#guide" data-section="guide">Study guide and downloads</a>
+    </nav>
+    <div class="side-bottom"><span class="edition">EDITION 2.0</span><p>Learn the concept.<br>Build it. Explain the result.</p><button id="theme-btn" class="theme-toggle" type="button">Theme: Auto</button><p class="muted small">Everything is stored on this device. No account, no tracking, no network needed.</p></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><button class="menu-toggle" id="menu-btn" aria-label="Toggle course navigation" aria-expanded="false">Menu</button><span class="top-title">Your network starts here</span><form id="search-form" class="search-form" role="search"><label class="sr-only" for="search">Search all lessons</label><input id="search" type="search" placeholder="Search lessons, tools, protocols…" autocomplete="off"><button aria-label="Search lessons">Search</button></form><a class="avatar" href="#progress" aria-label="My progress">V</a></header>
+    <main id="main" tabindex="-1"><div class="loading"><span class="eyebrow">VICTORIOUS FRAMEWORK</span><h1>Opening your learning space</h1><p>The full course is loading.</p></div></main>
+    <footer class="app-footer">Victorious Framework <span>Original course by Victorious · Edition 2.0</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

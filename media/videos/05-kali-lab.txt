@@ -1,0 +1,15 @@
+Build a bounded Kali workflow
+
+Synthetic voice narration. Original course script.
+
+Scene 1
+Kali is a workstation containing useful tools, not a substitute for a method. Begin with an official verified image, recorded versions and a snapshot. Put the practice target on an isolated internal virtual network. Use a temporary separate update path when needed and verify what each adapter can reach. A bridged adapter can place your probes onto the household or organizational LAN, so the network mode is part of the experiment. Start with one owned target and an explicit question. You do not need to run every tool to produce a useful result.
+
+Scene 2
+The Nmap lab compares a known listening port with an intentionally unused port on the practice server. Use a short explicit port list and save the result. Open, closed and filtered describe what the scanner observed from its position. A filtered result is not a permanent property of a port everywhere. A familiar service name can be a convention, and a version banner is not a confirmed vulnerability. Compare the scan with server-side socket state and a bounded capture. This correlation turns a label into an explanation with useful limits.
+
+Scene 3
+Packet tools provide another viewpoint. tcpdump records selected traffic, Wireshark decodes it interactively, TShark supports scripted analysis, and Scapy can construct packet models. A packet file written by a generator is synthetic evidence, even if it decodes perfectly. It does not prove the packet ever crossed a real link. The course supplies a clearly labeled synthetic HTTP exchange and instructions for capturing your own isolated conversation. Capture filters decide what is stored; display filters decide what you see afterward. Their syntax differs, and hidden packets remain in the stored file.
+
+Scene 4
+For the web exercise, inspect the local health route with curl and a dedicated Burp browser. Observe the method, path, status and known marker. Change only the path and compare the response. Keep proxy trust separate from ordinary browsing. Framework modules should be inspected for behavior and scope before any active operation; a check is not universally passive. Finish with a report that states exact scope, tools, observations, impact and remediation. Remove temporary services and access. A professional assessment is reviewable evidence and a useful correction, not a dramatic unsupported claim.

@@ -1,0 +1,13 @@
+build/
+node_modules/
+*.keystore
+*.jks
+keystore.properties
+local.properties
+.gradle/
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/course/
+.idea/
+*.iml

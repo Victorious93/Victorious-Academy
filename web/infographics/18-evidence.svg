@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#edf3f8" stroke="#edf3f8" stroke-width="2"/>
+<rect x="0" y="0" width="1600" height="160" rx="0" fill="#101e31" stroke="#101e31" stroke-width="2"/>
+<text x="60" y="77.32" font-family="DejaVu Sans, sans-serif" font-size="46" font-weight="700" fill="#ffffff">A portfolio is a chain of supported claims</text>
+<text x="62" y="126.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#c4d8ea">Keep prediction, observation and interpretation separate.</text>
+<line x1="60" y1="940" x2="1540" y2="940" stroke="#b8cbdc" stroke-width="2"/>
+<text x="60" y="974.56" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#4b647a">Victorious Networking Academy  |  Original teaching diagram</text>
+<rect x="60" y="190" width="1480" height="83" rx="12" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<text x="85" y="235.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#087f74">Requirement</text>
+<text x="420" y="238.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#172d43">What action must work, for whom and under which conditions?</text>
+<rect x="60" y="290" width="1480" height="83" rx="12" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<text x="85" y="335.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#087f74">Design</text>
+<text x="420" y="338.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#172d43">Why do these routes, identities and boundaries satisfy it?</text>
+<rect x="60" y="390" width="1480" height="83" rx="12" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<text x="85" y="435.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#087f74">Implementation</text>
+<text x="420" y="438.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#172d43">Which actual configuration and versions were used?</text>
+<rect x="60" y="490" width="1480" height="83" rx="12" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<text x="85" y="535.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#087f74">Verification</text>
+<text x="420" y="538.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#172d43">Which positive and negative tests were observed?</text>
+<rect x="60" y="590" width="1480" height="83" rx="12" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<text x="85" y="635.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#087f74">Recovery</text>
+<text x="420" y="638.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#172d43">Can the service be restored and rebuilt from clean state?</text>
+<rect x="60" y="690" width="1480" height="83" rx="12" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<text x="85" y="735.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#087f74">Limits</text>
+<text x="420" y="738.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#172d43">What remains simulated, unavailable or physically unverified?</text>
+<rect x="60" y="825" width="1480" height="92" rx="14" fill="#dceeea" stroke="#dceeea" stroke-width="2"/>
+<text x="84" y="865.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">A marked-complete lesson is study progress. A verified result needs reproducible evidence.</text>
+</svg>

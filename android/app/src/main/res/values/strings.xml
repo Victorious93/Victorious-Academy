@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Victorious Networking</string>
+    <string name="backup_saved">Progress backup saved.</string>
+    <string name="backup_failed">The progress backup could not be saved or read.</string>
+    <string name="backup_too_large">That file is too large to be a progress backup.</string>
+    <string name="file_saved">File saved.</string>
+    <string name="file_failed">The file could not be saved or opened.</string>
+    <string name="no_browser">No browser is available to open this link.</string>
+    <string name="no_pdf_reader">No PDF reader is installed. Use Save PDF instead, then open it with any reader.</string>
+</resources>

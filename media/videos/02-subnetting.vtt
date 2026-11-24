@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.859
+An IPv4 address has thirty-two bits.
+
+00:00:03.009 --> 00:00:09.809
+A slash twenty-six prefix assigns twenty-six leading bits to the network and leaves six variable bits.
+
+00:00:09.959 --> 00:00:14.138
+Two to the power of six gives sixty-four total addresses.
+
+00:00:14.288 --> 00:00:24.269
+In a conventional multi-access IPv4 subnet, two are reserved for the subnet identifier and directed broadcast, leaving sixty-two usable.
+
+00:00:24.419 --> 00:00:27.458
+Do not apply that subtraction blindly.
+
+00:00:27.608 --> 00:00:35.624
+A supported point-to-point slash thirty-one can use both addresses, and a slash thirty-two represents a single address.
+
+00:00:35.774 --> 00:00:39.454
+IPv6 has different rules and no broadcast.
+
+00:00:39.604 --> 00:00:43.022
+Always state the address family and use case.
+
+00:00:43.250 --> 00:00:51.311
+Work the example: one hundred ninety-two dot one hundred sixty-eight dot fifty dot seventy-seven, slash twenty-six.
+
+00:00:51.461 --> 00:00:56.991
+A sixty-four-address block begins at a multiple of sixty-four in the final octet.
+
+00:00:57.141 --> 00:01:01.914
+The relevant block starts at sixty-four and ends at one hundred twenty-seven.
+
+00:01:02.064 --> 00:01:12.398
+The network is dot sixty-four, the broadcast is dot one hundred twenty-seven, and the conventional usable range is dot sixty-five through dot one hundred twenty-six.
+
+00:01:12.548 --> 00:01:19.174
+The gateway may use an appropriate usable address; it is not universally required to be dot one.
+
+00:01:19.324 --> 00:01:23.712
+Pause and calculate the range yourself before using a tool.
+
+00:01:23.917 --> 00:01:29.440
+Variable length subnet masking allocates different block sizes to different needs.
+
+00:01:29.590 --> 00:01:36.595
+Suppose the groups require fifty, twenty-five and twelve usable addresses, including gateways.
+
+00:01:36.745 --> 00:01:39.182
+Allocate the largest first.
+
+00:01:39.332 --> 00:01:46.760
+A slash twenty-six fits fifty, a slash twenty-seven fits twenty-five and a slash twenty-eight fits twelve.
+
+00:01:46.910 --> 00:01:55.723
+In this example the ranges occupy zero through sixty-three, sixty-four through ninety-five, and ninety-six through one hundred eleven.
+
+00:01:55.873 --> 00:01:59.569
+Check alignment, parent containment and overlap.
+
+00:01:59.719 --> 00:02:02.577
+Then reserve growth space deliberately.
+
+00:02:02.727 --> 00:02:12.142
+A plan can be mathematically correct but operationally too small if printers, gateways and future devices were omitted from the requirements.
+
+00:02:12.333 --> 00:02:14.742
+Summaries also need care.
+
+00:02:14.892 --> 00:02:20.165
+A covering route can include unused or unreachable subnets and attract their traffic.
+
+00:02:20.315 --> 00:02:25.490
+Do not advertise a broad prefix merely because its notation looks tidy.
+
+00:02:25.640 --> 00:02:31.389
+For practice, calculate ten dot four dot eight dot two hundred, slash twenty-seven.
+
+00:02:31.539 --> 00:02:37.469
+The network ends in one hundred ninety-two and the broadcast ends in two hundred twenty-three.
+
+00:02:37.619 --> 00:02:42.007
+Check your manual work with the app calculator or the Python tool.
+
+00:02:42.157 --> 00:02:45.363
+Explain the method, not just the answer.
+
+00:02:45.513 --> 00:02:52.443
+Your passing evidence is an aligned non-overlapping plan with documented gateway choices and assumptions.

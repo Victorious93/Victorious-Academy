@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#edf3f8" stroke="#edf3f8" stroke-width="2"/>
+<rect x="0" y="0" width="1600" height="160" rx="0" fill="#101e31" stroke="#101e31" stroke-width="2"/>
+<text x="60" y="77.32" font-family="DejaVu Sans, sans-serif" font-size="46" font-weight="700" fill="#ffffff">Your path from first connection to portfolio</text>
+<text x="62" y="126.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#c4d8ea">Twelve levels. Study, practice, test and explain at every stage.</text>
+<line x1="60" y1="940" x2="1540" y2="940" stroke="#b8cbdc" stroke-width="2"/>
+<text x="60" y="974.56" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#4b647a">Victorious Networking Academy  |  Original teaching diagram</text>
+<rect x="60" y="195" width="475" height="145" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="60" y="195" width="8" height="145" rx="3" fill="#087f74" stroke="#087f74" stroke-width="2"/>
+<text x="84" y="239.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#087f74">Connections</text>
+<text x="84" y="290.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Devices, bits, links and evidence</text>
+<rect x="560" y="195" width="475" height="145" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="560" y="195" width="8" height="145" rx="3" fill="#087f74" stroke="#087f74" stroke-width="2"/>
+<text x="584" y="239.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#087f74">Addressing</text>
+<text x="584" y="290.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">IPv4, CIDR, routes and IPv6</text>
+<rect x="1060" y="195" width="475" height="145" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="1060" y="195" width="8" height="145" rx="3" fill="#087f74" stroke="#087f74" stroke-width="2"/>
+<text x="1084" y="239.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#087f74">Local networks</text>
+<text x="1084" y="290.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Switching, VLANs, Wi-Fi, DHCP</text>
+<rect x="60" y="363" width="475" height="145" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="60" y="363" width="8" height="145" rx="3" fill="#087f74" stroke="#087f74" stroke-width="2"/>
+<text x="84" y="407.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#087f74">Applications</text>
+<text x="84" y="458.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">DNS, transport, web, captures</text>
+<rect x="560" y="363" width="475" height="145" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="560" y="363" width="8" height="145" rx="3" fill="#087f74" stroke="#087f74" stroke-width="2"/>
+<text x="584" y="407.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#087f74">Operations</text>
+<text x="584" y="458.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Policy, VPNs and performance</text>
+<rect x="1060" y="363" width="475" height="145" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="1060" y="363" width="8" height="145" rx="3" fill="#087f74" stroke="#087f74" stroke-width="2"/>
+<text x="1084" y="407.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#087f74">Advanced networks</text>
+<text x="1084" y="458.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">OSPF, BGP, overlays and cloud</text>
+<rect x="60" y="531" width="475" height="145" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="60" y="531" width="8" height="145" rx="3" fill="#245fa8" stroke="#245fa8" stroke-width="2"/>
+<text x="84" y="575.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#245fa8">Engineering</text>
+<text x="84" y="626.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Design, incidents and capstone</text>
+<rect x="560" y="531" width="475" height="145" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="560" y="531" width="8" height="145" rx="3" fill="#245fa8" stroke="#245fa8" stroke-width="2"/>
+<text x="584" y="575.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#245fa8">Kali Linux</text>
+<text x="584" y="626.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Bounded assessment workflows</text>
+<rect x="1060" y="531" width="475" height="145" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="1060" y="531" width="8" height="145" rx="3" fill="#245fa8" stroke="#245fa8" stroke-width="2"/>
+<text x="1084" y="575.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#245fa8">Pi and ESP32</text>
+<text x="1084" y="626.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Services, firmware and telemetry</text>
+<rect x="60" y="699" width="475" height="145" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="60" y="699" width="8" height="145" rx="3" fill="#245fa8" stroke="#245fa8" stroke-width="2"/>
+<text x="84" y="743.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#245fa8">Radio and HackRF</text>
+<text x="84" y="794.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">IQ, spectra and protected input</text>
+<rect x="560" y="699" width="475" height="145" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="560" y="699" width="8" height="145" rx="3" fill="#245fa8" stroke="#245fa8" stroke-width="2"/>
+<text x="584" y="743.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#245fa8">Hak5 foundations</text>
+<text x="584" y="794.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Models, Wi-Fi, HID and Ethernet</text>
+<rect x="1060" y="699" width="475" height="145" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="1060" y="699" width="8" height="145" rx="3" fill="#245fa8" stroke="#245fa8" stroke-width="2"/>
+<text x="1084" y="743.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#245fa8">Hardware practice</text>
+<text x="1084" y="794.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Evidence, recovery and portfolio</text>
+</svg>

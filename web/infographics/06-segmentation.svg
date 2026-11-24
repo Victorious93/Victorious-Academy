@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#edf3f8" stroke="#edf3f8" stroke-width="2"/>
+<rect x="0" y="0" width="1600" height="160" rx="0" fill="#101e31" stroke="#101e31" stroke-width="2"/>
+<text x="60" y="77.32" font-family="DejaVu Sans, sans-serif" font-size="46" font-weight="700" fill="#ffffff">Separate local domains enforce routed policy</text>
+<text x="62" y="126.16" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#c4d8ea">VLANs organize link-layer forwarding. Policy controls permitted crossings.</text>
+<line x1="60" y1="940" x2="1540" y2="940" stroke="#b8cbdc" stroke-width="2"/>
+<text x="60" y="974.56" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#4b647a">Victorious Networking Academy  |  Original teaching diagram</text>
+<rect x="60" y="210" width="470" height="220" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="60" y="210" width="8" height="220" rx="3" fill="#087f74" stroke="#087f74" stroke-width="2"/>
+<text x="84" y="254.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#087f74">Users / VLAN 10</text>
+<text x="84" y="305.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Client devices and ordinary</text>
+<text x="84" y="339.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">application traffic</text>
+<line x1="295" y1="440" x2="295" y2="510" stroke="#087f74" stroke-width="5"/>
+<polygon points="295.00,510.00 285.89,493.33 304.11,493.33" fill="#087f74"/>
+<rect x="560" y="210" width="470" height="220" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="560" y="210" width="8" height="220" rx="3" fill="#aa5411" stroke="#aa5411" stroke-width="2"/>
+<text x="584" y="254.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#aa5411">IoT / VLAN 20</text>
+<text x="584" y="305.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Sensors with narrow telemetry</text>
+<text x="584" y="339.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">permission</text>
+<line x1="795" y1="440" x2="795" y2="510" stroke="#aa5411" stroke-width="5"/>
+<polygon points="795.00,510.00 785.89,493.33 804.11,493.33" fill="#aa5411"/>
+<rect x="1060" y="210" width="470" height="220" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="1060" y="210" width="8" height="220" rx="3" fill="#245fa8" stroke="#245fa8" stroke-width="2"/>
+<text x="1084" y="254.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#245fa8">Services / VLAN 30</text>
+<text x="1084" y="305.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Pi or PC service with controlled</text>
+<text x="1084" y="339.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">management</text>
+<line x1="1295" y1="440" x2="1295" y2="510" stroke="#245fa8" stroke-width="5"/>
+<polygon points="1295.00,510.00 1285.89,493.33 1304.11,493.33" fill="#245fa8"/>
+<rect x="60" y="520" width="1470" height="85" rx="14" fill="#101e31" stroke="#101e31" stroke-width="2"/>
+<text x="100" y="571.44" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="700" fill="#ffffff">Routing + firewall + application identity</text>
+<rect x="60" y="650" width="710" height="150" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="60" y="650" width="8" height="150" rx="3" fill="#087f74" stroke="#087f74" stroke-width="2"/>
+<text x="84" y="694.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#087f74">Permit</text>
+<text x="84" y="745.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Required service traffic and approved admin sources</text>
+<rect x="800" y="650" width="730" height="150" rx="18" fill="#ffffff" stroke="#c0d1de" stroke-width="2"/>
+<rect x="800" y="650" width="8" height="150" rx="3" fill="#aa5411" stroke="#aa5411" stroke-width="2"/>
+<text x="824" y="694.84" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#aa5411">Verify denial</text>
+<text x="824" y="745.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">IoT must not gain unrelated management access</text>
+<rect x="60" y="825" width="1480" height="92" rx="14" fill="#dceeea" stroke="#dceeea" stroke-width="2"/>
+<text x="84" y="865.08" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#172d43">Different subnet numbers or SSID names alone do not prove isolation.</text>
+</svg>
