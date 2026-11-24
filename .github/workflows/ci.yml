@@ -23,7 +23,11 @@ jobs:
         with: { node-version: 22 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
-      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages (the runner image already ships the SDK)
+        run: |
+          SM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          yes | "$SM" --licenses > /dev/null || true
+          "$SM" "platforms;android-36" "build-tools;36.0.0"
       - run: sudo apt-get update && sudo apt-get install -y pandoc
       - run: npm run assemble
       - run: ./gradlew :app:lintRelease :app:testReleaseUnitTest :app:assembleRelease
