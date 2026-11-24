@@ -1,6 +1,6 @@
 # Victorious Networking Academy: Victorious Framework Guide
 
-Living project guide. Update it whenever the project changes. Last updated: 2026-11-24 (edition 2.0.0).
+Living project guide. Update it whenever the project changes. Last updated: 2026-11-24 (version 2.1.0).
 
 Confidence labels: **[Certain]** verified by running or inspecting it in this build session; **[Likely]** strong inference, not directly verified; **[Guessing]** assumption.
 
@@ -12,13 +12,13 @@ Confidence labels: **[Certain]** verified by running or inspecting it in this bu
 | Content pipeline (Markdown to course JSON) | Finished | Reproduces all 96 v1.0.0 lessons and labs byte for byte. **[Certain]** (tests) |
 | Android shell (Kotlin, Gradle, API 24 to 36) | Finished, **not run on a device** | Compiles, lints, unit-tests, signs. No emulator was available. **[Certain]** for build, **[Guessing]** for runtime behaviour on hardware |
 | Learning mechanics | Finished | Spaced repetition, flashcards, drills, packet simulator, light/dark theme, ranked search |
-| Deeper lesson content | **In progress** | Level 1 (lessons 1 to 6) expanded 2.5x. Lessons 7 to 72 unchanged from v1.0.0 |
+| Deeper lesson content | **In progress** | Levels 1 and 2 (lessons 1 to 12) expanded to roughly 900 to 1,250 words each with six questions each. Lessons 13 to 72 unchanged from v1.0.0 |
 | Video | **Deferred** | Not re-produced. Added lesson links and scene markers only |
 | Ebook (PDF/EPUB) and lab kit | **Stale** | Still the v1.0.0 files. They do not contain the Level 1 expansion |
 
 ## 2. Artifacts
 
-* `build/release/Victorious-Networking-Academy-2.0.0.apk` (generated, not in git). Package id `framework.victorious.networking.v2`, versionCode 2, targetSdk 36, minSdk 24. Signed with a release key that is **not** in this repository.
+* `build/release/Victorious-Networking-Academy-2.1.0.apk` (generated, not in git). Package id `framework.victorious.networking.v2`, versionCode 3, targetSdk 36, minSdk 24. Signed with a release key that is **not** in this repository.
 * `web/` application code. `content/` lesson, lab, quiz, glossary and reference sources. `media/videos/` video, captions, transcripts. `legacy/` the exact data extracted from v1.0.0, kept for provenance and regression tests.
 * `android/` Gradle project. `scripts/` build scripts. `tests/` unit and end-to-end tests.
 
@@ -63,7 +63,7 @@ Known lint warnings (9, none are errors): three newer androidx versions availabl
 
 ## 6. Remaining work
 
-1. **Deepen lessons 7 to 72** in batches of one level (6 lessons). Target 900+ words, 6+ questions, every number checked by script, citations only from `content/sources.json` (add sources first). Level 1 is the template.
+1. **Deepen lessons 13 to 72** in batches of one level (6 lessons). Target 900+ words, 6+ questions, every number and answer checked by script, citations only from `content/sources.json` (add sources first; Level 2 added S154 to S156). Levels 1 and 2 are the template: insert sections into the existing text, keep the original three questions first, balance answer positions, then add the lesson ids to `EXPANDED` in `tests/content.test.mjs`.
 2. **Regenerate the ebook and lab kit** from `content/` (pandoc can produce the EPUB; a PDF needs a renderer). They are currently stale.
 3. **Run the APK on real devices** (Android 7, a mid-range phone, a tablet, large font size, dark mode, TalkBack). Nothing in this repository has exercised the native shell at runtime.
 4. **Video**: no text-to-speech engine was available in the build environment, so no new narrated video could be produced. v1 videos are 720p at 12 fps with 22 kHz mono synthetic narration and cover 26 of 72 lessons.

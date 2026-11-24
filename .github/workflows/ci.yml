@@ -1,4 +1,4 @@
-# Victorious Framework: CI. NOTE: written without being executed; verify on the first run.
+# Victorious Framework: CI. The APK it uploads is signed with the debug key; release signing happens locally.
 name: ci
 on:
   push:
