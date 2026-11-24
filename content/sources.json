@@ -1,0 +1,626 @@
+{
+  "S01": {
+    "title": "RFC 1122: Requirements for Internet Hosts - Communication Layers",
+    "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+  },
+  "S02": {
+    "title": "RFC 9293: Transmission Control Protocol",
+    "url": "https://www.rfc-editor.org/rfc/rfc9293.html"
+  },
+  "S03": {
+    "title": "RFC 6349: Framework for TCP Throughput Testing",
+    "url": "https://www.rfc-editor.org/rfc/rfc6349.html"
+  },
+  "S04": {
+    "title": "ESnet: invoking iperf3",
+    "url": "https://software.es.net/iperf/invoking.html"
+  },
+  "S05": {
+    "title": "Linux kernel: Ethernet bridging",
+    "url": "https://docs.kernel.org/networking/bridge.html"
+  },
+  "S06": {
+    "title": "Raspberry Pi computer hardware",
+    "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html"
+  },
+  "S07": {
+    "title": "RFC 1812: Requirements for IPv4 Routers",
+    "url": "https://www.rfc-editor.org/rfc/rfc1812.html"
+  },
+  "S08": {
+    "title": "RFC 8200: IPv6 Specification",
+    "url": "https://www.rfc-editor.org/rfc/rfc8200.html"
+  },
+  "S09": {
+    "title": "Netplan tutorial",
+    "url": "https://netplan.readthedocs.io/en/stable/netplan-tutorial/"
+  },
+  "S10": {
+    "title": "Google SRE: monitoring distributed systems",
+    "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+  },
+  "S11": {
+    "title": "RFC 1918: Address Allocation for Private Internets",
+    "url": "https://www.rfc-editor.org/rfc/rfc1918.html"
+  },
+  "S12": {
+    "title": "RFC 5737: IPv4 Address Blocks Reserved for Documentation",
+    "url": "https://www.rfc-editor.org/rfc/rfc5737.html"
+  },
+  "S13": {
+    "title": "RFC 6598: Shared Address Space",
+    "url": "https://www.rfc-editor.org/rfc/rfc6598.html"
+  },
+  "S14": {
+    "title": "RFC 3927: IPv4 Link-Local Addresses",
+    "url": "https://www.rfc-editor.org/rfc/rfc3927.html"
+  },
+  "S15": {
+    "title": "RFC 4632: Classless Inter-domain Routing",
+    "url": "https://www.rfc-editor.org/rfc/rfc4632.html"
+  },
+  "S16": {
+    "title": "RFC 3021: 31-Bit Prefixes on IPv4 Point-to-Point Links",
+    "url": "https://www.rfc-editor.org/rfc/rfc3021.html"
+  },
+  "S17": {
+    "title": "Python: ipaddress",
+    "url": "https://docs.python.org/3/library/ipaddress.html"
+  },
+  "S18": {
+    "title": "RFC 826: Ethernet Address Resolution Protocol",
+    "url": "https://www.rfc-editor.org/rfc/rfc826.html"
+  },
+  "S19": {
+    "title": "ip-neighbour manual",
+    "url": "https://man7.org/linux/man-pages/man8/ip-neighbour.8.html"
+  },
+  "S20": {
+    "title": "ip-route manual",
+    "url": "https://man7.org/linux/man-pages/man8/ip-route.8.html"
+  },
+  "S21": {
+    "title": "ip-netns manual",
+    "url": "https://man7.org/linux/man-pages/man8/ip-netns.8.html"
+  },
+  "S22": {
+    "title": "RFC 4861: Neighbor Discovery for IPv6",
+    "url": "https://www.rfc-editor.org/rfc/rfc4861.html"
+  },
+  "S23": {
+    "title": "RFC 4862: IPv6 Stateless Address Autoconfiguration",
+    "url": "https://www.rfc-editor.org/rfc/rfc4862.html"
+  },
+  "S24": {
+    "title": "RFC 4443: ICMPv6",
+    "url": "https://www.rfc-editor.org/rfc/rfc4443.html"
+  },
+  "S25": {
+    "title": "Wireshark: capture filtering",
+    "url": "https://www.wireshark.org/docs/wsug_html_chunked/ChCapCaptureFilterSection.html"
+  },
+  "S26": {
+    "title": "Linux kernel: DSA switch configuration",
+    "url": "https://docs.kernel.org/networking/dsa/configuration.html"
+  },
+  "S27": {
+    "title": "Linux kernel: bonding",
+    "url": "https://docs.kernel.org/networking/bonding.html"
+  },
+  "S28": {
+    "title": "NIST IR 8235: mobile and wearable device security, Wi-Fi discussion",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8235.pdf"
+  },
+  "S29": {
+    "title": "Kali: Aircrack-ng tool documentation",
+    "url": "https://www.kali.org/tools/aircrack-ng/"
+  },
+  "S30": {
+    "title": "RFC 9190: EAP-TLS 1.3",
+    "url": "https://www.rfc-editor.org/rfc/rfc9190.html"
+  },
+  "S31": {
+    "title": "RFC 2131: Dynamic Host Configuration Protocol",
+    "url": "https://www.rfc-editor.org/rfc/rfc2131.html"
+  },
+  "S32": {
+    "title": "RFC 2132: DHCP Options",
+    "url": "https://www.rfc-editor.org/rfc/rfc2132.html"
+  },
+  "S33": {
+    "title": "RFC 1034: Domain Names - Concepts and Facilities",
+    "url": "https://www.rfc-editor.org/rfc/rfc1034.html"
+  },
+  "S34": {
+    "title": "RFC 7766: DNS Transport over TCP",
+    "url": "https://www.rfc-editor.org/rfc/rfc7766.html"
+  },
+  "S35": {
+    "title": "RFC 6762: Multicast DNS",
+    "url": "https://www.rfc-editor.org/rfc/rfc6762.html"
+  },
+  "S36": {
+    "title": "RFC 4033: DNS Security Introduction and Requirements",
+    "url": "https://www.rfc-editor.org/rfc/rfc4033.html"
+  },
+  "S37": {
+    "title": "RFC 768: User Datagram Protocol",
+    "url": "https://www.rfc-editor.org/rfc/rfc768.html"
+  },
+  "S38": {
+    "title": "RFC 9000: QUIC",
+    "url": "https://www.rfc-editor.org/rfc/rfc9000.html"
+  },
+  "S39": {
+    "title": "RFC 9114: HTTP/3",
+    "url": "https://www.rfc-editor.org/rfc/rfc9114.html"
+  },
+  "S40": {
+    "title": "RFC 9110: HTTP Semantics",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+  },
+  "S41": {
+    "title": "RFC 8446: TLS 1.3",
+    "url": "https://www.rfc-editor.org/rfc/rfc8446.html"
+  },
+  "S42": {
+    "title": "OpenSSL: x509 command",
+    "url": "https://docs.openssl.org/3.0/man1/openssl-x509/"
+  },
+  "S43": {
+    "title": "RFC 3022: Traditional NAT",
+    "url": "https://www.rfc-editor.org/rfc/rfc3022.html"
+  },
+  "S44": {
+    "title": "RFC 4787: NAT Behavioral Requirements for UDP",
+    "url": "https://www.rfc-editor.org/rfc/rfc4787.html"
+  },
+  "S45": {
+    "title": "Wireshark: display filters",
+    "url": "https://www.wireshark.org/docs/wsug_html_chunked/ChWorkDisplayFilterSection.html"
+  },
+  "S46": {
+    "title": "Wireshark: capture filters",
+    "url": "https://www.wireshark.org/docs/wsug_html_chunked/ChCapCaptureFilterSection.html"
+  },
+  "S47": {
+    "title": "Wireshark: offloading and capture artifacts",
+    "url": "https://wiki.wireshark.org/CaptureSetup/Offloading"
+  },
+  "S48": {
+    "title": "nftables: simple server ruleset",
+    "url": "https://wiki.nftables.org/wiki-nftables/index.php/Simple_ruleset_for_a_server"
+  },
+  "S49": {
+    "title": "nftables project documentation",
+    "url": "https://wiki.nftables.org/"
+  },
+  "S50": {
+    "title": "Linux kernel: IP sysctl",
+    "url": "https://www.kernel.org/doc/html/latest/networking/ip-sysctl.html"
+  },
+  "S51": {
+    "title": "WireGuard quick start",
+    "url": "https://www.wireguard.com/quickstart/"
+  },
+  "S52": {
+    "title": "WireGuard conceptual overview",
+    "url": "https://www.wireguard.com/"
+  },
+  "S53": {
+    "title": "Prometheus instrumentation",
+    "url": "https://prometheus.io/docs/practices/instrumentation/"
+  },
+  "S54": {
+    "title": "Google SRE: monitoring distributed systems",
+    "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+  },
+  "S55": {
+    "title": "RFC 1191: Path MTU Discovery",
+    "url": "https://www.rfc-editor.org/rfc/rfc1191.html"
+  },
+  "S56": {
+    "title": "RFC 8201: IPv6 Path MTU Discovery",
+    "url": "https://www.rfc-editor.org/rfc/rfc8201.html"
+  },
+  "S57": {
+    "title": "NIST SP 800-34 Rev 1: contingency planning",
+    "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"
+  },
+  "S58": {
+    "title": "Netplan try and rollback caveats",
+    "url": "https://netplan.readthedocs.io/en/latest/netplan-try/"
+  },
+  "S59": {
+    "title": "NetworkManager nmcli manual",
+    "url": "https://networkmanager.dev/docs/api/latest/nmcli.html"
+  },
+  "S60": {
+    "title": "RFC 2328: OSPF Version 2",
+    "url": "https://www.rfc-editor.org/rfc/rfc2328.html"
+  },
+  "S61": {
+    "title": "FRRouting OSPF documentation",
+    "url": "https://docs.frrouting.org/en/latest/ospfd.html"
+  },
+  "S62": {
+    "title": "RFC 4271: BGP-4",
+    "url": "https://www.rfc-editor.org/rfc/rfc4271.html"
+  },
+  "S63": {
+    "title": "FRRouting BGP documentation",
+    "url": "https://docs.frrouting.org/en/latest/bgp.html"
+  },
+  "S64": {
+    "title": "RFC 7454: BGP Operations and Security",
+    "url": "https://www.rfc-editor.org/rfc/rfc7454.html"
+  },
+  "S65": {
+    "title": "RFC 6793: Four-Octet Autonomous System Numbers",
+    "url": "https://www.rfc-editor.org/rfc/rfc6793.html"
+  },
+  "S66": {
+    "title": "RFC 6996: Private Use Autonomous System Numbers",
+    "url": "https://www.rfc-editor.org/rfc/rfc6996.html"
+  },
+  "S67": {
+    "title": "RFC 7348: VXLAN",
+    "url": "https://www.rfc-editor.org/rfc/rfc7348.html"
+  },
+  "S68": {
+    "title": "RFC 3031: MPLS Architecture",
+    "url": "https://www.rfc-editor.org/rfc/rfc3031.html"
+  },
+  "S69": {
+    "title": "RFC 7432: BGP MPLS-Based Ethernet VPN",
+    "url": "https://www.rfc-editor.org/rfc/rfc7432.html"
+  },
+  "S70": {
+    "title": "RFC 4594: DiffServ Service Classes",
+    "url": "https://www.rfc-editor.org/rfc/rfc4594.html"
+  },
+  "S71": {
+    "title": "RFC 3376: IGMP Version 3",
+    "url": "https://www.rfc-editor.org/rfc/rfc3376.html"
+  },
+  "S72": {
+    "title": "RFC 3810: MLDv2 for IPv6",
+    "url": "https://www.rfc-editor.org/rfc/rfc3810.html"
+  },
+  "S73": {
+    "title": "AWS VPC security groups",
+    "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+  },
+  "S74": {
+    "title": "AWS VPC network ACLs",
+    "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+  },
+  "S75": {
+    "title": "Kubernetes NetworkPolicy",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+  },
+  "S76": {
+    "title": "Docker networking overview",
+    "url": "https://docs.docker.com/engine/network/"
+  },
+  "S77": {
+    "title": "Python subprocess",
+    "url": "https://docs.python.org/3/library/subprocess.html"
+  },
+  "S78": {
+    "title": "Python urllib.request",
+    "url": "https://docs.python.org/3/library/urllib.request.html"
+  },
+  "S79": {
+    "title": "NIST SP 800-207: zero trust architecture",
+    "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+  },
+  "S80": {
+    "title": "NIST Cybersecurity Framework",
+    "url": "https://www.nist.gov/cyberframework"
+  },
+  "S81": {
+    "title": "NIST SP 800-61 Rev 3: incident response",
+    "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+  },
+  "S82": {
+    "title": "RFC Editor information and status example",
+    "url": "https://www.rfc-editor.org/info/rfc8200/"
+  },
+  "S83": {
+    "title": "RFC 9110: HTTP Semantics and Request Behavior",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+  },
+  "S84": {
+    "title": "Course capstone rubric and required tests",
+    "url": "internal:lesson-42"
+  },
+  "S85": {
+    "title": "Kali: what is Kali Linux",
+    "url": "https://www.kali.org/docs/introduction/what-is-kali-linux/"
+  },
+  "S86": {
+    "title": "Kali virtualization documentation",
+    "url": "https://www.kali.org/docs/virtualization/"
+  },
+  "S87": {
+    "title": "Kali update documentation",
+    "url": "https://www.kali.org/docs/general-use/updating-kali/"
+  },
+  "S88": {
+    "title": "Nmap: port states",
+    "url": "https://nmap.org/book/man-port-scanning-basics.html"
+  },
+  "S89": {
+    "title": "Nmap: scanning techniques",
+    "url": "https://nmap.org/book/man-port-scanning-techniques.html"
+  },
+  "S90": {
+    "title": "Nmap: port specification",
+    "url": "https://nmap.org/book/man-port-specification.html"
+  },
+  "S91": {
+    "title": "Scapy usage",
+    "url": "https://scapy.readthedocs.io/en/latest/usage.html"
+  },
+  "S92": {
+    "title": "PortSwigger Burp getting started",
+    "url": "https://portswigger.net/burp/documentation/desktop/getting-started"
+  },
+  "S93": {
+    "title": "Kali Aircrack-ng reference",
+    "url": "https://www.kali.org/tools/aircrack-ng/"
+  },
+  "S94": {
+    "title": "Kali Hashcat reference",
+    "url": "https://www.kali.org/tools/hashcat/"
+  },
+  "S95": {
+    "title": "OWASP password storage guidance",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+  },
+  "S96": {
+    "title": "Rapid7 Metasploit Framework overview",
+    "url": "https://docs.rapid7.com/metasploit/msf-overview/"
+  },
+  "S97": {
+    "title": "Raspberry Pi hardware documentation",
+    "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html"
+  },
+  "S98": {
+    "title": "Raspberry Pi remote access",
+    "url": "https://www.raspberrypi.com/documentation/computers/remote-access.html"
+  },
+  "S99": {
+    "title": "Raspberry Pi configuration",
+    "url": "https://www.raspberrypi.com/documentation/computers/configuration.html"
+  },
+  "S100": {
+    "title": "systemd execution and sandboxing settings",
+    "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html"
+  },
+  "S101": {
+    "title": "OpenSSH ssh manual",
+    "url": "https://man.openbsd.org/ssh"
+  },
+  "S102": {
+    "title": "Espressif ESP32 product and chip documentation",
+    "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html"
+  },
+  "S103": {
+    "title": "Espressif Arduino-ESP32 installation",
+    "url": "https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html"
+  },
+  "S104": {
+    "title": "Espressif ESP-IDF getting started",
+    "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html"
+  },
+  "S105": {
+    "title": "Espressif Arduino-ESP32 Wi-Fi API",
+    "url": "https://docs.espressif.com/projects/arduino-esp32/en/latest/api/wifi.html"
+  },
+  "S106": {
+    "title": "OASIS MQTT 5.0 standard",
+    "url": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html"
+  },
+  "S107": {
+    "title": "Great Scott Gadgets HackRF One specifications and input limit",
+    "url": "https://hackrf.readthedocs.io/en/stable/hackrf_one.html"
+  },
+  "S108": {
+    "title": "Original course RF arithmetic; see Lessons 55 and 59",
+    "url": "internal:lesson-55"
+  },
+  "S109": {
+    "title": "Great Scott Gadgets HackRF tools and sample format",
+    "url": "https://hackrf.readthedocs.io/en/stable/hackrf_tools.html"
+  },
+  "S110": {
+    "title": "GNU Radio sample-rate tutorial",
+    "url": "https://wiki.gnuradio.org/index.php?title=Sample_Rate_Tutorial"
+  },
+  "S111": {
+    "title": "HackRF transfer source and option definitions",
+    "url": "https://github.com/greatscottgadgets/hackrf/blob/main/host/hackrf-tools/src/hackrf_transfer.c"
+  },
+  "S112": {
+    "title": "HackRF model-specific firmware update guide",
+    "url": "https://hackrf.readthedocs.io/en/stable/updating_firmware.html"
+  },
+  "S113": {
+    "title": "GNU Radio Throttle documentation",
+    "url": "https://wiki.gnuradio.org/index.php/Throttle"
+  },
+  "S114": {
+    "title": "Original course conducted-test worksheet",
+    "url": "internal:lesson-59"
+  },
+  "S115": {
+    "title": "Hak5 official product catalog snapshot",
+    "url": "https://shop.hak5.org/products"
+  },
+  "S116": {
+    "title": "Hak5 official download portal",
+    "url": "https://downloads.hak5.org/"
+  },
+  "S117": {
+    "title": "Hak5 product classification inventory",
+    "url": "https://hak5.org/pages/compliance"
+  },
+  "S118": {
+    "title": "Hak5 TETRA legacy download page",
+    "url": "https://downloads.hak5.org/pineapple/tetra"
+  },
+  "S119": {
+    "title": "Hak5 Pineapple generation comparison",
+    "url": "https://hak5.org/pages/wifi-pineapple-compare"
+  },
+  "S120": {
+    "title": "Hak5 documentation entry point; select the exact legacy model",
+    "url": "https://docs.hak5.org/"
+  },
+  "S121": {
+    "title": "Hak5 WiFi Pineapple Mark VII",
+    "url": "https://shop.hak5.org/products/wifi-pineapple"
+  },
+  "S122": {
+    "title": "Hak5 WiFi Pineapple Enterprise",
+    "url": "https://shop.hak5.org/products/wifi-pineapple-enterprise"
+  },
+  "S123": {
+    "title": "Hak5 WiFi Pineapple Pager",
+    "url": "https://shop.hak5.org/products/pager"
+  },
+  "S124": {
+    "title": "Hak5 USB Rubber Ducky",
+    "url": "https://shop.hak5.org/products/usb-rubber-ducky"
+  },
+  "S125": {
+    "title": "Hak5 DuckyScript 3.0",
+    "url": "https://shop.hak5.org/pages/duckyscript-3-0"
+  },
+  "S126": {
+    "title": "Hak5 Payload Studio Community",
+    "url": "https://payloadstudio.hak5.org/community/"
+  },
+  "S127": {
+    "title": "Hak5 Bash Bunny",
+    "url": "https://shop.hak5.org/products/bash-bunny"
+  },
+  "S128": {
+    "title": "Hak5 Bash Bunny documentation",
+    "url": "https://documentation.hak5.org/bash-bunny"
+  },
+  "S129": {
+    "title": "Hak5 Shark Jack Display comparison",
+    "url": "https://shop.hak5.org/products/shark-jack-display"
+  },
+  "S130": {
+    "title": "Hak5 Shark Jack family downloads and variant selection",
+    "url": "https://downloads.hak5.org/shark"
+  },
+  "S131": {
+    "title": "Hak5 Shark Jack family download portal",
+    "url": "https://downloads.hak5.org/shark"
+  },
+  "S132": {
+    "title": "Hak5 Packet Squirrel Mark II",
+    "url": "https://shop.hak5.org/products/packet-squirrel-mark-ii"
+  },
+  "S133": {
+    "title": "Hak5 official Packet Squirrel payload repository",
+    "url": "https://github.com/hak5/packetsquirrel-payloads"
+  },
+  "S134": {
+    "title": "Hak5 Plunder Bug LAN Tap",
+    "url": "https://shop.hak5.org/products/bug"
+  },
+  "S135": {
+    "title": "Hak5 official Plunder Bug scripts",
+    "url": "https://github.com/hak5/plunderbug-scripts"
+  },
+  "S136": {
+    "title": "Hak5 LAN Turtle Hub",
+    "url": "https://shop.hak5.org/products/lan-turtle-hub"
+  },
+  "S137": {
+    "title": "Hak5 LAN Turtle model download selection",
+    "url": "https://downloads.hak5.org/turtle"
+  },
+  "S138": {
+    "title": "Hak5 legacy documentation entry point",
+    "url": "https://docs.hak5.org/"
+  },
+  "S139": {
+    "title": "Hak5 Key Croc",
+    "url": "https://shop.hak5.org/products/key-croc"
+  },
+  "S140": {
+    "title": "Hak5 Screen Crab",
+    "url": "https://shop.hak5.org/products/screen-crab"
+  },
+  "S141": {
+    "title": "Hak5 product documentation and recovery entry",
+    "url": "https://docs.hak5.org/"
+  },
+  "S142": {
+    "title": "Hak5 O.MG Cable",
+    "url": "https://shop.hak5.org/products/omg-cable"
+  },
+  "S143": {
+    "title": "Hak5 O.MG Adapter",
+    "url": "https://shop.hak5.org/products/omg-adapter"
+  },
+  "S144": {
+    "title": "Hak5 O.MG Plug",
+    "url": "https://shop.hak5.org/products/omg-plug"
+  },
+  "S145": {
+    "title": "Hak5 O.MG UnBlocker",
+    "url": "https://shop.hak5.org/products/omg-unblocker"
+  },
+  "S146": {
+    "title": "Hak5 O.MG family documentation entry",
+    "url": "https://docs.hak5.org/"
+  },
+  "S147": {
+    "title": "Hak5 Cloud C2",
+    "url": "https://shop.hak5.org/products/c2"
+  },
+  "S148": {
+    "title": "Hak5 Payload Studio authoring entry",
+    "url": "https://payloadstudio.hak5.org/community/"
+  },
+  "S149": {
+    "title": "Hak5 Theme Studio catalog entry",
+    "url": "https://shop.hak5.org/products"
+  },
+  "S150": {
+    "title": "Hak5 Malicious Cable Detector",
+    "url": "https://shop.hak5.org/products/malicious-cable-detector-by-o-mg"
+  },
+  "S151": {
+    "title": "Hak5 Glytch Crash Kit contents",
+    "url": "https://shop.hak5.org/products/glytch-crash-kit"
+  },
+  "S152": {
+    "title": "Hak5 Pager Mods catalog entry",
+    "url": "https://shop.hak5.org/products"
+  },
+  "S153": {
+    "title": "Hak5 legacy product inventory including Signal Owl",
+    "url": "https://hak5.org/pages/compliance"
+  },
+  "S154": {
+    "title": "RFC 4291: IP Version 6 Addressing Architecture",
+    "url": "https://www.rfc-editor.org/rfc/rfc4291.html"
+  },
+  "S155": {
+    "title": "RFC 4193: Unique Local IPv6 Unicast Addresses",
+    "url": "https://www.rfc-editor.org/rfc/rfc4193.html"
+  },
+  "S156": {
+    "title": "RFC 3849: IPv6 Address Prefix Reserved for Documentation",
+    "url": "https://www.rfc-editor.org/rfc/rfc3849.html"
+  }
+}

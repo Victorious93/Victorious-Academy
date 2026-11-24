@@ -1,0 +1,530 @@
+[
+  {
+    "term": "Access point",
+    "definition": "A wireless attachment point connecting stations to a distribution network."
+  },
+  {
+    "term": "Address family",
+    "definition": "A protocol address system, such as IPv4 or IPv6, with its own routing and behavior."
+  },
+  {
+    "term": "ARP",
+    "definition": "IPv4 local-link resolution of a next-hop address to a link-layer address."
+  },
+  {
+    "term": "AS",
+    "definition": "An autonomous system, an administrative routing domain in BGP usage."
+  },
+  {
+    "term": "Authentication",
+    "definition": "Establishing an identity according to a defined mechanism."
+  },
+  {
+    "term": "Authorization",
+    "definition": "Deciding which actions an identity may perform."
+  },
+  {
+    "term": "Bandwidth-delay product",
+    "definition": "Rate multiplied by RTT, estimating data needed in flight for a path."
+  },
+  {
+    "term": "BGP",
+    "definition": "A policy-oriented protocol for exchanging prefix reachability."
+  },
+  {
+    "term": "Bit",
+    "definition": "One binary digit."
+  },
+  {
+    "term": "Bridge",
+    "definition": "A link-layer forwarding function connecting segments."
+  },
+  {
+    "term": "Broadcast domain",
+    "definition": "The local bridged scope through which relevant broadcasts can travel."
+  },
+  {
+    "term": "BSSID",
+    "definition": "An identifier for a Wi-Fi basic service set."
+  },
+  {
+    "term": "Bufferbloat",
+    "definition": "Excessive queueing delay associated with persistent buffering under load."
+  },
+  {
+    "term": "Byte",
+    "definition": "Eight bits."
+  },
+  {
+    "term": "Capacity",
+    "definition": "A specified or modeled carrying rate under stated conditions."
+  },
+  {
+    "term": "Capture filter",
+    "definition": "A rule choosing which packets are stored during capture."
+  },
+  {
+    "term": "CGNAT",
+    "definition": "Provider-scale address translation outside a customer's ordinary home-router control."
+  },
+  {
+    "term": "CIDR",
+    "definition": "Explicit prefix-based addressing and route aggregation."
+  },
+  {
+    "term": "Client",
+    "definition": "A role requesting a service."
+  },
+  {
+    "term": "Collision domain",
+    "definition": "A shared-medium contention scope in the relevant Ethernet model; modern switched full-duplex links behave differently from old shared hubs."
+  },
+  {
+    "term": "Collector",
+    "definition": "A component gathering observations or telemetry from endpoints."
+  },
+  {
+    "term": "Convergence",
+    "definition": "The process of control and forwarding behavior settling after a change."
+  },
+  {
+    "term": "Counter",
+    "definition": "A cumulative measurement interpreted over time, with resets accounted for."
+  },
+  {
+    "term": "C2",
+    "definition": "Command-and-control or management infrastructure; in this course, an owned device-management service with explicit authority."
+  },
+  {
+    "term": "dB",
+    "definition": "A logarithmic ratio; for power, ten times the base-10 logarithm of the ratio."
+  },
+  {
+    "term": "dBm",
+    "definition": "Power expressed relative to one milliwatt."
+  },
+  {
+    "term": "Default gateway",
+    "definition": "A next-hop router used by a host's default route."
+  },
+  {
+    "term": "DHCP",
+    "definition": "A protocol family supplying address and related configuration information."
+  },
+  {
+    "term": "Display filter",
+    "definition": "A view rule selecting packets shown from an existing capture."
+  },
+  {
+    "term": "DNS",
+    "definition": "A distributed naming system with record types, authorities and caching."
+  },
+  {
+    "term": "DNSSEC",
+    "definition": "Mechanisms authenticating DNS data and integrity through signatures and validation."
+  },
+  {
+    "term": "DSCP",
+    "definition": "An IP traffic marking used as an input to differentiated service policies."
+  },
+  {
+    "term": "EAP",
+    "definition": "A framework for authentication methods, used in contexts including enterprise network access."
+  },
+  {
+    "term": "Encapsulation",
+    "definition": "Carrying one protocol's data inside another protocol's payload."
+  },
+  {
+    "term": "Endpoint",
+    "definition": "A participating host or service attachment at the boundary of a conversation."
+  },
+  {
+    "term": "Ephemeral port",
+    "definition": "A temporary local transport port selected for a conversation under system policy."
+  },
+  {
+    "term": "Ethernet",
+    "definition": "A family of link technologies and framing conventions."
+  },
+  {
+    "term": "EVPN",
+    "definition": "Ethernet VPN control-plane procedures used with supporting provider or overlay designs."
+  },
+  {
+    "term": "Failure domain",
+    "definition": "A set of components affected by the same fault or shared dependency."
+  },
+  {
+    "term": "FFT",
+    "definition": "A fast method for computing a discrete Fourier transform used in spectrum analysis."
+  },
+  {
+    "term": "Firewall",
+    "definition": "A policy enforcement function for traffic at a defined boundary."
+  },
+  {
+    "term": "Flow control",
+    "definition": "Sender behavior constrained by receiver capacity in a transport relationship."
+  },
+  {
+    "term": "Forwarding database",
+    "definition": "A bridge's learned mapping of MAC and VLAN context to ports."
+  },
+  {
+    "term": "Fragmentation",
+    "definition": "Dividing an IP packet under protocol-specific rules; IPv6 routers do not fragment transit packets."
+  },
+  {
+    "term": "Frame",
+    "definition": "A link-layer data unit with local delivery information."
+  },
+  {
+    "term": "Full duplex",
+    "definition": "Simultaneous transmission and reception in the described interface or device context."
+  },
+  {
+    "term": "Gateway",
+    "definition": "A general role connecting systems or networks; inspect the specific function intended."
+  },
+  {
+    "term": "Goodput",
+    "definition": "Useful application-data delivery rate excluding specified overhead and retransmissions."
+  },
+  {
+    "term": "GPIO",
+    "definition": "General-purpose digital input/output, subject to chip and board electrical limits."
+  },
+  {
+    "term": "Half duplex",
+    "definition": "Transmission and reception cannot occur simultaneously through the described device path."
+  },
+  {
+    "term": "HID",
+    "definition": "Human Interface Device, a USB function used by devices such as keyboards."
+  },
+  {
+    "term": "Hop Limit",
+    "definition": "IPv6 field reduced during routing to bound packet traversal."
+  },
+  {
+    "term": "HTTP",
+    "definition": "An application protocol defining requests, responses and shared semantics."
+  },
+  {
+    "term": "HTTPS",
+    "definition": "HTTP carried over a protected transport and trust configuration."
+  },
+  {
+    "term": "ICMP",
+    "definition": "IP control messaging, including error and diagnostic functions."
+  },
+  {
+    "term": "Identity",
+    "definition": "The principal or device being authenticated and authorized."
+  },
+  {
+    "term": "Idempotence",
+    "definition": "Repeated application converges toward the specified state rather than accumulating unintended duplicates."
+  },
+  {
+    "term": "IGMP",
+    "definition": "IPv4 local multicast membership signaling."
+  },
+  {
+    "term": "Interface",
+    "definition": "An attachment to a networking context, physical or virtual."
+  },
+  {
+    "term": "IPAM",
+    "definition": "Organized management of addresses, subnets, reservations and ownership."
+  },
+  {
+    "term": "IQ",
+    "definition": "In-phase and quadrature components representing a complex sampled signal."
+  },
+  {
+    "term": "Jitter",
+    "definition": "Variation in delay, measured under a stated method."
+  },
+  {
+    "term": "LAN",
+    "definition": "A local area network."
+  },
+  {
+    "term": "Latency",
+    "definition": "Elapsed travel or response delay under a defined measurement."
+  },
+  {
+    "term": "Lease",
+    "definition": "Time-bounded configuration allocation, such as a DHCP address."
+  },
+  {
+    "term": "Link-local",
+    "definition": "Address scope limited to the local link under protocol rules."
+  },
+  {
+    "term": "Longest prefix match",
+    "definition": "Choosing the most specific matching destination prefix among relevant routes."
+  },
+  {
+    "term": "Loopback",
+    "definition": "A local networking context used to address the same host or namespace."
+  },
+  {
+    "term": "LSA",
+    "definition": "An OSPF link-state advertisement."
+  },
+  {
+    "term": "LSDB",
+    "definition": "An OSPF link-state database."
+  },
+  {
+    "term": "MAC address",
+    "definition": "A link-layer identifier used in Ethernet forwarding contexts; it is not strong identity proof."
+  },
+  {
+    "term": "Management plane",
+    "definition": "Interfaces and services used to configure and operate infrastructure."
+  },
+  {
+    "term": "mDNS",
+    "definition": "DNS-like local-link multicast naming and discovery behavior."
+  },
+  {
+    "term": "Metric",
+    "definition": "A protocol or platform measure influencing route selection in its defined scope."
+  },
+  {
+    "term": "MLD",
+    "definition": "IPv6 multicast listener membership signaling."
+  },
+  {
+    "term": "Monitor mode",
+    "definition": "A radio observation mode exposing suitable wireless frames under driver and hardware constraints."
+  },
+  {
+    "term": "MPLS",
+    "definition": "A label-forwarding architecture used in supporting network and service designs."
+  },
+  {
+    "term": "MQTT",
+    "definition": "A broker-based publish/subscribe messaging protocol."
+  },
+  {
+    "term": "MTU",
+    "definition": "A maximum transmission unit in a specific layer or interface context."
+  },
+  {
+    "term": "Namespace",
+    "definition": "An isolated Linux system context; a network namespace has its own networking state."
+  },
+  {
+    "term": "NAT",
+    "definition": "Address translation, sometimes including transport-port mapping."
+  },
+  {
+    "term": "Neighbor Discovery",
+    "definition": "IPv6 control procedures for local neighbors, routers and reachability."
+  },
+  {
+    "term": "Next hop",
+    "definition": "The next forwarding destination selected by routing."
+  },
+  {
+    "term": "OSPF",
+    "definition": "A link-state interior routing protocol."
+  },
+  {
+    "term": "Overlay",
+    "definition": "A logical network carried over another network."
+  },
+  {
+    "term": "Packet",
+    "definition": "A protocol data unit, often referring to an IP datagram in this course."
+  },
+  {
+    "term": "PDU",
+    "definition": "Protocol Data Unit, a generic name for a layer's structured data item."
+  },
+  {
+    "term": "PoE",
+    "definition": "Power over Ethernet under a specific compatible power-delivery method."
+  },
+  {
+    "term": "Policy routing",
+    "definition": "Selecting routing behavior using rules beyond an ordinary destination-only lookup."
+  },
+  {
+    "term": "Policing",
+    "definition": "Enforcing a traffic profile through actions such as dropping or remarking."
+  },
+  {
+    "term": "Port",
+    "definition": "Either a physical attachment or a transport endpoint number; state which meaning applies."
+  },
+  {
+    "term": "Prefix",
+    "definition": "The leading address bits describing a network range."
+  },
+  {
+    "term": "Private address",
+    "definition": "An address from a designated private range; it is not inherently encrypted."
+  },
+  {
+    "term": "Proxy",
+    "definition": "A component terminating or mediating an application conversation on behalf of another participant."
+  },
+  {
+    "term": "PVID",
+    "definition": "A bridge port's VLAN assignment for appropriate untagged ingress traffic."
+  },
+  {
+    "term": "QoS",
+    "definition": "Traffic classification and treatment mechanisms under a policy."
+  },
+  {
+    "term": "QUIC",
+    "definition": "A secure, multiplexed transport built over UDP."
+  },
+  {
+    "term": "Recursive resolver",
+    "definition": "A DNS service that performs resolution on behalf of a requester."
+  },
+  {
+    "term": "Return path",
+    "definition": "The route and policy sequence taken by a response."
+  },
+  {
+    "term": "RF",
+    "definition": "Radio frequency signaling and associated physical systems."
+  },
+  {
+    "term": "RPKI origin validation",
+    "definition": "Evaluation of route origin authorization information, not full path validation."
+  },
+  {
+    "term": "RPO",
+    "definition": "Recovery Point Objective, targeted tolerated data-loss interval."
+  },
+  {
+    "term": "RTO",
+    "definition": "Recovery Time Objective, targeted restoration time."
+  },
+  {
+    "term": "RTT",
+    "definition": "Round-trip time."
+  },
+  {
+    "term": "SBC",
+    "definition": "A single-board computer, such as relevant Raspberry Pi models."
+  },
+  {
+    "term": "SDN",
+    "definition": "An architecture separating or centralizing aspects of network control and policy."
+  },
+  {
+    "term": "SDR",
+    "definition": "Software-defined radio, moving suitable radio processing into software."
+  },
+  {
+    "term": "Server",
+    "definition": "A role providing a service."
+  },
+  {
+    "term": "Shaping",
+    "definition": "Delaying traffic to fit a configured transmission profile."
+  },
+  {
+    "term": "SLAAC",
+    "definition": "IPv6 stateless address autoconfiguration."
+  },
+  {
+    "term": "SNI",
+    "definition": "TLS Server Name Indication used for name-based service selection."
+  },
+  {
+    "term": "SoftAP",
+    "definition": "A software-provided wireless access point role on a supporting device."
+  },
+  {
+    "term": "SSID",
+    "definition": "A Wi-Fi network name."
+  },
+  {
+    "term": "Stateful filtering",
+    "definition": "Traffic policy using a tracked flow-state model."
+  },
+  {
+    "term": "STP",
+    "definition": "Spanning-tree procedures establishing a loop-free bridged forwarding topology."
+  },
+  {
+    "term": "Subnet",
+    "definition": "An address prefix used as a network attachment or allocation boundary in a design."
+  },
+  {
+    "term": "Switch",
+    "definition": "A device or function commonly providing link-layer forwarding; some switches also route."
+  },
+  {
+    "term": "TCP",
+    "definition": "A transport providing an ordered reliable byte stream with flow and congestion mechanisms."
+  },
+  {
+    "term": "Telemetry",
+    "definition": "Observations sent or gathered for monitoring and analysis."
+  },
+  {
+    "term": "Throughput",
+    "definition": "Observed data-transfer rate under specified conditions."
+  },
+  {
+    "term": "TLS",
+    "definition": "Transport Layer Security, providing protected communication under a defined identity and trust configuration."
+  },
+  {
+    "term": "Trunk",
+    "definition": "A link carrying multiple VLAN contexts under the platform's tagged and untagged rules."
+  },
+  {
+    "term": "TTL",
+    "definition": "A hop-bounding IP field or, in DNS, a caching lifetime; these are different uses of the same abbreviation."
+  },
+  {
+    "term": "UDP",
+    "definition": "A datagram transport without TCP's built-in ordered-stream and retransmission behavior."
+  },
+  {
+    "term": "Underlay",
+    "definition": "The network carrying an overlay's outer packets."
+  },
+  {
+    "term": "VLAN",
+    "definition": "A logical bridged forwarding domain."
+  },
+  {
+    "term": "VLSM",
+    "definition": "Variable Length Subnet Masking, allocation of unequal prefix sizes."
+  },
+  {
+    "term": "VNI",
+    "definition": "VXLAN Network Identifier used to distinguish overlay segments."
+  },
+  {
+    "term": "VPN",
+    "definition": "A protected logical network path under configured endpoints, routes and identities."
+  },
+  {
+    "term": "VXLAN",
+    "definition": "An Ethernet overlay encapsulated over an IP network."
+  },
+  {
+    "term": "WAN",
+    "definition": "A wide area network connecting locations across broader access and provider domains."
+  },
+  {
+    "term": "Zero trust",
+    "definition": "Principles for explicit identity and policy evaluation rather than implicit trust from network location alone."
+  }
+]

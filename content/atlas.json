@@ -1,0 +1,110 @@
+[
+  {
+    "id": "01-learning-path",
+    "title": "Your path from first connection to portfolio",
+    "src": "infographics/01-learning-path.png",
+    "svg": "infographics/01-learning-path.svg"
+  },
+  {
+    "id": "02-encapsulation",
+    "title": "One conversation several envelopes",
+    "src": "infographics/02-encapsulation.png",
+    "svg": "infographics/02-encapsulation.svg"
+  },
+  {
+    "id": "03-subnetting",
+    "title": "Read an IPv4 prefix one bit at a time",
+    "src": "infographics/03-subnetting.png",
+    "svg": "infographics/03-subnetting.svg"
+  },
+  {
+    "id": "04-vlsm",
+    "title": "Allocate space without overlap",
+    "src": "infographics/04-vlsm.png",
+    "svg": "infographics/04-vlsm.svg"
+  },
+  {
+    "id": "05-routing-journey",
+    "title": "IP destination stays MAC destination changes",
+    "src": "infographics/05-routing-journey.png",
+    "svg": "infographics/05-routing-journey.svg"
+  },
+  {
+    "id": "06-segmentation",
+    "title": "Separate local domains enforce routed policy",
+    "src": "infographics/06-segmentation.png",
+    "svg": "infographics/06-segmentation.svg"
+  },
+  {
+    "id": "07-dhcp",
+    "title": "A common initial DHCPv4 conversation",
+    "src": "infographics/07-dhcp.png",
+    "svg": "infographics/07-dhcp.svg"
+  },
+  {
+    "id": "08-dns",
+    "title": "From a name to an answer",
+    "src": "infographics/08-dns.png",
+    "svg": "infographics/08-dns.svg"
+  },
+  {
+    "id": "09-tcp",
+    "title": "Open a TCP conversation",
+    "src": "infographics/09-tcp.png",
+    "svg": "infographics/09-tcp.svg"
+  },
+  {
+    "id": "10-troubleshooting",
+    "title": "Find the first stage that fails",
+    "src": "infographics/10-troubleshooting.png",
+    "svg": "infographics/10-troubleshooting.svg"
+  },
+  {
+    "id": "11-firewall-paths",
+    "title": "Traffic to a router differs from traffic through it",
+    "src": "infographics/11-firewall-paths.png",
+    "svg": "infographics/11-firewall-paths.svg"
+  },
+  {
+    "id": "12-overlays",
+    "title": "An overlay depends on an underlay",
+    "src": "infographics/12-overlays.png",
+    "svg": "infographics/12-overlays.svg"
+  },
+  {
+    "id": "13-kali-workflow",
+    "title": "Use Kali tools to answer a defined question",
+    "src": "infographics/13-kali-workflow.png",
+    "svg": "infographics/13-kali-workflow.svg"
+  },
+  {
+    "id": "14-embedded",
+    "title": "Build a small observable device system",
+    "src": "infographics/14-embedded.png",
+    "svg": "infographics/14-embedded.svg"
+  },
+  {
+    "id": "15-iq-sampling",
+    "title": "IQ data needs a format and a clock",
+    "src": "infographics/15-iq-sampling.png",
+    "svg": "infographics/15-iq-sampling.svg"
+  },
+  {
+    "id": "16-rf-protection",
+    "title": "Protect the receiver before connecting RF",
+    "src": "infographics/16-rf-protection.png",
+    "svg": "infographics/16-rf-protection.svg"
+  },
+  {
+    "id": "17-hak5-families",
+    "title": "Different tools observe different boundaries",
+    "src": "infographics/17-hak5-families.png",
+    "svg": "infographics/17-hak5-families.svg"
+  },
+  {
+    "id": "18-evidence",
+    "title": "A portfolio is a chain of supported claims",
+    "src": "infographics/18-evidence.png",
+    "svg": "infographics/18-evidence.svg"
+  }
+]

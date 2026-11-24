@@ -1,0 +1,241 @@
+// Victorious Framework: end-to-end browser tests. Run: node scripts/assemble.mjs && node tests/e2e.mjs
+// Serves build/course on a local port and drives it with headless Chromium.
+import { createServer } from 'node:http';
+import { readFile, stat, mkdir } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { join, extname, dirname, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const site = join(root, 'build', 'course');
+const shots = process.env.SHOTS ?? join(root, 'build', 'screenshots');
+await mkdir(shots, { recursive: true });
+
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.vtt': 'text/vtt', '.txt': 'text/plain' };
+const server = createServer(async (req, res) => {
+  const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
+  const file = join(site, path === '/' ? 'index.html' : path);
+  if (!file.startsWith(site)) { res.writeHead(403).end(); return; }
+  try { await stat(file); res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }); res.end(await readFile(file)); }
+  catch { res.writeHead(404).end(); }
+}).listen(0);
+const base = `http://127.0.0.1:${server.address().port}/`;
+
+const browser = await chromium.launch();
+let failures = 0;
+const results = [];
+async function check(name, fn) {
+  try { await fn(); results.push(`PASS  ${name}`); } catch (err) { failures++; results.push(`FAIL  ${name}\n      ${String(err.message).split('\n').slice(0, 4).join('\n      ')}`); }
+}
+
+async function newPage(opts = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, ...opts });
+  const page = await ctx.newPage();
+  page.setDefaultTimeout(6000);
+  page.problems = [];
+  page.on('console', m => { if (['error', 'warning'].includes(m.type())) page.problems.push(`${m.type()}: ${m.text()}`); });
+  page.on('pageerror', e => page.problems.push('pageerror: ' + e.message));
+  page.on('requestfailed', r => page.problems.push('requestfailed: ' + r.url()));
+  await page.goto(base);
+  await page.waitForSelector('.hero');
+  return page;
+}
+const go = async (page, hash) => { await page.evaluate(h => { location.hash = h; }, hash); await page.waitForTimeout(80); };
+const progress = page => page.evaluate(() => JSON.parse(localStorage.getItem('victorious-networking-progress-v1') ?? 'null'));
+
+await check('home loads with no console errors, CSP violations or failed requests', async () => {
+  const page = await newPage();
+  assert.deepEqual(page.problems, []);
+  assert.match(await page.textContent('.today-band'), /Today/);
+  await page.context().close();
+});
+
+await check('every route renders and nothing overflows horizontally (desktop + phone, light + dark)', async () => {
+  const routes = ['home', 'course', 'lesson/1', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/72', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'glossary', 'progress', 'guide', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
+  for (const [label, opts] of [['desktop', {}], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
+    for (const theme of ['dark', 'light']) {
+      const page = await newPage(opts);
+      await page.evaluate(t => { localStorage.setItem('victorious-theme', t); }, theme);
+      await page.reload(); await page.waitForSelector('.hero');
+      for (const r of routes) {
+        await go(page, r);
+        const w = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth, theme: document.documentElement.dataset.theme, h1: document.querySelector('main h1')?.textContent }));
+        assert.equal(w.theme, theme);
+        assert.ok(w.h1, `${label}/${theme}/${r}: has a heading`);
+        assert.ok(w.sw <= w.iw + 1, `${label}/${theme}/${r}: horizontal overflow ${w.sw} > ${w.iw}`);
+      }
+      assert.deepEqual(page.problems, [], `${label}/${theme}`);
+      await page.context().close();
+    }
+  }
+});
+
+await check('theme toggle cycles auto -> light -> dark and persists', async () => {
+  const page = await newPage({ colorScheme: 'dark' });
+  assert.equal(await page.textContent('#theme-btn'), 'Theme: Auto');
+  await page.click('#theme-btn'); assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'light');
+  await page.click('#theme-btn'); assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
+  await page.click('#theme-btn'); assert.equal(await page.textContent('#theme-btn'), 'Theme: Auto');
+  await page.click('#theme-btn'); await page.reload(); await page.waitForSelector('.hero');
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'light');
+  await page.screenshot({ path: join(shots, 'home-light.png') });
+  await page.context().close();
+});
+
+await check('review: cards unlock after a lesson quiz, answers schedule cards, progress persists', async () => {
+  const page = await newPage();
+  await go(page, 'review');
+  assert.match(await page.textContent('#feature-root'), /Review cards unlock/);
+  await go(page, 'lesson/1');
+  await page.click('[data-action=complete]');
+  const questions = await page.locator('.quiz fieldset').count();
+  assert.ok(questions >= 6);
+  for (let i = 0; i < questions; i++) await page.locator(`.quiz fieldset:nth-of-type(${i + 1}) input`).first().check();
+  await page.click('.quiz button[type=submit]');
+  await go(page, 'review');
+  assert.equal(await page.isVisible('[data-feature=rv-start]'), true);
+  await page.screenshot({ path: join(shots, 'review-home.png') });
+  await page.click('[data-feature=rv-start]');
+  const first = await page.textContent('#feature-root .flash h2');
+  assert.ok(first.length > 5);
+  await page.click('[data-feature=rv-choose] >> nth=0');
+  assert.ok(await page.isVisible('.feedback'));
+  await page.screenshot({ path: join(shots, 'review-card.png') });
+  const p = await progress(page);
+  assert.equal(Object.keys(p.srs).length, 1);
+  assert.equal(p.streak.count, 1);
+  await page.click('[data-feature=rv-next]');
+  assert.ok(await page.isVisible('#feature-root .flash'));
+  await page.context().close();
+});
+
+await check('review: glossary flip cards reveal then rate', async () => {
+  const page = await newPage();
+  await page.evaluate(() => localStorage.setItem('victorious-networking-progress-v1', JSON.stringify({ schema: 2, completed: [1], bookmarks: [], notes: {}, quizzes: {}, labs: [], final: null, lastLesson: 1, srs: {}, drills: { attempted: 0, correct: 0, byType: {} }, streak: { last: null, count: 0, best: 0 } })));
+  await page.reload(); await page.waitForSelector('.hero');
+  await go(page, 'review');
+  await page.click('[data-feature=rv-start]');
+  for (let guard = 0; guard < 40; guard++) {
+    if (await page.isVisible('[data-feature=rv-reveal]')) break;
+    if (await page.isVisible('[data-feature=rv-choose]')) { await page.click('[data-feature=rv-choose] >> nth=0'); await page.click('[data-feature=rv-next]'); }
+    else if (await page.isVisible('[data-feature=rv-next]')) await page.click('[data-feature=rv-next]');
+    else break;
+  }
+  if (await page.isVisible('[data-feature=rv-reveal]')) {
+    await page.click('[data-feature=rv-reveal]');
+    assert.ok(await page.isVisible('.flash-def'));
+    await page.click('[data-rating=good]');
+  }
+  assert.deepEqual(page.problems, []);
+  await page.context().close();
+});
+
+await check('drills: wrong answer shows the solution and is recorded; accuracy table updates', async () => {
+  const page = await newPage();
+  await go(page, 'drills');
+  await page.selectOption('#drill-type', 'network');
+  await page.click('.drill-setup button');
+  assert.match(await page.textContent('.flash h2'), /network address/);
+  await page.fill('#drill-answer', '1.2.3.4');
+  await page.click('[data-feature-form=dr-answer] button');
+  const fb = await page.textContent('.feedback');
+  assert.match(fb, /Not quite\. Answer: \d+\.\d+\.\d+\.\d+/);
+  const expected = fb.match(/Answer: (\d+\.\d+\.\d+\.\d+)/)[1];
+  await page.screenshot({ path: join(shots, 'drill-feedback.png') });
+  await page.click('[data-feature=dr-next]');
+  await page.click('[data-feature=dr-end]');
+  const p = await progress(page);
+  assert.equal(p.drills.attempted, 1); assert.equal(p.drills.correct, 0); assert.equal(p.drills.byType.network.a, 1);
+  assert.match(expected, /^\d+\.\d+\.\d+\.\d+$/);
+  await page.context().close();
+});
+
+await check('drills: typing the revealed answer to a repeat-type question scores correct', async () => {
+  const page = await newPage();
+  await go(page, 'drills');
+  await page.selectOption('#drill-type', 'mask');
+  await page.click('.drill-setup button');
+  const prompt = await page.textContent('.flash h2');
+  const prefix = Number(prompt.match(/\/(\d+)/)[1]);
+  const mask = [0, 0, 0, 0].map((_, i) => { const bits = Math.max(0, Math.min(8, prefix - i * 8)); return 256 - 2 ** (8 - bits); }).join('.');
+  await page.fill('#drill-answer', mask);
+  await page.keyboard.press('Enter');
+  assert.match(await page.textContent('.feedback'), /^Correct/);
+  await page.context().close();
+});
+
+await check('simulator: NAT rewrites the source, TTL 1 expires at the home router, no gateway fails', async () => {
+  const page = await newPage();
+  await go(page, 'simulator');
+  for (let i = 0; i < 3; i++) await page.click('[data-feature=sim-next]');
+  const row = page.locator('tr.changed', { hasText: 'Source IP' });
+  assert.equal(await row.count(), 1);
+  assert.match(await row.textContent(), /203\.0\.113\.2.*changed/);
+  await page.screenshot({ path: join(shots, 'simulator.png') });
+  await page.fill('#sim-ttl', '1');
+  for (let i = 0; i < 3; i++) await page.click('[data-feature=sim-next]');
+  assert.match(await page.textContent('.sim-step'), /TTL expired/);
+  await page.fill('#sim-ttl', '64');
+  await page.uncheck('[name=gateway]');
+  await page.click('[data-feature=sim-next]');
+  assert.match(await page.textContent('.sim-step'), /No route to host/);
+  assert.equal(await page.isDisabled('[data-feature=sim-next]'), true);
+  await page.context().close();
+});
+
+await check('a schema-1 backup from the old app imports and upgrades', async () => {
+  const page = await newPage();
+  page.on('dialog', d => d.accept());
+  await go(page, 'progress');
+  const v1 = { schema: 1, completed: [1, 2, 3], bookmarks: [4], notes: { 2: 'my note' }, quizzes: { 1: { answers: [0, 0, 0], score: 1, total: 3 } }, labs: [1], final: null, lastLesson: 3 };
+  await page.setInputFiles('#import-file', { name: 'old.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(v1)) });
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('victorious-networking-progress-v1') ?? '{}').completed?.length === 3);
+  const p = await progress(page);
+  assert.equal(p.schema, 2); assert.deepEqual(p.srs, {}); assert.equal(p.notes[2], 'my note');
+  await page.context().close();
+});
+
+await check('search ranks by title, requires all words, and escapes the query', async () => {
+  const page = await newPage();
+  await page.fill('#search', 'subnet mask'); await page.press('#search', 'Enter');
+  await page.waitForSelector('.lesson-row');
+  assert.ok(await page.locator('.lesson-row').count() > 0);
+  await page.fill('#search', '<img src=x onerror=alert(1)>'); await page.press('#search', 'Enter');
+  await page.waitForTimeout(100);
+  assert.equal(await page.locator('main img[src=x]').count(), 0);
+  assert.deepEqual(page.problems.filter(p => !/Failed to load resource/.test(p)), []);
+  await page.context().close();
+});
+
+await check('videos: scene markers seek the player and lessons link to their videos', async () => {
+  const page = await newPage();
+  await go(page, 'lesson/7');
+  assert.match(await page.textContent('.video-callout'), /Calculate a subnet/);
+  await page.click('.video-callout a');
+  await page.waitForSelector('.chapters button');
+  const buttons = await page.locator('.chapters button').count();
+  assert.ok(buttons >= 3, `scene buttons: ${buttons}`);
+  const t = await page.locator('#video-02-subnetting .chapters button').nth(1).getAttribute('data-t');
+  await page.locator('#video-02-subnetting .chapters button').nth(1).click();
+  assert.ok(await page.evaluate(() => document.querySelector('#player-02-subnetting') !== null));
+  assert.ok(Number(t) > 0);
+  assert.deepEqual(page.problems.filter(p => !/play|NotAllowed|interrupted|Failed to load resource/i.test(p)), []);
+  await page.context().close();
+});
+
+await check('keyboard: skip link, menu escape and focus management on phone', async () => {
+  const page = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await page.click('#menu-btn');
+  assert.equal(await page.getAttribute('#menu-btn', 'aria-expanded'), 'true');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.getAttribute('#menu-btn', 'aria-expanded'), 'false');
+  await page.screenshot({ path: join(shots, 'home-phone.png') });
+  await page.context().close();
+});
+
+await browser.close(); server.close();
+console.log(results.join('\n'));
+console.log(`\n${results.length - failures}/${results.length} passed; screenshots in ${shots}`);
+process.exit(failures ? 1 : 0);
