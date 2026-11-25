@@ -53,7 +53,7 @@ await check('home loads with no console errors, CSP violations or failed request
 });
 
 await check('every route renders and nothing overflows horizontally (desktop + phone, light + dark)', async () => {
-  const routes = ['home', 'course', 'lesson/1', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/72', 'tracks', 'track/linux', 'track/linux/1', 'track/kali/3', 'track/a-plus/5', 'track/network-plus/3', 'track/ai/4', 'track/hak5/5', 'track/computer-science/7', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'glossary', 'progress', 'guide', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
+  const routes = ['home', 'course', 'lesson/1', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/72', 'tracks', 'track/linux', 'track/linux/1', 'track/kali/3', 'track/a-plus/5', 'track/network-plus/3', 'track/ai/4', 'track/hak5/5', 'track/raspberry-pi/3', 'track/esp32/4', 'track/computer-science/7', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'glossary', 'progress', 'guide', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
   for (const [label, opts] of [['desktop', {}], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
     for (const theme of ['dark', 'light']) {
       const page = await newPage(opts);
@@ -244,7 +244,7 @@ await check('tracks: index lists every track, a lesson can be read, quizzed and 
   await go(page, 'tracks');
   await page.waitForSelector('.card.track');
   const cards = await page.locator('.card.track').count();
-  assert.ok(cards >= 11, `expected at least 11 track cards, saw ${cards}`);
+  assert.ok(cards >= 13, `expected at least 13 track cards, saw ${cards}`);
   assert.match(await page.textContent('#tracks-count'), /^\d+$/);
   await go(page, 'track/linux/3');
   await page.waitForSelector('form[data-tquiz]');

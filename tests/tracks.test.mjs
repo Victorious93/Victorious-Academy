@@ -15,7 +15,7 @@ test('tracks build without validation problems', () => assert.deepEqual(problems
 
 test('every requested subject area has a track', () => {
   const ids = tracks.map(t => t.id);
-  for (const id of ['computer-science', 'ai', 'linux', 'kali', 'arch', 'blackarch', 'a-plus', 'network-plus', 'security-plus', 'pc-building', 'hak5']) assert.ok(ids.includes(id), id);
+  for (const id of ['computer-science', 'ai', 'linux', 'kali', 'arch', 'blackarch', 'a-plus', 'network-plus', 'security-plus', 'pc-building', 'hak5', 'raspberry-pi', 'esp32']) assert.ok(ids.includes(id), id);
 });
 
 test('every track climbs from an early tier to a later one with real depth', () => {
@@ -90,4 +90,19 @@ test('priority exam and foundation tracks keep their deeper content', () => {
       assert.ok(l.body.includes('## In plain words'), `${id}/${l.n}: plain words`);
     }
   }
+});
+
+test('Raspberry Pi and ESP32 tracks are complete and linked to the core embedded lessons', () => {
+  for (const id of ['raspberry-pi', 'esp32']) {
+    const t = tracks.find(x => x.id === id);
+    assert.equal(t.lessons.length, 7, id);
+    assert.ok(t.core.some(c => c.lesson >= 49 && c.lesson <= 54), `${id}: links core embedded lessons`);
+    for (const l of t.lessons) {
+      assert.ok(l.words >= 380, `${id}/${l.n}: ${l.words} words`);
+      assert.ok(l.quiz.length >= 6, `${id}/${l.n}: questions`);
+      assert.ok(l.body.includes('## In plain words'), `${id}/${l.n}`);
+    }
+  }
+  assert.ok(tracks.find(t => t.id === 'esp32').lessons.some(l => /3\.3 V/.test(l.body)), 'logic-level safety stated');
+  assert.ok(tracks.find(t => t.id === 'raspberry-pi').lessons.some(l => /not 5 V tolerant/.test(l.body)), 'GPIO safety stated');
 });
