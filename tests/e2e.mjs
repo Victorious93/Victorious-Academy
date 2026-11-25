@@ -72,6 +72,20 @@ await check('every route renders and nothing overflows horizontally (desktop + p
   }
 });
 
+await check('guide page labels the PDF, EPUB and lab kit downloads as v1.0.0 editions', async () => {
+  const page = await newPage();
+  await go(page, 'guide');
+  await page.waitForSelector('#legacy-downloads-note');
+  const note = await page.textContent('#legacy-downloads-note');
+  assert.match(note, /v1\.0\.0/); assert.match(note, /2\.x Level 1 and Level 2/);
+  for (const href of ['Victorious-Networking-Course.pdf', 'Victorious-Networking-Course.epub', 'Victorious-Networking-Lab-Kit.zip']) {
+    assert.match(await page.textContent(`a[href$="${href}"]`), /v1\.0\.0/, href);
+  }
+  const text = await page.textContent('main');
+  assert.ok(!/FULL EBOOK|All 72 lessons, diagrams/.test(text), 'no wording that presents the downloads as the current full course');
+  await page.context().close();
+});
+
 await check('theme toggle cycles auto -> light -> dark and persists', async () => {
   const page = await newPage({ colorScheme: 'dark' });
   assert.equal(await page.textContent('#theme-btn'), 'Theme: Auto');
