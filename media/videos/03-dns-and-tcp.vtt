@@ -1,88 +1,88 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.359
+00:00:00.000 --> 00:00:04.131
 A name lookup and an application request are separate operations.
 
-00:00:04.509 --> 00:00:09.222
+00:00:04.281 --> 00:00:09.000
 A client commonly asks its configured recursive resolver for an answer.
 
-00:00:09.372 --> 00:00:14.610
+00:00:09.150 --> 00:00:14.263
 The resolver can use a cache or follow referrals toward authoritative servers.
 
-00:00:14.760 --> 00:00:18.224
+00:00:14.413 --> 00:00:17.745
 The authoritative service supplies data for its zone.
 
-00:00:18.374 --> 00:00:23.421
+00:00:17.895 --> 00:00:22.495
 The client does not necessarily query the root and every authority itself.
 
-00:00:23.571 --> 00:00:29.029
+00:00:22.645 --> 00:00:27.813
 The diagram separates these roles so you can ask which component actually answered.
 
-00:00:29.179 --> 00:00:35.745
+00:00:27.963 --> 00:00:35.283
 An A record supplies an IPv4 address, and an A A A A record supplies an IPv6 address.
 
-00:00:35.895 --> 00:00:40.145
+00:00:35.433 --> 00:00:39.165
 The answer still needs a usable network and application path.
 
-00:00:40.333 --> 00:00:46.306
+00:00:39.333 --> 00:00:44.405
 Caching explains why clients can temporarily see different results after a change.
 
-00:00:46.456 --> 00:00:52.623
+00:00:44.555 --> 00:00:50.980
 Record the resolver and answer lifetime rather than assuming that every lookup reaches the authority.
 
-00:00:52.773 --> 00:00:57.391
+00:00:51.130 --> 00:00:55.583
 A timeout is not the same as an explicit name-does-not-exist answer.
 
-00:00:57.541 --> 00:01:05.325
+00:00:55.733 --> 00:01:03.896
 DNS can use both UDP and TCP, and encrypted DNS transport serves another part of the design.
 
-00:01:05.475 --> 00:01:13.514
+00:01:04.046 --> 00:01:11.965
 DNS security extensions authenticate data through their validation model; they do not encrypt the query itself.
 
-00:01:13.664 --> 00:01:24.695
+00:01:12.115 --> 00:01:23.479
 In the course lab, the local teaching responder lets you compare a positive answer, an explicit negative answer and an absent timely answer without changing your real resolver.
 
-00:01:24.917 --> 00:01:30.108
+00:01:23.667 --> 00:01:29.409
 For the TCP example, the client sends a SYN with sequence number one thousand.
 
-00:01:30.258 --> 00:01:34.889
+00:01:29.559 --> 00:01:34.479
 The server replies with its SYN and an acknowledgment of one thousand one.
 
-00:01:35.039 --> 00:01:37.961
+00:01:34.629 --> 00:01:37.470
 The client acknowledges the server's sequence.
 
-00:01:38.111 --> 00:01:42.401
+00:01:37.620 --> 00:01:41.771
 The numbers in the diagram are deliberately simple teaching values.
 
-00:01:42.551 --> 00:01:45.673
+00:01:41.921 --> 00:01:44.797
 A SYN consumes one sequence position.
 
-00:01:45.823 --> 00:01:52.517
+00:01:44.947 --> 00:01:51.136
 After opening, TCP provides an ordered byte stream, not application message boundaries.
 
-00:01:52.667 --> 00:01:56.095
+00:01:51.286 --> 00:01:54.245
 An application must define its own framing.
 
-00:01:56.245 --> 00:02:04.639
+00:01:54.395 --> 00:02:02.462
 An acknowledgment means something about transport receipt; it is not a promise that the application committed a transaction to storage.
 
-00:02:04.833 --> 00:02:12.440
+00:02:02.667 --> 00:02:09.773
 After TCP, HTTPS still needs the intended name, trust chain and sufficiently correct time.
 
-00:02:12.590 --> 00:02:17.207
+00:02:09.923 --> 00:02:14.567
 A certificate-name failure can occur on a working route and an open port.
 
-00:02:17.357 --> 00:02:23.936
+00:02:14.717 --> 00:02:21.643
 An HTTP error response can prove a server handled the request while still failing the user's task.
 
-00:02:24.086 --> 00:02:26.693
+00:02:21.793 --> 00:02:23.709
 Test the expected content.
 
-00:02:26.843 --> 00:02:35.284
+00:02:23.859 --> 00:02:31.970
 For your lab, find the three handshake packets in the synthetic file, then compare with an actual isolated capture if available.
 
-00:02:35.434 --> 00:02:39.776
+00:02:32.120 --> 00:02:36.071
 Clearly label which data was constructed and which was observed.
 
-00:02:39.926 --> 00:02:48.149
+00:02:36.221 --> 00:02:43.786
 Your final explanation should follow the whole path: name, route, transport, identity and application result.

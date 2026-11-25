@@ -6,17 +6,17 @@
   },
   {
     "scene": 2,
-    "start_seconds": 37.25,
+    "start_seconds": 36.333,
     "visual": "13-kali-workflow"
   },
   {
     "scene": 3,
-    "start_seconds": 74.417,
+    "start_seconds": 72.0,
     "visual": "09-tcp"
   },
   {
     "scene": 4,
-    "start_seconds": 119.333,
+    "start_seconds": 113.25,
     "visual": "18-evidence"
   }
 ]
