@@ -1,0 +1,21 @@
+{
+  "id": "computer-science",
+  "order": 90,
+  "title": "Computer Science Foundations",
+  "pathway": "Foundations",
+  "summary": "How computers represent data, how programs run, how algorithms and data structures scale, and how real systems are organised, from bits to distributed systems.",
+  "outcomes": [
+    "Convert between binary, decimal and hexadecimal and explain how data is encoded",
+    "Write and reason about simple Python programs",
+    "Compare algorithms and data structures using Big-O",
+    "Explain how operating systems, databases, CPUs and distributed systems work at a conceptual level"
+  ],
+  "prerequisites": [],
+  "exam": null,
+  "core": [
+    {
+      "lesson": 2,
+      "why": "Bits, bytes, speed and delay."
+    }
+  ]
+}

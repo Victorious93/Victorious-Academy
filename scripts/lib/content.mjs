@@ -5,11 +5,12 @@
 //   intro.md   guide.md
 //   lessons/NN-slug.md   labs/NN-slug.md
 // A lesson/lab file is a JSON front-matter block between `---` lines, then a Markdown body.
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 export const LESSONS_PER_LEVEL = 6;
+export const TIERS = ['Beginner', 'Intermediate', 'Advanced', 'Pro'];
 
 export function parseSource(text, file) {
   const m = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
@@ -94,6 +95,45 @@ export function buildCourse(root) {
   });
   labs.forEach((l, i) => { if (l.id !== i + 1) fail(`labs must be numbered 1..N without gaps (found ${l.id} at position ${i + 1})`); });
 
+
+  // Academy tracks: content/tracks/<slug>/track.json plus NN-slug.md lessons (Victorious Framework).
+  const tracks = [];
+  const tracksDir = join(root, 'tracks');
+  if (existsSync(tracksDir)) {
+    for (const slug of readdirSync(tracksDir).filter(d => statSync(join(tracksDir, d)).isDirectory()).sort()) {
+      const dir = join(tracksDir, slug);
+      const t = JSON.parse(readFileSync(join(dir, 'track.json'), 'utf8'));
+      const tw = `track ${slug}`;
+      if (t.id !== slug) fail(`${tw}: id must equal the folder name`);
+      for (const k of ['title', 'pathway', 'summary']) if (!t[k]?.trim()) fail(`${tw}: missing ${k}`);
+      if (!Number.isInteger(t.order)) fail(`${tw}: order must be an integer`);
+      if (!Array.isArray(t.outcomes) || t.outcomes.length < 3) fail(`${tw}: needs at least 3 outcomes`);
+      for (const c of t.core ?? []) if (!Number.isInteger(c.lesson) || c.lesson < 1 || c.lesson > 72 || !c.why?.trim()) fail(`${tw}: bad core lesson link ${JSON.stringify(c)}`);
+      let lastTier = 0;
+      const tl = listMd(dir).map(file => {
+        const { meta: m, body } = parseSource(readFileSync(join(dir, file), 'utf8'), `${slug}/${file}`);
+        const where = `${slug} lesson ${m.id} (${file})`;
+        if (!file.startsWith(String(m.id).padStart(2, '0') + '-')) fail(`${where}: file number does not match id`);
+        const tier = TIERS.indexOf(m.tier);
+        if (tier < 0) fail(`${where}: tier must be one of ${TIERS.join(', ')}`);
+        else { if (tier < lastTier) fail(`${where}: tiers must not go backwards`); lastTier = tier; }
+        for (const r of m.references ?? []) if (!sources[r]) fail(`${where}: unknown reference ${r}`);
+        checkQuiz(m.quiz, where, 3, 8);
+        for (const [, n] of body.matchAll(/\(#lesson\/(\d+)\)/g)) if (Number(n) < 1 || Number(n) > 72) fail(`${where}: link to missing lesson ${n}`);
+        if (/\bTODO\b|lorem ipsum/i.test(body)) fail(`${where}: placeholder text`);
+        return { n: m.id, title: m.title, tier: m.tier, body, html: renderMarkdown(body), words: countWords(body), quiz: m.quiz };
+      });
+      tl.forEach((l, i) => { if (l.n !== i + 1) fail(`${tw}: lessons must be numbered 1..N without gaps (found ${l.n} at position ${i + 1})`); });
+      if (tl.length < 1) fail(`${tw}: has no lessons`);
+      tracks.push({ id: t.id, order: t.order, title: t.title, pathway: t.pathway, summary: t.summary, outcomes: t.outcomes, prerequisites: t.prerequisites ?? [], exam: t.exam ?? null, core: t.core ?? [], lessons: tl });
+    }
+    tracks.sort((a, b) => a.order - b.order);
+    if (new Set(tracks.map(t => t.order)).size !== tracks.length) fail('track order values must be unique');
+    const known = Object.fromEntries(tracks.map(t => [t.id, t.lessons.length]));
+    for (const t of tracks) for (const l of t.lessons)
+      for (const [, id, n] of l.body.matchAll(/\(#track\/([a-z0-9-]+)\/(\d+)\)/g)) if (!(Number(n) >= 1 && Number(n) <= known[id])) fail(`track ${t.id} lesson ${l.n}: link to missing track lesson ${id}/${n}`);
+  }
+
   checkQuiz(finalExam, 'final exam', 30, 60);
   glossary.forEach((g, i) => { if (!g.term?.trim() || !g.definition?.trim()) fail(`glossary entry ${i + 1} is incomplete`); });
   if (new Set(glossary.map(g => g.term.toLowerCase())).size !== glossary.length) fail('glossary has duplicate terms');
@@ -104,6 +144,6 @@ export function buildCourse(root) {
 
   return {
     problems,
-    course: { ...meta, levels, lessons, labs, finalExam, sources, atlas, catalog, glossary, introHtml: intro, guideHtml: guide },
+    course: { ...meta, levels, lessons, labs, finalExam, sources, atlas, catalog, glossary, tracks, introHtml: intro, guideHtml: guide },
   };
 }

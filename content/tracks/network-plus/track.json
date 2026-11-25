@@ -1,0 +1,88 @@
+{
+  "id": "network-plus",
+  "order": 70,
+  "title": "CompTIA Network+ Exam Prep",
+  "pathway": "Certifications",
+  "summary": "An exam-focused bridge into the full Victorious networking course: models, ports, devices, subnetting, security, operations and troubleshooting, with links to the lessons that teach each idea in depth.",
+  "outcomes": [
+    "Explain the OSI and TCP/IP models and map protocols and devices onto them",
+    "Subnet an IPv4 network and recognise IPv6 address types",
+    "Describe core network security and operations practices",
+    "Apply the standard troubleshooting methodology with the right tools"
+  ],
+  "prerequisites": [],
+  "exam": {
+    "name": "CompTIA Network+",
+    "note": "[Likely] The current exam is N10-009 and covers networking concepts, implementation, operations, security and troubleshooting. [Guessing] A newer exam code may exist when you read this. Check the official objectives on CompTIA's site before you study or book."
+  },
+  "core": [
+    {
+      "lesson": 5,
+      "why": "Layers, encapsulation and a packet journey."
+    },
+    {
+      "lesson": 8,
+      "why": "CIDR and subnet calculations."
+    },
+    {
+      "lesson": 9,
+      "why": "VLSM and summaries."
+    },
+    {
+      "lesson": 13,
+      "why": "Ethernet switching."
+    },
+    {
+      "lesson": 14,
+      "why": "VLANs and trunks."
+    },
+    {
+      "lesson": 15,
+      "why": "Spanning tree and link aggregation."
+    },
+    {
+      "lesson": 16,
+      "why": "Wi-Fi fundamentals."
+    },
+    {
+      "lesson": 18,
+      "why": "DHCP."
+    },
+    {
+      "lesson": 19,
+      "why": "DNS."
+    },
+    {
+      "lesson": 20,
+      "why": "TCP, UDP and ports."
+    },
+    {
+      "lesson": 22,
+      "why": "NAT."
+    },
+    {
+      "lesson": 25,
+      "why": "Firewalls."
+    },
+    {
+      "lesson": 26,
+      "why": "VPNs."
+    },
+    {
+      "lesson": 27,
+      "why": "Monitoring and logs."
+    },
+    {
+      "lesson": 31,
+      "why": "OSPF."
+    },
+    {
+      "lesson": 32,
+      "why": "BGP."
+    },
+    {
+      "lesson": 35,
+      "why": "Cloud and containers."
+    }
+  ]
+}
