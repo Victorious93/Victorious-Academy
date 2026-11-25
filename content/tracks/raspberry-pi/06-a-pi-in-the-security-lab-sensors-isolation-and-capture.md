@@ -88,6 +88,10 @@ Monitor the Pi itself as a defender would: unexpected listeners, failed logins i
 
 Build a lab segment: a small switch, a target Pi running a training app, a capture Pi on a mirror port, and your laptop. Write the scope note (what you own, what is allowed), capture 60 seconds of traffic while you request the target's web page, and identify the HTTP request in the capture. Reflash the target and record the restoration.
 
+## Going deeper: a lab notebook for hardware experiments
+
+Security labs on hardware benefit from a structured record. For each experiment write the **question**, the **setup** (devices, addresses, firmware and OS versions), the **expected result**, the **actual result**, and the **clean-up** you performed. Attach captures with a clear file name (`2026-03-02-lab-http-60s.pcap`) and note any sensitive content they contain. This turns scattered tinkering into evidence you can reproduce and explain, which is exactly what a professional report requires. It also protects you: dated notes showing that you tested only systems you own are good practice and good evidence of intent.
+
 ## Practice
 
 1. Draw the lab segment and mark which devices see which traffic.

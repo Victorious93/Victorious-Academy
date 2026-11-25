@@ -88,6 +88,10 @@ Production firmware must keep working when nobody is watching. The ESP32's SDK e
 
 Design the task layout for a greenhouse controller: a sensor task samples every 10 seconds and posts to a queue; a control task reads the queue and drives a relay with hysteresis; a network task publishes via MQTT and handles reconnection; a watchdog monitors all three. If the network task hangs, control continues safely and the watchdog resets only the broken part of the system.
 
+## Going deeper: metrics and field diagnostics
+
+Decide up front which numbers will tell you a device is healthy: **uptime**, **reset reason**, **free heap and minimum free heap**, **Wi-Fi signal strength and reconnect count**, **battery voltage**, and the **firmware version**. Send them periodically (a small status message is enough) and chart them. Many field problems show up as slow trends: heap shrinking over days, reconnects increasing, battery voltage sagging faster than expected. Add a safe way to request more detail on demand, such as a diagnostic topic that makes the device upload its recent log, so you can investigate a unit without physically recovering it.
+
 ## Practice
 
 1. Sketch your project as tasks, queues and shared resources.

@@ -84,6 +84,10 @@ Reading a button properly means avoiding **bounce**: contacts flutter for a few 
 
 Read a temperature sensor over I2C: find its address with an I2C scanner sketch, install the library for the sensor, read the value, and print it. If the scanner finds nothing, check wiring (SDA/SCL swapped is common), the pull-ups, power voltage and that the chosen pins are valid I2C pins for your sketch.
 
+## Going deeper: power and noise on the pins
+
+Many strange sensor readings are electrical, not software. The ESP32's radio draws brief **current spikes** when it transmits, which can sag a weak supply and corrupt analog readings or reset the chip. Add a **bulk capacitor** (for example 100 microfarads) near the module's power input and keep USB cables short and thick. Read analog values several times and **average** them, since single ADC samples are noisy. Keep wires to sensors short, route analog lines away from the radio, and share one common ground between boards. When a reading drifts only when Wi-Fi is active, suspect the power supply first.
+
 ## Practice
 
 1. Make a table of safe pins on your board and mark any strapping or input-only pins.

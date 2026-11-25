@@ -90,6 +90,10 @@ Write a short **architecture note** for your home lab: each service, its port, w
 
 Plan the DNS filter safely: install it on a fixed-address Pi, point a single laptop at it first, confirm normal browsing and see blocked queries in the log, then change the router for the whole house at a quiet time with a way to revert (write the router's old DNS settings down first).
 
+## Going deeper: security for a home-lab Pi
+
+Every service you add is attack surface, so keep a written inventory of **port, purpose, owner and update method**. Put management interfaces (admin dashboards, SSH) on the local network only, and reach them from outside through the VPN rather than by forwarding ports. Use a unique strong password for each service and a password manager, enable automatic security updates, and subscribe to the project's release announcements for each tool you run. When a service is no longer used, remove it completely instead of leaving it installed and forgotten. Finally, separate roles when you can: an IoT broker and a family file share do not need to share a machine or a user account.
+
 ## Practice
 
 1. Draw your home network with the Pi's services and ports marked.

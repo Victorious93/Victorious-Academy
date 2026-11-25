@@ -109,6 +109,10 @@ Remember the network side from the [Wi-Fi and health endpoint lesson](#lesson/52
 
 Flash the sketch, open the serial monitor to read the address, then request `http://<address>/health` from your laptop with `curl`. Turn the router's Wi-Fi off and on and observe whether the device recovers on its own; fix the code until it does.
 
+## Going deeper: robustness and discovery
+
+Make the device easy to find and hard to break. **mDNS** (`MDNS.begin("sensor1")`) lets you reach it at `sensor1.local` without hunting for an address. Use a **watchdog** or a periodic check that restarts the Wi-Fi connection after a long outage. Return **proper HTTP status codes** and keep handlers fast, because the simple web server handles one client at a time; a slow handler blocks everything. Do not put secrets in the response body. If the page controls hardware, require authentication and think about what a malicious request could do, such as toggling a relay repeatedly, and add rate limits or confirmation where it matters.
+
 ## Practice
 
 1. Add uptime (`millis()/1000`) and RSSI to the health response.

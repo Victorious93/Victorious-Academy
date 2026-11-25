@@ -90,6 +90,10 @@ Then verify: `hostnamectl`, `ip -br addr`, `vcgencmd measure_temp` (CPU temperat
 
 Prepare a card for a Pi Zero 2 W: choose the OS, set hostname `labpi`, create a user, enter your Wi-Fi details and country, enable SSH with your public key, write the card, boot, and connect with `ssh labpi.local`. If it does not appear, check that you used the correct Wi-Fi band and spelling, and that your router allows the device to connect.
 
+## Going deeper: when the Pi does not show up
+
+Work from the bottom up, like network troubleshooting. Is the **power LED** lit and is a green activity LED flickering (the card is being read)? If not, re-seat the card and try a different supply. Does the Pi join the network? Check your router's device list for the hostname; if it is missing, the Wi-Fi details or country setting are the usual cause, and a **network cable** is a quick way to rule Wi-Fi out. Can you resolve the name? Use the IP address directly instead of `.local`. Does SSH answer? `ssh -v user@address` prints exactly where the connection fails. If all else fails, attach a monitor, because boot messages usually name the problem.
+
 ## Practice
 
 1. Write a card using Imager with a non-default user and key-based SSH.

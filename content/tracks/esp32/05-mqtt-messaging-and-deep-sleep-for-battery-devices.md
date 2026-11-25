@@ -103,6 +103,10 @@ A deep-sleeping device restarts from `setup()` on every wake, so keep data you n
 
 A sensor wakes every minute for 2 seconds drawing 100 mA, and sleeps at 0.1 mA. Average current is (2 x 100 + 58 x 0.1) / 60 = about 3.43 mA, so a 2000 mAh battery lasts about 2000 / 3.43 = 583 hours, near 24 days. Halving the awake time to 1 second gives about 1.76 mA and roughly 47 days. Awake time is the lever.
 
+## Going deeper: designing topics and payloads
+
+Good MQTT topic design makes a system easy to grow. Use a hierarchy that moves from general to specific: `site/room/device/measurement`, for example `home/lab/esp32-01/temperature`. Keep names lowercase and avoid spaces. Put the **unit and timestamp in the payload** when it matters, and consider small JSON objects (`{"t":23.5,"rssi":-61}`) so you can add fields later without breaking subscribers. Publish **status** on a retained topic (for example `.../status` with "online") and use the last-will message to set it to "offline". Limit message size and rate; flooding a broker from a bug in a loop is easy and hard to diagnose.
+
 ## Practice
 
 1. Choose topics for three sensors and a naming rule.

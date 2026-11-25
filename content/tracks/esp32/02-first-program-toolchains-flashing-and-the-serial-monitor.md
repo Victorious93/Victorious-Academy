@@ -106,6 +106,10 @@ Open the **serial monitor** at 115200 baud to read your `Serial.println` output;
 
 Change the delay to 100 ms and predict how the blink looks before uploading. Then add a counter variable, print it each loop, and watch it climb in the serial monitor. Prediction followed by observation is the habit that makes embedded debugging manageable.
 
+## Going deeper: debugging habits that save hours
+
+Use the serial monitor deliberately. Print a **boot banner** with firmware version and reset reason, so you always know what code is running and why it restarted. Add **timestamps** from `millis()` to log lines, and keep messages short and consistent. If the board resets in a loop, read the **backtrace** the chip prints on a crash and decode it with the toolchain's address decoder to find the failing line. Change one thing at a time between uploads. Keep a known-good "blink plus serial" sketch on hand: if even that fails, the problem is the cable, driver or board, not your code, and you have saved an evening of chasing the wrong cause.
+
 ## Practice
 
 1. Install one toolchain and flash blink.

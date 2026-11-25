@@ -96,6 +96,10 @@ pause()
 
 Predict: each press flips the LED. Run it. If nothing happens, check polarity of the LED, the resistor, and that you used BCM numbers.
 
+## Going deeper: buses and sensors
+
+Most sensors talk over **I2C**, which uses two pins (SDA and SCL) shared by many devices, each with its own address. Enable it in `raspi-config`, install `i2c-tools`, and run `i2cdetect -y 1` to see which addresses respond; a missing device usually means swapped wires, no power, or the interface being off. **SPI** is faster and uses a chip-select line per device, which suits displays. **UART** is the serial port, useful for GPS modules and debugging. Always read the sensor's voltage requirement before connecting it; a 5 V module on a 3.3 V bus needs a level shifter. Keep wires short for I2C, and add decoupling capacitors near sensitive parts if readings jitter.
+
 ## Practice
 
 1. Draw the wiring diagram before building it, with resistor value and pin numbers.

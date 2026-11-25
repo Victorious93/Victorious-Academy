@@ -90,6 +90,10 @@ An IoT device is a computer that people forget about, often on a network with va
 
 Threat-model a smart door sensor: an attacker on the Wi-Fi could spoof it, one with physical access could read the flash, and a bad update could brick it. Controls: per-device MQTT credentials with TLS, flash encryption and secure boot on production units, signed OTA with rollback. Writing the threats first makes every control justified.
 
+## Going deeper: a simple threat model template
+
+Before you ship, answer six questions in writing. **What does this device control or reveal?** **Who can reach it** (network, radio, physically)? **What is the worst case** if it is controlled by someone else? **What secrets does it hold**, and where? **How will it be updated**, and what happens when an update fails? **How will you know it has been tampered with or is offline?** Each answer should map to a control you have actually implemented. If an answer is "we will deal with that later", the device is not ready for anywhere you cannot easily reach it.
+
 ## Practice
 
 1. Write a three-column table: threat, impact, control for a device you are building.

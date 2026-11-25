@@ -98,7 +98,7 @@ test('Raspberry Pi and ESP32 tracks are complete and linked to the core embedded
     assert.equal(t.lessons.length, 7, id);
     assert.ok(t.core.some(c => c.lesson >= 49 && c.lesson <= 54), `${id}: links core embedded lessons`);
     for (const l of t.lessons) {
-      assert.ok(l.words >= 380, `${id}/${l.n}: ${l.words} words`);
+      assert.ok(l.words >= 450, `${id}/${l.n}: ${l.words} words`);
       assert.ok(l.quiz.length >= 6, `${id}/${l.n}: questions`);
       assert.ok(l.body.includes('## In plain words'), `${id}/${l.n}`);
     }

@@ -84,6 +84,10 @@ What you need besides the board: a **power supply** that meets the model's offic
 
 You want a quiet always-on machine for DNS filtering, a file share and a sensor dashboard. Decide the load first: those are light jobs, so a mid-range model is plenty, and the budget is better spent on a good power supply, a quality microSD card or small SSD, and a backup plan than on the fastest board. Write the shopping list with reasons beside each item.
 
+## Going deeper: reading a datasheet and a product page
+
+Learn three habits that stop expensive mistakes. First, find the **power requirement** (voltage and current) and the **operating temperature** on the official product page, and treat both as limits. Second, check the **memory options** and whether the board boots from SD, USB or NVMe storage, because your storage choice affects speed and lifespan. Third, check the **header pin count** and the video outputs, because small boards often use mini connectors that need adapters. A short comparison table of the models you are considering, with price, power draw and ports, takes ten minutes and prevents a wrong order.
+
 ## Practice
 
 1. List three projects and say whether each suits a Pi (needs an OS) or a microcontroller (needs low power and instant start).

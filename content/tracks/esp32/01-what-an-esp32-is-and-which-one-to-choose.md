@@ -84,6 +84,10 @@ For learning, buy a **development board** (often called a DevKit): the chip on a
 
 You want a battery sensor that reports a room's temperature every minute. Do you need a Pi? No: an ESP32 can wake, read a sensor, send one message over Wi-Fi and sleep, using very little power. A Pi would be like using a truck to deliver one letter.
 
+## Going deeper: what is inside and what to read
+
+An ESP32 module combines the **chip**, **flash memory** (stores your program, often 4 MB or more), a **crystal**, an antenna or antenna connector, and shielding. Your program lives in flash and is copied or executed from it; the chip's **RAM** holds variables and is small, so memory discipline matters more than on a Pi. Three documents are worth bookmarking: the **datasheet** (electrical limits and pins), the **technical reference manual** (how each peripheral works) and the board vendor's **pinout diagram**. When something behaves strangely, the answer is usually in one of these three, not in a forum thread.
+
 ## Practice
 
 1. List which variant (ESP32, S2, S3 or C3) you would choose for: Bluetooth classic audio; a tiny cheap Wi-Fi sensor; a project needing native USB.

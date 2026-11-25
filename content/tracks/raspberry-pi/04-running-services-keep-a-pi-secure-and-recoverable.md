@@ -84,6 +84,10 @@ A Pi earns its keep running services: a file share, a DNS filter, a dashboard, a
 
 Add a small web dashboard. Install it, create a dedicated user, write a systemd unit with `User=dash` and `Restart=on-failure`, enable it, open only its port with `ufw`, and verify from another machine. Then `rsync` its data directory to your laptop on a schedule and write the restore steps in your notes.
 
+## Going deeper: monitoring and logs
+
+An unattended Pi needs a minimal health routine. Check temperature and throttling with `vcgencmd measure_temp` and `vcgencmd get_throttled`, disk space with `df -h`, memory with `free -h`, and service state with `systemctl --failed`. Put those four checks in a small script that runs from a timer and writes one line to a log. Review `journalctl -p warning -b` weekly: new warnings after an update are early signs of trouble. Rotate and limit logs so they cannot fill the card, since a full filesystem is one of the most common reasons a small server silently stops working.
+
 ## Practice
 
 1. List what is listening on your Pi and justify every entry.

@@ -88,6 +88,10 @@ A Pi on a desk is a hobby; a Pi that must run unattended for years is an enginee
 
 Design a remote weather and camera node on a roof: read-only root with a data partition, UPS HAT for clean shutdown, watchdog enabled, a systemd unit for the collector, a WireGuard tunnel for management, health pings every five minutes to a monitor, and a spare pre-written card in a drawer. Estimate yearly failure points and what each recovery step costs.
 
+## Going deeper: update and rollback strategy
+
+Plan updates like a release. Keep **two** copies of your system image: the current version and the last known good. Apply an update to one test unit first, run a short acceptance checklist (boots, joins the network, collectors running, health endpoint answering), and only then update the rest. Keep configuration in version control and apply it with a script so every device is identical. For devices you cannot reach, a **dual-partition** layout or a recovery card on site lets a non-expert swap in a good system. Record the version of each device in a simple inventory so you always know what is running where.
+
 ## Practice
 
 1. List five failure modes for a remote Pi and the control for each.
