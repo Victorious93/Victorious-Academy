@@ -53,6 +53,26 @@
       ],
       "answer": 1,
       "explanation": "Mistakes show exactly where to focus."
+    },
+    {
+      "question": "What should you do with a time-consuming performance-based question at the start of the exam?",
+      "options": [
+        "Skip the exam",
+        "Guess randomly and never return",
+        "Flag it and return after answering other questions"
+      ],
+      "answer": 2,
+      "explanation": "Banking easier marks first and returning with time left is a common strategy."
+    },
+    {
+      "question": "What does the word FIRST in a scenario question usually test?",
+      "options": [
+        "The order of steps in the troubleshooting method",
+        "The price of a part",
+        "The brand of a device"
+      ],
+      "answer": 0,
+      "explanation": "Gathering information and verifying come before making changes."
     }
   ]
 }
@@ -75,6 +95,14 @@ Aim to understand, not memorise. Scenario questions describe a symptom and ask f
 ## Worked example
 
 Weekly plan: three 45-minute concept sessions, one hands-on session, one review session. Start with Core 1 hardware, since it grounds everything else, then networking, then Core 2. Book the exam only after you are scoring consistently above your target on fresh practice questions.
+
+## Going deeper: exam technique
+
+Read the **whole** question, and notice the qualifiers. "**BEST**" means several options work but one is most appropriate; "**FIRST**" or "**NEXT**" asks about order in the troubleshooting method, where gathering information precedes changing anything; "**MOST likely**" asks for the common cause, not the exotic one. Eliminate clearly wrong answers first, then compare what is left against what the scenario actually says.
+
+For **performance-based questions**, which appear early, it is often wise to flag them, answer the multiple-choice questions to bank marks, and return with the time left. Read the instructions twice and do not guess blindly; partial credit is common. Manage time: divide the minutes by the number of questions and check your pace at intervals.
+
+Build the habit before the exam. Do timed sets of practice questions, review every miss until you can state why the right answer is right and the others wrong, and run the hands-on tasks yourself (open a PC, change settings, use the command line). Scenario questions are easy for people who have touched the technology and hard for those who only read about it.
 
 ## Practice
 

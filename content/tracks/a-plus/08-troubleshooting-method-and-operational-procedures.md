@@ -7,52 +7,72 @@
     {
       "question": "What is the first step in the CompTIA troubleshooting method?",
       "options": [
-        "Identify the problem",
         "Document findings",
-        "Replace parts"
+        "Replace parts",
+        "Identify the problem"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "You cannot form a useful theory before gathering information."
     },
     {
       "question": "What should happen after testing a theory and confirming it?",
       "options": [
-        "Close the ticket",
         "Establish a plan of action and implement it",
+        "Close the ticket",
         "Reinstall Windows"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "After confirmation you plan and apply the resolution."
     },
     {
       "question": "What does the 3-2-1 backup rule mean?",
       "options": [
         "Three disks, two users, one server",
-        "One copy, two days, three months",
-        "Three copies, two media types, one off-site"
+        "Three copies, two media types, one off-site",
+        "One copy, two days, three months"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "3-2-1 gives redundancy against both device failure and site loss."
     },
     {
       "question": "Why include a rollback plan in change management?",
       "options": [
-        "To restore service if the change fails",
         "To delay the change",
-        "To avoid approval"
+        "To avoid approval",
+        "To restore service if the change fails"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "A tested way back reduces risk."
     },
     {
       "question": "What should you do for a problem you cannot solve?",
       "options": [
-        "Ignore it",
         "Escalate with detailed notes",
+        "Ignore it",
         "Delete the ticket"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Escalation with context saves time for the next person."
+    },
+    {
+      "question": "Which backup copies changes since the last full backup?",
+      "options": [
+        "Incremental",
+        "Differential",
+        "Synthetic"
+      ],
+      "answer": 1,
+      "explanation": "A differential backup is relative to the last full backup."
+    },
+    {
+      "question": "What does an SLA define?",
+      "options": [
+        "A printer driver",
+        "A network cable type",
+        "Promised response and resolution times"
+      ],
+      "answer": 2,
+      "explanation": "A service level agreement sets expectations for service performance."
     }
   ]
 }
@@ -80,6 +100,16 @@ Support requests also teach **prioritisation**: severity (how bad) and urgency (
 ## Worked example
 
 Ticket: "Laptop will not connect to Wi-Fi." Identify: only this laptop, started after a driver update, other devices fine. Theory: bad driver. Test: roll back the driver. Plan and implement: rollback and set the driver to not auto-update. Verify: connection works over a day. Document: cause, fix, preventive step. Compare with how a guess-and-click fix would have left you with nothing reusable.
+
+## Going deeper: tickets, backups, licences and scripting
+
+Support work runs on **tickets** with a priority, an owner and a history, and often an **SLA** (service level agreement) that promises response and resolution times. Good documentation includes the customer's description, your steps, the cause, the resolution and any follow-up. Link repeated problems to a **knowledge base** article so future fixes are faster.
+
+**Change management** records what is changing, why, who approved it, the risk, the test and the **rollback plan**. For backups, a **full** backup copies everything, an **incremental** backup copies changes since the last backup of any type (smallest and fastest to make), and a **differential** backup copies changes since the last full (faster to restore than a chain of incrementals). Follow 3-2-1 and **test restores**.
+
+Handle regulated data carefully: **PII** (personally identifiable information), **PHI** (health information) and payment card data each carry legal duties. Respect **licensing**: a **EULA** sets terms of use, open-source licences allow use under stated conditions, and pirated software is both illegal and a malware risk.
+
+Know scripting file types: **.bat** and **.ps1** (Windows batch and PowerShell), **.sh** (shell), **.py** (Python), and **.js**. Scripts automate repetitive tasks, but always read a script before running it. Remote access tools include **RDP**, **SSH**, **VNC** and **VPN**; use encryption and strong authentication, and never share your credentials.
 
 ## Practice
 

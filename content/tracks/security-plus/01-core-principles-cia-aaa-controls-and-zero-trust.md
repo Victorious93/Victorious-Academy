@@ -53,6 +53,26 @@
       ],
       "answer": 1,
       "explanation": "Every request is verified regardless of where it originates."
+    },
+    {
+      "question": "What does a standard define compared with a policy?",
+      "options": [
+        "Optional advice only",
+        "A step-by-step diagram",
+        "Mandatory specific requirements that implement the policy"
+      ],
+      "answer": 2,
+      "explanation": "Policies state intent; standards set specific mandatory requirements."
+    },
+    {
+      "question": "Which framework defines a certifiable information security management system?",
+      "options": [
+        "ISO/IEC 27001",
+        "RFC 1918",
+        "IEEE 802.1X"
+      ],
+      "answer": 0,
+      "explanation": "ISO 27001 can be audited and certified."
     }
   ]
 }
@@ -81,6 +101,12 @@ A laptop with company data is stolen. Which control addresses which goal? Full-d
 Practise classifying everyday controls both ways. A **badge reader** is physical and preventive. **CCTV** is physical and detective (and a deterrent). **A written acceptable-use policy** is managerial and directive. **Security awareness training** is operational and preventive. **A firewall rule** is technical and preventive; **its log** is technical and detective. **Restoring from backup** is corrective. A **compensating control** replaces one you cannot implement: if a legacy system cannot support MFA, you might isolate it on a separate network and require access through a monitored jump host.
 
 Two ideas link to risk. **Defence in depth** means one control failing should not equal compromise, so you stack different kinds (a lock, a camera and a guard, or a firewall, host protection and monitoring). **Fail secure** versus **fail open** asks what happens when a control breaks: an electronic door lock that unlocks on power loss protects people and exposes the room, while one that stays locked protects the room and may trap people. Safety usually wins, which is why fire exits fail open and the design must add another control to compensate.
+
+## Going deeper: frameworks, policies and compliance
+
+Organisations rarely invent security programmes from scratch; they adopt **frameworks**. The **NIST Cybersecurity Framework** organises work into functions (identify, protect, detect, respond, recover, and in the newer version govern). **ISO/IEC 27001** defines an information security management system that can be audited and certified. The **CIS Controls** give a prioritised list of practical safeguards. Regulations create legal duties: the **GDPR** protects personal data of people in the EU, **HIPAA** covers US health information, and **PCI DSS** is an industry standard for card data.
+
+Documents form a hierarchy. A **policy** states what the organisation requires and why (high level, approved by leadership). **Standards** set mandatory specifics (for example, a minimum password length). **Procedures** give step-by-step instructions, and **guidelines** are recommended practice. A **gap analysis** compares current controls with a framework to show what is missing, and an **audit** checks evidence that controls really operate. When you read a scenario about compliance, ask which framework or law applies, who is accountable, and what evidence would prove the control works.
 
 ## Practice
 

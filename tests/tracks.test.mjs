@@ -79,3 +79,15 @@ test('track progress sanitiser drops hostile or stale state', () => {
   assert.deepEqual(good.last, { track: 'linux', n: 4 });
   assert.equal(sanitizeTrackState({ last: { track: 'linux', n: 500 } }, tracks).last, null);
 });
+
+test('priority exam and foundation tracks keep their deeper content', () => {
+  for (const id of ['linux', 'a-plus', 'network-plus', 'security-plus']) {
+    const t = tracks.find(x => x.id === id);
+    for (const l of t.lessons) {
+      assert.ok(l.words >= 500, `${id}/${l.n}: ${l.words} words`);
+      assert.ok(l.quiz.length >= 7, `${id}/${l.n}: ${l.quiz.length} questions`);
+      assert.ok(l.body.includes('## Going deeper'), `${id}/${l.n}: deeper section`);
+      assert.ok(l.body.includes('## In plain words'), `${id}/${l.n}: plain words`);
+    }
+  }
+});

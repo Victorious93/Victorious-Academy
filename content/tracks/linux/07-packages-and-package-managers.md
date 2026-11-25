@@ -53,6 +53,26 @@
       ],
       "answer": 0,
       "explanation": "Package managers install dependencies automatically from the repository."
+    },
+    {
+      "question": "What does apt-mark hold do?",
+      "options": [
+        "Removes a package",
+        "Prevents a package from being upgraded",
+        "Downloads source code"
+      ],
+      "answer": 1,
+      "explanation": "A hold pins the installed version until you release it."
+    },
+    {
+      "question": "Why is installing from source with make install harder to maintain?",
+      "options": [
+        "It is always slower to run",
+        "It needs a licence",
+        "The package manager does not track the installed files"
+      ],
+      "answer": 2,
+      "explanation": "Untracked files are difficult to update or remove cleanly."
     }
   ]
 }
@@ -86,6 +106,14 @@ sudo apt install htop
 dpkg -L htop | head      # files the package installed
 sudo apt remove htop
 ```
+
+## Going deeper: holds, cleanups and other package types
+
+On Debian-family systems, `apt full-upgrade` may remove or install packages to resolve changing dependencies, while plain `apt upgrade` never removes anything. Clean up with `apt autoremove`, and pin a version you must not change with `apt-mark hold package`. To see what changed, read `/var/log/apt/history.log`.
+
+Repository trust has improved. The old `apt-key` command is deprecated; modern repositories ship a key file stored in a keyring directory and referenced with a `signed-by=` option, which limits that key to that one repository. Whenever you add a source, add its key the modern way and record why.
+
+Other formats exist. **Flatpak**, **Snap** and **AppImage** bundle applications with their dependencies and often sandbox them, which makes them distribution-independent, at the cost of size and sometimes slower updates. Building from source (`./configure && make && sudo make install`) bypasses the package manager, so the package database does not know about the files; this makes removal and updates hard. If you must compile, install into `/usr/local` or `/opt`, or build a package, and write down what you did.
 
 ## Practice
 

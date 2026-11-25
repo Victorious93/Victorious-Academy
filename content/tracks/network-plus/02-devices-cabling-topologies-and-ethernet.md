@@ -7,52 +7,72 @@
     {
       "question": "What is the maximum length of a copper twisted-pair Ethernet segment?",
       "options": [
-        "100 metres",
         "300 metres",
-        "1 kilometre"
+        "1 kilometre",
+        "100 metres"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Beyond about 100 metres signal quality degrades."
     },
     {
       "question": "Which cable suits a 400 metre link between buildings?",
       "options": [
-        "Cat 5e",
         "Single-mode fibre",
+        "Cat 5e",
         "Coaxial"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Fibre exceeds copper's distance limit; single-mode is designed for long runs."
     },
     {
       "question": "What does PoE do?",
       "options": [
         "Increases Wi-Fi range",
-        "Encrypts traffic",
-        "Delivers power and data over one Ethernet cable"
+        "Delivers power and data over one Ethernet cable",
+        "Encrypts traffic"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "PoE powers phones, access points and cameras over the network cable."
     },
     {
       "question": "Which topology connects every leaf to every spine?",
       "options": [
-        "Spine-leaf",
         "Bus",
-        "Ring"
+        "Ring",
+        "Spine-leaf"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "This design gives consistent hop counts in data centres."
     },
     {
       "question": "Which tool locates a break in a fibre link?",
       "options": [
-        "Crimper",
         "OTDR",
+        "Crimper",
         "Loopback plug"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "An optical time-domain reflectometer measures reflections to find faults."
+    },
+    {
+      "question": "Which standard is Wi-Fi 6?",
+      "options": [
+        "802.11n",
+        "802.11ax",
+        "802.3af"
+      ],
+      "answer": 1,
+      "explanation": "802.11ax is marketed as Wi-Fi 6."
+    },
+    {
+      "question": "What is a duplex mismatch likely to cause?",
+      "options": [
+        "A new VLAN",
+        "A DNS failure",
+        "Slow throughput and rising error counters"
+      ],
+      "answer": 2,
+      "explanation": "One side half duplex and the other full duplex produces collisions and errors."
     }
   ]
 }
@@ -79,6 +99,14 @@ Physical networks combine a handful of building blocks, and the exam tests that 
 ## Worked example
 
 Two buildings 400 m apart need a link. Copper stops at 100 m, so use fibre. Single-mode is the safe choice for that distance and for future speed upgrades; multimode would only be considered if both ends and distance were within its rated range.
+
+## Going deeper: standards, links and wiring closets
+
+Know the common standards by name. **IEEE 802.3** is Ethernet (10/100/1000BASE-T, 10GBASE-T, fibre variants). **IEEE 802.11** is Wi-Fi: 802.11n is Wi-Fi 4, 802.11ac is Wi-Fi 5 (5 GHz), 802.11ax is Wi-Fi 6 (and 6E adds the 6 GHz band), and 802.11be is Wi-Fi 7. Switch ports **auto-negotiate** speed and **duplex** (full duplex lets both directions transmit at once). A **duplex mismatch**, where one side is forced and the other negotiates, causes slow links and error counters climbing.
+
+Switches and routers accept pluggable **transceivers**: **SFP** (1 Gb/s), **SFP+** (10 Gb/s), and faster **QSFP** families. Fibre transceivers must match the fibre type (single-mode or multimode) and wavelength at both ends.
+
+Buildings use **structured cabling**: a **main distribution frame (MDF)** where the provider hands off the connection, **intermediate distribution frames (IDFs)** on other floors, **patch panels** that terminate cable runs permanently so you change connections with short patch cords, and a **demarcation point (demarc)** marking where the provider's responsibility ends and yours begins. Label every cable and port at both ends; an unlabelled patch panel turns a five-minute change into an afternoon.
 
 ## Practice
 

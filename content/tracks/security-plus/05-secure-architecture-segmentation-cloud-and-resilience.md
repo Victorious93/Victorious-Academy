@@ -7,52 +7,72 @@
     {
       "question": "What is the main purpose of network segmentation?",
       "options": [
-        "To limit how far a compromise can spread",
         "To make Wi-Fi faster",
-        "To remove passwords"
+        "To remove passwords",
+        "To limit how far a compromise can spread"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Segments contain attackers and reduce blast radius."
     },
     {
       "question": "Which is a common cloud misconfiguration?",
       "options": [
-        "Using encryption",
         "A publicly readable storage bucket holding sensitive data",
+        "Using encryption",
         "Enabling logging"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Public storage mistakes cause many data exposures."
     },
     {
       "question": "Why keep offline or immutable backups?",
       "options": [
         "They are cheaper",
-        "They are faster to read",
-        "Ransomware cannot encrypt or delete them"
+        "Ransomware cannot encrypt or delete them",
+        "They are faster to read"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Isolation protects the last line of recovery."
     },
     {
       "question": "What is a jump host for?",
       "options": [
-        "A controlled, monitored gateway for administration",
         "Playing games",
-        "Caching DNS"
+        "Caching DNS",
+        "A controlled, monitored gateway for administration"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Admins reach sensitive systems only through the hardened jump point."
     },
     {
       "question": "What does microsegmentation control?",
       "options": [
-        "Printer toner",
         "Traffic between individual workloads",
+        "Printer toner",
         "Screen brightness"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "It applies fine-grained policy between workloads."
+    },
+    {
+      "question": "Which protects data in use?",
+      "options": [
+        "Disk encryption only",
+        "Memory protections such as confidential computing",
+        "A longer cable"
+      ],
+      "answer": 1,
+      "explanation": "Data at rest and in transit are protected differently from data being processed."
+    },
+    {
+      "question": "Which protocol is the secure replacement for Telnet?",
+      "options": [
+        "FTP",
+        "SNMPv1",
+        "SSH"
+      ],
+      "answer": 2,
+      "explanation": "SSH encrypts remote login sessions."
     }
   ]
 }
@@ -77,6 +97,14 @@ Architecture decisions determine how far an attacker can get after one mistake. 
 ## Worked example
 
 A small business has one flat network. A compromised IoT camera then reaches the file server. Redesign: put cameras in their own VLAN with no access to servers, restrict management to a jump host, enable logging at the firewall, and back up servers to an immutable offline copy. Each change addresses a specific failure in the original design.
+
+## Going deeper: data, devices and secure protocols
+
+Protect data in three **states**: **at rest** (disk encryption, database encryption), **in transit** (TLS, IPsec, SSH) and **in use** (memory protections, confidential computing). Reduce exposure with **data classification** (public, internal, confidential, restricted), **data loss prevention** rules, **masking** (hiding part of a value) and **tokenisation**.
+
+Prefer secure protocols over their legacy twins: **SSH** not Telnet, **HTTPS** not HTTP, **SFTP** or **FTPS** not FTP, **LDAPS** not plain LDAP, **SRTP** for voice and video, **S/MIME** or PGP for email content, and **IPsec** or TLS VPNs for site and remote links. For DNS, DNSSEC signs answers to prove authenticity.
+
+Special environments need care. **Industrial control systems (ICS/SCADA)** often run old software that cannot be patched quickly, so isolate them and monitor their traffic. **IoT and embedded devices** ship with weak defaults and rarely update; place them on separate VLANs and change default credentials. **Virtualisation** adds the risk of **VM escape** and sprawl; **containers** share the host kernel, so harden images, scan dependencies and limit privileges. **Serverless** shifts patching to the provider, while identity and function permissions stay yours.
 
 ## Practice
 

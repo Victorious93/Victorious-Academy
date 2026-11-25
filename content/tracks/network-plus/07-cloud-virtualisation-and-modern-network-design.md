@@ -53,6 +53,26 @@
       ],
       "answer": 2,
       "explanation": "Providers secure the platform; customers secure their use of it."
+    },
+    {
+      "question": "What can a layer 7 load balancer do that a layer 4 one cannot?",
+      "options": [
+        "Route by HTTP path or header",
+        "Forward by IP and port",
+        "Assign MAC addresses"
+      ],
+      "answer": 0,
+      "explanation": "It inspects application content to make routing decisions."
+    },
+    {
+      "question": "What does ZTNA grant access to?",
+      "options": [
+        "The whole internal network",
+        "A specific application after verifying user and device",
+        "Only guests"
+      ],
+      "answer": 1,
+      "explanation": "Zero trust grants least-privilege access per application."
     }
   ]
 }
@@ -77,6 +97,14 @@ Modern networks extend into the cloud and into software. The exam, and real jobs
 ## Worked example
 
 Design a small web application in the cloud: a public subnet holding a load balancer, private subnets holding application servers and a database, security groups allowing only load balancer to application and application to database, outbound updates through a NAT gateway, and logging enabled. Draw it, then ask "what is reachable from the internet?" and verify it matches your intent.
+
+## Going deeper: load balancing, edge services and zero trust
+
+**Load balancers** spread traffic across servers. A **layer 4** balancer decides by IP and port and is fast; a **layer 7** balancer reads the application request (for example HTTP paths or headers) and can route and terminate TLS. A **CDN** caches content at locations near users to cut latency, and **DNS** can steer users by geography or health.
+
+Cloud connectivity comes in two broad forms: over the public internet with an encrypted **VPN**, or a dedicated private circuit from a provider, which offers more predictable performance. **Peering** joins two virtual networks and **transit gateways** connect many.
+
+Security models are shifting. **Zero trust network access (ZTNA)** grants access to a specific application after verifying user and device each time, instead of placing the user on a whole network like a traditional VPN. **SASE** combines wide-area networking with cloud-delivered security functions. In containerised environments, **network policies** decide which pods may talk to which, and **service meshes** add encrypted service-to-service traffic and observability. The common thread: assume the network is hostile, identify everything, and give the least access that works.
 
 ## Practice
 

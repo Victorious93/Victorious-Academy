@@ -53,6 +53,26 @@
       ],
       "answer": 1,
       "explanation": "The same kernel can sit under very different tooling. The fix for one distribution often fails on another."
+    },
+    {
+      "question": "Which statement about Ubuntu LTS releases is correct?",
+      "options": [
+        "They appear every week",
+        "They have no security updates",
+        "They appear every two years with long standard security support"
+      ],
+      "answer": 2,
+      "explanation": "LTS releases are designed for stability, with five years of standard support."
+    },
+    {
+      "question": "Why do shell commands like ls and grep exist on both Linux distributions and many other systems?",
+      "options": [
+        "They come from the GNU userland, not the kernel",
+        "The kernel contains them",
+        "They are web services"
+      ],
+      "answer": 0,
+      "explanation": "GNU tools make up much of the everyday command environment around the kernel."
     }
   ]
 }
@@ -82,6 +102,14 @@ whoami          # your user name
 ```
 
 `uname -r` shows the kernel. `/etc/os-release` shows the distribution. They are different facts, and an exam, a bug report or a forum question usually needs both.
+
+## Going deeper: the distribution families
+
+Most distributions descend from a few roots, and knowing the family tells you the package tool and the habits. The **Debian family** (Debian, Ubuntu, Kali, Linux Mint) uses `apt` and `.deb` packages. Ubuntu publishes long-term support (LTS) releases every two years, each with five years of standard security updates, which suits servers. The **Red Hat family** (Fedora, RHEL, Rocky Linux, AlmaLinux) uses `dnf` and `.rpm` packages; Fedora moves fast, while RHEL and its rebuilds favour long stability. **Arch** and its relatives are rolling releases using `pacman`. **Alpine** is tiny and uses the `musl` C library, which is why it is popular for containers.
+
+Another useful fact: much of what you type every day (`ls`, `cp`, `grep`, Bash itself) comes from the **GNU** project, not the kernel, which is why some people write "GNU/Linux". Android also uses the Linux kernel but a very different user space, so Android is "Linux" and yet none of your shell habits apply there unchanged.
+
+When you choose a distribution, ask three questions: how long are updates supported, how current is the software I need, and how much do I want to assemble myself? Stability, freshness and control pull in different directions, and every distribution is a different compromise among them.
 
 ## Practice
 
