@@ -1,0 +1,23 @@
+{
+  "id": "arch",
+  "order": 30,
+  "title": "Arch Linux: Build It Yourself",
+  "pathway": "Operating systems",
+  "summary": "Learn the distribution that makes you assemble your own system, so you finally understand every layer. Installation, pacman, maintenance, the AUR and recovery.",
+  "outcomes": [
+    "Explain the Arch philosophy and use the Arch Wiki effectively",
+    "Install and configure a working Arch system from the command line",
+    "Use pacman, the AUR and system updates without breaking the system",
+    "Recover from the common failures every Arch user meets"
+  ],
+  "prerequisites": [
+    "Linux: Beginner to Pro, lessons 1 to 7"
+  ],
+  "exam": null,
+  "core": [
+    {
+      "lesson": 30,
+      "why": "Linux networking and persistent configuration."
+    }
+  ]
+}

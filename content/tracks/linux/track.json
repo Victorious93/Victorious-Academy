@@ -1,0 +1,28 @@
+{
+  "id": "linux",
+  "order": 10,
+  "title": "Linux: Beginner to Pro",
+  "pathway": "Operating systems",
+  "summary": "From your first terminal command to running, securing and debugging production Linux. This is the foundation for Kali, Arch and BlackArch.",
+  "outcomes": [
+    "Navigate, edit and search a Linux system entirely from the shell",
+    "Explain permissions, users, processes and services well enough to fix real problems",
+    "Write safe Bash scripts and manage packages, disks, logs and networking",
+    "Run a methodical troubleshooting and hardening routine on any distribution"
+  ],
+  "prerequisites": [],
+  "exam": {
+    "name": "CompTIA Linux+ and LPIC-1 style skills",
+    "note": "This track covers the core skill areas of entry-level Linux certifications. Always check the current official exam objectives from the certification body before booking."
+  },
+  "core": [
+    {
+      "lesson": 30,
+      "why": "Persistent Linux network configuration, from the networking course."
+    },
+    {
+      "lesson": 43,
+      "why": "Turn what you learn here into a controlled Kali workstation."
+    }
+  ]
+}

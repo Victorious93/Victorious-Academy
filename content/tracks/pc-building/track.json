@@ -1,0 +1,16 @@
+{
+  "id": "pc-building",
+  "order": 60,
+  "title": "Build a Computer",
+  "pathway": "Hardware",
+  "summary": "Plan, buy, assemble, test and troubleshoot a PC with confidence, from a budget office machine to a home-lab server.",
+  "outcomes": [
+    "Choose compatible parts for a stated purpose and budget",
+    "Assemble a PC safely and install an operating system",
+    "Diagnose a build that will not start",
+    "Plan upgrades, thermals and a home-lab or security-lab machine"
+  ],
+  "prerequisites": [],
+  "exam": null,
+  "core": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "kali",
+  "order": 20,
+  "title": "Kali Linux: Authorized Security Testing",
+  "pathway": "Security distributions",
+  "summary": "Set up Kali safely, understand its tool families, and learn the habits that separate a professional assessment from random poking: scope, evidence and reporting.",
+  "outcomes": [
+    "Install Kali in an isolated lab and keep it updated",
+    "Choose a tool by the question you need answered",
+    "Run and interpret Nmap, packet capture and web inspection on systems you own",
+    "Write findings a client or teacher can act on"
+  ],
+  "prerequisites": [
+    "Linux: Beginner to Pro, lessons 1 to 8"
+  ],
+  "exam": null,
+  "core": [
+    {
+      "lesson": 43,
+      "why": "Kali as a controlled workstation."
+    },
+    {
+      "lesson": 44,
+      "why": "Nmap inventory and service verification."
+    },
+    {
+      "lesson": 45,
+      "why": "Wireshark, tshark, tcpdump and Scapy."
+    },
+    {
+      "lesson": 46,
+      "why": "curl, openssl and Burp."
+    },
+    {
+      "lesson": 48,
+      "why": "Tool selection and assessment reports."
+    }
+  ]
+}

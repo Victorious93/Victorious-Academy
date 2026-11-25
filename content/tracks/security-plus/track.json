@@ -1,0 +1,40 @@
+{
+  "id": "security-plus",
+  "order": 80,
+  "title": "Security Fundamentals (CompTIA Security+ style)",
+  "pathway": "Certifications",
+  "summary": "The concepts behind every security tool in the Academy: principles, threats, cryptography, identity, architecture and operations, taught for understanding and for the exam.",
+  "outcomes": [
+    "Apply the CIA triad, least privilege and defence in depth",
+    "Explain common threats and the controls that counter them",
+    "Describe how encryption, hashing, signatures and certificates work together",
+    "Walk through an incident response and a risk decision"
+  ],
+  "prerequisites": [],
+  "exam": {
+    "name": "CompTIA Security+",
+    "note": "[Likely] The current exam is SY0-701, organised into five domains: general security concepts; threats, vulnerabilities and mitigations; security architecture; security operations; and security program management and oversight. [Guessing] It may have been revised since this was written. Use the current official objectives as the syllabus."
+  },
+  "core": [
+    {
+      "lesson": 38,
+      "why": "Threat models, identity and segmentation."
+    },
+    {
+      "lesson": 25,
+      "why": "Firewalls, state and policy."
+    },
+    {
+      "lesson": 26,
+      "why": "VPNs and remote administration."
+    },
+    {
+      "lesson": 27,
+      "why": "Monitoring, logs and alerts."
+    },
+    {
+      "lesson": 39,
+      "why": "Managing incidents."
+    }
+  ]
+}
