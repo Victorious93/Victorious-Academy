@@ -1,6 +1,6 @@
 Troubleshoot with evidence
 
-Synthetic voice narration. Original course script.
+Neural synthetic voice narration: Kokoro af_heart. Original course script.
 
 Scene 1
 Start troubleshooting with a precise symptom. Instead of saying the network is broken, name the source, destination, action and time. A practice client timing out on a known HTTP route is a test case. Record the baseline before changing anything. Ask whether the service works locally, whether the source has the intended interface and address, which route is selected and whether replies can return. These questions narrow the problem without changing unrelated settings. A useful test distinguishes two explanations that otherwise fit the same symptom.

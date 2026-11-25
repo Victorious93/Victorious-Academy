@@ -1,100 +1,100 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.271
+00:00:00.000 --> 00:00:02.801
 Welcome to Victorious Networking Academy.
 
-00:00:03.421 --> 00:00:07.679
+00:00:02.951 --> 00:00:07.104
 Begin with one question: how does a message reach another device?
 
-00:00:07.829 --> 00:00:13.528
+00:00:07.254 --> 00:00:12.249
 An application creates information with a meaning, such as a request for a page.
 
-00:00:13.678 --> 00:00:17.199
+00:00:12.399 --> 00:00:15.689
 Other protocols carry and protect that information.
 
-00:00:17.349 --> 00:00:31.485
+00:00:15.839 --> 00:00:30.179
 In this common example, HTTP describes the request, TLS protects the application conversation, TCP carries bytes, IP provides routed addressing, and Ethernet provides local delivery.
 
-00:00:31.635 --> 00:00:33.649
+00:00:30.329 --> 00:00:32.255
 These are nested envelopes.
 
-00:00:33.799 --> 00:00:39.951
+00:00:32.405 --> 00:00:38.499
 The diagram is one common stack, not a rule that every application must use TCP.
 
-00:00:40.101 --> 00:00:44.650
+00:00:38.649 --> 00:00:43.238
 HTTP version three instead uses QUIC over UDP.
 
-00:00:44.800 --> 00:00:49.687
+00:00:43.388 --> 00:00:48.192
 Pause and name the responsibility of each envelope before continuing.
 
-00:00:49.917 --> 00:00:56.873
+00:00:48.417 --> 00:00:55.651
 Now consider the practice client at ten dot ten dot zero dot ten and the server on the ten dot twenty subnet.
 
-00:00:57.023 --> 00:00:58.934
+00:00:55.801 --> 00:00:57.631
 They are on different networks.
 
-00:00:59.084 --> 00:01:02.967
+00:00:57.781 --> 00:01:01.284
 The client chooses its gateway using its routing table.
 
-00:01:03.117 --> 00:01:08.696
+00:01:01.434 --> 00:01:06.578
 On the first Ethernet link, the frame's destination is the gateway's MAC address.
 
-00:01:08.846 --> 00:01:12.214
+00:01:06.728 --> 00:01:10.094
 The IP destination inside is still the server.
 
-00:01:12.364 --> 00:01:17.743
+00:01:10.244 --> 00:01:15.250
 ARP resolves the local next hop, not every remote router across the internet.
 
-00:01:17.893 --> 00:01:24.288
+00:01:15.400 --> 00:01:21.878
 At the router, the incoming frame is removed and new link framing is created for the outgoing segment.
 
-00:01:24.438 --> 00:01:32.537
+00:01:22.028 --> 00:01:30.639
 Without translation or a tunnel, the source and destination IP addresses normally remain the same while the hop count decreases.
 
-00:01:32.750 --> 00:01:37.424
+00:01:30.833 --> 00:01:35.531
 The second link has a different local destination MAC address: the server's.
 
-00:01:37.574 --> 00:01:44.767
+00:01:35.681 --> 00:01:43.311
 This is why a packet capture on the two links can show different Ethernet addresses around the same IP conversation.
 
-00:01:44.917 --> 00:01:48.123
+00:01:43.461 --> 00:01:46.420
 The server also needs a route back to the client.
 
-00:01:48.273 --> 00:01:52.706
+00:01:46.570 --> 00:01:50.744
 A request leaving the sender does not prove a conversation completed.
 
-00:01:52.856 --> 00:01:58.356
+00:01:50.894 --> 00:01:56.337
 Filtering, a missing return route or an absent listener can each prevent the result.
 
-00:01:58.506 --> 00:02:06.585
+00:01:56.487 --> 00:02:04.788
 The course lab uses two private routed subnets and does not need address translation or an internet connection for this exchange.
 
-00:02:06.735 --> 00:02:09.616
+00:02:04.938 --> 00:02:07.633
 Draw both directions before you troubleshoot.
 
-00:02:09.833 --> 00:02:17.574
+00:02:07.833 --> 00:02:15.847
 Your practical task is to predict the next hop, inspect the client route and retrieve the lab's known HTTP marker.
 
-00:02:17.724 --> 00:02:21.343
+00:02:15.997 --> 00:02:19.180
 Record the command, time and network context.
 
-00:02:21.493 --> 00:02:24.385
+00:02:19.330 --> 00:02:21.844
 A route query shows a local decision.
 
-00:02:24.535 --> 00:02:27.778
+00:02:21.994 --> 00:02:24.731
 A ping shows a particular echo exchange.
 
-00:02:27.928 --> 00:02:32.530
+00:02:24.881 --> 00:02:29.428
 A successful marker request shows the selected application task worked.
 
-00:02:32.680 --> 00:02:34.670
+00:02:29.578 --> 00:02:31.227
 Those are different claims.
 
-00:02:34.820 --> 00:02:39.188
+00:02:31.377 --> 00:02:34.937
 Keep prediction, observation and explanation separate.
 
-00:02:39.338 --> 00:02:47.859
+00:02:35.087 --> 00:02:43.399
 When you can explain why the local frame destination differs from the remote IP destination, you understand the key routing idea.
 
-00:02:48.009 --> 00:02:53.375
+00:02:43.549 --> 00:02:49.034
 Continue with the isolated network lab and keep your packet-journey drawing as evidence.

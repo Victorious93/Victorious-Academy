@@ -6,17 +6,17 @@
   },
   {
     "scene": 2,
-    "start_seconds": 38.917,
+    "start_seconds": 36.5,
     "visual": "11-firewall-paths"
   },
   {
     "scene": 3,
-    "start_seconds": 78.583,
+    "start_seconds": 74.583,
     "visual": "05-routing-journey"
   },
   {
     "scene": 4,
-    "start_seconds": 119.667,
+    "start_seconds": 113.0,
     "visual": "18-evidence"
   }
 ]

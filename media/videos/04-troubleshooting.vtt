@@ -1,85 +1,85 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.360
+00:00:00.000 --> 00:00:02.547
 Start troubleshooting with a precise symptom.
 
-00:00:03.510 --> 00:00:09.959
+00:00:02.697 --> 00:00:08.279
 Instead of saying the network is broken, name the source, destination, action and time.
 
-00:00:10.109 --> 00:00:15.417
+00:00:08.429 --> 00:00:13.327
 A practice client timing out on a known HTTP route is a test case.
 
-00:00:15.567 --> 00:00:19.175
+00:00:13.477 --> 00:00:16.309
 Record the baseline before changing anything.
 
-00:00:19.325 --> 00:00:28.124
+00:00:16.459 --> 00:00:25.934
 Ask whether the service works locally, whether the source has the intended interface and address, which route is selected and whether replies can return.
 
-00:00:28.274 --> 00:00:32.944
+00:00:26.084 --> 00:00:30.621
 These questions narrow the problem without changing unrelated settings.
 
-00:00:33.094 --> 00:00:38.729
+00:00:30.771 --> 00:00:36.287
 A useful test distinguishes two explanations that otherwise fit the same symptom.
 
-00:00:38.917 --> 00:00:44.357
+00:00:36.500 --> 00:00:41.623
 Suppose the router itself can serve a management page while transit traffic fails.
 
-00:00:44.507 --> 00:00:49.508
+00:00:41.773 --> 00:00:46.715
 Traffic delivered to the router uses a different filtering path from traffic through it.
 
-00:00:49.658 --> 00:00:54.295
+00:00:46.865 --> 00:00:51.337
 On Linux, input, forward and output refer to these distinct paths.
 
-00:00:54.445 --> 00:01:01.041
+00:00:51.487 --> 00:00:57.901
 A rule allowing local input on a port does not automatically allow a forwarded application flow.
 
-00:01:01.191 --> 00:01:06.715
+00:00:58.051 --> 00:01:03.056
 In the course lab, policy is applied only inside the named router namespace.
 
-00:01:06.865 --> 00:01:13.912
+00:01:03.206 --> 00:01:10.068
 Test an allowed request and a denied request, and use counters or captures to support the explanation.
 
-00:01:14.062 --> 00:01:18.386
+00:01:10.218 --> 00:01:14.370
 A timeout alone does not tell you which boundary dropped a packet.
 
-00:01:18.583 --> 00:01:21.362
+00:01:14.583 --> 00:01:16.881
 Now compare two controlled failures.
 
-00:01:21.512 --> 00:01:29.420
+00:01:17.031 --> 00:01:24.811
 Remove the client's default route inside the isolated namespace, test the remote server, then restore the exact route.
 
-00:01:29.570 --> 00:01:32.838
+00:01:24.961 --> 00:01:27.539
 Next stop only the practice web server.
 
-00:01:32.988 --> 00:01:39.239
+00:01:27.689 --> 00:01:33.421
 The first failure concerns forwarding selection; the second concerns the application listener.
 
-00:01:39.389 --> 00:01:43.164
+00:01:33.571 --> 00:01:36.872
 Ping can remain successful during the second failure.
 
-00:01:43.314 --> 00:01:46.456
+00:01:37.022 --> 00:01:39.717
 That is why ping is not a complete health check.
 
-00:01:46.606 --> 00:01:51.369
+00:01:39.867 --> 00:01:44.733
 Captures near both ends can show where a request or response disappears.
 
-00:01:51.519 --> 00:01:59.450
+00:01:44.883 --> 00:01:52.769
 Keep the return path on the diagram, and be cautious about silent intermediate traceroute hops when later hops still respond.
 
-00:01:59.667 --> 00:02:04.985
+00:01:53.000 --> 00:01:57.878
 After a correction, repeat the original user task and check known content.
 
-00:02:05.135 --> 00:02:08.914
+00:01:58.028 --> 00:02:01.575
 Then remove temporary changes and record recovery.
 
-00:02:09.064 --> 00:02:16.975
+00:02:01.725 --> 00:02:09.706
 A useful incident report separates observations, hypotheses, the supported mechanism and contributing conditions.
 
-00:02:17.125 --> 00:02:21.994
+00:02:09.856 --> 00:02:14.744
 A reboot followed by success is a sequence, not automatically a root cause.
 
-00:02:22.144 --> 00:02:32.231
+00:02:14.894 --> 00:02:25.030
 Your practice assignment is to produce two small incident records with competing hypotheses, a distinguishing test, a bounded fix and a successful retest.
 
-00:02:32.381 --> 00:02:39.684
+00:02:25.180 --> 00:02:32.361
 The goal is a conclusion another person can assess from the evidence, not the longest possible list of commands.

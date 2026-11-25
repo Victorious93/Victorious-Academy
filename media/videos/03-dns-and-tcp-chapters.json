@@ -6,17 +6,17 @@
   },
   {
     "scene": 2,
-    "start_seconds": 40.333,
+    "start_seconds": 39.333,
     "visual": "08-dns"
   },
   {
     "scene": 3,
-    "start_seconds": 84.917,
+    "start_seconds": 83.667,
     "visual": "09-tcp"
   },
   {
     "scene": 4,
-    "start_seconds": 124.833,
+    "start_seconds": 122.667,
     "visual": "10-troubleshooting"
   }
 ]
