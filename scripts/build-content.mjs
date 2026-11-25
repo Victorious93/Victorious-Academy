@@ -16,4 +16,4 @@ mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'course.json'), JSON.stringify(course));
 const words = course.lessons.reduce((n, l) => n + l.words, 0);
 const questions = course.lessons.reduce((n, l) => n + l.quiz.length, 0) + course.finalExam.length;
-console.log(`Content OK: ${course.lessons.length} lessons (${words.toLocaleString()} words), ${course.labs.length} labs, ${questions} questions, ${course.glossary.length} glossary terms`);
+console.log(`Content OK: ${course.tracks.length} tracks (${course.tracks.reduce((n,t)=>n+t.lessons.length,0)} track lessons), ${course.lessons.length} core lessons (${words.toLocaleString()} words), ${course.labs.length} labs, ${questions} questions, ${course.glossary.length} glossary terms`);

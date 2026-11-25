@@ -1,0 +1,81 @@
+// Victorious Framework: Academy tracks. Content quality gates and the progress sanitiser.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildCourse, TIERS } from '../scripts/lib/content.mjs';
+import { sanitizeTrackState, freshTrackState } from '../web/tracks.mjs';
+import { search } from '../web/search.mjs';
+
+const content = join(dirname(fileURLToPath(import.meta.url)), '..', 'content');
+const { course, problems } = buildCourse(content);
+const tracks = course.tracks;
+
+test('tracks build without validation problems', () => assert.deepEqual(problems, []));
+
+test('every requested subject area has a track', () => {
+  const ids = tracks.map(t => t.id);
+  for (const id of ['computer-science', 'ai', 'linux', 'kali', 'arch', 'blackarch', 'a-plus', 'network-plus', 'security-plus', 'pc-building', 'hak5']) assert.ok(ids.includes(id), id);
+});
+
+test('every track climbs from an early tier to a later one with real depth', () => {
+  for (const t of tracks) {
+    assert.ok(t.lessons.length >= 4, `${t.id}: lesson count`);
+    assert.ok(t.outcomes.length >= 3, `${t.id}: outcomes`);
+    const idx = t.lessons.map(l => TIERS.indexOf(l.tier));
+    assert.ok(idx.every(i => i >= 0), `${t.id}: tiers`);
+    assert.deepEqual([...idx].sort((a, b) => a - b), idx, `${t.id}: tiers non-decreasing`);
+    assert.ok(idx.at(-1) > idx[0], `${t.id}: must span more than one tier`);
+    for (const l of t.lessons) {
+      assert.ok(l.words >= 280, `${t.id}/${l.n}: ${l.words} words`);
+      assert.ok(l.quiz.length >= 5, `${t.id}/${l.n}: quiz size`);
+      for (const h of ['## Learn', '## Practice', '## Common mistake']) assert.ok(l.body.includes(h), `${t.id}/${l.n}: ${h}`);
+    }
+  }
+});
+
+test('answer positions are balanced so the right answer is never predictable', () => {
+  const counts = [0, 0, 0, 0];
+  for (const t of tracks) for (const l of t.lessons) for (const q of l.quiz) counts[q.answer]++;
+  const total = counts.reduce((a, b) => a + b, 0);
+  assert.ok(Math.max(...counts) / total < 0.45, JSON.stringify(counts));
+  assert.ok(counts[0] > 0 && counts[1] > 0 && counts[2] > 0);
+});
+
+test('certification tracks tell the learner to verify the current exam objectives', () => {
+  for (const id of ['a-plus', 'network-plus', 'security-plus']) {
+    const t = tracks.find(x => x.id === id);
+    assert.match(t.exam.note, /official/i, id);
+    assert.match(t.exam.note, /\[Likely\]/, id);
+  }
+});
+
+test('hands-on security tracks keep the authorisation rule in front of the learner', () => {
+  for (const id of ['kali', 'blackarch', 'hak5']) {
+    const text = tracks.find(t => t.id === id).lessons.map(l => l.body).join(' ').toLowerCase();
+    assert.ok(text.includes('authoriz') || text.includes('authoris'), id);
+    assert.ok(/written (permission|authori[sz]ation)|own or/.test(text), id);
+  }
+});
+
+test('track lessons are searchable and results carry their track', () => {
+  const r = search(course, 'luks');
+  assert.ok(r.tracks.some(x => x.track.id === 'arch'));
+  assert.ok(search(course, '').tracks.length === 0);
+});
+
+test('track progress sanitiser drops hostile or stale state', () => {
+  assert.deepEqual(sanitizeTrackState(null, tracks), freshTrackState());
+  const linux = tracks.find(t => t.id === 'linux');
+  const good = sanitizeTrackState({
+    done: { linux: [1, 1, 3, 999, -2, 'x', 2.5], ghost: [1] },
+    quizzes: { linux: { 1: { answers: linux.lessons[0].quiz.map(() => 0), score: 99, total: 99 }, 2: { answers: [0], score: 1, total: 1 } } },
+    last: { track: 'linux', n: 4 },
+  }, tracks);
+  assert.deepEqual(good.done, { linux: [1, 3] });
+  assert.ok(!('ghost' in good.done));
+  assert.equal(Object.keys(good.quizzes.linux).length, 1, 'wrong-length attempt dropped');
+  assert.ok(good.quizzes.linux['1'].score <= good.quizzes.linux['1'].total, 'score recomputed from the key, not trusted');
+  assert.deepEqual(good.last, { track: 'linux', n: 4 });
+  assert.equal(sanitizeTrackState({ last: { track: 'linux', n: 500 } }, tracks).last, null);
+});

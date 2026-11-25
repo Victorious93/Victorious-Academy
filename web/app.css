@@ -46,3 +46,14 @@ select.field{appearance:auto}
 .today-band{margin-top:18px}.feedback+.button-row{margin-top:16px}#sim-output+p{margin-top:20px}.sim-step+.button-row{margin-top:4px}
 
 .chapters:empty{display:none}.chapters{margin:6px 0 14px}.chapters .button{font-size:12px;padding:8px 12px;min-height:44px}.video-callout{margin:26px 0}
+
+/* Academy tracks (Victorious Framework) */
+.tag.tier-beginner{color:var(--accent);border-color:var(--accent)}
+.tag.tier-intermediate{color:var(--cyan);border-color:var(--cyan)}
+.tag.tier-advanced{color:var(--orange);border-color:var(--orange)}
+.tag.tier-pro{color:var(--danger-fg);border-color:var(--danger-line);background:var(--danger-bg)}
+.lesson-row .tag{margin-right:8px;font-size:10px;padding:1px 8px;vertical-align:1px}
+.outcomes{margin:0 0 18px;padding-left:22px}.outcomes li{margin:6px 0}
+.roadmap h3{margin-top:0}.roadmap-steps{margin:0;padding-left:22px}.roadmap-steps li{margin:6px 0}.roadmap-steps a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.reader-body pre{overflow-x:auto}.reader-body code{overflow-wrap:anywhere}.reader-body pre code{overflow-wrap:normal}
+.reader-body table{display:block;overflow-x:auto;max-width:100%}

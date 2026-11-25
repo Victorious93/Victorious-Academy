@@ -20,10 +20,11 @@
 
 ## Features
 
-- **Self-contained offline course:** 72 lessons, 24 labs, 264+ quiz questions, a glossary, a hardware guide and videos, shipped inside the app.
+- **Self-contained offline course:** 72 networking lessons, 24 labs, 280+ quiz questions, a glossary, a hardware guide and videos, shipped inside the app.
+- **Academy tracks (new in 2.2):** 11 beginner-to-pro tracks and 79 more lessons: Linux, Kali Linux, Arch Linux, BlackArch, computer science, AI and machine learning, PC building, CompTIA A+, Network+ and Security+ study maps, and Hak5 hardware with the defender's view. Each lesson ends with a quiz and links back to the networking course.
 - **Edition 2.x learning tools:** spaced-repetition review and flashcards, randomized subnetting drills, a packet-journey simulator, ranked search, a light/dark theme, video scene markers and an expanded Level 1 and Level 2 (lessons 1 to 12).
 - **Private by design:** the app declares **no `INTERNET` permission** and requests no permissions at all. It runs the course in a locked-down Android WebView.
-- Planned: deeper content for lessons 13 to 72, re-produced video, and refreshed ebook and lab kit (the current ebook and kit still match v1.0.0). See the status table in the guide.
+- Planned: deeper content for lessons 13 to 72 and for the track lessons, re-produced video, and refreshed ebook and lab kit (the current ebook and kit still match v1.0.0). See the status table in the guide.
 
 The Android shell builds, lints, unit-tests and signs in CI, but has **not been run on a device** yet, per the project guide.
 

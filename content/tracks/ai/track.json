@@ -1,0 +1,18 @@
+{
+  "id": "ai",
+  "order": 100,
+  "title": "Artificial Intelligence and Machine Learning",
+  "pathway": "Foundations",
+  "summary": "What AI and machine learning actually are, how models learn, how language models work, how to use them well, and how to secure and operate them.",
+  "outcomes": [
+    "Explain the difference between AI, machine learning and deep learning",
+    "Prepare data, train and evaluate a simple model without fooling yourself",
+    "Describe how neural networks and transformers work at a conceptual level",
+    "Use language models responsibly and understand their security risks"
+  ],
+  "prerequisites": [
+    "Computer Science Foundations, lessons 1 and 2 recommended"
+  ],
+  "exam": null,
+  "core": []
+}

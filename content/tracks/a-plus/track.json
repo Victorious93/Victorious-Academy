@@ -1,0 +1,36 @@
+{
+  "id": "a-plus",
+  "order": 50,
+  "title": "CompTIA A+ Exam Prep",
+  "pathway": "Certifications",
+  "summary": "Hardware, operating systems, networking basics, security and troubleshooting, organised the way help-desk and field technicians actually work and the way the A+ exams test them.",
+  "outcomes": [
+    "Identify and explain PC components, connectors, storage and power",
+    "Use Windows, macOS and Linux support tools and command-line utilities",
+    "Apply the standard troubleshooting methodology and basic security practices",
+    "Answer exam-style scenario questions by reasoning, not memorising"
+  ],
+  "prerequisites": [],
+  "exam": {
+    "name": "CompTIA A+ (Core 1 and Core 2)",
+    "note": "[Likely] The current series is 220-1201 (Core 1) and 220-1202 (Core 2), which replaced 220-1101 and 220-1102. [Guessing] A newer series may exist by the time you read this. Download the current official objectives PDF from CompTIA, check exam codes, domains and the retirement date, and treat it as the authority over this track."
+  },
+  "core": [
+    {
+      "lesson": 3,
+      "why": "Cables, radios and interfaces."
+    },
+    {
+      "lesson": 4,
+      "why": "Switches, routers, access points and modems."
+    },
+    {
+      "lesson": 7,
+      "why": "IPv4 addresses and special ranges."
+    },
+    {
+      "lesson": 24,
+      "why": "Troubleshooting from symptom to explanation."
+    }
+  ]
+}

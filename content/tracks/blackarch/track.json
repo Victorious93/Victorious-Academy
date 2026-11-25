@@ -1,0 +1,19 @@
+{
+  "id": "blackarch",
+  "order": 40,
+  "title": "BlackArch: A Security Toolbox on Arch",
+  "pathway": "Security distributions",
+  "summary": "Understand what BlackArch is, how its repository works on top of Arch, and how to build a disciplined toolbox instead of a pile of tools.",
+  "outcomes": [
+    "Explain how BlackArch relates to Arch Linux and to Kali",
+    "Add and use the BlackArch repository the safe way, by category",
+    "Choose between Kali and BlackArch for a given job",
+    "Keep a rolling toolbox consistent, documented and legal"
+  ],
+  "prerequisites": [
+    "Arch Linux: Build It Yourself, lessons 1 to 4",
+    "Kali Linux: Authorized Security Testing, lesson 1"
+  ],
+  "exam": null,
+  "core": []
+}

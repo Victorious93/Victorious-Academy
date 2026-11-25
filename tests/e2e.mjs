@@ -53,7 +53,7 @@ await check('home loads with no console errors, CSP violations or failed request
 });
 
 await check('every route renders and nothing overflows horizontally (desktop + phone, light + dark)', async () => {
-  const routes = ['home', 'course', 'lesson/1', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/72', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'glossary', 'progress', 'guide', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
+  const routes = ['home', 'course', 'lesson/1', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/72', 'tracks', 'track/linux', 'track/linux/1', 'track/kali/3', 'track/a-plus/5', 'track/network-plus/3', 'track/ai/4', 'track/hak5/5', 'track/computer-science/7', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'glossary', 'progress', 'guide', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
   for (const [label, opts] of [['desktop', {}], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
     for (const theme of ['dark', 'light']) {
       const page = await newPage(opts);
@@ -236,6 +236,57 @@ await check('videos: scene markers seek the player and lessons link to their vid
   assert.ok(await page.evaluate(() => document.querySelector('#player-02-subnetting') !== null));
   assert.ok(Number(t) > 0);
   assert.deepEqual(page.problems.filter(p => !/play|NotAllowed|interrupted|Failed to load resource/i.test(p)), []);
+  await page.context().close();
+});
+
+await check('tracks: index lists every track, a lesson can be read, quizzed and marked, and progress persists', async () => {
+  const page = await newPage();
+  await go(page, 'tracks');
+  await page.waitForSelector('.card.track');
+  const cards = await page.locator('.card.track').count();
+  assert.ok(cards >= 11, `expected at least 11 track cards, saw ${cards}`);
+  assert.match(await page.textContent('#tracks-count'), /^\d+$/);
+  await go(page, 'track/linux/3');
+  await page.waitForSelector('form[data-tquiz]');
+  assert.match(await page.textContent('main h1'), /Permissions/);
+  // answer the first option of every question, then submit
+  const groups = await page.locator('form[data-tquiz] fieldset.question').count();
+  for (let i = 0; i < groups; i++) await page.locator(`input[name="q${i}"]`).first().check();
+  await page.click('form[data-tquiz] button[type=submit]');
+  await page.waitForSelector('.quiz-summary');
+  assert.match(await page.textContent('.quiz-summary'), /of \d+ correct/);
+  await page.click('[data-taction="done"]');
+  assert.equal(await page.getAttribute('[data-taction="done"]', 'aria-pressed'), 'true');
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('victorious-academy-tracks-v1')));
+  assert.deepEqual(saved.done.linux, [3]);
+  assert.ok(saved.quizzes.linux['3'].total === groups);
+  await page.reload(); await page.waitForSelector('form[data-tquiz]');
+  assert.match(await page.textContent('.quiz-summary'), /of \d+ correct/);
+  assert.equal(await page.getAttribute('[data-taction="done"]', 'aria-pressed'), 'true');
+  assert.deepEqual(page.problems, []);
+  await page.context().close();
+});
+
+await check('tracks: search finds track lessons and a progress backup round-trips track progress', async () => {
+  const page = await newPage();
+  await go(page, 'search/LUKS');
+  await page.waitForSelector('.lesson-list');
+  assert.match(await page.textContent('main'), /Academy tracks/);
+  await go(page, 'track/arch/2');
+  await page.waitForSelector('[data-taction="done"]');
+  await page.click('[data-taction="done"]');
+  const exported = await page.evaluate(() => {
+    const t = JSON.parse(localStorage.getItem('victorious-academy-tracks-v1'));
+    return t;
+  });
+  assert.deepEqual(exported.done.arch, [2]);
+  // hostile state must be dropped, not trusted
+  await page.evaluate(() => localStorage.setItem('victorious-academy-tracks-v1', JSON.stringify({ done: { arch: [2, 99, 'x'], nope: [1] }, quizzes: { arch: { 2: { answers: [0], score: 99, total: 1 } } }, last: { track: 'arch', n: 500 } })));
+  await page.reload(); await page.waitForSelector('main h1');
+  await go(page, 'track/arch');
+  await page.waitForSelector('.lesson-list');
+  assert.match(await page.textContent('main'), /1 read/);
+  assert.deepEqual(page.problems, []);
   await page.context().close();
 });
 

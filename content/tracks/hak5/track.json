@@ -1,0 +1,68 @@
+{
+  "id": "hak5",
+  "order": 110,
+  "title": "Hak5 Hardware: Field Guide and Defence",
+  "pathway": "Hardware",
+  "summary": "A practical, legal and defensive guide to Hak5-style tools: what the families are, how to run them in a lab on equipment you own, how to write visible and reviewable payloads, and how defenders detect and limit the same devices.",
+  "outcomes": [
+    "Map each Hak5 product family to the problem it addresses",
+    "Set up a safe, authorised lab and write a harmless visible payload workflow",
+    "Explain how organisations detect and restrict malicious USB and network implants",
+    "Scope and report a physical assessment professionally"
+  ],
+  "prerequisites": [
+    "Linux: Beginner to Pro, lessons 1 to 6",
+    "Kali Linux: Authorized Security Testing, lessons 1 and 2"
+  ],
+  "exam": null,
+  "core": [
+    {
+      "lesson": 61,
+      "why": "Map the Hak5 product families."
+    },
+    {
+      "lesson": 62,
+      "why": "WiFi Pineapple TETRA and NANO."
+    },
+    {
+      "lesson": 63,
+      "why": "Pineapple Mark VII, Enterprise and Pager."
+    },
+    {
+      "lesson": 64,
+      "why": "USB Rubber Ducky and visible DuckyScript."
+    },
+    {
+      "lesson": 65,
+      "why": "Bash Bunny modes and local automation."
+    },
+    {
+      "lesson": 66,
+      "why": "Shark Jack cable and display workflows."
+    },
+    {
+      "lesson": 67,
+      "why": "Packet Squirrel and Plunder Bug observation."
+    },
+    {
+      "lesson": 68,
+      "why": "LAN Turtle and legacy devices."
+    },
+    {
+      "lesson": 69,
+      "why": "Key Croc, Screen Crab and observation boundaries."
+    },
+    {
+      "lesson": 70,
+      "why": "O.MG cable, adapter, plug and unblocker."
+    },
+    {
+      "lesson": 71,
+      "why": "Cloud C2, authoring software and the workbench."
+    },
+    {
+      "lesson": 72,
+      "why": "Full-course hardware capstone."
+    }
+  ]
+}
