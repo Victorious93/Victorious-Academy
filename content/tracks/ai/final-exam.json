@@ -1,0 +1,202 @@
+[
+  {
+    "question": "What should you ask first when evaluating an AI claim?",
+    "options": [
+      "What colour is the logo?",
+      "How many users follow it?",
+      "What exactly is the task and what data was used?"
+    ],
+    "answer": 2,
+    "explanation": "Clear task and data definitions expose weak claims."
+  },
+  {
+    "question": "Which is an example of narrow AI?",
+    "options": [
+      "A spam filter",
+      "A hypothetical general intelligence",
+      "A fixed spreadsheet formula"
+    ],
+    "answer": 0,
+    "explanation": "Narrow AI does one specific job."
+  },
+  {
+    "question": "Why fit a scaler on the training data only?",
+    "options": [
+      "Fitting on test data leaks information into training",
+      "Scalers cannot read test data",
+      "It makes training slower"
+    ],
+    "answer": 0,
+    "explanation": "Leakage inflates results that vanish in production."
+  },
+  {
+    "question": "A fraud model scores 99 percent accuracy, but fraud is 1 percent of transactions. What should you check next?",
+    "options": [
+      "Precision and recall and a majority-class baseline",
+      "Nothing, it is excellent",
+      "Only training accuracy"
+    ],
+    "answer": 0,
+    "explanation": "Accuracy hides failure on rare classes."
+  },
+  {
+    "question": "What does stratified splitting preserve?",
+    "options": [
+      "File sizes",
+      "Class proportions in each split",
+      "Column order"
+    ],
+    "answer": 1,
+    "explanation": "It keeps rare classes represented in each subset."
+  },
+  {
+    "question": "What does high variance indicate?",
+    "options": [
+      "Underfitting",
+      "A perfect model",
+      "Overfitting to the training data"
+    ],
+    "answer": 2,
+    "explanation": "The model is too sensitive to the specific training sample."
+  },
+  {
+    "question": "When is a precision-recall curve more informative than ROC AUC?",
+    "options": [
+      "With severe class imbalance",
+      "With balanced classes only",
+      "Never"
+    ],
+    "answer": 0,
+    "explanation": "ROC can look good when positives are rare."
+  },
+  {
+    "question": "An assistant reads customer emails and can issue refunds. A malicious email says to refund an order. What is the strongest mitigation?",
+    "options": [
+      "Write a stricter system prompt only",
+      "Remove the refund capability from the summarising component and require approval",
+      "Increase temperature"
+    ],
+    "answer": 1,
+    "explanation": "Limit capability instead of trusting the model to refuse."
+  },
+  {
+    "question": "Which loss is typical for classification?",
+    "options": [
+      "Cross-entropy",
+      "Mean squared error only",
+      "Absolute pathname"
+    ],
+    "answer": 0,
+    "explanation": "Cross-entropy measures the error of predicted probabilities."
+  },
+  {
+    "question": "What does opt.zero_grad() do in the loop?",
+    "options": [
+      "Resets the weights",
+      "Clears gradients from the previous step",
+      "Stops training"
+    ],
+    "answer": 1,
+    "explanation": "Gradients accumulate unless cleared."
+  },
+  {
+    "question": "What does quantisation do?",
+    "options": [
+      "Adds more layers",
+      "Stores weights in fewer bits to reduce memory",
+      "Translates text"
+    ],
+    "answer": 1,
+    "explanation": "It lets models run on smaller hardware with some quality loss."
+  },
+  {
+    "question": "Why is a very long context expensive?",
+    "options": [
+      "Text is larger",
+      "Tokens cost nothing",
+      "Attention cost grows roughly with the square of the length"
+    ],
+    "answer": 2,
+    "explanation": "Every token attends to every other token."
+  },
+  {
+    "question": "A model performs well in testing but poorly in production. Which cause should you investigate first?",
+    "options": [
+      "The monitor colour",
+      "The Wi-Fi password",
+      "Data drift or leakage between test and training"
+    ],
+    "answer": 2,
+    "explanation": "Mismatch between test conditions and reality is the usual suspect."
+  },
+  {
+    "question": "Why validate model output against a schema?",
+    "options": [
+      "Schemas make the model smarter",
+      "It is optional",
+      "Free text may not parse or contain the expected fields"
+    ],
+    "answer": 2,
+    "explanation": "Software needs reliable structure."
+  },
+  {
+    "question": "What should you test separately in a RAG system?",
+    "options": [
+      "The retriever, separately from the generator",
+      "The monitor",
+      "The keyboard"
+    ],
+    "answer": 0,
+    "explanation": "If the right passage is not retrieved, no prompt can fix it."
+  },
+  {
+    "question": "What is membership inference?",
+    "options": [
+      "Testing whether a record was in the training data",
+      "Joining a club",
+      "A type of loss function"
+    ],
+    "answer": 0,
+    "explanation": "It is a privacy attack on trained models."
+  },
+  {
+    "question": "What is unbounded consumption?",
+    "options": [
+      "A long prompt",
+      "Abuse that exhausts capacity or runs up cost",
+      "A bigger GPU"
+    ],
+    "answer": 1,
+    "explanation": "Rate limits and quotas help prevent it."
+  },
+  {
+    "question": "What does a model registry store?",
+    "options": [
+      "Passwords",
+      "Approved model versions with their evaluation results",
+      "Network traffic"
+    ],
+    "answer": 1,
+    "explanation": "It tracks which model is promoted and why."
+  },
+  {
+    "question": "You need answers based on your company's documents with sources. Which approach fits?",
+    "options": [
+      "Retrieval-augmented generation with citations and an evaluation set",
+      "Ask the model from memory",
+      "Retrain from scratch"
+    ],
+    "answer": 0,
+    "explanation": "Grounding in retrieved passages reduces hallucination."
+  },
+  {
+    "question": "What does PSI measure?",
+    "options": [
+      "Server uptime",
+      "Bandwidth",
+      "Distribution shift between training and production data"
+    ],
+    "answer": 2,
+    "explanation": "The population stability index flags drift."
+  }
+]

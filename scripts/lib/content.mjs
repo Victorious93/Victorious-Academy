@@ -125,7 +125,21 @@ export function buildCourse(root) {
       });
       tl.forEach((l, i) => { if (l.n !== i + 1) fail(`${tw}: lessons must be numbered 1..N without gaps (found ${l.n} at position ${i + 1})`); });
       if (tl.length < 1) fail(`${tw}: has no lessons`);
-      tracks.push({ id: t.id, order: t.order, title: t.title, pathway: t.pathway, summary: t.summary, outcomes: t.outcomes, prerequisites: t.prerequisites ?? [], exam: t.exam ?? null, core: t.core ?? [], lessons: tl });
+      // Optional per-track hands-on lab (lab.md) and cumulative final exam (final-exam.json).
+      let lab = null, finalExam = [];
+      if (existsSync(join(dir, 'lab.md'))) {
+        const { meta: m, body } = parseSource(readFileSync(join(dir, 'lab.md'), 'utf8'), `${slug}/lab.md`);
+        if (!m.title?.trim()) fail(`${tw} lab: missing title`);
+        if (!Number.isInteger(m.minutes) || m.minutes < 10 || m.minutes > 480) fail(`${tw} lab: minutes must be 10 to 480`);
+        for (const h of ['## Goal', '## Safety and scope', '## Steps', '## Check your result', '## Clean up']) if (!body.includes(h)) fail(`${tw} lab: missing ${h}`);
+        if (/\bTODO\b|lorem ipsum/i.test(body)) fail(`${tw} lab: placeholder text`);
+        lab = { title: m.title, minutes: m.minutes, body, html: renderMarkdown(body), words: countWords(body) };
+      }
+      if (existsSync(join(dir, 'final-exam.json'))) {
+        finalExam = JSON.parse(readFileSync(join(dir, 'final-exam.json'), 'utf8'));
+        checkQuiz(finalExam, `${tw} final exam`, 12, 40);
+      }
+      tracks.push({ id: t.id, order: t.order, title: t.title, pathway: t.pathway, summary: t.summary, outcomes: t.outcomes, prerequisites: t.prerequisites ?? [], exam: t.exam ?? null, core: t.core ?? [], lessons: tl, lab, finalExam });
     }
     tracks.sort((a, b) => a.order - b.order);
     if (new Set(tracks.map(t => t.order)).size !== tracks.length) fail('track order values must be unique');

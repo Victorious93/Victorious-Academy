@@ -143,7 +143,7 @@ out.textContent=text;}catch(err){out.textContent=err.message;} }
 });
 
 main.addEventListener('click',ev=>{tracksApi.onClick(ev);});
-main.addEventListener('submit',ev=>{if(ev.target.closest('form[data-tquiz]')){ev.preventDefault();tracksApi.onSubmit(ev);}});
+main.addEventListener('submit',ev=>{if(ev.target.closest('form[data-tquiz],form[data-texam]')){ev.preventDefault();tracksApi.onSubmit(ev);}});
 main.addEventListener('click',async ev=>{const b=ev.target.closest('[data-action]');if(!b)return;const action=b.dataset.action,id=Number(b.dataset.id);
 if(action==='bookmark'){progress.bookmarks=toggle(progress.bookmarks,id);persist();b.textContent=progress.bookmarks.includes(id)?'Bookmarked':'Bookmark lesson';b.setAttribute('aria-pressed',String(progress.bookmarks.includes(id)));}
 if(action==='complete'){progress.completed=toggle(progress.completed,id);persist();b.textContent=progress.completed.includes(id)?'Marked as read':'Mark as read';b.setAttribute('aria-pressed',String(progress.completed.includes(id)));}

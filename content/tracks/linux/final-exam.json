@@ -1,0 +1,282 @@
+[
+  {
+    "question": "Which statement about Ubuntu LTS releases is correct?",
+    "options": [
+      "They appear every week",
+      "They have no security updates",
+      "They appear every two years with long standard security support"
+    ],
+    "answer": 2,
+    "explanation": "LTS releases are designed for stability, with five years of standard support."
+  },
+  {
+    "question": "Why do shell commands like ls and grep exist on both Linux distributions and many other systems?",
+    "options": [
+      "They come from the GNU userland, not the kernel",
+      "The kernel contains them",
+      "They are web services"
+    ],
+    "answer": 0,
+    "explanation": "GNU tools make up much of the everyday command environment around the kernel."
+  },
+  {
+    "question": "What happens to a symbolic link if its target is deleted?",
+    "options": [
+      "It is deleted automatically",
+      "It dangles and points at nothing",
+      "It becomes a copy"
+    ],
+    "answer": 1,
+    "explanation": "A symlink only stores a path, so it breaks when the target disappears."
+  },
+  {
+    "question": "Who expands the pattern *.log before rm runs?",
+    "options": [
+      "The rm program",
+      "The kernel scheduler",
+      "The shell"
+    ],
+    "answer": 2,
+    "explanation": "Globbing is done by the shell, so rm only receives the matching names."
+  },
+  {
+    "question": "A service you installed will not start after a reboot. Which sequence best follows a sound troubleshooting method?",
+    "options": [
+      "systemctl status, then journalctl -u for the error, form one theory, change one thing, verify",
+      "Reinstall the operating system, then check logs",
+      "Make the config files world-writable and retry"
+    ],
+    "answer": 0,
+    "explanation": "Gather evidence first, then test one change at a time and verify."
+  },
+  {
+    "question": "With a umask of 022, what permissions does a newly created file normally get?",
+    "options": [
+      "777",
+      "600",
+      "644"
+    ],
+    "answer": 2,
+    "explanation": "The default of 666 minus 022 gives 644."
+  },
+  {
+    "question": "What does the sticky bit on /tmp do?",
+    "options": [
+      "Lets only a file's owner or root delete it",
+      "Makes files executable",
+      "Encrypts the directory"
+    ],
+    "answer": 0,
+    "explanation": "It prevents users deleting each other's files in a shared writable directory."
+  },
+  {
+    "question": "What does grep -v do?",
+    "options": [
+      "Shows version information",
+      "Shows lines that do NOT match",
+      "Verifies a file"
+    ],
+    "answer": 1,
+    "explanation": "-v inverts the match."
+  },
+  {
+    "question": "Why is find ... -print0 | xargs -0 safer than a plain pipe?",
+    "options": [
+      "It runs faster only",
+      "It hides errors",
+      "It handles file names with spaces correctly"
+    ],
+    "answer": 2,
+    "explanation": "Null separators avoid splitting names on whitespace."
+  },
+  {
+    "question": "What shell should a service account normally have?",
+    "options": [
+      "/bin/bash",
+      "/bin/zsh",
+      "/usr/sbin/nologin"
+    ],
+    "answer": 2,
+    "explanation": "A no-login shell prevents interactive sign-in as the service identity."
+  },
+  {
+    "question": "Why put sudo rules in /etc/sudoers.d/?",
+    "options": [
+      "Separate files are easier to review and remove",
+      "They are faster",
+      "The main file is read-only forever"
+    ],
+    "answer": 0,
+    "explanation": "Drop-in files keep changes small and auditable."
+  },
+  {
+    "question": "You must let a colleague restart one service without giving full root. What is the best approach?",
+    "options": [
+      "Share the root password",
+      "A narrowly scoped sudo rule in a drop-in file",
+      "Make the service binary setuid root and world-executable"
+    ],
+    "answer": 1,
+    "explanation": "Least privilege: grant exactly the command needed and log it."
+  },
+  {
+    "question": "What must you run after creating or editing a systemd unit file?",
+    "options": [
+      "systemctl daemon-reload",
+      "reboot twice",
+      "apt update"
+    ],
+    "answer": 0,
+    "explanation": "systemd needs to re-read unit definitions from disk."
+  },
+  {
+    "question": "What does a cron schedule of */5 * * * * mean?",
+    "options": [
+      "At 5 a.m. daily",
+      "Every five minutes",
+      "Once every five hours"
+    ],
+    "answer": 1,
+    "explanation": "The step value */5 in the minute field runs the job every five minutes."
+  },
+  {
+    "question": "What does apt-mark hold do?",
+    "options": [
+      "Removes a package",
+      "Prevents a package from being upgraded",
+      "Downloads source code"
+    ],
+    "answer": 1,
+    "explanation": "A hold pins the installed version until you release it."
+  },
+  {
+    "question": "Why is installing from source with make install harder to maintain?",
+    "options": [
+      "It is always slower to run",
+      "It needs a licence",
+      "The package manager does not track the installed files"
+    ],
+    "answer": 2,
+    "explanation": "Untracked files are difficult to update or remove cleanly."
+  },
+  {
+    "question": "What does ssh -L 8080:localhost:80 labbox do?",
+    "options": [
+      "Forwards local port 8080 to port 80 on the remote side",
+      "Opens port 80 to the internet",
+      "Copies a file"
+    ],
+    "answer": 0,
+    "explanation": "It creates a tunnel from a local port to a service reachable from the remote host."
+  },
+  {
+    "question": "SSH key login works. Before disabling password login, what should you do?",
+    "options": [
+      "Reboot immediately",
+      "Delete your own key",
+      "Keep a second session open and validate the config with sshd -t"
+    ],
+    "answer": 2,
+    "explanation": "A tested fallback prevents locking yourself out."
+  },
+  {
+    "question": "Which key type command is a modern choice for SSH keys?",
+    "options": [
+      "ssh-keygen -t md5",
+      "ssh-keygen -t ed25519",
+      "ssh-keygen --plain"
+    ],
+    "answer": 1,
+    "explanation": "Ed25519 is a widely recommended modern key type."
+  },
+  {
+    "question": "What does cmd1 || cmd2 do?",
+    "options": [
+      "Runs both at once",
+      "Runs cmd2 only if cmd1 fails",
+      "Runs cmd2 only if cmd1 succeeds"
+    ],
+    "answer": 1,
+    "explanation": "The OR operator runs the second command when the first returns non-zero."
+  },
+  {
+    "question": "Why should cron jobs log their output?",
+    "options": [
+      "Logs make jobs faster",
+      "Cron requires it",
+      "Cron runs without your terminal, so errors are otherwise invisible"
+    ],
+    "answer": 2,
+    "explanation": "Without logging you cannot see why a scheduled job failed."
+  },
+  {
+    "question": "What does the noexec mount option do?",
+    "options": [
+      "Makes it read-only",
+      "Encrypts it",
+      "Prevents running programs from that filesystem"
+    ],
+    "answer": 2,
+    "explanation": "It is a simple hardening option for temporary or removable storage."
+  },
+  {
+    "question": "What does lvextend -r do?",
+    "options": [
+      "Also resizes the filesystem after extending the volume",
+      "Removes the volume",
+      "Repairs the disk"
+    ],
+    "answer": 0,
+    "explanation": "The -r option resizes the filesystem along with the logical volume."
+  },
+  {
+    "question": "What do SELinux and AppArmor provide?",
+    "options": [
+      "Faster networking",
+      "Mandatory access control that confines services",
+      "Package signing"
+    ],
+    "answer": 1,
+    "explanation": "They restrict what a process may do regardless of ordinary permissions."
+  },
+  {
+    "question": "The root filesystem is 100 percent full and the app fails. What is the best first investigation?",
+    "options": [
+      "df -h to confirm, then du to find the large directory, then fix the cause and add rotation or an alert",
+      "Increase the swap file",
+      "Restart the network"
+    ],
+    "answer": 0,
+    "explanation": "Confirm the fact, find the source, fix it and prevent recurrence."
+  },
+  {
+    "question": "What does fail2ban do?",
+    "options": [
+      "Encrypts the disk",
+      "Updates the kernel",
+      "Temporarily blocks addresses with repeated failed logins"
+    ],
+    "answer": 2,
+    "explanation": "It reads logs and adds firewall blocks for abusive sources."
+  },
+  {
+    "question": "What does strace help you see?",
+    "options": [
+      "Its network cable",
+      "Its source code licence",
+      "The system calls a program makes, such as files it opens"
+    ],
+    "answer": 2,
+    "explanation": "Tracing shows missing files and permission errors directly."
+  },
+  {
+    "question": "Why save logs and process lists before restarting a failing service?",
+    "options": [
+      "Restarting can erase the clues",
+      "Restarting is forbidden",
+      "Logs speed up the service"
+    ],
+    "answer": 0,
+    "explanation": "Evidence captured first lets you diagnose after recovery."
+  }
+]
