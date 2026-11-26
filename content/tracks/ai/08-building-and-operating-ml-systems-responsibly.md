@@ -7,52 +7,72 @@
     {
       "question": "What is data drift?",
       "options": [
-        "Input data distribution changes from what the model was trained on",
         "A slow network",
-        "A storage bug"
+        "A storage bug",
+        "Input data distribution changes from what the model was trained on"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Drift degrades performance when real inputs differ from training data."
     },
     {
       "question": "Why evaluate on slices?",
       "options": [
-        "Slices are faster",
         "Overall scores can hide poor performance on specific groups or cases",
+        "Slices are faster",
         "It reduces data"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Aggregate metrics can mask failures in important subgroups."
     },
     {
       "question": "What is a model card?",
       "options": [
         "A GPU part",
-        "A password",
-        "Documentation of a model's purpose, data, limits and evaluation"
+        "Documentation of a model's purpose, data, limits and evaluation",
+        "A password"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "It records intended use and known limitations."
     },
     {
       "question": "What is a canary deployment?",
       "options": [
-        "Releasing to a small share of traffic first",
         "Deleting the old model",
-        "Training twice"
+        "Training twice",
+        "Releasing to a small share of traffic first"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "A gradual rollout limits the impact of a bad release."
     },
     {
       "question": "Why keep a rollback option?",
       "options": [
-        "To avoid monitoring",
         "To restore a previous good model quickly if the new one misbehaves",
+        "To avoid monitoring",
         "To save disk space"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Fast recovery is part of safe operation."
+    },
+    {
+      "question": "What does a model registry store?",
+      "options": [
+        "Passwords",
+        "Approved model versions with their evaluation results",
+        "Network traffic"
+      ],
+      "answer": 1,
+      "explanation": "It tracks which model is promoted and why."
+    },
+    {
+      "question": "What does PSI measure?",
+      "options": [
+        "Server uptime",
+        "Bandwidth",
+        "Distribution shift between training and production data"
+      ],
+      "answer": 2,
+      "explanation": "The population stability index flags drift."
     }
   ]
 }
@@ -79,6 +99,14 @@ A model in a notebook is not a product. Production machine learning is mostly en
 ## Worked example
 
 A fraud model's precision slowly falls over six months. Monitoring shows the share of transactions from a new payment method rose from 0% to 30%, a method absent from training. This is data drift. The response: collect labelled examples for the new method, retrain, evaluate on that slice, deploy as a canary, and add a drift alert for new categories.
+
+## Going deeper: tooling and governance
+
+Reproducible ML uses tools for each concern: **data versioning** (for example DVC) records exactly which data trained a model; **experiment tracking** (such as MLflow) stores parameters, metrics and artefacts per run; a **model registry** holds approved versions with their evaluation results; and **continuous integration** runs tests and evaluation on every change. Define a **promotion gate**: a model ships only if it beats the current one on the agreed slices and passes safety checks.
+
+Detect drift quantitatively. The **population stability index (PSI)** compares the distribution of a feature in production with training, and values above a threshold your team defines (a common rule of thumb flags noticeable shift around 0.1 to 0.25) trigger investigation. Monitor business outcomes too, not only technical metrics. Prepare an **AI incident process**: how to disable the feature quickly, how to notify affected users, how to preserve logs, and how to learn from the failure.
+
+For governance, keep **model cards** and **datasheets for datasets**, record consent and licensing, and assess privacy techniques such as minimisation, anonymisation and differential privacy. Follow the laws and standards that apply in your region, which are changing quickly.
 
 ## Practice
 

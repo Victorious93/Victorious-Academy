@@ -8,51 +8,71 @@
       "question": "What does Python use to mark blocks of code?",
       "options": [
         "Curly braces only",
-        "Semicolons",
-        "Indentation"
+        "Indentation",
+        "Semicolons"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Consistent indentation defines blocks in Python."
     },
     {
       "question": "Which data type maps keys to values?",
       "options": [
-        "Dictionary",
         "Tuple",
-        "Set"
+        "Set",
+        "Dictionary"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "A dict stores key-value pairs."
     },
     {
       "question": "What does the function in the example return for port 50000?",
       "options": [
-        "registered",
         "dynamic",
+        "registered",
         "well-known"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "50000 is at or above 49152."
     },
     {
       "question": "Where do you start reading a Python traceback to find the error type?",
       "options": [
         "At the first line only",
-        "You cannot",
-        "At the last line"
+        "At the last line",
+        "You cannot"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The last line names the exception; earlier lines show the call path."
     },
     {
       "question": "What is a function for?",
       "options": [
-        "Grouping reusable steps under a name",
         "Storing a number",
-        "Drawing a window"
+        "Drawing a window",
+        "Grouping reusable steps under a name"
+      ],
+      "answer": 2,
+      "explanation": "Functions reduce repetition and make code testable."
+    },
+    {
+      "question": "Why use with when opening files in Python?",
+      "options": [
+        "The file closes even if an error occurs",
+        "It makes the file larger",
+        "It encrypts the file"
       ],
       "answer": 0,
-      "explanation": "Functions reduce repetition and make code testable."
+      "explanation": "Context managers clean up reliably."
+    },
+    {
+      "question": "What does a virtual environment provide?",
+      "options": [
+        "A faster CPU",
+        "Isolated project dependencies",
+        "A new operating system"
+      ],
+      "answer": 1,
+      "explanation": "Each project can have its own package versions."
     }
   ]
 }
@@ -88,6 +108,21 @@ for p in (22, 8080, 50000):
 ```
 
 Trace it by hand first: 22 is below 1024, so "well-known"; 8080 is below 49152, so "registered"; 50000 is not, so "dynamic". Then run it and compare with your prediction. Predicting before running is the habit that builds real understanding.
+
+## Going deeper: idiomatic Python for real tasks
+
+List and dictionary **comprehensions** build collections concisely: `squares = [n * n for n in range(10) if n % 2 == 0]`. Use `with` to manage files so they close even on error, and the standard library before third-party code. For example, count the busiest addresses in a log:
+
+```python
+from collections import Counter
+
+def top_sources(path: str, n: int = 5) -> list[tuple[str, int]]:
+    with open(path) as log:
+        sources = (line.split()[0] for line in log if line.strip())
+        return Counter(sources).most_common(n)
+```
+
+Handle expected failures with `try` and `except` for specific exception types, not a bare `except`. Isolate each project with a **virtual environment** (`python -m venv .venv`) and record dependencies in a requirements file. Add **type hints** for documentation and tooling, and write small tests with `pytest` or `unittest` before you trust a function; a test that fails first and passes after your change is proof the change works. Format and lint consistently so reviewers read logic, not style.
 
 ## Practice
 

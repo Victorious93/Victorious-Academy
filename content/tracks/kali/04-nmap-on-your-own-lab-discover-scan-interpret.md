@@ -63,6 +63,26 @@
       ],
       "answer": 2,
       "explanation": "Scanning another party's systems without permission can be unlawful and is disruptive."
+    },
+    {
+      "question": "What does ndiff compare?",
+      "options": [
+        "Two Nmap XML scans to show what changed",
+        "Two passwords",
+        "Two kernels"
+      ],
+      "answer": 0,
+      "explanation": "It highlights new or changed ports and services."
+    },
+    {
+      "question": "What does the open|filtered state commonly mean?",
+      "options": [
+        "The port is definitely open",
+        "No response, so Nmap cannot tell if it is open or filtered",
+        "The host is down"
+      ],
+      "answer": 1,
+      "explanation": "This is typical for UDP, where silence is ambiguous."
     }
   ]
 }
@@ -95,6 +115,12 @@ nmap -sV -p 22,80,443 192.168.56.101 -oN web-target.txt
 ```
 
 Read the result as a sentence: "Host .101 accepts TCP on 22 and 80; the service on 80 identifies itself as <product version>." Then write the follow-up question rather than reaching for another tool.
+
+## Going deeper: timing, scripts and comparing scans
+
+Nmap's **timing templates** `-T0` to `-T5` trade speed for stealth and reliability; `-T3` is the default, and faster settings can overwhelm fragile devices or miss slow replies, so use them only on systems you own. The **Nmap Scripting Engine** adds checks: `--script default` runs a set of commonly useful, lower-risk scripts, while some categories (such as intrusive ones) can disturb services, so read a script's description before using it (`nmap --script-help name`). `-A` combines version detection, default scripts and traceroute. Add `--reason` to see *why* Nmap reached each port state.
+
+Besides open, closed and filtered, you may see **open|filtered** (typical for UDP, where silence is ambiguous). To detect change over time, save two scans in XML and compare them with `ndiff old.xml new.xml`; a new open port on a server you manage is exactly the sort of drift defenders want to catch. Always record the command, date and target in your notes, because a scan result without its parameters cannot be reproduced.
 
 ## Practice
 

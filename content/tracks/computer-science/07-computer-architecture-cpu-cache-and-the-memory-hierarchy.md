@@ -53,6 +53,26 @@
       ],
       "answer": 2,
       "explanation": "Instructions per cycle and memory behaviour matter too."
+    },
+    {
+      "question": "With p = 0.9 and 8 processors, about what speedup does Amdahl's law give?",
+      "options": [
+        "4.7",
+        "8",
+        "0.9"
+      ],
+      "answer": 0,
+      "explanation": "1 / (0.1 + 0.9/8) is about 4.7."
+    },
+    {
+      "question": "What is a TLB?",
+      "options": [
+        "A network protocol",
+        "A small cache of virtual-to-physical address translations",
+        "A storage drive"
+      ],
+      "answer": 1,
+      "explanation": "A TLB miss makes memory access slower."
     }
   ]
 }
@@ -73,6 +93,12 @@ Clock speed alone does not describe performance. Compare **instructions per cycl
 ## Worked example
 
 Two loops sum the same 2D array. One walks across rows (matching memory order), the other down columns. The row-order loop is often several times faster because each fetched cache line is fully used. Same algorithm, same Big-O, different hardware behaviour.
+
+## Going deeper: why more cores do not always help
+
+**Amdahl's law** limits parallel speedup: if a fraction p of a task can be parallelised across s processors, the total speedup is 1 / ((1 - p) + p / s). With p = 0.9 and s = 8, the speedup is 1 / (0.1 + 0.1125), about 4.7, and even with infinite processors the limit is 10. The serial portion dominates, so look for it first.
+
+Other ideas explain real behaviour. **Pipeline hazards** occur when an instruction needs a result that a previous one has not finished, or when a branch is mispredicted; the processor must stall or discard work. **SIMD** instructions apply one operation to several values at once, which is how multimedia and numerical code gains speed. **RISC** designs (such as ARM) use simpler instructions, and **CISC** designs (such as x86) use richer ones, though modern processors blur the difference internally. Virtual memory depends on the **TLB**, a small cache of address translations; a TLB miss is slow, so memory access patterns matter. Measure with a profiler before optimising, because intuition about performance is often wrong.
 
 ## Practice
 

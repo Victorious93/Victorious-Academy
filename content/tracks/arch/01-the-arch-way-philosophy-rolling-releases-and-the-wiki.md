@@ -53,6 +53,26 @@
       ],
       "answer": 1,
       "explanation": "Doing each step manually exposes the layers of a Linux system."
+    },
+    {
+      "question": "Which is one of the Arch principles?",
+      "options": [
+        "Automatic configuration for everyone",
+        "Long-term frozen versions",
+        "User centrality"
+      ],
+      "answer": 2,
+      "explanation": "Arch lets the user decide and control the system."
+    },
+    {
+      "question": "What should a good help request include?",
+      "options": [
+        "Exact error text, what you changed and what you tried",
+        "Only \"it does not work\"",
+        "A screenshot of the wallpaper"
+      ],
+      "answer": 0,
+      "explanation": "Specific evidence lets others help quickly."
     }
   ]
 }
@@ -75,6 +95,12 @@ Distributions based on Arch (such as BlackArch's repository on Arch, or Manjaro)
 ## Worked example
 
 Pick a task, for example "set the system clock to sync over the network", and find the Wiki page (it covers systemd-timesyncd). Read the page's first section, run the verification command it suggests (`timedatectl status`), and write down in one sentence what each field means.
+
+## Going deeper: the principles and how to ask for help
+
+The Arch Wiki states five principles: **simplicity** (avoid unnecessary additions and modifications), **modernity** (stay current with stable upstream software), **pragmatism** (practical decisions over ideology), **user centrality** (the user chooses and controls) and **versatility** (a base you shape for any purpose). Hold them in mind when something feels harder than on other distributions; the difficulty is the design.
+
+Ask for help effectively. First search the Wiki and the package's own documentation, then the official forums. When you post, give the **exact error text**, what you changed, your hardware, and the output of relevant commands (`journalctl -b -p err`, `pacman -Qi package`), and say what you already tried. Search results from other distributions can mislead because file locations and package names differ. Finally, learn to read `man` pages, since the Wiki often assumes you will consult them. Distributions derived from Arch may have different support rules, so ask the right community.
 
 ## Practice
 

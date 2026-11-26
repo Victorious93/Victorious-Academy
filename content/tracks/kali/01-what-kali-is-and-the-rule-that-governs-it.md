@@ -53,6 +53,26 @@
       ],
       "answer": 1,
       "explanation": "A scope names targets and limits in advance so everyone knows the boundaries."
+    },
+    {
+      "question": "What do unauthorised-access laws such as the CFAA and the Computer Misuse Act generally turn on?",
+      "options": [
+        "Whether the tool was free",
+        "Whether you caused damage only",
+        "Whether you were authorised"
+      ],
+      "answer": 2,
+      "explanation": "Authorisation is the key question, which is why written scope matters."
+    },
+    {
+      "question": "Why is a prebuilt Kali VM a good safe start?",
+      "options": [
+        "It works with snapshots and guest tools out of the box",
+        "It needs no updates",
+        "It cannot be misused"
+      ],
+      "answer": 0,
+      "explanation": "VMs are easy to snapshot, restore and isolate."
     }
   ]
 }
@@ -73,6 +93,12 @@ Practical facts to know on day one. Since release 2020.1 Kali uses a normal user
 ## Worked example
 
 Write a one-paragraph **scope statement** for your own lab: "I own the VMs on my host-only network 192.168.56.0/24. I may scan and test them freely. Nothing outside that range, and nothing that touches my home router or other people's devices." Keep that sentence at the top of your lab notes. It is a habit, not a formality.
+
+## Going deeper: the law, the releases and the options
+
+Unauthorised access laws exist almost everywhere: the **Computer Fraud and Abuse Act** in the United States, the **Computer Misuse Act** in the United Kingdom, and equivalents elsewhere. They generally turn on whether you had *authorisation*, not on whether you caused damage, which is why scope documents matter. This course is not legal advice; if you are unsure, ask in writing first.
+
+Kali publishes **rolling** releases named by year and number (for example 2026.1), as ISO installers, **prebuilt VMs**, **ARM images** (including some single-board computers), **cloud images**, a **WSL** package for Windows, and **NetHunter** for supported Android devices. The VM images are the quickest safe start because they come with working guest tools and a snapshot-friendly layout. Whichever you pick, read the official documentation for that platform, since defaults (users, networking, hardware support) differ, and write the exact image name and date in your lab notes.
 
 ## Practice
 

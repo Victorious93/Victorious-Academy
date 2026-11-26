@@ -8,51 +8,71 @@
       "question": "What must match between CPU and motherboard?",
       "options": [
         "The cooler colour",
-        "The case size only",
-        "The socket (and chipset support)"
+        "The socket (and chipset support)",
+        "The case size only"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The socket must fit and the chipset and BIOS must support the CPU."
     },
     {
       "question": "Why check the board's CPU support list?",
       "options": [
-        "A board may need a BIOS update before it supports a given CPU",
         "It lists prices",
-        "Boards never update"
+        "Boards never update",
+        "A board may need a BIOS update before it supports a given CPU"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Support lists show which BIOS versions work with which processors."
     },
     {
       "question": "Is DDR4 interchangeable with DDR5?",
       "options": [
-        "Yes",
         "No",
+        "Yes",
         "Only with adapters"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "They have different notches, signalling and voltages."
     },
     {
       "question": "What happens if you build with no integrated graphics and no GPU?",
       "options": [
         "It is faster",
-        "Windows installs normally",
-        "You will have no video output"
+        "You will have no video output",
+        "Windows installs normally"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Without any graphics source the display remains blank."
     },
     {
       "question": "Why buy RAM as a matched kit?",
       "options": [
-        "The modules are tested together for dual-channel operation",
         "Kits are always cheaper",
-        "It increases CPU cores"
+        "It increases CPU cores",
+        "The modules are tested together for dual-channel operation"
+      ],
+      "answer": 2,
+      "explanation": "Matched kits reduce compatibility issues."
+    },
+    {
+      "question": "What is TDP?",
+      "options": [
+        "A thermal design figure, not exactly the power the CPU draws",
+        "The exact power draw",
+        "The clock speed"
       ],
       "answer": 0,
-      "explanation": "Matched kits reduce compatibility issues."
+      "explanation": "Real peak power can exceed TDP."
+    },
+    {
+      "question": "Which memory type does the AMD AM5 platform use?",
+      "options": [
+        "DDR4 only",
+        "DDR5 only",
+        "Both interchangeably"
+      ],
+      "answer": 1,
+      "explanation": "AM5 supports DDR5, while AM4 used DDR4."
     }
   ]
 }
@@ -77,6 +97,12 @@ Integrated graphics are enough for office work and many lab machines. Without th
 ## Worked example
 
 You choose an 8-core CPU with integrated graphics. You find a micro-ATX board with the matching socket, two M.2 slots and four RAM slots. The board's support list shows your CPU needs BIOS version X or newer, and the retailer lists it as "ships with BIOS X". You buy a 2x16 GB DDR5 kit from the board's qualified list.
+
+## Going deeper: reading specifications properly
+
+A CPU's **base clock** is its guaranteed speed and the **boost clock** is a short-term maximum that depends on cooling and power. **TDP** is a thermal design figure, not exactly the power it draws; real peak power can be higher. Check whether the CPU has **integrated graphics**, how many **PCIe lanes** it provides (these decide how many fast devices run at full speed), and what the chipset adds.
+
+For memory, the three numbers are **capacity**, **speed** and **latency**. Capacity prevents slowdowns, while speed and latency give smaller gains. Two modules usually reach higher stable speeds than four, so choose a larger two-module kit. AMD's AM4 platform uses DDR4 only and AM5 uses DDR5 only, and the same exclusivity applies between memory generations on each Intel platform, so check the board's specification for the memory type. Use the manufacturer's **qualified vendor list** for memory when you can, keep the board's **BIOS flashback** option in mind for new CPUs, and read recent reviews for known quirks.
 
 ## Practice
 

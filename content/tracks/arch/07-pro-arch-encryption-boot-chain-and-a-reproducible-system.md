@@ -53,6 +53,26 @@
       ],
       "answer": 1,
       "explanation": "The early boot environment must unlock the volume before the real root can mount."
+    },
+    {
+      "question": "What does binding a LUKS key to the TPM protect against?",
+      "options": [
+        "All malware",
+        "Network attacks",
+        "Disk theft, but not someone booting your intact machine"
+      ],
+      "answer": 2,
+      "explanation": "It unlocks only in a trusted boot state."
+    },
+    {
+      "question": "What does an archinstall configuration file provide?",
+      "options": [
+        "A repeatable, version-controlled description of an install",
+        "A faster kernel",
+        "Free storage"
+      ],
+      "answer": 0,
+      "explanation": "You can reinstall consistently from it."
     }
   ]
 }
@@ -77,6 +97,12 @@ Once you can install and repair Arch, the professional questions are about **tru
 ## Worked example
 
 In a VM, install Arch with an encrypted root. Boot, enter the passphrase, then run `lsblk -f` and verify the root sits on a mapped crypt device. Back up the header with `cryptsetup luksHeaderBackup` and store it elsewhere. Then simulate disaster by restoring it.
+
+## Going deeper: Btrfs layout, TPM unlocking and repeatable installs
+
+A common **Btrfs subvolume layout** places the system in `@` and home in `@home`, so you can snapshot and roll back the system without touching your files. Combine it with LUKS encryption: modern `cryptsetup` uses **LUKS2**, and recent versions use the Argon2id key derivation by default [Likely, check your version]. For convenience, `systemd-cryptenroll` can bind an unlock key to the machine's **TPM2** so a trusted boot unlocks the disk, with a passphrase kept as recovery. Understand the trade-off: it protects against someone stealing the disk, not against someone who boots your intact machine.
+
+For repeatable installs, `archinstall` accepts a **configuration file** that describes disk layout, packages and settings, which you can keep in Git. Together with your package list and dotfiles, this lets you rebuild a laptop from scratch in under an hour. Test the whole restore path on a VM twice a year: install from your config, restore your data from backup, and check everything works. Document the recovery passphrase location separately from the machine.
 
 ## Practice
 

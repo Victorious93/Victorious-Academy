@@ -80,8 +80,8 @@ test('track progress sanitiser drops hostile or stale state', () => {
   assert.equal(sanitizeTrackState({ last: { track: 'linux', n: 500 } }, tracks).last, null);
 });
 
-test('priority exam and foundation tracks keep their deeper content', () => {
-  for (const id of ['linux', 'a-plus', 'network-plus', 'security-plus']) {
+test('every track except the two newest keeps its deeper content (500+ words, 7+ questions)', () => {
+  for (const id of tracks.map(t => t.id).filter(id => !['raspberry-pi', 'esp32'].includes(id))) {
     const t = tracks.find(x => x.id === id);
     for (const l of t.lessons) {
       assert.ok(l.words >= 500, `${id}/${l.n}: ${l.words} words`);

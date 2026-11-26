@@ -53,6 +53,26 @@
       ],
       "answer": 1,
       "explanation": "Practising the process makes it automatic."
+    },
+    {
+      "question": "What is a rules-of-engagement document for?",
+      "options": [
+        "Setting the invoice date",
+        "Listing tools",
+        "Defining what testers may and may not do"
+      ],
+      "answer": 2,
+      "explanation": "It sets boundaries and expectations."
+    },
+    {
+      "question": "What does safe-harbour language describe?",
+      "options": [
+        "What the organisation will not treat as unauthorised",
+        "The price of a bounty",
+        "The CVE number"
+      ],
+      "answer": 0,
+      "explanation": "It tells researchers what conduct is protected."
     }
   ]
 }
@@ -79,6 +99,12 @@ Legal details vary by country (for example computer misuse laws), and this cours
 ## Worked example
 
 Write a one-page template titled "Rules of Engagement" for your own lab that lists: owner, in-scope assets, allowed techniques, forbidden actions, emergency contact, start and end dates, evidence handling, and sign-off. Use it for every exercise, even self-directed ones; the habit transfers to client work.
+
+## Going deeper: paperwork that protects everyone
+
+Professional engagements run on documents. A **statement of work** describes deliverables and timing, **rules of engagement** describe what testers may and may not do, a **non-disclosure agreement** protects client data, and an **authorisation letter** names the people allowed to test and the contacts to call. Testers often carry **professional liability insurance**, because mistakes happen even with care.
+
+For bug reporting outside a contract, distinguish a **vulnerability disclosure policy (VDP)** (an invitation to report, with terms) from a **bug bounty** (a VDP that pays). Read the safe-harbour language: it describes what the organisation will and will not treat as unauthorised. Typical disclosure norms give the vendor a fixed window, commonly 90 days, to fix before details are published, and coordinate through the vendor or a body such as a CVE numbering authority. Never access more data than needed to prove an issue, never keep personal data you stumbled on, and always report in writing. When in doubt, stop and ask.
 
 ## Practice
 

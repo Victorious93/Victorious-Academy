@@ -8,51 +8,71 @@
       "question": "Which network mode is best for an intentionally vulnerable target?",
       "options": [
         "Bridged",
-        "Directly on the internet",
-        "Host-only"
+        "Host-only",
+        "Directly on the internet"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Host-only keeps the target reachable only from the host and lab VMs."
     },
     {
       "question": "Why take a snapshot of a clean VM?",
       "options": [
-        "You can roll back after experiments or mistakes",
         "It increases disk speed",
-        "It encrypts the VM"
+        "It encrypts the VM",
+        "You can roll back after experiments or mistakes"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Snapshots capture state so recovery is quick."
     },
     {
       "question": "What is the risk of bridged networking for a scan lab?",
       "options": [
-        "It disables Wi-Fi",
         "The VM appears on your real network, so scans can reach real devices",
+        "It disables Wi-Fi",
         "It prevents snapshots"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Bridged mode gives the VM a presence on your physical LAN."
     },
     {
       "question": "Why give Kali a NAT adapter and a host-only adapter?",
       "options": [
         "To double speed",
-        "Because Kali requires it",
-        "NAT for updates, host-only for the lab network"
+        "NAT for updates, host-only for the lab network",
+        "Because Kali requires it"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "This separates internet access for updates from the isolated attack range."
     },
     {
       "question": "Which is an intentionally vulnerable training target?",
       "options": [
-        "DVWA",
         "Your bank website",
-        "Your school server"
+        "Your school server",
+        "DVWA"
+      ],
+      "answer": 2,
+      "explanation": "DVWA is built to be insecure so people can practise legally."
+    },
+    {
+      "question": "Why turn off shared clipboard and folders for a vulnerable target?",
+      "options": [
+        "They cross the isolation boundary you built",
+        "They slow the VM",
+        "They are illegal"
       ],
       "answer": 0,
-      "explanation": "DVWA is built to be insecure so people can practise legally."
+      "explanation": "Shared channels can leak data or code between host and guest."
+    },
+    {
+      "question": "What does a router or firewall VM add to a lab?",
+      "options": [
+        "More disk space",
+        "Realistic segmentation and rules between networks",
+        "Faster Wi-Fi"
+      ],
+      "answer": 1,
+      "explanation": "It lets you practise and observe real segmentation."
     }
   ]
 }
@@ -80,6 +100,12 @@ Targets: use systems built for practice, such as Metasploitable, DVWA or OWASP J
 ## Worked example
 
 Create a host-only network, give Kali a second adapter on it, boot a target on the same network, and check addresses on both with `ip -br addr`. Confirm they are in the same /24, ping the target from Kali, and snapshot both VMs as "clean-baseline".
+
+## Going deeper: designing a lab that behaves like a real network
+
+A single host-only network is enough to start, but a more realistic lab teaches more. Add a **router/firewall VM** (pfSense or OPNsense are common free choices) with three virtual networks: an attacker segment for Kali, a server segment for targets, and an optional management segment. Firewall rules between segments let you practise what real engagements look like and, equally, how defenders restrict them.
+
+Give each VM a clear **name and snapshot labelling** convention, such as `win-target-clean` and `win-target-after-lab3`. Size resources modestly: Kali runs comfortably with a few gigabytes of memory and a couple of CPU cores, and targets can often be smaller. Turn off **shared clipboard and shared folders** for vulnerable targets, since those channels cross the isolation boundary you built. Finally, document the address plan (for example 192.168.56.0/24 for host-only) in the lab notes, and re-check isolation after every hypervisor update, because network defaults occasionally change.
 
 ## Practice
 

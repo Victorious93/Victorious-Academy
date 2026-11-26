@@ -8,51 +8,71 @@
       "question": "What is the purpose of a test set?",
       "options": [
         "To train the model faster",
-        "To clean data",
-        "An honest estimate of performance on unseen data"
+        "An honest estimate of performance on unseen data",
+        "To clean data"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "It must not influence training or tuning."
     },
     {
       "question": "What is the typical sign of overfitting?",
       "options": [
-        "High training score but much lower validation score",
         "Low scores everywhere",
-        "Equal scores"
+        "Equal scores",
+        "High training score but much lower validation score"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The model has memorised noise."
     },
     {
       "question": "What is data leakage?",
       "options": [
-        "Losing a file",
         "Information about the answer sneaking into the features",
+        "Losing a file",
         "A network breach of the dataset"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Leakage inflates results that will not survive deployment."
     },
     {
       "question": "How should time-series data usually be split?",
       "options": [
         "Randomly",
-        "Alphabetically",
-        "By time, training on the past and testing on the future"
+        "By time, training on the past and testing on the future",
+        "Alphabetically"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Random splits can leak future information into training."
     },
     {
       "question": "What is a label?",
       "options": [
-        "The correct answer the model should predict",
         "A column name only",
-        "A file extension"
+        "A file extension",
+        "The correct answer the model should predict"
+      ],
+      "answer": 2,
+      "explanation": "Supervised learning learns the mapping from features to labels."
+    },
+    {
+      "question": "Why fit a scaler on the training data only?",
+      "options": [
+        "Fitting on test data leaks information into training",
+        "Scalers cannot read test data",
+        "It makes training slower"
       ],
       "answer": 0,
-      "explanation": "Supervised learning learns the mapping from features to labels."
+      "explanation": "Leakage inflates results that vanish in production."
+    },
+    {
+      "question": "What does stratified splitting preserve?",
+      "options": [
+        "File sizes",
+        "Class proportions in each split",
+        "Column order"
+      ],
+      "answer": 1,
+      "explanation": "It keeps rare classes represented in each subset."
     }
   ]
 }
@@ -75,6 +95,24 @@ Also consider **bias and representativeness**: if your data under-represents som
 ## Worked example
 
 You build a model to detect phishing emails and achieve 99% accuracy. You then notice that the training data came from one company and phishing labelled by one analyst. Tested on another company's mail, accuracy drops to 80%. The lesson: report test performance on data that matches the real deployment, and say how the data was collected.
+
+## Going deeper: preparing data without leaking
+
+Real data is messy. Handle **missing values** deliberately (drop, fill with a median, or add an indicator), **encode categories** as numbers (one-hot encoding creates a column per category), and **scale** numeric features when the algorithm is sensitive to magnitude, for example standardising with z = (x - mean) / standard deviation. The key rule: **fit every preprocessing step on the training data only**, then apply it to validation and test data; otherwise statistics from the test set leak into training. A scikit-learn `Pipeline` enforces this:
+
+```python
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0, stratify=y)
+model = Pipeline([("scale", StandardScaler()), ("clf", LogisticRegression(max_iter=1000))])
+model.fit(X_train, y_train)
+print(model.score(X_test, y_test))
+```
+
+Use **k-fold cross-validation** to estimate performance when data is limited, and **stratified** splits to preserve class proportions. For imbalanced classes, try class weights or resampling, but always evaluate on untouched, realistic data.
 
 ## Practice
 
