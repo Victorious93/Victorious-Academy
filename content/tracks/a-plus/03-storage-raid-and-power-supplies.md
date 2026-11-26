@@ -7,62 +7,82 @@
     {
       "question": "Which RAID level has no redundancy?",
       "options": [
+        "RAID 0",
         "RAID 1",
-        "RAID 6",
-        "RAID 0"
+        "RAID 6"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "RAID 0 stripes data and loses everything if any drive fails."
     },
     {
       "question": "How many failed drives can RAID 6 survive?",
       "options": [
-        "Two",
         "One",
+        "Two",
         "Zero"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "RAID 6 keeps two parity blocks."
     },
     {
       "question": "What is the usable capacity of four 4 TB drives in RAID 5?",
       "options": [
         "8 TB",
-        "12 TB",
-        "16 TB"
+        "16 TB",
+        "12 TB"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "RAID 5 uses one drive's worth of capacity for parity: (4-1) x 4 = 12 TB."
     },
     {
       "question": "Why check the manual for an M.2 slot?",
       "options": [
+        "It may support SATA, NVMe or both",
         "All M.2 slots are identical",
-        "M.2 is a RAM type",
-        "It may support SATA, NVMe or both"
+        "M.2 is a RAM type"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "M.2 is a form factor; the protocol depends on the slot."
     },
     {
       "question": "What does 80 PLUS describe?",
       "options": [
-        "Power supply efficiency",
         "Maximum wattage",
+        "Power supply efficiency",
         "Fan speed"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The rating describes efficiency at defined loads."
     },
     {
       "question": "Which connector powers the motherboard main board?",
       "options": [
         "SATA power",
-        "24-pin",
-        "Molex fan"
+        "Molex fan",
+        "24-pin"
+      ],
+      "answer": 2,
+      "explanation": "The 24-pin ATX connector supplies the board."
+    },
+    {
+      "question": "Should an SSD be defragmented?",
+      "options": [
+        "No, it causes needless wear",
+        "Yes, weekly",
+        "Only on laptops"
+      ],
+      "answer": 0,
+      "explanation": "Defragmentation does not help flash storage and adds writes."
+    },
+    {
+      "question": "Which UPS type provides the cleanest continuous output?",
+      "options": [
+        "Standby",
+        "Online (double conversion)",
+        "Surge protector"
       ],
       "answer": 1,
-      "explanation": "The 24-pin ATX connector supplies the board."
+      "explanation": "An online UPS continuously supplies power from its inverter."
     }
   ]
 }
@@ -83,6 +103,12 @@ The **power supply unit (PSU)** converts mains AC to the DC voltages a PC uses (
 ## Worked example
 
 A client wants speed and safety for a small office file server with four drives. RAID 10 gives good speed and survives a single drive failure, but only half the capacity is usable. RAID 5 gives more capacity but slower writes and longer rebuilds. State the trade-off in one sentence, then recommend backups either way.
+
+## Going deeper: drive health and power protection
+
+**SMART** monitoring reports a drive's health indicators; rising reallocated sectors or read errors are a signal to back up and replace. **SSDs** wear with writes (rated in **TBW**), use **TRIM** to manage freed blocks efficiently, and should never be defragmented, though HDDs benefit from defragmentation. SATA III runs at 6 Gb/s; **NVMe** uses PCIe and a protocol designed for flash, so it avoids the old AHCI limits.
+
+Power components: ATX supplies a **20+4 pin** (24-pin) main connector, **modular** supplies let you attach only the cables you need, and the DC voltages are +3.3, +5 and +12 V. Protect equipment from the mains: a **surge protector** absorbs spikes but does nothing in an outage, a **standby UPS** switches to battery after a power loss, a **line-interactive UPS** also corrects voltage dips and surges, and an **online (double-conversion) UPS** continuously powers equipment from the battery path for the cleanest output. Size a UPS by the load in watts or volt-amperes plus the runtime you need to shut down gracefully, and test its battery regularly because batteries age.
 
 ## Practice
 

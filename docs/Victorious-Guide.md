@@ -1,6 +1,6 @@
 # Victorious Networking Academy: Victorious Framework Guide
 
-Living project guide. Update it whenever the project changes. Last updated: 2026-11-25 (version 2.2.0).
+Living project guide. Update it whenever the project changes. Last updated: 2026-11-25 (version 2.2.0, deepening pass 1).
 
 Confidence labels: **[Certain]** verified by running or inspecting it in this build session; **[Likely]** strong inference, not directly verified; **[Guessing]** assumption.
 
@@ -12,7 +12,7 @@ Confidence labels: **[Certain]** verified by running or inspecting it in this bu
 | Content pipeline (Markdown to course JSON) | Finished | Reproduces all 96 v1.0.0 lessons and labs byte for byte. **[Certain]** (tests) |
 | Android shell (Kotlin, Gradle, API 24 to 36) | Finished, **not run on a device** | Compiles, lints, unit-tests, signs. No emulator was available. **[Certain]** for build, **[Guessing]** for runtime behaviour on hardware |
 | Learning mechanics | Finished | Spaced repetition, flashcards, drills, packet simulator, light/dark theme, ranked search |
-| Academy tracks (11 subjects, 79 lessons) | **Finished (first release)** | Computer science, AI, Linux, Kali, Arch, BlackArch, A+, Network+, Security+, PC building, Hak5. About 32,000 words and 411 quiz questions (5 to 6 per lesson), validated by `tests/tracks.test.mjs`. **Not run on a device.** Depth is lower than the expanded core lessons (roughly 350 to 600 words each); see section 6 |
+| Academy tracks (13 subjects, 93 lessons) | **Finished (first release)** | Computer science, AI, Linux, Kali, Arch, BlackArch, A+, Network+, Security+, PC building, Raspberry Pi, ESP32, Hak5. About 32,000 words and 411 quiz questions (5 to 6 per lesson), validated by `tests/tracks.test.mjs`. **Not run on a device.** Depth is lower than the expanded core lessons (roughly 350 to 600 words each); see section 6 |
 | Deeper lesson content | **In progress** | Levels 1 and 2 (lessons 1 to 12) expanded to roughly 900 to 1,250 words each with six questions each. Lessons 13 to 72 unchanged from v1.0.0 |
 | Video | Updated | Six offline lessons with Kokoro narration, 48 kHz AAC-LC audio, English captions, transcripts, and chapter links. Playback speed and position are saved per video and included in progress backups. |
 | Ebook (PDF/EPUB) and lab kit | **Stale** | Still the v1.0.0 files. They do not contain the Level 1 expansion |
@@ -73,7 +73,7 @@ Known lint warnings (9, none are errors): three newer androidx versions availabl
 
 ## 6. Remaining work
 
-0. **Deepen the track lessons** to the core-course standard (900+ words, worked examples checked by script, citations added to `content/sources.json`). Priority order: Linux, A+, Network+, Security+ (the certification tracks), then the rest. Add labs and a final exam per track, a track-level flashcard deck for spaced review, and more infographics. Track quizzes are not yet part of the spaced-repetition review.
+0. **Deepen the remaining track lessons.** Pass 1 is done for Linux, A+, Network+ and Security+: every lesson now has an "In plain words" opener, a "Going deeper" section and 7 to 8 questions (500 to 800 words each, enforced by `tests/tracks.test.mjs`). Raspberry Pi and ESP32 (added later) were written at 6 questions and 450 to 650 words per lesson (enforced by tests) with a plain-words opener, and link to core lessons 49 to 54. Still at the first-release depth (about 350 to 600 words, 5 to 6 questions): Kali, Arch, BlackArch, PC building, computer science, AI and Hak5. Even the deepened lessons are below the core-course 900+ word standard, and their claims are not yet tied to `content/sources.json` citations; do that next. Add labs and a final exam per track, a track-level flashcard deck for spaced review, and more infographics. Track quizzes are not yet part of the spaced-repetition review.
 1. **Deepen lessons 13 to 72** in batches of one level (6 lessons). Target 900+ words, 6+ questions, every number and answer checked by script, citations only from `content/sources.json` (add sources first; Level 2 added S154 to S156). Levels 1 and 2 are the template: insert sections into the existing text, keep the original three questions first, balance answer positions, then add the lesson ids to `EXPANDED` in `tests/content.test.mjs`.
 2. **Regenerate the ebook and lab kit** from `content/` (pandoc can produce the EPUB; a PDF needs a renderer). They are currently stale.
 3. **Run the APK on real devices** (Android 7, a mid-range phone, a tablet, large font size, dark mode, TalkBack). Nothing in this repository has exercised the native shell at runtime.

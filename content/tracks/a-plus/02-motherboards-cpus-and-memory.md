@@ -8,61 +8,81 @@
       "question": "What determines whether a CPU physically fits a motherboard?",
       "options": [
         "The case colour",
-        "The RAM amount",
-        "The socket type"
+        "The socket type",
+        "The RAM amount"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The CPU socket must match the motherboard socket, and the board must support that CPU."
     },
     {
       "question": "Can DDR4 and DDR5 modules be interchanged?",
       "options": [
-        "No, they are keyed differently and electrically incompatible",
         "Yes, always",
-        "Only on laptops"
+        "Only on laptops",
+        "No, they are keyed differently and electrically incompatible"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Different generations use different notches and signalling."
     },
     {
       "question": "Which form factor is the smallest of these?",
       "options": [
-        "ATX",
         "Mini-ITX",
+        "ATX",
         "Micro-ATX"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Mini-ITX boards are very compact."
     },
     {
       "question": "What does ECC memory do?",
       "options": [
         "Triples speed",
-        "Stores data when powered off",
-        "Detects and corrects single-bit errors"
+        "Detects and corrects single-bit errors",
+        "Stores data when powered off"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "ECC improves reliability, which matters for servers."
     },
     {
       "question": "What is thermal paste for?",
       "options": [
-        "Filling microscopic gaps to improve heat transfer between CPU and cooler",
         "Gluing the CPU in",
-        "Cleaning the socket"
+        "Cleaning the socket",
+        "Filling microscopic gaps to improve heat transfer between CPU and cooler"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "It improves thermal contact between surfaces."
     },
     {
       "question": "What is SO-DIMM?",
       "options": [
-        "A type of CPU",
         "A smaller memory module used in laptops and small devices",
+        "A type of CPU",
         "A storage drive"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "SO-DIMMs are laptop-sized RAM."
+    },
+    {
+      "question": "Which firmware setting must be enabled to run virtual machines efficiently?",
+      "options": [
+        "Boot beep",
+        "Virtualization support (VT-x or AMD-V)",
+        "Fan colour"
+      ],
+      "answer": 1,
+      "explanation": "Hardware virtualisation extensions are often disabled by default."
+    },
+    {
+      "question": "What does Secure Boot do?",
+      "options": [
+        "Encrypts the disk by itself",
+        "Speeds up boot",
+        "Only allows trusted signed boot loaders to run"
+      ],
+      "answer": 2,
+      "explanation": "It checks signatures to prevent unauthorised boot code."
     }
   ]
 }
@@ -83,6 +103,14 @@ The **CPU** executes instructions. Key terms: **cores** (independent processing 
 ## Worked example
 
 You are asked to upgrade a desktop's RAM. Open the board manual or a system information tool to find: the memory generation (DDR4 or DDR5), the maximum supported capacity, the number of slots, and the supported speeds. Buy matched modules of the supported type, and install them in the slots the manual names for dual channel.
+
+## Going deeper: firmware settings, cooling and expansion
+
+In UEFI/BIOS setup you will meet settings that appear on the exam and in real tickets: the **boot order**, **Secure Boot** (only signed boot loaders run), the **TPM** (hardware for keys, needed for features like BitLocker and some OS requirements), and **virtualization support** (Intel VT-x or AMD-V, which must be enabled to run virtual machines). A firmware **password** protects settings.
+
+CPU sockets come as **LGA** (pins in the socket, contacts on the CPU) and **PGA** (pins on the CPU). Cooling is **air** (heat sink and fan), **liquid** (pump, radiator, cold plate) or passive. Overheating shows up as sudden shutdowns, throttling and loud fans; check dust, fan operation, paste and airflow before blaming software.
+
+Expansion cards use **PCIe** slots in x1, x4, x8 and x16 lane sizes; a card fits in a slot at least as large (and electrical lanes may be fewer than the physical size). Troubleshooting memory: reseat modules, test one at a time, run a memory test, and recall that mixed or mismatched modules can cause instability. A **POST error beep or code** differs by manufacturer, so look it up in the board manual instead of guessing.
 
 ## Practice
 

@@ -53,6 +53,26 @@
       ],
       "answer": 0,
       "explanation": "A repeating defect usually indicates a worn or contaminated part in the print path."
+    },
+    {
+      "question": "A laser printer has a stuck job and nothing prints. What is a typical fix?",
+      "options": [
+        "Replace the monitor",
+        "Clear the print spooler and restart the queue",
+        "Install a new router"
+      ],
+      "answer": 1,
+      "explanation": "A stuck job in the spooler can block everything behind it."
+    },
+    {
+      "question": "A monitor flickers or goes blank at one setting. What should you check?",
+      "options": [
+        "The keyboard layout",
+        "The BIOS date",
+        "Refresh rate and resolution supported by the display"
+      ],
+      "answer": 2,
+      "explanation": "An unsupported refresh rate commonly causes blank or flickering output."
     }
   ]
 }
@@ -75,6 +95,14 @@ Input devices, KVM switches, scanners and barcode readers connect through standa
 ## Worked example
 
 A user plugs a second monitor into a laptop's USB-C port and nothing appears. Questions to ask: does that port support video output (DisplayPort Alt Mode or Thunderbolt)? Is the cable rated for video? Is the monitor on the correct input? Check the laptop's specification, not just the connector shape.
+
+## Going deeper: symptom-led peripheral troubleshooting
+
+For a **display with no image**, confirm power and the correct input source, test the cable, try another port or monitor, and check resolution and refresh settings (an unsupported refresh rate gives a blank or flickering screen). **Dead or stuck pixels** are hardware faults; **ghosting or burn-in** can affect some panels. **Flickering** often points at refresh rate, a loose cable or a failing backlight.
+
+For **printing**, follow the path: is the printer powered and online, is the right queue selected, is the job stuck (clear the print spooler), is the driver correct, is the network address reachable? Paper jams call for removing paper gently in the direction of travel and checking rollers. A blank page from a laser printer can point to a missing toner cartridge seal or a transfer problem; faint print suggests low toner or a worn component.
+
+Legacy and mobile connectors still appear: **Lightning** (Apple's older mobile connector), **FireWire**, **serial** and **parallel** ports. Wireless peripherals use **Bluetooth**, so pairing and battery or interference checks come first. Keep the order from earlier: identify, theorise, test, fix, verify, document, and write down what resolved the ticket for the next person.
 
 ## Practice
 
