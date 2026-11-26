@@ -1,0 +1,182 @@
+[
+  {
+    "question": "What do unauthorised-access laws such as the CFAA and the Computer Misuse Act generally turn on?",
+    "options": [
+      "Whether the tool was free",
+      "Whether you caused damage only",
+      "Whether you were authorised"
+    ],
+    "answer": 2,
+    "explanation": "Authorisation is the key question, which is why written scope matters."
+  },
+  {
+    "question": "Why is a prebuilt Kali VM a good safe start?",
+    "options": [
+      "It works with snapshots and guest tools out of the box",
+      "It needs no updates",
+      "It cannot be misused"
+    ],
+    "answer": 0,
+    "explanation": "VMs are easy to snapshot, restore and isolate."
+  },
+  {
+    "question": "A friend asks you to \"just check\" whether their company website has weaknesses, with no paperwork. What is the correct response?",
+    "options": [
+      "Run a quick scan; they said it was fine",
+      "Decline until written authorisation and scope exist",
+      "Scan only at night"
+    ],
+    "answer": 1,
+    "explanation": "Permission from someone with authority, in writing, is required."
+  },
+  {
+    "question": "Why turn off shared clipboard and folders for a vulnerable target?",
+    "options": [
+      "They cross the isolation boundary you built",
+      "They slow the VM",
+      "They are illegal"
+    ],
+    "answer": 0,
+    "explanation": "Shared channels can leak data or code between host and guest."
+  },
+  {
+    "question": "What does a router or firewall VM add to a lab?",
+    "options": [
+      "More disk space",
+      "Realistic segmentation and rules between networks",
+      "Faster Wi-Fi"
+    ],
+    "answer": 1,
+    "explanation": "It lets you practise and observe real segmentation."
+  },
+  {
+    "question": "What is passive information gathering?",
+    "options": [
+      "Scanning ports",
+      "Using data already published without sending traffic to the target",
+      "Guessing passwords"
+    ],
+    "answer": 1,
+    "explanation": "It avoids contacting the target directly."
+  },
+  {
+    "question": "What should you read first when learning an unfamiliar tool?",
+    "options": [
+      "Its source code",
+      "Nothing",
+      "The examples in its help or manual page"
+    ],
+    "answer": 2,
+    "explanation": "Examples show the intended use quickly."
+  },
+  {
+    "question": "Nmap shows a port as filtered. What does that most accurately mean?",
+    "options": [
+      "The port is closed",
+      "The service is secure",
+      "No clear answer was received, so the state is unknown, often due to filtering"
+    ],
+    "answer": 2,
+    "explanation": "Filtered is not the same as closed or secure."
+  },
+  {
+    "question": "What does ndiff compare?",
+    "options": [
+      "Two Nmap XML scans to show what changed",
+      "Two passwords",
+      "Two kernels"
+    ],
+    "answer": 0,
+    "explanation": "It highlights new or changed ports and services."
+  },
+  {
+    "question": "What does the open|filtered state commonly mean?",
+    "options": [
+      "The port is definitely open",
+      "No response, so Nmap cannot tell if it is open or filtered",
+      "The host is down"
+    ],
+    "answer": 1,
+    "explanation": "This is typical for UDP, where silence is ambiguous."
+  },
+  {
+    "question": "What does SSLKEYLOGFILE allow in Wireshark?",
+    "options": [
+      "Breaking anyone's HTTPS",
+      "Decrypting TLS traffic from your own browser session",
+      "Speeding up captures"
+    ],
+    "answer": 1,
+    "explanation": "It exports session secrets for traffic you generate yourself."
+  },
+  {
+    "question": "A scanner reports a critical vulnerability on your lab target. What should you do before writing it up?",
+    "options": [
+      "Validate it with minimal impact and record evidence",
+      "Report it as confirmed",
+      "Ignore it"
+    ],
+    "answer": 0,
+    "explanation": "Scanner output is a candidate until validated."
+  },
+  {
+    "question": "What is the purpose of a capture ring buffer?",
+    "options": [
+      "To encrypt packets",
+      "To filter DNS",
+      "To keep a fixed number of files so the disk does not fill"
+    ],
+    "answer": 2,
+    "explanation": "Old files are overwritten as new ones are written."
+  },
+  {
+    "question": "Why combine CVSS with business context?",
+    "options": [
+      "CVSS is always wrong",
+      "It makes reports shorter",
+      "A base score ignores the system's role and exposure"
+    ],
+    "answer": 2,
+    "explanation": "Priority depends on likelihood and impact in your environment."
+  },
+  {
+    "question": "What belongs in an executive summary?",
+    "options": [
+      "Overall risk and the most important fixes in plain language",
+      "Raw scan output",
+      "Every command run"
+    ],
+    "answer": 0,
+    "explanation": "Executives need decisions, not logs."
+  },
+  {
+    "question": "Where is it legal to practise offensive techniques?",
+    "options": [
+      "On ranges and targets you own or a platform explicitly permits",
+      "On any public website",
+      "On your employer's network without permission"
+    ],
+    "answer": 0,
+    "explanation": "Platform terms and ownership define what is allowed."
+  },
+  {
+    "question": "You captured traffic during a test. How should you treat the capture file?",
+    "options": [
+      "Post it publicly to show the result",
+      "As sensitive data: protect it and delete it per policy",
+      "Leave it on a shared drive"
+    ],
+    "answer": 1,
+    "explanation": "Captures can include credentials and personal data."
+  },
+  {
+    "question": "Why ask a peer to repeat your steps from your notes?",
+    "options": [
+      "It is required by law",
+      "It shows whether your documentation is complete",
+      "It saves disk space"
+    ],
+    "answer": 1,
+    "explanation": "Reproducibility is the test of good notes."
+  }
+]

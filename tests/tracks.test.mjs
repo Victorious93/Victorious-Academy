@@ -106,3 +106,37 @@ test('Raspberry Pi and ESP32 tracks are complete and linked to the core embedded
   assert.ok(tracks.find(t => t.id === 'esp32').lessons.some(l => /3\.3 V/.test(l.body)), 'logic-level safety stated');
   assert.ok(tracks.find(t => t.id === 'raspberry-pi').lessons.some(l => /not 5 V tolerant/.test(l.body)), 'GPIO safety stated');
 });
+
+test('every track has a hands-on lab and a final exam with the safety rules in place', () => {
+  for (const t of tracks) {
+    assert.ok(t.lab, `${t.id}: lab`);
+    assert.ok(t.lab.words >= 250, `${t.id}: lab words ${t.lab.words}`);
+    assert.match(t.lab.body, /own|fictional|spare|virtual machine/i, `${t.id}: lab states what you may use`);
+    assert.ok(t.finalExam.length >= 12, `${t.id}: exam size ${t.finalExam.length}`);
+    // at least one question from every lesson plus four scenario questions
+    assert.ok(t.finalExam.length >= t.lessons.length + 4, `${t.id}: exam covers every lesson`);
+    const texts = new Set(t.finalExam.map(q => q.question));
+    assert.equal(texts.size, t.finalExam.length, `${t.id}: no duplicate exam questions`);
+  }
+});
+
+test('hands-on security labs keep scope and cleanup front and centre', () => {
+  for (const id of ['kali', 'blackarch', 'hak5']) {
+    const lab = tracks.find(t => t.id === id).lab.body;
+    assert.match(lab, /host-only|disposable|own/i, id);
+    assert.match(lab, /## Clean up/, id);
+  }
+  assert.match(tracks.find(t => t.id === 'kali').lab.body, /scope sentence/i);
+});
+
+test('lab and exam progress is validated against the known course', () => {
+  const linux = tracks.find(t => t.id === 'linux');
+  const s = sanitizeTrackState({
+    labs: { linux: true, ghost: true, arch: 'yes' },
+    exams: { linux: { answers: linux.finalExam.map(() => 0), score: 99, total: 99 }, kali: { answers: [0], score: 1, total: 1 } },
+  }, tracks);
+  assert.deepEqual(s.labs, { linux: true });
+  assert.equal(Object.keys(s.exams).join(','), 'linux');
+  assert.ok(s.exams.linux.score <= s.exams.linux.total);
+  assert.equal(s.exams.linux.total, linux.finalExam.length);
+});

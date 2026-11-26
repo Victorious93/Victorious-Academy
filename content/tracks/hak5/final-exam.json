@@ -1,0 +1,142 @@
+[
+  {
+    "question": "Why does monitoring people need extra care legally?",
+    "options": [
+      "Monitoring is always allowed",
+      "It is only a technical issue",
+      "Consent and privacy laws may apply even on your own network"
+    ],
+    "answer": 2,
+    "explanation": "Laws on recording keystrokes, screens and traffic vary."
+  },
+  {
+    "question": "What should you do with hardware whose origin is unknown?",
+    "options": [
+      "Treat it as untrustworthy",
+      "Plug it into your main PC",
+      "Sell it"
+    ],
+    "answer": 0,
+    "explanation": "Tampered or counterfeit devices are a supply-chain risk."
+  },
+  {
+    "question": "A coworker finds an unknown USB device in the car park. What should they do?",
+    "options": [
+      "Plug it in to find the owner",
+      "Report it to security without plugging it in",
+      "Keep it"
+    ],
+    "answer": 1,
+    "explanation": "Unknown devices can carry attacks and should be handled as evidence."
+  },
+  {
+    "question": "What should happen if a lab device goes missing?",
+    "options": [
+      "Treat it as a security incident and report it",
+      "Ignore it",
+      "Buy another quietly"
+    ],
+    "answer": 0,
+    "explanation": "Anyone who finds it may misuse it."
+  },
+  {
+    "question": "What belongs in an inventory spreadsheet?",
+    "options": [
+      "Only the price",
+      "Asset tag, model, serial, firmware, location and last check",
+      "Only the colour"
+    ],
+    "answer": 1,
+    "explanation": "Good records make control and recovery possible."
+  },
+  {
+    "question": "You write a payload for a test VM. Which design choice is safest?",
+    "options": [
+      "Long and automatic with no review",
+      "Copied from the internet and unread",
+      "Short, visible, harmless, reviewed and versioned"
+    ],
+    "answer": 2,
+    "explanation": "Small visible payloads are easy to review and debug."
+  },
+  {
+    "question": "What should a payload file header contain?",
+    "options": [
+      "Only a joke",
+      "Author, date, purpose, target and expected visible result",
+      "A password"
+    ],
+    "answer": 1,
+    "explanation": "Clear metadata makes payloads reviewable."
+  },
+  {
+    "question": "Why test payloads across a matrix of OS versions and layouts?",
+    "options": [
+      "It is required by law",
+      "It makes them longer",
+      "Timing and layout differences cause most failures"
+    ],
+    "answer": 2,
+    "explanation": "A payload that works on one setup may type garbage on another."
+  },
+  {
+    "question": "Which Windows event records a new external device?",
+    "options": [
+      "Event 4624",
+      "Event 7036",
+      "Event 6416"
+    ],
+    "answer": 2,
+    "explanation": "Audit PNP Activity records new external devices as event 6416."
+  },
+  {
+    "question": "A client asks for a physical test. Which document must exist before any attempt?",
+    "options": [
+      "Signed authorisation with scope, dates and contacts",
+      "A verbal agreement",
+      "A tool list"
+    ],
+    "answer": 0,
+    "explanation": "Written authority protects testers and the organisation."
+  },
+  {
+    "question": "What is a sensible way to roll out a USBGuard policy?",
+    "options": [
+      "Start in monitoring, learn normal, then enforce",
+      "Block everything on day one",
+      "Disable it"
+    ],
+    "answer": 0,
+    "explanation": "Staged rollout avoids locking out legitimate devices."
+  },
+  {
+    "question": "Why include controls that worked in a report?",
+    "options": [
+      "They recognise good practice and show what to keep",
+      "They fill space",
+      "They hide weaknesses"
+    ],
+    "answer": 0,
+    "explanation": "Reports should be balanced and useful."
+  },
+  {
+    "question": "What is a tabletop exercise?",
+    "options": [
+      "Testing a table",
+      "Discussing a scenario without touching equipment",
+      "A network capture"
+    ],
+    "answer": 1,
+    "explanation": "It examines response without operational risk."
+  },
+  {
+    "question": "Which control best limits the effect of a rogue USB keyboard on a workstation?",
+    "options": [
+      "A longer cable",
+      "Device allow-listing plus least privilege and alerts on rapid typing",
+      "Hiding the SSID"
+    ],
+    "answer": 1,
+    "explanation": "Layered controls reduce both likelihood and impact."
+  }
+]

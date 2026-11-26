@@ -1,0 +1,122 @@
+[
+  {
+    "question": "What should you do with a downloaded ISO before writing it to media?",
+    "options": [
+      "Rename it",
+      "Skip verification",
+      "Verify the published checksum or signature"
+    ],
+    "answer": 2,
+    "explanation": "Verification protects against corruption and tampering."
+  },
+  {
+    "question": "You are tempted to install the entire BlackArch repository on a small VM. What is the better plan?",
+    "options": [
+      "Install by category as needs arise and learn each tool",
+      "Install everything now",
+      "Disable updates"
+    ],
+    "answer": 0,
+    "explanation": "Smaller, understood toolboxes are easier to maintain and explain."
+  },
+  {
+    "question": "Which is a benefit of adding the repository to plain Arch?",
+    "options": [
+      "You control the base system and package set",
+      "No updates are needed",
+      "It removes Arch"
+    ],
+    "answer": 0,
+    "explanation": "You choose which tool groups to install."
+  },
+  {
+    "question": "What does pacman -Si show about a package?",
+    "options": [
+      "Download and installed size, among other details",
+      "Network speed",
+      "Kernel logs"
+    ],
+    "answer": 0,
+    "explanation": "It helps you judge cost before installing."
+  },
+  {
+    "question": "A tool breaks after a rolling update while you are writing a report. What is the best approach?",
+    "options": [
+      "Delete the report",
+      "Downgrade from the cache if needed, note versions, and check upstream issues",
+      "Install a random replacement"
+    ],
+    "answer": 1,
+    "explanation": "Reproducibility needs version records and a way back."
+  },
+  {
+    "question": "Why record pacman -Qqe in your notes?",
+    "options": [
+      "To speed up pacman",
+      "To rebuild the same toolbox on another machine",
+      "To remove orphans"
+    ],
+    "answer": 1,
+    "explanation": "A package list makes your toolbox reproducible."
+  },
+  {
+    "question": "Why does pip install fail system-wide on Arch?",
+    "options": [
+      "Pip is banned",
+      "The system Python is marked externally managed",
+      "The kernel blocks it"
+    ],
+    "answer": 1,
+    "explanation": "Using venv or pipx avoids breaking system packages."
+  },
+  {
+    "question": "Why keep older package files from the cache?",
+    "options": [
+      "To save disk",
+      "They speed up boot",
+      "To reinstall the exact version needed to reproduce a result"
+    ],
+    "answer": 2,
+    "explanation": "Downgrading from cache restores a known version."
+  },
+  {
+    "question": "You find a vulnerability on a site you were not hired to test. What is the responsible path?",
+    "options": [
+      "Exploit it further to prove it",
+      "Post details publicly",
+      "Follow the owner's disclosure policy and report without further access"
+    ],
+    "answer": 2,
+    "explanation": "Coordinated disclosure protects users and keeps you within the law."
+  },
+  {
+    "question": "What is a rules-of-engagement document for?",
+    "options": [
+      "Setting the invoice date",
+      "Listing tools",
+      "Defining what testers may and may not do"
+    ],
+    "answer": 2,
+    "explanation": "It sets boundaries and expectations."
+  },
+  {
+    "question": "What does safe-harbour language describe?",
+    "options": [
+      "What the organisation will not treat as unauthorised",
+      "The price of a bounty",
+      "The CVE number"
+    ],
+    "answer": 0,
+    "explanation": "It tells researchers what conduct is protected."
+  },
+  {
+    "question": "Why record the date and checksum of the ISO or repository setup you used?",
+    "options": [
+      "It documents what you trusted and lets you reproduce the build",
+      "It makes updates faster",
+      "It is required to boot"
+    ],
+    "answer": 0,
+    "explanation": "Provenance records support trust and repeatability."
+  }
+]

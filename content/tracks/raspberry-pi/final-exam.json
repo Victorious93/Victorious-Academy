@@ -1,0 +1,182 @@
+[
+  {
+    "question": "Where should you check current model and power specifications?",
+    "options": [
+      "A forum post from years ago",
+      "The official Raspberry Pi documentation",
+      "Memory"
+    ],
+    "answer": 1,
+    "explanation": "Models, power needs and prices change."
+  },
+  {
+    "question": "Which project suits a microcontroller better than a Pi?",
+    "options": [
+      "A home file server",
+      "A desktop web browser",
+      "A battery sensor that wakes, reports and sleeps for months"
+    ],
+    "answer": 2,
+    "explanation": "Microcontrollers excel at tiny, low-power, single-purpose tasks."
+  },
+  {
+    "question": "A headless Pi randomly reboots under load and shows undervoltage warnings. What is the best fix?",
+    "options": [
+      "Overclock it",
+      "Add more services",
+      "Use a power supply that meets the model's official requirement"
+    ],
+    "answer": 2,
+    "explanation": "Unstable power is a common cause of crashes and corruption."
+  },
+  {
+    "question": "What is a DHCP reservation useful for here?",
+    "options": [
+      "Increasing Wi-Fi speed",
+      "Giving the Pi the same address every time",
+      "Encrypting the card"
+    ],
+    "answer": 1,
+    "explanation": "A fixed address makes the Pi easy to find and to firewall."
+  },
+  {
+    "question": "Which command updates a Pi OS system fully?",
+    "options": [
+      "sudo rm -rf /var",
+      "pacman -Syu",
+      "sudo apt update && sudo apt full-upgrade"
+    ],
+    "answer": 2,
+    "explanation": "Raspberry Pi OS uses apt like other Debian-family systems."
+  },
+  {
+    "question": "What should drive a motor or relay instead of a GPIO pin directly?",
+    "options": [
+      "A longer wire",
+      "A transistor or driver board with its own power supply",
+      "Nothing, pins can do it"
+    ],
+    "answer": 1,
+    "explanation": "GPIO pins supply very little current."
+  },
+  {
+    "question": "Which command shows a pin diagram on the Pi?",
+    "options": [
+      "lsblk",
+      "dmesg",
+      "pinout"
+    ],
+    "answer": 2,
+    "explanation": "The gpiozero tools include pinout for the board."
+  },
+  {
+    "question": "You want a Pi to survive sudden power loss in the field. Which approach helps most?",
+    "options": [
+      "Read-only root or overlay, a UPS for clean shutdown, and a watchdog",
+      "A bigger case",
+      "More logging to the SD card"
+    ],
+    "answer": 0,
+    "explanation": "Reduce writes and recover automatically."
+  },
+  {
+    "question": "Which command shows what a Pi is listening on?",
+    "options": [
+      "ls -l",
+      "ss -tulpn",
+      "uname -r"
+    ],
+    "answer": 1,
+    "explanation": "It lists listening sockets with their processes."
+  },
+  {
+    "question": "What should you do before disabling SSH password login?",
+    "options": [
+      "Delete the user",
+      "Reboot twice",
+      "Confirm key login works and keep a second session open"
+    ],
+    "answer": 2,
+    "explanation": "This avoids locking yourself out."
+  },
+  {
+    "question": "What is a benefit of running services in Docker containers?",
+    "options": [
+      "No need for updates",
+      "Isolation and easy rebuilds",
+      "More RAM"
+    ],
+    "answer": 1,
+    "explanation": "Containers package an app and its dependencies."
+  },
+  {
+    "question": "You connect a 5 V sensor output directly to a GPIO pin. What is the risk?",
+    "options": [
+      "None",
+      "Damage to the pin or board, because GPIO is 3.3 V",
+      "Faster readings"
+    ],
+    "answer": 1,
+    "explanation": "Use a level shifter for 5 V signals."
+  },
+  {
+    "question": "What should you do before changing the router DNS for the whole house?",
+    "options": [
+      "Disable the router",
+      "Remove the Pi",
+      "Test with one device and record the old settings"
+    ],
+    "answer": 2,
+    "explanation": "Staged change with a rollback keeps the household online."
+  },
+  {
+    "question": "What is a risk of forgetting a lab Pi on your network?",
+    "options": [
+      "It cools the room",
+      "It becomes an unpatched weak point",
+      "Nothing"
+    ],
+    "answer": 1,
+    "explanation": "Neglected devices accumulate vulnerabilities."
+  },
+  {
+    "question": "Does a security distribution make unauthorised testing acceptable?",
+    "options": [
+      "Yes, always",
+      "Only on ARM",
+      "No, authorisation is still required"
+    ],
+    "answer": 2,
+    "explanation": "The legal rule does not depend on the operating system."
+  },
+  {
+    "question": "What is the safest way to manage a remote fleet?",
+    "options": [
+      "Open SSH to the internet on every device",
+      "Over a VPN with staged updates and rollback",
+      "Never update"
+    ],
+    "answer": 1,
+    "explanation": "Controlled access and staged rollout limit risk."
+  },
+  {
+    "question": "Which backup practice is trustworthy?",
+    "options": [
+      "A single image never tested",
+      "A copy on the same card",
+      "A backup you have restored onto a clean card"
+    ],
+    "answer": 2,
+    "explanation": "Restore tests prove a backup works."
+  },
+  {
+    "question": "What is the point of a UPS HAT?",
+    "options": [
+      "Add Wi-Fi",
+      "Increase GPIO pins",
+      "Allow a graceful shutdown during a power loss"
+    ],
+    "answer": 2,
+    "explanation": "A clean shutdown prevents filesystem corruption."
+  }
+]
