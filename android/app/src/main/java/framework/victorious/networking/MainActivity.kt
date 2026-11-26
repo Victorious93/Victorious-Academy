@@ -107,6 +107,11 @@ class MainActivity : ComponentActivity(), CourseBridge.Host {
         })
     }
 
+    override fun onPause() {
+        webView?.evaluateJavascript("window.VictoriousAndroid && window.VictoriousAndroid.pauseVideos()", null)
+        super.onPause()
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         webView?.saveState(outState)

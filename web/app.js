@@ -3,11 +3,13 @@ import {createFeatures} from './features.mjs';
 import {search} from './search.mjs';
 import {initThemeToggle} from './theme.mjs';
 import {createTracks,TRACKS_KEY} from './tracks.mjs';
+import {bindVideoPlayback,formatVideoTime,PLAYBACK_RATES,videoResumeTime} from './video-playback.mjs';
 
 const NATIVE=typeof window.AndroidCourse==='object';
 const KEY='victorious-networking-progress-v1';
 const main=document.querySelector('#main');
 let course,videos=[],progress=freshProgress(),toastTimer;
+let videoPlayers=[];
 let storageAvailable=true;
 const narrow=window.matchMedia('(max-width:850px)');
 function setMenu(open,restoreFocus=false){const sidebar=document.querySelector('#sidebar');sidebar.classList.toggle('open',open);document.querySelector('#menu-btn').setAttribute('aria-expanded',String(open));sidebar.inert=narrow.matches&&!open;document.querySelector('.workspace').inert=narrow.matches&&open;if(open&&narrow.matches)document.querySelector('#close-menu').focus();else if(restoreFocus)document.querySelector('#menu-btn').focus();}
@@ -36,9 +38,48 @@ function labs(id){if(id){const l=course.labs.find(l=>l.id===Number(id));if(!l)re
 return title('PRACTICE LABS','Learn it by doing it.','Start with the software topology. Add physical equipment only where the exercise needs it, and label simulations clearly.')+`<div class="alert">Use a disposable Ubuntu practice VM for privileged labs. Read each prerequisite and cleanup step. Download the runnable files from the study guide.</div><div class="grid two">${course.labs.map(l=>`<a class="card track" href="#labs/${l.id}"><span class="tag">LAB ${l.id} ${progress.labs.includes(l.id)?'· RECORDED':''}</span><h3>${e(l.title)}</h3><p>${l.optionalPhysical?'Physical or explicitly simulated branch.':'Guided software, calculation or design activity.'}</p><span class="text-link">Open lab instructions</span></a>`).join('')}</div>`;}
 function atlas(){return title('VISUAL ATLAS','See how the pieces connect.','Eighteen original diagrams. Open a full-size image to inspect details; use the matching lesson for assumptions and exceptions.')+`<div class="grid two gallery">${course.atlas.map(v=>`<div class="card"><a href="${e(v.src)}" target="_blank" rel="noopener"><img src="${e(v.src)}" alt="${e(v.title)}" loading="lazy"><h3>${e(v.title)}</h3></a><p class="small"><a class="text-link" href="${e(v.svg)}" download>Download editable SVG</a></p></div>`).join('')}</div>`;}
 function videoCallout(id){const v=videos.filter(x=>x.lessons.includes(id));return v.length?`<div class="alert video-callout"><strong>Watch:</strong> ${v.map(x=>`<a class="text-link" href="#videos/${e(x.id)}">${e(x.title)} (${e(x.durationText)})</a>`).join(' · ')}</div>`:'';}
-function mmss(t){const m=Math.floor(t/60),s=Math.floor(t%60);return `${m}:${String(s).padStart(2,'0')}`;}
-async function loadChapters(){for(const box of document.querySelectorAll('[data-chapters]')){try{const r=await fetch(box.dataset.chapters);if(!r.ok)continue;const list=await r.json();box.innerHTML=list.map(c=>`<button class="button subtle" data-action="seek" data-video="${e(box.dataset.video)}" data-t="${Number(c.start_seconds)}">Scene ${Number(c.scene)} · ${mmss(Number(c.start_seconds))}</button>`).join('');}catch{/* chapters are optional */}}}
-function videoView(focusId=''){return title('COMPANION VIDEOS','Watch the concept take shape.','Six narrated lessons explain selected concepts from the full course. Captions and transcripts are included. All six videos and captions are bundled for offline playback.')+`<div class="grid two">${videos.map(v=>`<section class="card video-card" id="video-${e(v.id)}"><video id="player-${e(v.id)}" controls preload="none" playsinline poster="${e(v.poster)}"><source src="${e(v.src)}" type="video/mp4"><track kind="captions" src="${e(v.captions)}" srclang="en" label="English captions" default></video><div class="video-content"><span class="tag">${e(v.durationText||'VIDEO LESSON')}</span><h3>${e(v.title)}</h3><p>${e(v.description)}</p><p class="small muted">Covers ${v.lessons.map(n=>`<a class="text-link" href="#lesson/${n}">lesson ${n}</a>`).join(', ')}</p><div class="button-row chapters" data-chapters="${e(v.src.replace(/\.mp4$/,'-chapters.json'))}" data-video="${e(v.id)}" aria-label="Jump to scene"></div><div class="button-row"><span class="pill">Included offline</span><a class="button subtle" href="${e(v.transcript)}" download>Transcript</a><a class="button subtle" href="${e(v.src)}" download>Download MP4</a></div></div></section>`).join('')}</div><p class="muted small">Narration uses a synthetic teaching voice. Physical hardware demonstrations are described rather than claimed as recorded tests.</p>`;}
+async function loadChapters(){for(const box of document.querySelectorAll('[data-chapters]')){try{const r=await fetch(box.dataset.chapters);if(!r.ok)continue;const list=await r.json();box.innerHTML=list.map(c=>`<button class="button subtle" data-action="seek" data-video="${e(box.dataset.video)}" data-t="${Number(c.start_seconds)}">Scene ${Number(c.scene)} · ${formatVideoTime(Number(c.start_seconds))}</button>`).join('');}catch{/* chapters are optional */}}}
+
+function videoView(){
+  const cards = videos.map(video => {
+    const id = e(video.id);
+    const saved = progress.videoState[video.id];
+    const time = videoResumeTime(saved, video);
+    const rate = saved?.rate ?? 1;
+    const rates = PLAYBACK_RATES.map(option =>
+      `<option value="${option}"${option === rate ? ' selected' : ''}>${option}×</option>`
+    ).join('');
+    return `<section class="card video-card" id="video-${id}">
+      <video id="player-${id}" controls preload="none" playsinline poster="${e(video.poster)}" aria-label="${e(video.title)}">
+        <source src="${e(video.src)}" type="video/mp4">
+        <track kind="captions" src="${e(video.captions)}" srclang="en" label="English captions" default>
+      </video>
+      <div class="video-content">
+        <span class="tag">${e(video.durationText || 'VIDEO LESSON')}</span>
+        <h3>${e(video.title)}</h3>
+        <p>${e(video.description)}</p>
+        <div class="button-row video-playback">
+          <label for="speed-${id}">Playback speed</label>
+          <select class="field" id="speed-${id}" data-playback-rate>${rates}</select>
+          <button class="button secondary" type="button" data-resume-video${time ? '' : ' hidden'}>Resume at ${formatVideoTime(time)}</button>
+        </div>
+        <p class="small muted">Covers ${video.lessons.map(n => `<a class="text-link" href="#lesson/${n}">lesson ${n}</a>`).join(', ')}</p>
+        <div class="button-row chapters" data-chapters="${e(video.src.replace(/\.mp4$/,'-chapters.json'))}" data-video="${id}" aria-label="Jump to scene"></div>
+        <div class="button-row">
+          <span class="pill">Included offline</span>
+          <a class="button subtle" href="${e(video.transcript)}" download>Transcript</a>
+          <a class="button subtle" href="${e(video.src)}" download>Download MP4</a>
+        </div>
+      </div>
+    </section>`;
+  }).join('');
+  return title('COMPANION VIDEOS','Video lessons','Watch offline with English captions. Your position and playback speed are saved for each video.') +
+    `<div class="grid two">${cards}</div><p class="muted small">Kokoro synthetic narration.</p>`;
+}
+
+function pauseVideos() {
+  for (const player of videoPlayers) player.pause();
+}
 function hardware(){return title('HARDWARE FIELD GUIDE','Know the tool. Check the model.','A dated map of Hak5 product families and legacy devices, alongside the Pi, ESP32 and radio tracks. Physical tests remain your lab work.')+`<div class="button-row"><a class="button secondary" href="#course/9">Pi and ESP32 lessons</a><a class="button secondary" href="#course/10">Radio and HackRF lessons</a><a class="button secondary" href="#course/11">Hak5 foundations</a></div><div class="filterbar"><label class="sr-only" for="hardware-filter">Filter hardware</label><input id="hardware-filter" class="field" placeholder="Find TETRA, Turtle, O.MG, Packet Squirrel…" type="search"></div><div id="hardware-results" class="grid two">${hardwareCards(course.catalog)}</div>`;}
 function hardwareCards(rows){return rows.map(c=>`<article class="card hardware-card"><span class="catalog-status">${e(c.status)}</span><h3>${e(c.name)}</h3><p>${e(c.goal)}</p><div class="button-row"><a class="button secondary" href="#lesson/${c.lesson}">Study lesson ${c.lesson}</a><a class="text-link" href="${e(course.sources[c.source].url)}" target="_blank" rel="noopener noreferrer">Primary reference</a></div></article>`).join('')||'<p class="empty">No matching product family.</p>';}
 function toolkit(){return title('CALCULATORS','Make the numbers explainable.','These tools calculate models. They do not run network commands or certify a physical design. Record your assumptions with the result.')+`<div class="grid two"><section class="card"><h2>IPv4 subnet</h2><p class="muted small">Network, mask, conventional usable range and exceptions.</p><form class="tool-form" data-tool="subnet"><label class="field-label" for="cidr">Address and prefix</label><input id="cidr" class="field" name="cidr" value="192.168.50.77/26" required><button class="button">Calculate subnet</button><pre class="result" aria-live="polite">Enter a prefix to calculate.</pre></form></section><section class="card"><h2>Longest prefix match</h2><p class="muted small">A destination-only model. Policy routing and metrics are outside this calculator.</p><form class="tool-form" data-tool="route"><label class="field-label" for="destination">Destination IPv4</label><input id="destination" class="field" name="destination" value="10.20.4.9" required><label class="field-label" for="routes">Routes, one prefix=label per line</label><textarea id="routes" name="routes" rows="3">10.0.0.0/8=A
@@ -54,10 +95,30 @@ function updateBadge(){const badge=document.querySelector('#review-badge');if(!b
 function missing(){return title('COURSE LIBRARY','That page is unavailable.')+'<a class="button" href="#home">Return to overview</a>';}
 
 let lastRoute='';
-function render(){if(!course)return;const [rawRoute,value='',sub='']=location.hash.slice(1).split('/');const route=rawRoute||'home';let body;if(lastRoute!==route)features.leave();lastRoute=route;
+function render(){
+  if(!course)return;
+  pauseVideos();
+  videoPlayers=[];
+  const [rawRoute,value='',sub='']=location.hash.slice(1).split('/');
+  const route=rawRoute||'home';
+  let body;
+  if(lastRoute!==route)features.leave();
+  lastRoute=route;
 if(route==='home')body=home();else if(route==='tracks')body=tracksApi.index();else if(route==='track')body=tracksApi.view(value,sub);else if(route==='course')body=library(value);else if(route==='lesson')body=lesson(value);else if(route==='labs')body=labs(value);else if(route==='atlas')body=atlas();else if(route==='videos')body=videoView(value);else if(route==='review'||route==='drills'||route==='simulator')body=features.view(route);else if(route==='hardware')body=hardware();else if(route==='toolkit')body=toolkit();else if(route==='glossary')body=glossary();else if(route==='progress')body=progressView();else if(route==='guide')body=guide();else if(route==='search'){let q='';try{q=decodeURIComponent(value);}catch{}body=searchView(q);}else if(route==='final')body=`<article class="reader">${title('FINAL ASSESSMENT','Put the full path together.','Thirty questions. Recommended pass: at least 24 correct. Practical gates and capstone evidence are separate requirements.')}${quizForm(course.finalExam,'final',progress.final)}</article>`;else body=missing();
 main.innerHTML=body;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.dataset.section===(route==='lesson'?'course':route==='final'?'progress':route==='track'?'tracks':route)));
-setMenu(false);window.scrollTo(0,0);if(route==='videos'){loadChapters();const t=value&&document.getElementById('video-'+value);if(t)t.scrollIntoView();}if(route==='review'||route==='drills'||route==='simulator')features.afterRender(route);updateBadge();document.title=(route==='lesson'?course.lessons[Number(value)-1]?.title+' · ':'')+'Victorious Networking Academy';
+  setMenu(false);
+  window.scrollTo(0,0);
+  if(route==='videos'){
+    videoPlayers=videos.map(video=>{
+      const card=document.getElementById('video-'+video.id);
+      return bindVideoPlayback(card,video,progress.videoState,persist);
+    });
+    loadChapters();
+    if(value) document.getElementById('video-'+value)?.scrollIntoView();
+  }
+  if(route==='review'||route==='drills'||route==='simulator')features.afterRender(route);
+  updateBadge();
+  document.title=(route==='lesson'?course.lessons[Number(value)-1]?.title+' · ':'')+'Victorious Networking Academy';
 }
 
 document.querySelector('#menu-btn').addEventListener('click',()=>setMenu(!document.querySelector('#sidebar').classList.contains('open')));
@@ -106,10 +167,12 @@ catch(err){toast('Import did not change progress: '+err.message);} });
 
 document.querySelector('.skip').addEventListener('click',ev=>{ev.preventDefault();main.focus();});
 window.addEventListener('hashchange',render);
+window.addEventListener('pagehide',pauseVideos);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseVideos();});
 async function boot(){try{const responses=await Promise.all([fetch('course.json'),fetch('videos.json')]);if(responses.some(r=>!r.ok))throw new Error('Course files are unavailable.');[course,videos]=await Promise.all(responses.map(r=>r.json()));reconcile(progress,course);let rawTracks=null;try{rawTracks=localStorage.getItem(TRACKS_KEY);}catch{}tracksApi.load(rawTracks);const tc=document.querySelector('#tracks-count');if(tc)tc.textContent=String(tracksApi.count());render();}catch(err){main.innerHTML=title('COURSE LOADING','The course could not open.',err.message)+'<p class="muted">Reload this page. Your existing progress is kept on this device.</p>';}}
 initThemeToggle(document.querySelector('#theme-btn'));
 // Native bridges accept only packaged assets or user-selected progress backups.
-window.VictoriousAndroid={importProgress(json){
+window.VictoriousAndroid={pauseVideos,importProgress(json){
  try{
   if(!course)throw new Error('Wait for the course to open, then import again.');
   const raw=JSON.parse(json);const next=sanitizeProgress(raw);

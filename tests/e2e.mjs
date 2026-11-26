@@ -45,6 +45,33 @@ async function newPage(opts = {}) {
 const go = async (page, hash) => { await page.evaluate(h => { location.hash = h; }, hash); await page.waitForTimeout(80); };
 const progress = page => page.evaluate(() => JSON.parse(localStorage.getItem('victorious-networking-progress-v1') ?? 'null'));
 
+// A silent PCM source exercises the real browser media element with the same timing on every runner.
+async function substituteTestMedia(player) {
+  await player.evaluate(video => {
+    const sampleRate = 8000;
+    const bytes = new Uint8Array(44 + sampleRate * 170);
+    const header = new DataView(bytes.buffer);
+    const text = new TextEncoder();
+    bytes.set(text.encode('RIFF'), 0);
+    header.setUint32(4, bytes.length - 8, true);
+    bytes.set(text.encode('WAVEfmt '), 8);
+    header.setUint32(16, 16, true);
+    header.setUint16(20, 1, true);
+    header.setUint16(22, 1, true);
+    header.setUint32(24, sampleRate, true);
+    header.setUint32(28, sampleRate, true);
+    header.setUint16(32, 1, true);
+    header.setUint16(34, 8, true);
+    bytes.set(text.encode('data'), 36);
+    header.setUint32(40, bytes.length - 44, true);
+    bytes.fill(128, 44);
+
+    const start = video.currentTime;
+    video.src = URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }));
+    video.currentTime = start;
+  });
+}
+
 await check('home loads with no console errors, CSP violations or failed requests', async () => {
   const page = await newPage();
   assert.deepEqual(page.problems, []);
@@ -237,6 +264,63 @@ await check('videos: scene markers seek the player and lessons link to their vid
   assert.ok(Number(t) > 0);
   assert.deepEqual(page.problems.filter(p => !/play|NotAllowed|interrupted|Failed to load resource/i.test(p)), []);
   await page.context().close();
+});
+
+await check('videos: speed survives loading and a chapter overrides the saved position', async () => {
+  const page = await newPage();
+  try {
+    const id = '02-subnetting';
+    const playerId = 'player-' + id;
+    const oldTime = 12.5;
+    await page.evaluate(({ id, oldTime }) => localStorage.setItem('victorious-networking-progress-v1', JSON.stringify({
+      schema: 1, notes: {}, quizzes: {}, videoState: { [id]: { time: oldTime, rate: 0.75, revision: 2 } },
+    })), { id, oldTime });
+    await page.reload();
+    await go(page, 'videos/' + id);
+    const card = page.locator('#video-' + id);
+    const player = page.locator('#' + playerId);
+    const rate = card.locator('[data-playback-rate]');
+    const resume = card.locator('[data-resume-video]');
+
+    assert.equal(await rate.inputValue(), '0.75');
+    assert.equal(await player.evaluate(v => v.readyState), 0);
+    assert.equal(await player.evaluate(v => v.currentTime), oldTime);
+    assert.match(await resume.textContent(), /0:12/);
+    await rate.selectOption('1.25');
+    assert.deepEqual((await progress(page)).videoState[id], { time: oldTime, rate: 1.25, revision: 2 });
+    await substituteTestMedia(player);
+
+    const chapter = card.locator('.chapters button').nth(1);
+    const target = Number(await chapter.getAttribute('data-t'));
+    assert.ok(target > oldTime + 5);
+    await chapter.click();
+    await page.waitForFunction(({ playerId, target }) => {
+      const v = document.getElementById(playerId);
+      return v.readyState >= 2 && !v.seeking && !v.paused && v.currentTime >= target - 0.2 && v.currentTime < target + 4;
+    }, { playerId, target });
+    assert.equal(await player.evaluate(v => v.playbackRate), 1.25);
+    await page.evaluate(() => window.VictoriousAndroid.pauseVideos());
+    const saved = (await progress(page)).videoState[id];
+    assert.ok(saved.time >= target - 0.2 && saved.time < target + 5);
+    assert.equal(await player.evaluate(v => v.paused), true);
+
+    await page.reload();
+    await resume.waitFor({ state: 'visible' });
+    assert.equal(await rate.inputValue(), '1.25');
+    assert.ok(Math.abs(await player.evaluate(v => v.currentTime) - saved.time) < 0.05);
+    await substituteTestMedia(player);
+    await resume.click();
+    await page.waitForFunction(({ playerId, time }) => {
+      const v = document.getElementById(playerId);
+      return !v.paused && !v.seeking && v.currentTime >= time - 0.2 && v.currentTime < time + 4;
+    }, { playerId, time: saved.time });
+
+    await player.evaluate(v => { v.currentTime = v.duration - 0.25; });
+    await page.waitForFunction(id => JSON.parse(localStorage.getItem('victorious-networking-progress-v1')).videoState[id].time === 0, id);
+    assert.equal(await resume.isVisible(), false);
+  } finally {
+    await page.context().close();
+  }
 });
 
 await check('tracks: index lists every track, a lesson can be read, quizzed and marked, and progress persists', async () => {
