@@ -24,7 +24,7 @@
 - **Academy tracks (new in 2.2):** 11 beginner-to-pro tracks and 79 more lessons: Linux, Kali Linux, Arch Linux, BlackArch, computer science, AI and machine learning, PC building, CompTIA A+, Network+ and Security+ study maps, and Hak5 hardware with the defender's view. Each lesson ends with a quiz and links back to the networking course.
 - **Edition 2.x learning tools:** spaced-repetition review and flashcards, randomized subnetting drills, a packet-journey simulator, ranked search, a light/dark theme, video scene markers and an expanded Level 1 and Level 2 (lessons 1 to 12).
 - **Private by design:** the app declares **no `INTERNET` permission** and requests no permissions at all. It runs the course in a locked-down Android WebView.
-- **Companion videos:** Six offline lessons feature Kokoro narration, English captions, transcripts, and chapter links.
+- **Companion videos:** Six offline lessons feature Kokoro narration, captions, transcripts, and chapter links. The app remembers each video's playback speed and position.
 - Planned work includes deeper core and track lessons and updated ebook and lab files. The current ebook and lab kit match edition 1.0.0.
 
 The Android shell builds, lints, unit-tests and signs in CI, but has **not been run on a device** yet, per the project guide.

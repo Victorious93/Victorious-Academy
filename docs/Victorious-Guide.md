@@ -14,7 +14,7 @@ Confidence labels: **[Certain]** verified by running or inspecting it in this bu
 | Learning mechanics | Finished | Spaced repetition, flashcards, drills, packet simulator, light/dark theme, ranked search |
 | Academy tracks (11 subjects, 79 lessons) | **Finished (first release)** | Computer science, AI, Linux, Kali, Arch, BlackArch, A+, Network+, Security+, PC building, Hak5. About 32,000 words and 411 quiz questions (5 to 6 per lesson), validated by `tests/tracks.test.mjs`. **Not run on a device.** Depth is lower than the expanded core lessons (roughly 350 to 600 words each); see section 6 |
 | Deeper lesson content | **In progress** | Levels 1 and 2 (lessons 1 to 12) expanded to roughly 900 to 1,250 words each with six questions each. Lessons 13 to 72 unchanged from v1.0.0 |
-| Video | Updated | Six offline lessons with Kokoro narration, 48 kHz AAC-LC audio, English captions, transcripts, and scene markers |
+| Video | Updated | Six offline lessons with Kokoro narration, 48 kHz AAC-LC audio, English captions, transcripts, and chapter links. Playback speed and position are saved per video and included in progress backups. |
 | Ebook (PDF/EPUB) and lab kit | **Stale** | Still the v1.0.0 files. They do not contain the Level 1 expansion |
 
 ## 2. Artifacts

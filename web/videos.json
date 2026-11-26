@@ -15,7 +15,8 @@
       5,
       10,
       11
-    ]
+    ],
+    "mediaRevision": 2
   },
   {
     "id": "02-subnetting",
@@ -31,7 +32,8 @@
       7,
       8,
       9
-    ]
+    ],
+    "mediaRevision": 2
   },
   {
     "id": "03-dns-and-tcp",
@@ -47,7 +49,8 @@
       19,
       20,
       21
-    ]
+    ],
+    "mediaRevision": 2
   },
   {
     "id": "04-troubleshooting",
@@ -64,7 +67,8 @@
       23,
       24,
       39
-    ]
+    ],
+    "mediaRevision": 2
   },
   {
     "id": "05-kali-lab",
@@ -82,7 +86,8 @@
       45,
       46,
       48
-    ]
+    ],
+    "mediaRevision": 2
   },
   {
     "id": "06-hardware-boundaries",
@@ -101,6 +106,7 @@
       57,
       61,
       72
-    ]
+    ],
+    "mediaRevision": 2
   }
 ]
