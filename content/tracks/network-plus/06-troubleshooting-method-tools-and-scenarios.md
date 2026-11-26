@@ -7,52 +7,72 @@
     {
       "question": "What comes immediately after testing a theory and confirming it?",
       "options": [
+        "Establish a plan of action",
         "Document findings",
-        "Reboot everything",
-        "Establish a plan of action"
+        "Reboot everything"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "After confirming the cause, you plan the fix and its potential effects."
     },
     {
       "question": "What does a 169.254.x.x address usually indicate?",
       "options": [
-        "The host could not reach a DHCP server",
         "A public IP",
+        "The host could not reach a DHCP server",
         "A VPN"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "APIPA addresses mean no lease was obtained."
     },
     {
       "question": "Which approach starts in the middle of the stack and moves up or down?",
       "options": [
         "Bottom-up",
-        "Divide and conquer",
-        "Top-down"
+        "Top-down",
+        "Divide and conquer"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Testing a middle point halves the problem space."
     },
     {
       "question": "What tool maps a name to an address for diagnosis?",
       "options": [
+        "nslookup or dig",
         "crimper",
-        "loopback plug",
-        "nslookup or dig"
+        "loopback plug"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "They query DNS directly."
     },
     {
       "question": "Which is a likely cause when hosts reach local devices but not other subnets?",
       "options": [
-        "Wrong default gateway or missing route",
         "A bad monitor",
+        "Wrong default gateway or missing route",
         "Too many DNS records"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Traffic off the local subnet depends on the gateway and routing."
+    },
+    {
+      "question": "A traceroute shows asterisks at one hop but later hops respond. What is likely?",
+      "options": [
+        "The whole path is down",
+        "DNS has failed",
+        "That router simply does not reply to probes"
+      ],
+      "answer": 2,
+      "explanation": "Many routers deprioritise or block probe replies while still forwarding traffic."
+    },
+    {
+      "question": "Which fault describes signal strength weakening over distance?",
+      "options": [
+        "Attenuation",
+        "Crosstalk",
+        "Split pair"
+      ],
+      "answer": 0,
+      "explanation": "Attenuation is loss of signal strength along a cable."
     }
   ]
 }
@@ -81,6 +101,14 @@ Tools by layer: **cable tester** and **tone generator** (layer 1), `arp -a` and 
 ## Worked example
 
 "A new printer cannot be reached from the office PCs." Identify: same VLAN? Check the printer's IP configuration. Theory: wrong subnet mask. Test: compare with a working device. Plan: correct the mask. Implement: change it. Verify: print from three PCs. Document: record the fixed setting and add the IP to the address plan. See [symptom to explanation](#lesson/24) for more cases.
+
+## Going deeper: reading symptoms like a specialist
+
+**Cabling faults** have names: **attenuation** (signal weakens with distance), **crosstalk** (interference between pairs), **EMI** (interference from motors, lights or power cables), an **open** (broken wire), a **short**, **split pairs**, and **TX/RX reversed**. A cable tester or certifier identifies most of these. Symptoms of **duplex mismatch** include late collisions, CRC errors and poor throughput on an otherwise connected link.
+
+In **traceroute**, a row of asterisks means that hop did not answer probes, which is often just a router configured not to reply; judge by whether later hops respond. A sudden jump in latency at one hop and beyond points at that link. On Wi-Fi, intermittent drops suggest interference from neighbouring networks, microwaves or Bluetooth, signal that is too weak (low RSSI), or a client that will not roam. A site survey and a spectrum analyser show the real picture.
+
+Command quick reference: Windows `ipconfig /all`, `ping`, `tracert`, `nslookup`, `netstat -ano`, `arp -a`; Linux `ip addr`, `ping`, `traceroute`, `dig`, `ss -tulpn`, `ip neigh`. Always state what the result **proves**: a successful ping to the gateway proves link and addressing work; it does not prove DNS or the application.
 
 ## Practice
 

@@ -63,6 +63,26 @@
       ],
       "answer": 1,
       "explanation": "Port address translation tracks connections by port number."
+    },
+    {
+      "question": "Which administrative distance is lowest and therefore most trusted?",
+      "options": [
+        "OSPF (110)",
+        "RIP (120)",
+        "Connected (0)"
+      ],
+      "answer": 2,
+      "explanation": "Lower administrative distance wins among sources for the same prefix."
+    },
+    {
+      "question": "What does BPDU guard do on an edge port?",
+      "options": [
+        "Disables the port if it receives spanning-tree messages",
+        "Increases speed",
+        "Assigns a VLAN"
+      ],
+      "answer": 0,
+      "explanation": "It protects the topology from unexpected switches on access ports."
     }
   ]
 }
@@ -87,6 +107,14 @@ This lesson is a checklist that points at the full lessons for depth.
 ## Worked example
 
 PCs on VLAN 10 and VLAN 20 cannot talk to each other, though each works within its VLAN. This is expected: separate VLANs are separate broadcast domains. They need inter-VLAN routing, either a router-on-a-stick or a layer 3 switch with an interface on each VLAN.
+
+## Going deeper: protection and redundancy on the LAN
+
+**Port security** limits which and how many MAC addresses a switch port accepts, and can shut the port if violated. **STP** gives every switch port a state; modern **RSTP** converges in seconds rather than the half-minute of the original. Edge ports for end devices should be set to move to forwarding quickly (PortFast-style behaviour) with **BPDU guard**, which disables the port if an unexpected switch appears.
+
+Gateways are single points of failure, so **first-hop redundancy protocols** (HSRP, VRRP) let two routers share one virtual gateway address. If the active router fails, the standby takes over without hosts changing anything. **Link aggregation (LACP)** bundles several physical links into one logical link.
+
+When a router learns the same prefix from several sources, it prefers the lowest **administrative distance**: connected 0, static 1, eBGP 20, EIGRP 90, OSPF 110, RIP 120. Within one protocol, the **metric** decides (OSPF uses cost based on bandwidth; RIP counts hops, limited to 15). Remember the order of decisions: longest prefix match first, then administrative distance, then metric. A more specific route always wins over a less specific one, whatever its source.
 
 ## Practice
 

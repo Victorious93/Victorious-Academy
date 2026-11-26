@@ -8,61 +8,81 @@
       "question": "Why keep a second SSH session open while changing sshd settings?",
       "options": [
         "Sessions share bandwidth",
-        "It is required by sshd",
-        "In case the new configuration locks you out, you still have a working session"
+        "In case the new configuration locks you out, you still have a working session",
+        "It is required by sshd"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "A tested fallback prevents a configuration error from cutting off your own access."
     },
     {
       "question": "Which step of troubleshooting comes before changing anything?",
       "options": [
-        "Gather evidence about the actual symptom",
         "Reinstall the system",
-        "Disable logging"
+        "Disable logging",
+        "Gather evidence about the actual symptom"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Evidence narrows the hypotheses so the first change is informed rather than random."
     },
     {
       "question": "What is the benefit of making one change at a time?",
       "options": [
-        "Changes are cheaper",
         "You can tell which change had the effect and revert it cleanly",
+        "Changes are cheaper",
         "It avoids needing logs"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Stacked changes hide causes and make rollback difficult."
     },
     {
       "question": "Which is a hardening step that reduces attack surface?",
       "options": [
         "Making home directories world-readable",
-        "Using the same password everywhere",
-        "Disabling unneeded listening services"
+        "Disabling unneeded listening services",
+        "Using the same password everywhere"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Services that are not running cannot be exploited remotely."
     },
     {
       "question": "A service fails with \"No space left on device\". What check comes first?",
       "options": [
-        "df -h to find the full filesystem",
         "Changing DNS",
-        "Upgrading the kernel"
+        "Upgrading the kernel",
+        "df -h to find the full filesystem"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The error is explicit. Confirm which filesystem is full and why."
     },
     {
       "question": "What does sshd -t do?",
       "options": [
-        "Terminates all sessions",
         "Tests the configuration for errors without starting a new daemon",
+        "Terminates all sessions",
         "Generates new keys"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "It validates sshd_config syntax so you can fix problems before reloading."
+    },
+    {
+      "question": "What do SELinux and AppArmor provide?",
+      "options": [
+        "Faster networking",
+        "Mandatory access control that confines services",
+        "Package signing"
+      ],
+      "answer": 1,
+      "explanation": "They restrict what a process may do regardless of ordinary permissions."
+    },
+    {
+      "question": "What does fail2ban do?",
+      "options": [
+        "Encrypts the disk",
+        "Updates the kernel",
+        "Temporarily blocks addresses with repeated failed logins"
+      ],
+      "answer": 2,
+      "explanation": "It reads logs and adds firewall blocks for abusive sources."
     }
   ]
 }
@@ -90,6 +110,14 @@ A repeatable troubleshooting method: **define** the symptom precisely, **gather*
 ## Worked example
 
 A web service returns errors. `systemctl status app` says it exited. `journalctl -u app -n 50` shows "No space left on device". `df -h` confirms `/var` is 100% full, and `du` finds a runaway log. Rotating the log and restarting the service resolves it, and a log-rotation rule plus a disk alert prevents recurrence. Notice the order: evidence, then the smallest change, then verification, then prevention.
+
+## Going deeper: mandatory access control, automation and audits
+
+On top of ordinary permissions, Linux offers **mandatory access control**, policies the owner cannot override. **SELinux** is standard on Red Hat-family systems and **AppArmor** on Debian-family ones. Both confine a service to what it needs, so a compromised web server cannot read your home directory. When a service is blocked, check the denial in the logs (`ausearch -m avc` or `journalctl`) and adjust the policy; the common beginner mistake of "setenforce 0" disables protection instead of fixing the cause.
+
+Automate the boring defences. **Unattended upgrades** can apply security updates on a schedule, and **fail2ban** watches logs and temporarily blocks addresses that repeatedly fail to log in. Neither replaces keys-only SSH and a firewall, but they cut noise and risk.
+
+Audit regularly. `lynis audit system` produces a prioritised list of hardening suggestions; `ss -tulpn` lists listeners; `find / -perm -4000 -type f 2>/dev/null` lists setuid programs; `last` and `lastb` show logins and failures. Treat results as a to-do list with reasons, not a score to maximise. Record the baseline you reached in your change log so you can tell later whether something drifted.
 
 ## Practice
 

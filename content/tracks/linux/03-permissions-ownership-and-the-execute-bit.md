@@ -7,52 +7,72 @@
     {
       "question": "What is the numeric value of rwxr-x---?",
       "options": [
+        "750",
         "755",
-        "640",
-        "750"
+        "640"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Owner rwx = 7, group r-x = 5, others --- = 0."
     },
     {
       "question": "What does the x permission mean on a directory?",
       "options": [
-        "You can enter it and access items inside by name",
         "You can delete the directory",
+        "You can enter it and access items inside by name",
         "You can rename it"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Execute on a directory is the traverse permission. Without it you cannot reach files within."
     },
     {
       "question": "A script shows -rw-r--r-- and ./script fails with Permission denied. What is the direct fix?",
       "options": [
         "chmod 000 script",
-        "chmod u+x script",
-        "Reboot"
+        "Reboot",
+        "chmod u+x script"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The file lacks an execute bit. Adding it for the owner lets the kernel run it directly."
     },
     {
       "question": "Why is chmod 777 usually the wrong fix?",
       "options": [
+        "It gives every user full write access instead of the specific access required",
         "It is not valid syntax",
-        "It only works on directories",
-        "It gives every user full write access instead of the specific access required"
+        "It only works on directories"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Granting everyone write access removes protection and often creates a security problem."
     },
     {
       "question": "Which command changes the owner of a file?",
       "options": [
-        "chown",
         "chmod",
+        "chown",
         "chgrp -x"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "chown changes owner (and optionally group). chmod changes permission bits."
+    },
+    {
+      "question": "With a umask of 022, what permissions does a newly created file normally get?",
+      "options": [
+        "777",
+        "600",
+        "644"
+      ],
+      "answer": 2,
+      "explanation": "The default of 666 minus 022 gives 644."
+    },
+    {
+      "question": "What does the sticky bit on /tmp do?",
+      "options": [
+        "Lets only a file's owner or root delete it",
+        "Makes files executable",
+        "Encrypts the directory"
+      ],
+      "answer": 0,
+      "explanation": "It prevents users deleting each other's files in a shared writable directory."
     }
   ]
 }
@@ -85,6 +105,14 @@ chmod u+x hi.sh
 ```
 
 The script was always readable text. The execute bit is what lets the kernel run it directly. You could also run `bash hi.sh`, which only needs read permission because Bash is the thing being executed.
+
+## Going deeper: umask, special bits and ACLs
+
+New files do not start with arbitrary permissions. The **umask** subtracts permissions from a default of 666 for files and 777 for directories. With the common umask `022`, files become 644 and directories 755; with `077`, files are 600 and directories 700, which is private. Check yours by typing `umask`.
+
+Three **special bits** exist. **setuid** on an executable makes it run as the file's owner rather than the person who started it; `passwd` uses this so ordinary users can change their own password in a root-owned file. **setgid** on a directory makes new files inherit the directory's group, which is useful for shared project folders. The **sticky bit** on a directory lets only a file's owner, the directory's owner or root delete it; `/tmp` shows it as `drwxrwxrwt`. Setuid programs are a classic security focus: audit them with `find / -perm -4000 -type f 2>/dev/null` and know why each one exists.
+
+When owner, group and others are too coarse, **ACLs** add per-user entries: `setfacl -m u:casey:rw file` and `getfacl file`. Use them sparingly; a simple group is easier to understand. And be careful with recursive changes: `chmod -R` on a directory tree sets files and directories alike, so prefer `find dir -type d -exec chmod 755 {} +` and the same for files with their own mode.
 
 ## Practice
 

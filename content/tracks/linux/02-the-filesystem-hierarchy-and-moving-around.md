@@ -8,61 +8,81 @@
       "question": "Where does the Linux filesystem tree begin?",
       "options": [
         "C:\\",
-        "/home",
-        "/ (root)"
+        "/ (root)",
+        "/home"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "There is one tree rooted at /. Other storage is mounted somewhere inside it."
     },
     {
       "question": "Where is system-wide configuration normally stored?",
       "options": [
-        "/etc",
         "/tmp",
-        "/dev"
+        "/dev",
+        "/etc"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "/etc holds configuration, mostly as plain text files you can read and edit."
     },
     {
       "question": "What does ~ represent in most shells?",
       "options": [
-        "The root directory",
         "Your home directory",
+        "The root directory",
         "The current directory"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The shell expands ~ to the current user's home directory."
     },
     {
       "question": "What is the difference between cd /tmp and cd tmp?",
       "options": [
         "None",
-        "The first needs sudo",
-        "The first is absolute; the second is relative to where you are now"
+        "The first is absolute; the second is relative to where you are now",
+        "The first needs sudo"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "A leading slash makes a path absolute. Without it, the path starts from the current directory."
     },
     {
       "question": "Why should you run ls with a pattern before running rm with the same pattern?",
       "options": [
-        "Deleted files are not recoverable from a recycle bin, so you confirm the match first",
         "rm cannot take patterns",
-        "ls changes file permissions"
+        "ls changes file permissions",
+        "Deleted files are not recoverable from a recycle bin, so you confirm the match first"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Linux has no recycle bin by default. Previewing the match prevents deleting files you did not intend."
     },
     {
       "question": "Which directory usually holds log files?",
       "options": [
-        "/usr/bin",
         "/var/log",
+        "/usr/bin",
         "/proc"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "/var holds variable data and logs live in /var/log, although journald also stores logs in its own format."
+    },
+    {
+      "question": "What happens to a symbolic link if its target is deleted?",
+      "options": [
+        "It is deleted automatically",
+        "It dangles and points at nothing",
+        "It becomes a copy"
+      ],
+      "answer": 1,
+      "explanation": "A symlink only stores a path, so it breaks when the target disappears."
+    },
+    {
+      "question": "Who expands the pattern *.log before rm runs?",
+      "options": [
+        "The rm program",
+        "The kernel scheduler",
+        "The shell"
+      ],
+      "answer": 2,
+      "explanation": "Globbing is done by the shell, so rm only receives the matching names."
     }
   ]
 }
@@ -92,6 +112,14 @@ ls -la lab           # long listing including hidden files
 ```
 
 Files whose names start with a dot, such as `.bashrc`, are hidden by convention, and `ls -a` shows them. Tab completes names; press it often because it prevents typos.
+
+## Going deeper: links, wildcards and finding things
+
+A **symbolic link** (`ln -s target linkname`) is a small file that points to a path; if the target is deleted, the link **dangles**. A **hard link** (`ln target linkname`) is a second name for the same data on the same filesystem, so the data survives until every name is removed. Use symlinks for almost everything; `ls -l` shows them as `l` with an arrow.
+
+**Globbing** is the shell expanding patterns before the command runs: `*` matches any run of characters, `?` one character, `[a-c]` one of a range, and `{a,b}` generates alternatives. Because the shell does the expanding, `rm *.log` receives a list of real file names, which is why previewing with `ls *.log` is a good safety habit. Names are **case-sensitive**: `Notes.txt` and `notes.txt` are different files. Spaces in names must be quoted or escaped.
+
+To find things: `find /etc -name "*.conf" -type f` searches live, `locate name` searches a prebuilt index (fast, may be stale; refresh with `sudo updatedb`), `which cmd` shows which program would run, and `file name` reports what a file really is, regardless of its extension. `stat name` shows size, owner, permissions and timestamps.
 
 ## Practice
 

@@ -53,6 +53,26 @@
       ],
       "answer": 1,
       "explanation": "-p filters by priority and -b limits to the current boot."
+    },
+    {
+      "question": "What does the noexec mount option do?",
+      "options": [
+        "Makes it read-only",
+        "Encrypts it",
+        "Prevents running programs from that filesystem"
+      ],
+      "answer": 2,
+      "explanation": "It is a simple hardening option for temporary or removable storage."
+    },
+    {
+      "question": "What does lvextend -r do?",
+      "options": [
+        "Also resizes the filesystem after extending the volume",
+        "Removes the volume",
+        "Repairs the disk"
+      ],
+      "answer": 0,
+      "explanation": "The -r option resizes the filesystem along with the logical volume."
     }
   ]
 }
@@ -80,6 +100,14 @@ df -h                    # space per mounted filesystem
 sudo du -xh /var --max-depth=1 | sort -h | tail
 journalctl -p err -b --no-pager | tail
 ```
+
+## Going deeper: filesystems, SMART and LVM in practice
+
+**Choosing a filesystem:** ext4 is the dependable default; XFS excels with large files and big servers; Btrfs and ZFS add snapshots, checksums and built-in volume management. Never run `fsck` on a mounted filesystem. Mount options shape behaviour: `noexec` stops programs running from a volume, `nosuid` ignores setuid bits, `ro` mounts read-only; these are cheap hardening for `/tmp` or removable media.
+
+**Drive health:** `sudo smartctl -a /dev/nvme0` (from `smartmontools`) reports wear, reallocated sectors and error counts. A rising count of reallocated sectors on an HDD is a reason to replace the drive and restore from backup, not to wait.
+
+**LVM, step by step.** Create a physical volume (`pvcreate /dev/sdb`), a volume group (`vgcreate data /dev/sdb`), then a logical volume (`lvcreate -L 20G -n projects data`), and format it. To grow it later: `lvextend -r -L +10G /dev/data/projects`, where `-r` also resizes the filesystem. Check with `pvs`, `vgs` and `lvs`. Swap is simply space the kernel can use when RAM is short; `swapon --show` lists it, and `free -h` shows whether you are actually using it. Heavy swapping is a symptom, so look for the memory hog instead of just adding swap.
 
 ## Practice
 

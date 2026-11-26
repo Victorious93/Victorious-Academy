@@ -8,61 +8,81 @@
       "question": "What is credential stuffing?",
       "options": [
         "Guessing every possible password",
-        "Installing malware",
-        "Trying leaked username and password pairs on other services"
+        "Trying leaked username and password pairs on other services",
+        "Installing malware"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "It exploits password reuse across sites."
     },
     {
       "question": "What is a zero-day vulnerability?",
       "options": [
-        "One exploited before a fix exists",
         "A bug fixed on day zero",
-        "A harmless warning"
+        "A harmless warning",
+        "One exploited before a fix exists"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "No patch is available when attackers begin to use it."
     },
     {
       "question": "What does CVSS provide?",
       "options": [
-        "A list of passwords",
         "A severity score for vulnerabilities",
+        "A list of passwords",
         "A VPN"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "CVSS standardises how severity is expressed."
     },
     {
       "question": "Which actor type misuses legitimate access?",
       "options": [
         "A hacktivist",
-        "A nation-state outsider only",
-        "An insider"
+        "An insider",
+        "A nation-state outsider only"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Insiders already have access, deliberately or accidentally misused."
     },
     {
       "question": "What is SQL injection?",
       "options": [
-        "Inserting database commands through input that is not handled safely",
         "A network cable fault",
-        "A password policy"
+        "A password policy",
+        "Inserting database commands through input that is not handled safely"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Unsafe handling of input lets attackers alter queries."
     },
     {
       "question": "Which control best counters phishing for payments?",
       "options": [
-        "Faster internet",
         "Out-of-band verification and approval process",
+        "Faster internet",
         "Larger monitors"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "A second-channel check defeats impersonation."
+    },
+    {
+      "question": "What is MITRE ATT&CK?",
+      "options": [
+        "A firewall product",
+        "A catalogue of adversary tactics and techniques",
+        "A password hashing algorithm"
+      ],
+      "answer": 1,
+      "explanation": "It describes real attacker behaviour in a common language."
+    },
+    {
+      "question": "Why is behaviour-based detection more durable than hash lists?",
+      "options": [
+        "Hashes never change",
+        "Behaviour is not logged",
+        "Attackers can change a file hash easily but not their goals"
+      ],
+      "answer": 2,
+      "explanation": "Indicators like hashes age quickly, whereas techniques persist."
     }
   ]
 }
@@ -89,6 +109,14 @@ A user receives an email that appears to come from the CEO asking for urgent gif
 Exam and real-world answers both come from connecting each attack to the property it harms and the control that breaks the chain. **SQL injection** harms confidentiality and integrity; the controls are parameterised queries, input validation and least-privilege database accounts. **Cross-site scripting** runs an attacker's script in a victim's browser; output encoding, a content security policy and framework protections help. **Ransomware** hits availability and often confidentiality; offline backups, patching, least privilege and email filtering reduce it. **Password spraying** avoids lockouts by trying one common password across many accounts; MFA, banned-password lists and detection of low-and-slow failures counter it. **Denial of service** is answered by capacity, rate limiting, upstream scrubbing and redundancy.
 
 Note the pattern: most attacks need a prior weakness (unpatched software, weak credentials, an over-trusting person). That is why vulnerability management, identity hygiene and awareness work are the highest-return investments, far above exotic tooling.
+
+## Going deeper: the shape of an attack
+
+Attacks unfold in stages, and naming the stage tells you where to defend. The **Cyber Kill Chain** lists reconnaissance, weaponisation, delivery, exploitation, installation, command and control, and actions on objectives. **MITRE ATT&CK** is a catalogue of real adversary **tactics** (goals such as initial access, persistence, lateral movement, exfiltration) and **techniques** (how each goal is achieved), widely used to design detections and to describe incidents in a common language.
+
+**Indicators of compromise (IoCs)** are observable evidence: unusual outbound connections, new admin accounts, strange scheduled tasks, files changing en masse, impossible-travel logins, known malicious file hashes or domains. Threat intelligence feeds share IoCs, but they age quickly, so behaviour-based detection is more durable than hash lists.
+
+Match controls to stages: email filtering and training at delivery, patching at exploitation, application allow-listing at installation, egress filtering and DNS monitoring at command and control, and data loss prevention at exfiltration. Defence is cheapest early in the chain, and an attacker has to succeed at every stage while you only need to break one.
 
 ## Practice
 

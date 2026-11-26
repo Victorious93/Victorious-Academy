@@ -7,52 +7,72 @@
     {
       "question": "What UID does the root user have?",
       "options": [
-        "1",
         "0",
+        "1",
         "1000"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "UID 0 is the superuser. The kernel treats it specially regardless of the name."
     },
     {
       "question": "Which file stores password hashes?",
       "options": [
         "/etc/passwd",
-        "/etc/group",
-        "/etc/shadow"
+        "/etc/shadow",
+        "/etc/group"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "/etc/shadow is readable only by root, which protects the hashes from ordinary users."
     },
     {
       "question": "Why use visudo instead of a normal editor on sudoers?",
       "options": [
-        "It validates syntax before saving, preventing lockouts",
         "It encrypts the file",
-        "It is faster"
+        "It is faster",
+        "It validates syntax before saving, preventing lockouts"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "A syntax error in sudoers can disable sudo entirely, so validation matters."
     },
     {
       "question": "What does the -a flag do in usermod -aG sudo casey?",
       "options": [
-        "Makes the user an admin of all groups",
         "Adds the user to the group without removing existing groups",
+        "Makes the user an admin of all groups",
         "Archives the account"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Without -a, -G replaces the supplementary group list."
     },
     {
       "question": "What is a main advantage of sudo over a permanent root shell?",
       "options": [
         "It is always faster",
-        "It disables passwords",
-        "Per-command privilege and a log of what was run"
+        "Per-command privilege and a log of what was run",
+        "It disables passwords"
+      ],
+      "answer": 1,
+      "explanation": "Sudo limits the scope of elevated power and records usage."
+    },
+    {
+      "question": "What shell should a service account normally have?",
+      "options": [
+        "/bin/bash",
+        "/bin/zsh",
+        "/usr/sbin/nologin"
       ],
       "answer": 2,
-      "explanation": "Sudo limits the scope of elevated power and records usage."
+      "explanation": "A no-login shell prevents interactive sign-in as the service identity."
+    },
+    {
+      "question": "Why put sudo rules in /etc/sudoers.d/?",
+      "options": [
+        "Separate files are easier to review and remove",
+        "They are faster",
+        "The main file is read-only forever"
+      ],
+      "answer": 0,
+      "explanation": "Drop-in files keep changes small and auditable."
     }
   ]
 }
@@ -81,6 +101,14 @@ getent passwd casey     # confirm the account
 ```
 
 The `-a` in `usermod -aG` means append. Forgetting it replaces the user's entire supplementary group list, a classic way to remove your own administrative access.
+
+## Going deeper: sudo in practice and account hygiene
+
+Run `sudo -l` to see what you are allowed to do. Add rules in separate files under `/etc/sudoers.d/` (edited with `visudo -f`) rather than editing the main file, so changes are easy to review and remove. A rule like `casey ALL=(root) /usr/bin/systemctl restart nginx` grants exactly one action. Every sudo use is logged, so the logs answer "who ran what, when".
+
+Know the difference between `su - name` (become that user with their login environment; needs their password) and `sudo -i` (a root login shell using your own password under policy). Prefer `sudo` for single commands.
+
+Accounts have a **primary group** (shown in `id`) and any number of **supplementary groups**. Service accounts, used by daemons rather than people, should have a shell of `/usr/sbin/nologin` and no password, so nobody can log in as them. Lock an account without deleting it using `passwd -l name`, and review password ageing with `chage -l name`. At the end of a person's time on a system, disable first, archive their files, then delete later. The habit of reviewing `/etc/passwd` and `/etc/group` quarterly for accounts you do not recognise catches many problems early.
 
 ## Practice
 

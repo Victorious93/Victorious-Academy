@@ -7,52 +7,72 @@
     {
       "question": "What is the formula for annualised loss expectancy?",
       "options": [
+        "SLE x ARO",
         "SLE + ARO",
-        "ARO / SLE",
-        "SLE x ARO"
+        "ARO / SLE"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "ALE equals the single loss expectancy times the annual rate of occurrence."
     },
     {
       "question": "Which phase includes isolating affected systems?",
       "options": [
-        "Containment, eradication and recovery",
         "Preparation",
+        "Containment, eradication and recovery",
         "Post-incident activity only"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Containment limits spread while eradication removes the cause."
     },
     {
       "question": "What does a SIEM do?",
       "options": [
         "Prints reports",
-        "Centralises and correlates logs for detection",
-        "Encrypts email"
+        "Encrypts email",
+        "Centralises and correlates logs for detection"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "It aggregates logs and applies detection rules."
     },
     {
       "question": "Why synchronise clocks with NTP across systems?",
       "options": [
+        "So log events can be correlated into a timeline",
         "To save power",
-        "To speed disks",
-        "So log events can be correlated into a timeline"
+        "To speed disks"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Consistent timestamps are vital for investigations."
     },
     {
       "question": "Which is a valid risk response?",
       "options": [
-        "Transfer, for example by insurance",
         "Pretend it does not exist",
+        "Transfer, for example by insurance",
         "Hide it from auditors"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Risks can be mitigated, transferred, accepted or avoided."
+    },
+    {
+      "question": "Which evidence is collected first by the order of volatility?",
+      "options": [
+        "Archived backups",
+        "Printed logs",
+        "RAM contents"
+      ],
+      "answer": 2,
+      "explanation": "RAM is lost when power is cut, so it comes before disk and archives."
+    },
+    {
+      "question": "Which backup type copies changes since the last full backup?",
+      "options": [
+        "Differential",
+        "Incremental",
+        "Mirror"
+      ],
+      "answer": 0,
+      "explanation": "A differential backup covers everything changed since the last full."
     }
   ]
 }
@@ -77,6 +97,14 @@ Operations turns design into daily practice. Four activities matter.
 ## Worked example
 
 A server holds data worth 200,000 in potential loss per breach (SLE) and a breach is expected once every four years (ARO 0.25). ALE = 200,000 × 0.25 = 50,000 per year. A control costing 10,000 per year that cuts ARO to 0.05 reduces ALE to 10,000. That is a 40,000 yearly reduction in expected loss against a 10,000 yearly cost, a net benefit of 30,000, which supports the spend. Always check assumptions, because the inputs are estimates.
+
+## Going deeper: evidence, testing and recovery planning
+
+In **forensics**, collect the most fragile evidence first, following the **order of volatility**: CPU registers and cache, then RAM, then swap and temporary files, then disk, then remote logs, then archival media. Work on copies using a **write blocker**, hash the original and the copy to prove they match, and maintain a **chain of custody** log of everyone who handled the evidence. A **legal hold** tells staff to preserve data that may be needed in litigation.
+
+**Penetration tests** are classed by knowledge: **unknown (black box)**, **partially known (grey box)** and **known (white box)** environments. They must be authorised in writing, scoped and reported. **SOAR** platforms automate repetitive response steps, and a **threat hunting** team searches proactively for what alerts missed.
+
+For recovery, know the **backup types**: a **full** backup copies everything, an **incremental** copies changes since the last backup of any kind (smallest, slowest to restore), and a **differential** copies changes since the last full (larger, simpler to restore). Alternate sites are **hot** (ready now, most expensive), **warm** (partly ready) and **cold** (empty space and a longer recovery). Related metrics: **MTBF** (mean time between failures) and **MTTR** (mean time to repair).
 
 ## Practice
 

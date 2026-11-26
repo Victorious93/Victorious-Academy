@@ -63,6 +63,26 @@
       ],
       "answer": 2,
       "explanation": "SSH encrypts the session on port 22."
+    },
+    {
+      "question": "What is the correct order of the TCP three-way handshake?",
+      "options": [
+        "SYN, SYN-ACK, ACK",
+        "ACK, SYN, SYN-ACK",
+        "SYN-ACK, SYN, ACK"
+      ],
+      "answer": 0,
+      "explanation": "The client opens with SYN, the server replies SYN-ACK, and the client acknowledges."
+    },
+    {
+      "question": "What range do dynamic (ephemeral) ports occupy?",
+      "options": [
+        "0 to 1023",
+        "49152 to 65535",
+        "1024 to 5000"
+      ],
+      "answer": 1,
+      "explanation": "Clients commonly use ports in this range as their temporary source ports."
     }
   ]
 }
@@ -99,6 +119,12 @@ Ports matter because they identify services. Memorise this core table, and keep 
 ## Worked example
 
 "Users can ping the server by IP but not by name." Ping working proves layers 1 to 3 are healthy. A failure by name points at **DNS**, which uses port 53 and an application-layer protocol. That reasoning from layer to cause is what the exam rewards.
+
+## Going deeper: following one web request down the layers
+
+Typing a URL starts a chain. At the **application** layer the browser builds an HTTP request. The **transport** layer (TCP) first performs the **three-way handshake**: the client sends SYN, the server replies SYN-ACK, and the client answers ACK, after which both sides have agreed sequence numbers and data can flow reliably. The **network** layer wraps the segment in an IP packet with source and destination addresses. The **data link** layer wraps that in a frame addressed to the **next hop's MAC address** (found with ARP), and the **physical** layer sends bits. Each device along the path unwraps only as far as it needs: a switch reads the frame, a router reads the packet, and only the endpoints read the segment and the application data.
+
+TCP provides ordering, acknowledgement and retransmission; **UDP** skips all that and is used where speed matters more than perfection, such as DNS queries, voice and video. Ports run from 0 to 65535: **well-known** ports are 0 to 1023, **registered** 1024 to 49151, and **dynamic** (ephemeral) 49152 to 65535, which clients pick as their source port. Delivery types to recognise: **unicast** (one to one), **broadcast** (one to all on a segment), **multicast** (one to a group) and **anycast** (one to the nearest of several).
 
 ## Practice
 

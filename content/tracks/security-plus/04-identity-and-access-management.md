@@ -53,6 +53,26 @@
       ],
       "answer": 2,
       "explanation": "MFA requires different factor categories."
+    },
+    {
+      "question": "What does Kerberos depend on that often causes failures?",
+      "options": [
+        "Synchronised clocks",
+        "Colour displays",
+        "Wi-Fi"
+      ],
+      "answer": 0,
+      "explanation": "Tickets are time-limited, so large clock skew breaks authentication."
+    },
+    {
+      "question": "What is the crossover error rate?",
+      "options": [
+        "The speed of a login",
+        "The point where false acceptance and false rejection are equal",
+        "A type of attack"
+      ],
+      "answer": 1,
+      "explanation": "It is used to compare biometric systems."
     }
   ]
 }
@@ -77,6 +97,14 @@ Password guidance today favours **length and uniqueness** with a password manage
 ## Worked example
 
 An employee changes departments. Under a good process, access tied to the old role is removed automatically, new-role access is granted by role, and a periodic **access review** confirms nothing extra remains. Without this, "privilege creep" accumulates until someone has far more access than any job needs.
+
+## Going deeper: how authentication really works
+
+In Windows domains, **Kerberos** issues time-limited **tickets** so passwords never cross the network after the first login: you prove identity to a key distribution centre and receive a ticket-granting ticket, then request service tickets. It depends on **synchronised clocks**, a classic exam and real-world gotcha. **RADIUS** and **TACACS+** centralise authentication for network devices and Wi-Fi (TACACS+ separates authentication, authorisation and accounting and encrypts the whole payload).
+
+Biometrics are measured by the **false acceptance rate** (an impostor admitted) and **false rejection rate** (a genuine user refused); the point where they are equal is the **crossover error rate**, a way to compare systems. Account types need policy: **service accounts** (no interactive login, long random secrets, tightly scoped), **shared accounts** (avoid; they destroy accountability), and **guest accounts** (disable). **Conditional access** adds context such as device health or location to the decision, and **just-in-time** access grants privilege only for the minutes it is needed.
+
+SSO is convenient and concentrates risk: one compromised identity opens many doors, so protect the identity provider with the strongest MFA you have and monitor it closely.
 
 ## Practice
 

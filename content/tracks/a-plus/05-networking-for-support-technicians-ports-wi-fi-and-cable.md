@@ -7,62 +7,82 @@
     {
       "question": "Which port number does HTTPS use by default?",
       "options": [
-        "80",
         "443",
+        "80",
         "3389"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "HTTPS defaults to TCP 443."
     },
     {
       "question": "An IP address that starts with 169.254 usually means:",
       "options": [
         "It has a public IP",
-        "It is a VPN address",
-        "The device could not reach a DHCP server and self-assigned an address"
+        "The device could not reach a DHCP server and self-assigned an address",
+        "It is a VPN address"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "APIPA addresses indicate no DHCP lease."
     },
     {
       "question": "Which Wi-Fi band generally travels farther through walls?",
       "options": [
-        "2.4 GHz",
         "5 GHz",
-        "6 GHz"
+        "6 GHz",
+        "2.4 GHz"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Lower frequencies penetrate obstacles better, but are more crowded and slower."
     },
     {
       "question": "Which protocol and port is used for remote desktop on Windows?",
       "options": [
-        "Telnet, 23",
         "RDP, 3389",
+        "Telnet, 23",
         "DNS, 53"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "RDP uses TCP and UDP port 3389."
     },
     {
       "question": "Which wireless security should you avoid?",
       "options": [
         "WPA2",
-        "WPA3",
-        "WEP"
+        "WEP",
+        "WPA3"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "WEP is broken and should not be used."
     },
     {
       "question": "What is the maximum length of an Ethernet copper segment?",
       "options": [
-        "100 m",
         "1 km",
-        "10 m"
+        "10 m",
+        "100 m"
+      ],
+      "answer": 2,
+      "explanation": "Twisted-pair Ethernet segments are limited to about 100 metres."
+    },
+    {
+      "question": "What is a DHCP reservation?",
+      "options": [
+        "Always giving a specific device the same address",
+        "Blocking a device",
+        "Doubling the lease time"
       ],
       "answer": 0,
-      "explanation": "Twisted-pair Ethernet segments are limited to about 100 metres."
+      "explanation": "The router maps a device's MAC address to a fixed IP."
+    },
+    {
+      "question": "Which IPv4 range is Class C?",
+      "options": [
+        "1 to 126",
+        "192 to 223",
+        "128 to 191"
+      ],
+      "answer": 1,
+      "explanation": "The first octet range 192 to 223 is Class C."
     }
   ]
 }
@@ -87,6 +107,14 @@ A+ expects you to know how a small office or home network fits together and to d
 ## Worked example
 
 A laptop gets IP 169.254.12.7. That is an APIPA address, assigned when no DHCP server answered. Check the cable or Wi-Fi association, confirm the DHCP service is up, then run `ipconfig /release` and `ipconfig /renew`.
+
+## Going deeper: SOHO router settings and addressing
+
+On a small-office router, know the settings you will be asked to change: **DHCP** (scope, lease time and **reservations** that always give a given device the same address), **port forwarding** (sending an inbound port to one internal host; open only what you need), **UPnP** (lets devices open ports automatically, which is convenient and a security risk), **DNS servers**, the **SSID** and **security mode**, and **firmware updates**. Change the default administrator password immediately.
+
+Old IPv4 classes still appear in exams: **Class A** begins 1 to 126, **Class B** 128 to 191 and **Class C** 192 to 223, with 127 reserved for loopback. Modern networks use CIDR instead, but the class ranges help you recognise addresses. **2.4 GHz** Wi-Fi has three non-overlapping channels (1, 6, 11) in many regions, so choosing them reduces self-interference.
+
+Know the differences between a **hub** (repeats to all ports), a **switch** (forwards by MAC address) and a **router** (connects networks), and the cloud basics for Core 1: **IaaS**, **PaaS**, **SaaS**, and the idea of shared resources scaling on demand (**elasticity**). Virtual machines need virtualisation support enabled in firmware, and a hypervisor (**Type 1** runs on bare metal, **Type 2** runs on top of an operating system).
 
 ## Practice
 

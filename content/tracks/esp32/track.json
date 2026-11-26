@@ -1,0 +1,35 @@
+{
+  "id": "esp32",
+  "order": 130,
+  "title": "ESP32: Beginner to Pro",
+  "pathway": "Hardware",
+  "summary": "From blinking an LED to secure, battery-powered, over-the-air-updatable IoT devices: GPIO, Wi-Fi, MQTT, deep sleep, security and production habits.",
+  "outcomes": [
+    "Choose an ESP32 variant and flash your first program",
+    "Use pins, ADC, PWM and buses without hitting the classic traps",
+    "Connect to Wi-Fi, serve data and publish over MQTT",
+    "Secure, update and power a device for real-world deployment"
+  ],
+  "prerequisites": [
+    "Basic Python or C helps; the Raspberry Pi track lesson 3 on GPIO safety is recommended"
+  ],
+  "exam": null,
+  "core": [
+    {
+      "lesson": 51,
+      "why": "ESP32 boards, pins, power and firmware."
+    },
+    {
+      "lesson": 52,
+      "why": "ESP32 Wi-Fi connection and a health endpoint."
+    },
+    {
+      "lesson": 53,
+      "why": "IoT protocols, MQTT and device identity."
+    },
+    {
+      "lesson": 54,
+      "why": "Integrate a Pi and an ESP32 in a learning dashboard."
+    }
+  ]
+}
