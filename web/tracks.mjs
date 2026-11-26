@@ -16,7 +16,7 @@ const ROADMAPS = [
   { name: 'Software and AI', steps: ['computer-science', 'linux', 'ai'] },
 ];
 
-export const freshTrackState = () => ({ done: {}, quizzes: {}, last: null });
+export const freshTrackState = () => ({ done: {}, quizzes: {}, labs: {}, exams: {}, last: null });
 
 /** Validate untrusted state (storage or import) against the known course; unknown ids are dropped. */
 export function sanitizeTrackState(value, tracks) {
@@ -37,6 +37,12 @@ export function sanitizeTrackState(value, tracks) {
       if (!lesson || !q || !Array.isArray(q.answers) || q.answers.length !== lesson.quiz.length) continue;
       try { (out.quizzes[id] ??= {})[n] = grade(lesson.quiz, q.answers); } catch { /* drop malformed attempt */ }
     }
+  }
+  for (const [id, v] of Object.entries(value.labs ?? {})) if (byId[id]?.lab && v === true) out.labs[id] = true;
+  for (const [id, q] of Object.entries(value.exams ?? {})) {
+    const exam = byId[id]?.finalExam;
+    if (!exam?.length || !q || !Array.isArray(q.answers) || q.answers.length !== exam.length) continue;
+    try { out.exams[id] = grade(exam, q.answers); } catch { /* drop malformed attempt */ }
   }
   const l = value.last;
   if (l && byId[l.track] && Number.isInteger(l.n) && l.n >= 1 && l.n <= byId[l.track].lessons.length) out.last = { track: l.track, n: l.n };
@@ -96,6 +102,7 @@ export function createTracks({ getCourse, persistState, toast }) {
       + (t.prerequisites.length ? `<p class="muted"><strong>Before you start:</strong> ${t.prerequisites.map(e).join('; ')}</p>` : '')
       + (t.exam ? `<div class="alert"><strong>${e(t.exam.name)}.</strong> ${e(t.exam.note)}</div>` : '')
       + tiers.map(tier => `<div class="section-head"><h2>${e(tier)}</h2></div><div class="lesson-list">${t.lessons.filter(l => l.tier === tier).map(l => lessonRow(t, l)).join('')}</div>`).join('')
+      + (t.lab || t.finalExam.length ? `<div class="section-head"><h2>Prove it</h2></div><div class="lesson-list">${t.lab ? `<a class="lesson-row" href="#track/${e(t.id)}/lab"><span class="lesson-number">LAB</span><div><h3>${e(t.lab.title)}</h3><p>${t.lab.minutes} min hands-on · done on equipment you own</p></div><span class="pill">${state.labs[t.id] ? 'Done' : 'Lab'}</span></a>` : ''}${t.finalExam.length ? `<a class="lesson-row" href="#track/${e(t.id)}/exam"><span class="lesson-number">EXAM</span><div><h3>${e(t.title)}: final assessment</h3><p>${t.finalExam.length} questions across the whole track${state.exams[t.id] ? ` · last attempt ${state.exams[t.id].score}/${state.exams[t.id].total}` : ''}</p></div><span class="pill">Assessment</span></a>` : ''}</div>` : '')
       + (core.length ? `<div class="section-head"><h2>Go deeper in the full networking course</h2></div><div class="lesson-list">${core.map(({ c, l }) => `<a class="lesson-row" href="#lesson/${l.id}"><span class="lesson-number">${String(l.id).padStart(2, '0')}</span><div><h3>${e(l.title)}</h3><p>${e(c.why)}</p></div><span class="pill">Core</span></a>`).join('')}</div>` : '')
       + `</article>`;
   }
@@ -122,7 +129,25 @@ export function createTracks({ getCourse, persistState, toast }) {
     return head('ACADEMY TRACKS', 'That page is unavailable.') + '<a class="button" href="#tracks">See all tracks</a>';
   }
 
-  function view(id, n) { return n ? lessonView(id, n) : trackView(id); }
+  function labView(id) {
+    const t = find(id);
+    if (!t?.lab) return missing();
+    const done = !!state.labs[t.id];
+    return `<article class="reader"><div class="reader-top"><a class="text-link" href="#track/${e(t.id)}">${e(t.title)}</a><span class="chapter-index">Hands-on lab</span></div><h1>${e(t.lab.title)}</h1><div class="button-row"><span class="tag">LAB</span><span class="muted small">About ${t.lab.minutes} minutes. Use equipment you own or a virtual machine.</span></div><div class="reader-body">${t.lab.html}</div><div class="lesson-actions"><button class="button" data-taction="lab-done" data-track="${e(t.id)}" aria-pressed="${done}">${done ? 'Practice recorded' : 'Record practice completed'}</button><div class="button-row"><a class="button secondary" href="#track/${e(t.id)}">Back to track</a>${t.finalExam.length ? `<a class="button secondary" href="#track/${e(t.id)}/exam">Final assessment</a>` : ''}</div></div><p class="muted small">Recording a lab is your own honest statement that you did the work and checked the result.</p></article>`;
+  }
+
+  function examView(id) {
+    const t = find(id);
+    if (!t?.finalExam.length) return missing();
+    const saved = state.exams[t.id];
+    return `<article class="reader"><a class="text-link" href="#track/${e(t.id)}">${e(t.title)}</a>${head('FINAL ASSESSMENT', `${t.title}: put it together`, `${t.finalExam.length} questions drawn from every lesson in the track, plus scenario questions that combine them. Recommended pass: at least ${Math.ceil(t.finalExam.length * 0.8)} correct. Practical labs are a separate requirement.`)}<form class="quiz" data-texam="${e(t.id)}"><h2>Final assessment</h2><p class="muted small">Answer every question. Your latest attempt is saved on this device.</p>${t.finalExam.map((q, i) => `<fieldset class="question"><legend>${i + 1}. ${e(q.question)}</legend>${q.options.map((o, j) => `<label class="option"><input required type="radio" name="q${i}" value="${j}" ${saved?.answers[i] === j ? 'checked' : ''}><span>${e(o)}</span></label>`).join('')}</fieldset>`).join('')}<button class="button" type="submit">Check answers</button><div class="quiz-result" aria-live="polite">${saved ? feedback(t.finalExam, saved) : ''}</div></form></article>`;
+  }
+
+  function view(id, n) {
+    if (n === 'lab') return labView(id);
+    if (n === 'exam') return examView(id);
+    return n ? lessonView(id, n) : trackView(id);
+  }
 
   /** Home-page band: a compact grid linking to every track. */
   function homeBand() {
@@ -143,11 +168,31 @@ export function createTracks({ getCourse, persistState, toast }) {
       save();
       b.textContent = next.includes(n) ? 'Marked as read' : 'Mark as read';
       b.setAttribute('aria-pressed', String(next.includes(n)));
+    } else if (b.dataset.taction === 'lab-done') {
+      const id = b.dataset.track;
+      if (!find(id)?.lab) return true;
+      if (state.labs[id]) delete state.labs[id]; else state.labs[id] = true;
+      save();
+      b.textContent = state.labs[id] ? 'Practice recorded' : 'Record practice completed';
+      b.setAttribute('aria-pressed', String(!!state.labs[id]));
     }
     return true;
   }
 
   function onSubmit(ev) {
+    const examForm = ev.target.closest('form[data-texam]');
+    if (examForm) {
+      const t = find(examForm.dataset.texam);
+      if (!t?.finalExam.length) return true;
+      try {
+        const fd = new FormData(examForm);
+        const answers = t.finalExam.map((_, i) => (fd.get('q' + i) === null ? NaN : Number(fd.get('q' + i))));
+        state.exams[t.id] = grade(t.finalExam, answers);
+        save();
+        examForm.querySelector('.quiz-result').innerHTML = feedback(t.finalExam, state.exams[t.id]);
+      } catch (err) { toast(err.message); }
+      return true;
+    }
     const form = ev.target.closest('form[data-tquiz]');
     if (!form) return false;
     const [id, nStr] = form.dataset.tquiz.split('/'), t = find(id), l = t?.lessons[Number(nStr) - 1];
@@ -168,6 +213,6 @@ export function createTracks({ getCourse, persistState, toast }) {
     count: () => tracks().length,
     exportState: () => state,
     importState(value) { state = sanitizeTrackState(value, tracks()); save(); },
-    stats: () => ({ tracks: tracks().length, lessons: tracks().reduce((n, t) => n + t.lessons.length, 0), done: tracks().reduce((n, t) => n + doneCount(t), 0) }),
+    stats: () => ({ labs: Object.keys(state.labs).length, exams: Object.keys(state.exams).length, tracks: tracks().length, lessons: tracks().reduce((n, t) => n + t.lessons.length, 0), done: tracks().reduce((n, t) => n + doneCount(t), 0) }),
   };
 }

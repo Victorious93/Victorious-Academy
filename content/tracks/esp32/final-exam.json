@@ -1,0 +1,182 @@
+[
+  {
+    "question": "What RTOS sits under Espressif's SDK?",
+    "options": [
+      "Windows",
+      "FreeRTOS",
+      "Debian"
+    ],
+    "answer": 1,
+    "explanation": "FreeRTOS provides tasks and timing."
+  },
+  {
+    "question": "Which job suits an ESP32 better than a Pi?",
+    "options": [
+      "A file server",
+      "A desktop computer",
+      "A battery sensor that wakes, reports and sleeps"
+    ],
+    "answer": 2,
+    "explanation": "Microcontrollers excel in low-power single-purpose tasks."
+  },
+  {
+    "question": "A battery sensor wakes every minute for 2 s at 100 mA and sleeps at 0.1 mA. About what is the average current?",
+    "options": [
+      "3.4 mA",
+      "100 mA",
+      "0.1 mA"
+    ],
+    "answer": 0,
+    "explanation": "(2 x 100 + 58 x 0.1) / 60 is about 3.43 mA."
+  },
+  {
+    "question": "Why is delay() problematic in larger programs?",
+    "options": [
+      "It is not valid C++",
+      "It blocks everything else while waiting",
+      "It uses Wi-Fi"
+    ],
+    "answer": 1,
+    "explanation": "Non-blocking timing lets the device do several things."
+  },
+  {
+    "question": "What is MicroPython?",
+    "options": [
+      "A smaller Pi",
+      "A debugging cable",
+      "Python running on the microcontroller"
+    ],
+    "answer": 2,
+    "explanation": "It allows quick experiments in Python."
+  },
+  {
+    "question": "What does PWM do?",
+    "options": [
+      "Encrypts data",
+      "Varies average power by switching quickly, such as dimming an LED",
+      "Measures temperature"
+    ],
+    "answer": 1,
+    "explanation": "Duty cycle controls the average output."
+  },
+  {
+    "question": "Why check an I2C scanner result?",
+    "options": [
+      "It speeds up Wi-Fi",
+      "It tests the USB cable only",
+      "It shows whether the device answers at an address"
+    ],
+    "answer": 2,
+    "explanation": "No response usually means wiring, power or address problems."
+  },
+  {
+    "question": "An analog sensor works until Wi-Fi turns on, on an original ESP32. What is the likely cause?",
+    "options": [
+      "The sensor is too cold",
+      "The sensor is on an ADC2 pin, which conflicts with Wi-Fi",
+      "USB is unplugged"
+    ],
+    "answer": 1,
+    "explanation": "Use ADC1 pins when Wi-Fi is active."
+  },
+  {
+    "question": "What does WiFi.RSSI() report?",
+    "options": [
+      "The battery level",
+      "Received signal strength",
+      "The CPU temperature"
+    ],
+    "answer": 1,
+    "explanation": "It helps judge coverage."
+  },
+  {
+    "question": "Why not forward an ESP32 web port straight to the internet?",
+    "options": [
+      "It would slow the router",
+      "It is impossible",
+      "Without authentication and TLS it is an easy target"
+    ],
+    "answer": 2,
+    "explanation": "Exposed unauthenticated devices are attacked quickly."
+  },
+  {
+    "question": "What is the main lever for battery life in a periodic sensor?",
+    "options": [
+      "Using a larger antenna",
+      "Reducing time spent awake with the radio on",
+      "Using more LEDs"
+    ],
+    "answer": 1,
+    "explanation": "Radio-on time dominates energy use."
+  },
+  {
+    "question": "You are shipping devices to customers. Which choice best limits the damage if one is stolen?",
+    "options": [
+      "One shared password in every unit",
+      "Plain-text secrets in firmware",
+      "Unique per-device credentials plus flash encryption"
+    ],
+    "answer": 2,
+    "explanation": "Unique secrets and protected flash limit the breach."
+  },
+  {
+    "question": "What is a retained message useful for?",
+    "options": [
+      "Encrypting traffic",
+      "Speeding up the CPU",
+      "New subscribers get the last value immediately"
+    ],
+    "answer": 2,
+    "explanation": "It avoids waiting for the next publish."
+  },
+  {
+    "question": "What does secure boot do?",
+    "options": [
+      "Speeds up boot",
+      "Allows only signed firmware to run",
+      "Encrypts Wi-Fi"
+    ],
+    "answer": 1,
+    "explanation": "It prevents unauthorised firmware from executing."
+  },
+  {
+    "question": "Why practise secure boot settings on spare boards first?",
+    "options": [
+      "They are free",
+      "They need a licence",
+      "Some are one-way and mistakes can brick a device"
+    ],
+    "answer": 2,
+    "explanation": "Irreversible settings deserve rehearsal."
+  },
+  {
+    "question": "What protects shared data used by two tasks?",
+    "options": [
+      "A bigger delay",
+      "A mutex",
+      "A second USB cable"
+    ],
+    "answer": 1,
+    "explanation": "Mutual exclusion prevents races on shared resources."
+  },
+  {
+    "question": "A dashboard must show when a sensor has gone offline unexpectedly. Which MQTT feature helps?",
+    "options": [
+      "A retained status topic with a last-will message",
+      "QoS 0 only",
+      "A longer topic name"
+    ],
+    "answer": 0,
+    "explanation": "The broker publishes the last will when the device disappears."
+  },
+  {
+    "question": "Why pin library versions?",
+    "options": [
+      "To make code shorter",
+      "To disable updates",
+      "So builds are reproducible"
+    ],
+    "answer": 2,
+    "explanation": "Floating versions can change behaviour between builds."
+  }
+]

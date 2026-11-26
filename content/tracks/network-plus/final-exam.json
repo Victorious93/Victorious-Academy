@@ -1,0 +1,182 @@
+[
+  {
+    "question": "What is the correct order of the TCP three-way handshake?",
+    "options": [
+      "SYN, SYN-ACK, ACK",
+      "ACK, SYN, SYN-ACK",
+      "SYN-ACK, SYN, ACK"
+    ],
+    "answer": 0,
+    "explanation": "The client opens with SYN, the server replies SYN-ACK, and the client acknowledges."
+  },
+  {
+    "question": "What range do dynamic (ephemeral) ports occupy?",
+    "options": [
+      "0 to 1023",
+      "49152 to 65535",
+      "1024 to 5000"
+    ],
+    "answer": 1,
+    "explanation": "Clients commonly use ports in this range as their temporary source ports."
+  },
+  {
+    "question": "You need to split 192.168.50.0/24 into subnets for 60, 28 and 12 hosts. Which allocation fits without overlap?",
+    "options": [
+      "/26, /27 and /28 allocated largest first and aligned",
+      "Three /25 networks",
+      "Three /29 networks"
+    ],
+    "answer": 0,
+    "explanation": "A /26 has 62 usable hosts, /27 has 30 and /28 has 14."
+  },
+  {
+    "question": "Which standard is Wi-Fi 6?",
+    "options": [
+      "802.11n",
+      "802.11ax",
+      "802.3af"
+    ],
+    "answer": 1,
+    "explanation": "802.11ax is marketed as Wi-Fi 6."
+  },
+  {
+    "question": "What is a duplex mismatch likely to cause?",
+    "options": [
+      "A new VLAN",
+      "A DNS failure",
+      "Slow throughput and rising error counters"
+    ],
+    "answer": 2,
+    "explanation": "One side half duplex and the other full duplex produces collisions and errors."
+  },
+  {
+    "question": "What is the correct summary of 192.168.0.0/24 through 192.168.3.0/24?",
+    "options": [
+      "192.168.0.0/22",
+      "192.168.0.0/23",
+      "192.168.0.0/16"
+    ],
+    "answer": 0,
+    "explanation": "Four aligned contiguous /24 networks equal one /22."
+  },
+  {
+    "question": "How many times may :: appear in an IPv6 address?",
+    "options": [
+      "Twice",
+      "Once",
+      "Any number"
+    ],
+    "answer": 1,
+    "explanation": "Using it twice would make the address ambiguous."
+  },
+  {
+    "question": "Hosts in VLAN 10 and VLAN 20 cannot reach each other but work within their VLANs. What is missing?",
+    "options": [
+      "A longer cable",
+      "Inter-VLAN routing",
+      "More DNS records"
+    ],
+    "answer": 1,
+    "explanation": "Separate VLANs are separate broadcast domains and need a router or layer 3 switch."
+  },
+  {
+    "question": "Which administrative distance is lowest and therefore most trusted?",
+    "options": [
+      "OSPF (110)",
+      "RIP (120)",
+      "Connected (0)"
+    ],
+    "answer": 2,
+    "explanation": "Lower administrative distance wins among sources for the same prefix."
+  },
+  {
+    "question": "What does BPDU guard do on an edge port?",
+    "options": [
+      "Disables the port if it receives spanning-tree messages",
+      "Increases speed",
+      "Assigns a VLAN"
+    ],
+    "answer": 0,
+    "explanation": "It protects the topology from unexpected switches on access ports."
+  },
+  {
+    "question": "Which syslog severity number is Error?",
+    "options": [
+      "0",
+      "3",
+      "7"
+    ],
+    "answer": 1,
+    "explanation": "The scale runs 0 Emergency, 1 Alert, 2 Critical, 3 Error, 4 Warning, 5 Notice, 6 Informational, 7 Debug."
+  },
+  {
+    "question": "Ping to a server by IP works but by name fails. Which layer and service should you investigate first?",
+    "options": [
+      "Physical layer: cabling",
+      "Data link layer: STP",
+      "Application layer: DNS"
+    ],
+    "answer": 2,
+    "explanation": "IP reachability works, so name resolution is suspect."
+  },
+  {
+    "question": "What does NetFlow record?",
+    "options": [
+      "Cable colours",
+      "Wi-Fi passwords",
+      "Conversations between hosts and how much data they exchanged"
+    ],
+    "answer": 2,
+    "explanation": "Flow records summarise who talked to whom and how much."
+  },
+  {
+    "question": "A traceroute shows asterisks at one hop but later hops respond. What is likely?",
+    "options": [
+      "The whole path is down",
+      "DNS has failed",
+      "That router simply does not reply to probes"
+    ],
+    "answer": 2,
+    "explanation": "Many routers deprioritise or block probe replies while still forwarding traffic."
+  },
+  {
+    "question": "Which fault describes signal strength weakening over distance?",
+    "options": [
+      "Attenuation",
+      "Crosstalk",
+      "Split pair"
+    ],
+    "answer": 0,
+    "explanation": "Attenuation is loss of signal strength along a cable."
+  },
+  {
+    "question": "What can a layer 7 load balancer do that a layer 4 one cannot?",
+    "options": [
+      "Route by HTTP path or header",
+      "Forward by IP and port",
+      "Assign MAC addresses"
+    ],
+    "answer": 0,
+    "explanation": "It inspects application content to make routing decisions."
+  },
+  {
+    "question": "A router has an OSPF route and a static route to the same prefix with the same mask. Which is used by default?",
+    "options": [
+      "The static route, because its administrative distance is lower",
+      "The OSPF route",
+      "Both equally"
+    ],
+    "answer": 0,
+    "explanation": "Static has AD 1 and OSPF has AD 110, so the lower AD wins."
+  },
+  {
+    "question": "What does ZTNA grant access to?",
+    "options": [
+      "The whole internal network",
+      "A specific application after verifying user and device",
+      "Only guests"
+    ],
+    "answer": 1,
+    "explanation": "Zero trust grants least-privilege access per application."
+  }
+]

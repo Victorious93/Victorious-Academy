@@ -1,0 +1,202 @@
+[
+  {
+    "question": "How is -5 represented in 8-bit two's complement?",
+    "options": [
+      "10000101",
+      "00000101",
+      "11111011"
+    ],
+    "answer": 2,
+    "explanation": "Invert 00000101 to get 11111010 and add one, giving 11111011."
+  },
+  {
+    "question": "What is 192.168.10.77 AND 255.255.255.192?",
+    "options": [
+      "192.168.10.64",
+      "192.168.10.0",
+      "192.168.10.77"
+    ],
+    "answer": 0,
+    "explanation": "77 AND 192 equals 64, so the network address is 192.168.10.64."
+  },
+  {
+    "question": "Why use with when opening files in Python?",
+    "options": [
+      "The file closes even if an error occurs",
+      "It makes the file larger",
+      "It encrypts the file"
+    ],
+    "answer": 0,
+    "explanation": "Context managers clean up reliably."
+  },
+  {
+    "question": "You must check whether an address is in a blocklist of 500,000 entries many times per second. Which choice is best?",
+    "options": [
+      "A list scanned each time",
+      "Sorting the list every time",
+      "A hash set for average constant-time lookups"
+    ],
+    "answer": 2,
+    "explanation": "Hash sets give O(1) average membership tests."
+  },
+  {
+    "question": "What does a virtual environment provide?",
+    "options": [
+      "A faster CPU",
+      "Isolated project dependencies",
+      "A new operating system"
+    ],
+    "answer": 1,
+    "explanation": "Each project can have its own package versions."
+  },
+  {
+    "question": "What does memoisation do?",
+    "options": [
+      "Sorts a list",
+      "Caches results to avoid recomputing the same subproblem",
+      "Encrypts data"
+    ],
+    "answer": 1,
+    "explanation": "It turns exponential recursion into linear time for overlapping subproblems."
+  },
+  {
+    "question": "For coins {1, 3, 4} and amount 6, what does a greedy method give?",
+    "options": [
+      "2 coins",
+      "6 coins",
+      "3 coins (4+1+1), while the optimum is 2 (3+3)"
+    ],
+    "answer": 2,
+    "explanation": "Greedy choices are not always optimal."
+  },
+  {
+    "question": "A web checkout may be retried after a timeout. How do you avoid charging twice?",
+    "options": [
+      "Use an idempotency key so repeats have the same effect",
+      "Retry faster",
+      "Remove the timeout"
+    ],
+    "answer": 0,
+    "explanation": "Idempotent operations make retries safe."
+  },
+  {
+    "question": "Why can an unbalanced binary search tree be slow?",
+    "options": [
+      "Sorted insertions can turn it into a long chain",
+      "It cannot store numbers",
+      "It uses too many hashes"
+    ],
+    "answer": 0,
+    "explanation": "Self-balancing trees keep the height logarithmic."
+  },
+  {
+    "question": "Which structure finds shortest paths level by level in an unweighted graph?",
+    "options": [
+      "Depth-first search with a stack",
+      "Breadth-first search with a queue",
+      "A hash table"
+    ],
+    "answer": 1,
+    "explanation": "BFS explores in increasing distance from the start."
+  },
+  {
+    "question": "What do namespaces and cgroups provide for containers?",
+    "options": [
+      "A separate kernel for each container",
+      "Isolated views and resource limits on a shared kernel",
+      "Faster disks"
+    ],
+    "answer": 1,
+    "explanation": "Containers share the host kernel."
+  },
+  {
+    "question": "What does fork do on Unix-like systems?",
+    "options": [
+      "Deletes a process",
+      "Mounts a disk",
+      "Creates a copy of the current process"
+    ],
+    "answer": 2,
+    "explanation": "exec then replaces the copy with another program."
+  },
+  {
+    "question": "A query inside a loop runs once per row and the page is slow. What is this pattern called, and what is the usual fix?",
+    "options": [
+      "Deadlock; add locks",
+      "N+1 queries; use a join or batched query",
+      "Overfitting; add data"
+    ],
+    "answer": 1,
+    "explanation": "Reduce round trips by fetching related data together."
+  },
+  {
+    "question": "What is the N+1 query problem?",
+    "options": [
+      "A database with N+1 tables",
+      "A failed backup",
+      "One query for a list followed by one per item"
+    ],
+    "answer": 2,
+    "explanation": "Joins or batching fix it."
+  },
+  {
+    "question": "Which isolation level behaves as if transactions ran one after another?",
+    "options": [
+      "Serializable",
+      "Read committed",
+      "Read uncommitted"
+    ],
+    "answer": 0,
+    "explanation": "It is the strictest and most expensive level."
+  },
+  {
+    "question": "With p = 0.9 and 8 processors, about what speedup does Amdahl's law give?",
+    "options": [
+      "4.7",
+      "8",
+      "0.9"
+    ],
+    "answer": 0,
+    "explanation": "1 / (0.1 + 0.9/8) is about 4.7."
+  },
+  {
+    "question": "What is a TLB?",
+    "options": [
+      "A network protocol",
+      "A small cache of virtual-to-physical address translations",
+      "A storage drive"
+    ],
+    "answer": 1,
+    "explanation": "A TLB miss makes memory access slower."
+  },
+  {
+    "question": "Why add jitter to retry backoff?",
+    "options": [
+      "It makes retries faster",
+      "It prevents clients retrying in lockstep and overloading a service",
+      "It encrypts retries"
+    ],
+    "answer": 1,
+    "explanation": "Randomised delays spread the load."
+  },
+  {
+    "question": "A parallel program on 8 cores is only 4.7 times faster. What best explains this?",
+    "options": [
+      "The cores are broken",
+      "Python is slow",
+      "A serial portion limits speedup (Amdahl's law)"
+    ],
+    "answer": 2,
+    "explanation": "The non-parallel fraction caps the gain."
+  },
+  {
+    "question": "What does a circuit breaker do?",
+    "options": [
+      "Cuts power to a server",
+      "Encrypts traffic",
+      "Stops calling a failing dependency for a while"
+    ],
+    "answer": 2,
+    "explanation": "It prevents failure cascades."
+  }
+]
