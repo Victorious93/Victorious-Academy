@@ -1,0 +1,182 @@
+[
+  {
+    "question": "How many kWh does a machine idling at 100 W continuously use in a year?",
+    "options": [
+      "About 100",
+      "About 8,760",
+      "About 876"
+    ],
+    "answer": 2,
+    "explanation": "100 W x 8,760 hours = 876,000 Wh, which is 876 kWh."
+  },
+  {
+    "question": "Why add roughly ten percent contingency to a build budget?",
+    "options": [
+      "Cables, paste and small items always appear",
+      "Parts are cheaper later",
+      "Retailers require it"
+    ],
+    "answer": 0,
+    "explanation": "Small unplanned items add up."
+  },
+  {
+    "question": "A new build powers on, fans spin, but there is no video. The board has a discrete GPU installed. What is the best first action?",
+    "options": [
+      "Replace the CPU",
+      "Buy a larger PSU",
+      "Check that the monitor cable is in the GPU and reseat RAM and GPU"
+    ],
+    "answer": 2,
+    "explanation": "Cheap connection checks come before swapping parts."
+  },
+  {
+    "question": "What is TDP?",
+    "options": [
+      "A thermal design figure, not exactly the power the CPU draws",
+      "The exact power draw",
+      "The clock speed"
+    ],
+    "answer": 0,
+    "explanation": "Real peak power can exceed TDP."
+  },
+  {
+    "question": "Which memory type does the AMD AM5 platform use?",
+    "options": [
+      "DDR4 only",
+      "DDR5 only",
+      "Both interchangeably"
+    ],
+    "answer": 1,
+    "explanation": "AM5 supports DDR5, while AM4 used DDR4."
+  },
+  {
+    "question": "Why not buy a power supply far larger than you need?",
+    "options": [
+      "They stop working",
+      "Supplies are most efficient around the middle of their range",
+      "They void warranties"
+    ],
+    "answer": 1,
+    "explanation": "Excessive headroom wastes money and efficiency."
+  },
+  {
+    "question": "Which clearances should you check against the case?",
+    "options": [
+      "Wallpaper size",
+      "Monitor weight",
+      "Cooler height, GPU length and radiator size"
+    ],
+    "answer": 2,
+    "explanation": "Fit problems are common and avoidable."
+  },
+  {
+    "question": "You are choosing between a faster CPU and a better PSU for a build with a tight budget. What principle applies?",
+    "options": [
+      "Do not skimp on a reliable PSU because it protects every other part",
+      "Spend everything on the CPU",
+      "PSU quality never matters"
+    ],
+    "answer": 0,
+    "explanation": "A failing PSU can damage other components."
+  },
+  {
+    "question": "Which front-panel leads have polarity?",
+    "options": [
+      "Power switch leads",
+      "Reset switch leads",
+      "LED leads"
+    ],
+    "answer": 2,
+    "explanation": "Switches have no polarity, but LEDs do."
+  },
+  {
+    "question": "What is breadboarding a PC?",
+    "options": [
+      "Testing the parts on the box outside the case first",
+      "Using a breadboard for wiring",
+      "Skipping the case"
+    ],
+    "answer": 0,
+    "explanation": "It eliminates the case as a cause of failure."
+  },
+  {
+    "question": "How can you check that RAM runs at its rated speed on Linux?",
+    "options": [
+      "sudo dmidecode -t memory",
+      "ls /dev",
+      "uname -r"
+    ],
+    "answer": 0,
+    "explanation": "dmidecode reports configured memory speed."
+  },
+  {
+    "question": "A finished build reaches its CPU temperature limit within two minutes under load. What is the likely cause?",
+    "options": [
+      "Too much storage",
+      "Cooler contact or mounting problem",
+      "A slow monitor"
+    ],
+    "answer": 1,
+    "explanation": "Rapid throttling usually means poor heat transfer."
+  },
+  {
+    "question": "What does a CPU that throttles within minutes suggest?",
+    "options": [
+      "A good build",
+      "A cooler mounting or cooling problem",
+      "A bad monitor"
+    ],
+    "answer": 1,
+    "explanation": "Rapid thermal limits indicate poor heat transfer."
+  },
+  {
+    "question": "What does clearing the CMOS do?",
+    "options": [
+      "Erases the SSD",
+      "Resets firmware settings to defaults",
+      "Updates the BIOS"
+    ],
+    "answer": 1,
+    "explanation": "It can fix failures caused by bad settings."
+  },
+  {
+    "question": "Which is a quick check when a build has fans but no display?",
+    "options": [
+      "Repaint the case",
+      "Replace the keyboard",
+      "Is the monitor cable in the GPU?"
+    ],
+    "answer": 2,
+    "explanation": "With a discrete GPU the monitor must be on its outputs."
+  },
+  {
+    "question": "Why do many builders avoid SMR drives in arrays?",
+    "options": [
+      "They are too fast",
+      "They use too much power",
+      "Sustained writes and rebuilds can become very slow"
+    ],
+    "answer": 2,
+    "explanation": "SMR write behaviour can hurt RAID and ZFS rebuilds."
+  },
+  {
+    "question": "An always-on home server idles at 20 W instead of 100 W. Roughly how does yearly energy compare?",
+    "options": [
+      "The same",
+      "Five times more",
+      "About one fifth of the energy"
+    ],
+    "answer": 2,
+    "explanation": "Energy scales with power: 175 kWh versus 876 kWh a year."
+  },
+  {
+    "question": "What does IOMMU enable in virtualisation?",
+    "options": [
+      "Passing a device such as a GPU directly to a VM",
+      "Faster Wi-Fi",
+      "Larger disks"
+    ],
+    "answer": 0,
+    "explanation": "It isolates and assigns hardware to a virtual machine."
+  }
+]

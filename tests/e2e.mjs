@@ -80,7 +80,7 @@ await check('home loads with no console errors, CSP violations or failed request
 });
 
 await check('every route renders and nothing overflows horizontally (desktop + phone, light + dark)', async () => {
-  const routes = ['home', 'course', 'lesson/1', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/72', 'tracks', 'track/linux', 'track/linux/1', 'track/kali/3', 'track/a-plus/5', 'track/network-plus/3', 'track/ai/4', 'track/hak5/5', 'track/raspberry-pi/3', 'track/esp32/4', 'track/computer-science/7', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'glossary', 'progress', 'guide', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
+  const routes = ['home', 'course', 'lesson/1', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/72', 'tracks', 'track/linux', 'track/linux/1', 'track/kali/3', 'track/a-plus/5', 'track/network-plus/3', 'track/ai/4', 'track/hak5/5', 'track/raspberry-pi/3', 'track/esp32/4', 'track/linux/lab', 'track/linux/exam', 'track/ai/lab', 'track/esp32/exam', 'track/computer-science/7', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'glossary', 'progress', 'guide', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
   for (const [label, opts] of [['desktop', {}], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
     for (const theme of ['dark', 'light']) {
       const page = await newPage(opts);
@@ -347,6 +347,36 @@ await check('tracks: index lists every track, a lesson can be read, quizzed and 
   await page.reload(); await page.waitForSelector('form[data-tquiz]');
   assert.match(await page.textContent('.quiz-summary'), /of \d+ correct/);
   assert.equal(await page.getAttribute('[data-taction="done"]', 'aria-pressed'), 'true');
+  assert.deepEqual(page.problems, []);
+  await page.context().close();
+});
+
+await check('tracks: lab can be recorded and the final exam graded, and both persist', async () => {
+  const page = await newPage();
+  await go(page, 'track/kali');
+  await page.waitForSelector('a[href="#track/kali/lab"]');
+  await page.click('a[href="#track/kali/lab"]');
+  await page.waitForSelector('[data-taction="lab-done"]');
+  assert.match(await page.textContent('main h1'), /Lab/);
+  assert.match(await page.textContent('.reader-body'), /scope sentence/i);
+  await page.click('[data-taction="lab-done"]');
+  assert.equal(await page.getAttribute('[data-taction="lab-done"]', 'aria-pressed'), 'true');
+  await go(page, 'track/kali/exam');
+  await page.waitForSelector('form[data-texam]');
+  const n = await page.locator('form[data-texam] fieldset.question').count();
+  assert.ok(n >= 12, `exam has ${n} questions`);
+  for (let i = 0; i < n; i++) await page.locator(`input[name="q${i}"]`).first().check();
+  await page.click('form[data-texam] button[type=submit]');
+  await page.waitForSelector('.quiz-summary');
+  assert.match(await page.textContent('.quiz-summary'), new RegExp(`of ${n} correct`));
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('victorious-academy-tracks-v1')));
+  assert.equal(saved.labs.kali, true);
+  assert.equal(saved.exams.kali.total, n);
+  await page.reload(); await page.waitForSelector('form[data-texam]');
+  assert.match(await page.textContent('.quiz-summary'), new RegExp(`of ${n} correct`));
+  await go(page, 'track/kali');
+  await page.waitForSelector('.lesson-list');
+  assert.match(await page.textContent('main'), /Prove it/);
   assert.deepEqual(page.problems, []);
   await page.context().close();
 });

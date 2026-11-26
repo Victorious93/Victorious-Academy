@@ -1,0 +1,182 @@
+[
+  {
+    "question": "Which is one of the Arch principles?",
+    "options": [
+      "Automatic configuration for everyone",
+      "Long-term frozen versions",
+      "User centrality"
+    ],
+    "answer": 2,
+    "explanation": "Arch lets the user decide and control the system."
+  },
+  {
+    "question": "What should a good help request include?",
+    "options": [
+      "Exact error text, what you changed and what you tried",
+      "Only \"it does not work\"",
+      "A screenshot of the wallpaper"
+    ],
+    "answer": 0,
+    "explanation": "Specific evidence lets others help quickly."
+  },
+  {
+    "question": "After a pacman update the desktop will not start. What is the best recovery approach?",
+    "options": [
+      "Reinstall Arch immediately",
+      "Ignore it until the next update",
+      "Use a text console or live ISO and chroot, read logs, then fix or downgrade from the cache"
+    ],
+    "answer": 2,
+    "explanation": "Evidence first; the cache and chroot give you repair options."
+  },
+  {
+    "question": "Why install the CPU microcode package?",
+    "options": [
+      "To load processor fixes early at boot",
+      "To speed up the disk",
+      "To enable Wi-Fi"
+    ],
+    "answer": 0,
+    "explanation": "Microcode updates address stability and security issues."
+  },
+  {
+    "question": "Which command installs systemd-boot on a UEFI system?",
+    "options": [
+      "mkfs.ext4",
+      "bootctl install",
+      "ping"
+    ],
+    "answer": 1,
+    "explanation": "bootctl installs and manages systemd-boot."
+  },
+  {
+    "question": "What does pacman -Qk check?",
+    "options": [
+      "Free disk space",
+      "Whether files of installed packages are present",
+      "Network speed"
+    ],
+    "answer": 1,
+    "explanation": "It is a quick integrity check of installed files."
+  },
+  {
+    "question": "Why is IgnorePkg risky?",
+    "options": [
+      "It deletes packages",
+      "It disables mirrors",
+      "Holding one package back can cause partial-upgrade breakage"
+    ],
+    "answer": 2,
+    "explanation": "Arch expects the system to move forward together."
+  },
+  {
+    "question": "You want to install one extra package. Which command sequence respects Arch's update model?",
+    "options": [
+      "pacman -Syu, then pacman -S package",
+      "pacman -Sy package",
+      "pacman -S package --overwrite \"*\""
+    ],
+    "answer": 0,
+    "explanation": "Avoid partial upgrades by updating the whole system first."
+  },
+  {
+    "question": "What do you use if the graphical desktop breaks?",
+    "options": [
+      "Reinstall at once",
+      "Disconnect the power",
+      "A text console such as Ctrl+Alt+F3"
+    ],
+    "answer": 2,
+    "explanation": "You can log in on a virtual console and repair it."
+  },
+  {
+    "question": "Why keep dotfiles in Git?",
+    "options": [
+      "To rebuild your environment quickly",
+      "To make the kernel faster",
+      "Arch requires it"
+    ],
+    "answer": 0,
+    "explanation": "Version control makes your setup reproducible."
+  },
+  {
+    "question": "What do sha256sums in a PKGBUILD do?",
+    "options": [
+      "Verify that downloaded sources match expected checksums",
+      "Compress the package",
+      "Set the version"
+    ],
+    "answer": 0,
+    "explanation": "Checksums detect altered or corrupted sources."
+  },
+  {
+    "question": "An AUR package looks useful. What should you do before building it?",
+    "options": [
+      "Run it with the default yes answers",
+      "Read the PKGBUILD and any install scripts, and check sources and checksums",
+      "Build it as root"
+    ],
+    "answer": 1,
+    "explanation": "AUR content is unvetted and runs on your machine."
+  },
+  {
+    "question": "What does a -bin AUR package mean?",
+    "options": [
+      "It builds from the newest source",
+      "It installs a prebuilt binary from upstream",
+      "It is an official package"
+    ],
+    "answer": 1,
+    "explanation": "You must trust the upstream binary."
+  },
+  {
+    "question": "What does snap-pac with Snapper provide?",
+    "options": [
+      "Faster downloads",
+      "Automatic snapshots before and after pacman transactions",
+      "Package signing"
+    ],
+    "answer": 1,
+    "explanation": "Snapshots allow a quick rollback after a bad update."
+  },
+  {
+    "question": "What does paccache -r do?",
+    "options": [
+      "Deletes all packages",
+      "Updates the keyring",
+      "Trims the cache, keeping recent versions of each package"
+    ],
+    "answer": 2,
+    "explanation": "It removes older cached versions to save space."
+  },
+  {
+    "question": "What does binding a LUKS key to the TPM protect against?",
+    "options": [
+      "All malware",
+      "Network attacks",
+      "Disk theft, but not someone booting your intact machine"
+    ],
+    "answer": 2,
+    "explanation": "It unlocks only in a trusted boot state."
+  },
+  {
+    "question": "You want a rebuildable system. Which habits support that?",
+    "options": [
+      "Memory and luck",
+      "Never updating",
+      "Package list, dotfiles in Git, a notes file and tested restores"
+    ],
+    "answer": 2,
+    "explanation": "Recorded, tested steps make rebuilds reliable."
+  },
+  {
+    "question": "What does an archinstall configuration file provide?",
+    "options": [
+      "A repeatable, version-controlled description of an install",
+      "A faster kernel",
+      "Free storage"
+    ],
+    "answer": 0,
+    "explanation": "You can reinstall consistently from it."
+  }
+]

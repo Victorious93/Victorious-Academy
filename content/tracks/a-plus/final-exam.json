@@ -1,0 +1,202 @@
+[
+  {
+    "question": "What should you do with a time-consuming performance-based question at the start of the exam?",
+    "options": [
+      "Skip the exam",
+      "Guess randomly and never return",
+      "Flag it and return after answering other questions"
+    ],
+    "answer": 2,
+    "explanation": "Banking easier marks first and returning with time left is a common strategy."
+  },
+  {
+    "question": "What does the word FIRST in a scenario question usually test?",
+    "options": [
+      "The order of steps in the troubleshooting method",
+      "The price of a part",
+      "The brand of a device"
+    ],
+    "answer": 0,
+    "explanation": "Gathering information and verifying come before making changes."
+  },
+  {
+    "question": "Which firmware setting must be enabled to run virtual machines efficiently?",
+    "options": [
+      "Boot beep",
+      "Virtualization support (VT-x or AMD-V)",
+      "Fan colour"
+    ],
+    "answer": 1,
+    "explanation": "Hardware virtualisation extensions are often disabled by default."
+  },
+  {
+    "question": "A user reports no internet. The laptop has an address starting 169.254. What is the most likely cause and next step?",
+    "options": [
+      "A bad monitor; replace it",
+      "No DHCP lease; check the link and the DHCP server, then renew",
+      "A full hard drive; delete files"
+    ],
+    "answer": 1,
+    "explanation": "APIPA addresses indicate the device could not obtain a DHCP lease."
+  },
+  {
+    "question": "What does Secure Boot do?",
+    "options": [
+      "Encrypts the disk by itself",
+      "Speeds up boot",
+      "Only allows trusted signed boot loaders to run"
+    ],
+    "answer": 2,
+    "explanation": "It checks signatures to prevent unauthorised boot code."
+  },
+  {
+    "question": "Should an SSD be defragmented?",
+    "options": [
+      "No, it causes needless wear",
+      "Yes, weekly",
+      "Only on laptops"
+    ],
+    "answer": 0,
+    "explanation": "Defragmentation does not help flash storage and adds writes."
+  },
+  {
+    "question": "Which UPS type provides the cleanest continuous output?",
+    "options": [
+      "Standby",
+      "Online (double conversion)",
+      "Surge protector"
+    ],
+    "answer": 1,
+    "explanation": "An online UPS continuously supplies power from its inverter."
+  },
+  {
+    "question": "A PC powers on but shows no display and has a discrete GPU. Which check is quickest and most likely?",
+    "options": [
+      "Reinstall Windows",
+      "Replace the keyboard",
+      "Confirm the monitor cable is in the GPU and the right input is selected"
+    ],
+    "answer": 2,
+    "explanation": "Simple connection checks come first in the method."
+  },
+  {
+    "question": "A laser printer has a stuck job and nothing prints. What is a typical fix?",
+    "options": [
+      "Replace the monitor",
+      "Clear the print spooler and restart the queue",
+      "Install a new router"
+    ],
+    "answer": 1,
+    "explanation": "A stuck job in the spooler can block everything behind it."
+  },
+  {
+    "question": "A monitor flickers or goes blank at one setting. What should you check?",
+    "options": [
+      "The keyboard layout",
+      "The BIOS date",
+      "Refresh rate and resolution supported by the display"
+    ],
+    "answer": 2,
+    "explanation": "An unsupported refresh rate commonly causes blank or flickering output."
+  },
+  {
+    "question": "What is a DHCP reservation?",
+    "options": [
+      "Always giving a specific device the same address",
+      "Blocking a device",
+      "Doubling the lease time"
+    ],
+    "answer": 0,
+    "explanation": "The router maps a device's MAC address to a fixed IP."
+  },
+  {
+    "question": "Which IPv4 range is Class C?",
+    "options": [
+      "1 to 126",
+      "192 to 223",
+      "128 to 191"
+    ],
+    "answer": 1,
+    "explanation": "The first octet range 192 to 223 is Class C."
+  },
+  {
+    "question": "You fixed a recurring printer jam by cleaning a roller. What completes the troubleshooting method?",
+    "options": [
+      "Verify it works, add preventive steps, and document the fix",
+      "Close the ticket without notes",
+      "Replace the printer"
+    ],
+    "answer": 0,
+    "explanation": "Verification, prevention and documentation finish the process."
+  },
+  {
+    "question": "Which Windows edition adds BitLocker and domain join?",
+    "options": [
+      "Home",
+      "Pro",
+      "S mode"
+    ],
+    "answer": 1,
+    "explanation": "Pro includes the business features that Home lacks."
+  },
+  {
+    "question": "When share and NTFS permissions both apply over the network, which result wins?",
+    "options": [
+      "The most permissive",
+      "The first created",
+      "The most restrictive"
+    ],
+    "answer": 2,
+    "explanation": "The effective permission is the more restrictive of the two."
+  },
+  {
+    "question": "Which action securely sanitises a highly sensitive drive?",
+    "options": [
+      "Physical destruction",
+      "Quick format",
+      "Emptying the recycle bin"
+    ],
+    "answer": 0,
+    "explanation": "Destruction is the strongest option; deleting and formatting leave recoverable data."
+  },
+  {
+    "question": "Is hiding the SSID a strong wireless security control?",
+    "options": [
+      "Yes, it encrypts traffic",
+      "No, it is easily bypassed",
+      "Yes, it replaces WPA3"
+    ],
+    "answer": 1,
+    "explanation": "Hidden names are still visible to tools that watch the airwaves."
+  },
+  {
+    "question": "Which backup copies changes since the last full backup?",
+    "options": [
+      "Incremental",
+      "Differential",
+      "Synthetic"
+    ],
+    "answer": 1,
+    "explanation": "A differential backup is relative to the last full backup."
+  },
+  {
+    "question": "A laptop is suspected of malware. What is the correct early action?",
+    "options": [
+      "Back up to the shared drive first",
+      "Quarantine it from the network before remediation",
+      "Keep using it normally"
+    ],
+    "answer": 1,
+    "explanation": "Isolation limits spread and data loss."
+  },
+  {
+    "question": "What does an SLA define?",
+    "options": [
+      "A printer driver",
+      "A network cable type",
+      "Promised response and resolution times"
+    ],
+    "answer": 2,
+    "explanation": "A service level agreement sets expectations for service performance."
+  }
+]
