@@ -1,3 +1,5 @@
+import { sanitizeVideoState } from './video-playback.mjs';
+
 export function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
@@ -10,7 +12,7 @@ const CARD_ID=/^(q\d{1,2}\.\d{1,2}|f\.\d{1,2}|g\.\d{1,3})$/;
 
 export function freshProgress() {
   return {schema:SCHEMA, completed:[], bookmarks:[], notes:{}, quizzes:{}, labs:[], final:null, lastLesson:1,
-    srs:{}, drills:{attempted:0,correct:0,byType:{}}, streak:{last:null,count:0,best:0}};
+    srs:{}, drills:{attempted:0,correct:0,byType:{}}, streak:{last:null,count:0,best:0}, videoState:{}};
 }
 
 function ids(values,max) {
@@ -81,6 +83,7 @@ export function sanitizeProgress(value) {
   if(value.final) out.final=attempt(value.final,[1,60]);
   if(Number.isInteger(value.lastLesson)&&value.lastLesson>=1&&value.lastLesson<=72) out.lastLesson=value.lastLesson;
   out.srs=sanitizeSrs(value.srs);out.drills=sanitizeDrills(value.drills);out.streak=sanitizeStreak(value.streak);
+  out.videoState=sanitizeVideoState(value.videoState);
   return out;
 }
 

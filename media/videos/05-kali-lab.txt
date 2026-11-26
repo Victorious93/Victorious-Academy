@@ -1,6 +1,6 @@
 Build a bounded Kali workflow
 
-Synthetic voice narration. Original course script.
+Neural synthetic voice narration: Kokoro af_heart. Original course script.
 
 Scene 1
 Kali is a workstation containing useful tools, not a substitute for a method. Begin with an official verified image, recorded versions and a snapshot. Put the practice target on an isolated internal virtual network. Use a temporary separate update path when needed and verify what each adapter can reach. A bridged adapter can place your probes onto the household or organizational LAN, so the network mode is part of the experiment. Start with one owned target and an explicit question. You do not need to run every tool to produce a useful result.

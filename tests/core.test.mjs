@@ -10,6 +10,7 @@ import { buildCards, review, buildSession, summarize, touchStreak, liveStreak, m
 import { DRILL_TYPES, makeDrill, checkAnswer, pickType, recordDrill, prefixForHosts } from '../web/drills.mjs';
 import { journey } from '../web/sim.mjs';
 import { search, tokenize } from '../web/search.mjs';
+import { videoResumeTime } from '../web/video-playback.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const course = JSON.parse(readFileSync(process.env.COURSE_JSON ?? join(here, '..', 'legacy', 'course.v1.json'), 'utf8'));
@@ -21,6 +22,7 @@ test('a v1 backup imports and upgrades to the current schema', () => {
   const out = sanitizeProgress(v1);
   assert.equal(out.schema, 2);
   assert.deepEqual(out.srs, {});
+  assert.deepEqual(out.videoState, {});
   assert.equal(out.streak.count, 0);
   assert.equal(out.quizzes[1].score, 2);
 });
@@ -30,7 +32,34 @@ test('round-trips a populated v2 record', () => {
   p.srs['q1.0'] = { box: 3, due: 20000, reps: 4, lapses: 1 };
   p.drills = { attempted: 5, correct: 3, byType: { network: { a: 5, c: 3 } } };
   p.streak = { last: 20000, count: 3, best: 7 };
+  p.videoState['01-packet-journey'] = { time: 32.5, rate: 1.25, revision: 2 };
   assert.deepEqual(sanitizeProgress(JSON.parse(JSON.stringify(p))), p);
+});
+
+test('imports video history from v1.1 backups and discards invalid video entries', () => {
+  const old = { ...freshProgress(), schema: 1, notes: { 1: 'Retain this note' } };
+  old.videoState = {
+    '01-packet-journey': { time: 32.5, rate: 0.75, revision: 2 },
+    '02-subnetting': { time: 28.25, rate: 8, revision: 2 },
+    '03-dns-and-tcp': { time: -10, rate: 2, revision: 2 },
+    '04-troubleshooting': { time: 25, rate: 2, revision: 0 },
+    '05-kali-lab': { time: Infinity, rate: 2, revision: 2 },
+    bogus: { time: 10, rate: 2, revision: 2 },
+  };
+  const upgraded = sanitizeProgress(old);
+  assert.deepEqual(upgraded.notes, old.notes);
+  assert.deepEqual(upgraded.videoState, {
+    '01-packet-journey': { time: 32.5, rate: 0.75, revision: 2 },
+    '02-subnetting': { time: 28.25, rate: 1, revision: 2 },
+  });
+});
+
+test('video resume starts from the beginning for a finished video or a different media revision', () => {
+  const video = { durationSeconds: 160, mediaRevision: 2 };
+  assert.equal(videoResumeTime({ time: 46.25, revision: 2 }, video), 46.25);
+  assert.equal(videoResumeTime({ time: 46.25, revision: 1 }, video), 0);
+  assert.equal(videoResumeTime({ time: 159, revision: 2 }, video), 0);
+  assert.equal(videoResumeTime(undefined, video), 0);
 });
 
 test('rejects malformed review, drill and streak data', () => {

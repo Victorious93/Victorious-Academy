@@ -1,6 +1,6 @@
 From a name to a TCP conversation
 
-Synthetic voice narration. Original course script.
+Neural synthetic voice narration: Kokoro af_heart. Original course script.
 
 Scene 1
 A name lookup and an application request are separate operations. A client commonly asks its configured recursive resolver for an answer. The resolver can use a cache or follow referrals toward authoritative servers. The authoritative service supplies data for its zone. The client does not necessarily query the root and every authority itself. The diagram separates these roles so you can ask which component actually answered. An A record supplies an IPv4 address, and an A A A A record supplies an IPv6 address. The answer still needs a usable network and application path.

@@ -1,6 +1,6 @@
 Follow a packet across a network
 
-Synthetic voice narration. Original course script.
+Neural synthetic voice narration: Kokoro af_heart. Original course script.
 
 Scene 1
 Welcome to Victorious Networking Academy. Begin with one question: how does a message reach another device? An application creates information with a meaning, such as a request for a page. Other protocols carry and protect that information. In this common example, HTTP describes the request, TLS protects the application conversation, TCP carries bytes, IP provides routed addressing, and Ethernet provides local delivery. These are nested envelopes. The diagram is one common stack, not a rule that every application must use TCP. HTTP version three instead uses QUIC over UDP. Pause and name the responsibility of each envelope before continuing.

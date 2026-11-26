@@ -7,15 +7,16 @@
     "captions": "videos/01-packet-journey.vtt",
     "transcript": "videos/01-packet-journey.txt",
     "poster": "infographics/02-encapsulation.png",
-    "durationSeconds": 173.58,
-    "durationText": "2 min 53 sec",
+    "durationSeconds": 169.3,
+    "durationText": "2 min 49 sec",
     "lessons": [
       1,
       4,
       5,
       10,
       11
-    ]
+    ],
+    "mediaRevision": 2
   },
   {
     "id": "02-subnetting",
@@ -25,13 +26,14 @@
     "captions": "videos/02-subnetting.vtt",
     "transcript": "videos/02-subnetting.txt",
     "poster": "infographics/03-subnetting.png",
-    "durationSeconds": 172.67,
-    "durationText": "2 min 52 sec",
+    "durationSeconds": 164.1,
+    "durationText": "2 min 44 sec",
     "lessons": [
       7,
       8,
       9
-    ]
+    ],
+    "mediaRevision": 2
   },
   {
     "id": "03-dns-and-tcp",
@@ -41,13 +43,14 @@
     "captions": "videos/03-dns-and-tcp.vtt",
     "transcript": "videos/03-dns-and-tcp.txt",
     "poster": "infographics/08-dns.png",
-    "durationSeconds": 168.33,
-    "durationText": "2 min 48 sec",
+    "durationSeconds": 164.0,
+    "durationText": "2 min 44 sec",
     "lessons": [
       19,
       20,
       21
-    ]
+    ],
+    "mediaRevision": 2
   },
   {
     "id": "04-troubleshooting",
@@ -57,14 +60,15 @@
     "captions": "videos/04-troubleshooting.vtt",
     "transcript": "videos/04-troubleshooting.txt",
     "poster": "infographics/10-troubleshooting.png",
-    "durationSeconds": 159.92,
-    "durationText": "2 min 39 sec",
+    "durationSeconds": 152.6,
+    "durationText": "2 min 32 sec",
     "lessons": [
       6,
       23,
       24,
       39
-    ]
+    ],
+    "mediaRevision": 2
   },
   {
     "id": "05-kali-lab",
@@ -74,15 +78,16 @@
     "captions": "videos/05-kali-lab.vtt",
     "transcript": "videos/05-kali-lab.txt",
     "poster": "infographics/13-kali-workflow.png",
-    "durationSeconds": 162.0,
-    "durationText": "2 min 41 sec",
+    "durationSeconds": 154.5,
+    "durationText": "2 min 34 sec",
     "lessons": [
       43,
       44,
       45,
       46,
       48
-    ]
+    ],
+    "mediaRevision": 2
   },
   {
     "id": "06-hardware-boundaries",
@@ -92,8 +97,8 @@
     "captions": "videos/06-hardware-boundaries.vtt",
     "transcript": "videos/06-hardware-boundaries.txt",
     "poster": "infographics/14-embedded.png",
-    "durationSeconds": 173.67,
-    "durationText": "2 min 53 sec",
+    "durationSeconds": 169.6,
+    "durationText": "2 min 49 sec",
     "lessons": [
       49,
       51,
@@ -101,6 +106,7 @@
       57,
       61,
       72
-    ]
+    ],
+    "mediaRevision": 2
   }
 ]

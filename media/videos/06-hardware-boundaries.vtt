@@ -1,85 +1,85 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.030
+00:00:00.000 --> 00:00:04.666
 Hardware work adds electrical and firmware assumptions to the network model.
 
-00:00:05.180 --> 00:00:12.550
+00:00:04.816 --> 00:00:11.924
 A Raspberry Pi is a Linux computer, while an ESP32 usually runs constrained firmware directly.
 
-00:00:12.700 --> 00:00:17.218
+00:00:12.074 --> 00:00:16.493
 The exact board determines power, pin and radio capabilities.
 
-00:00:17.368 --> 00:00:23.191
+00:00:16.643 --> 00:00:22.694
 USB power support does not mean every GPIO accepts five-volt logic.
 
-00:00:23.341 --> 00:00:30.153
+00:00:22.844 --> 00:00:29.941
 Begin with the no-GPIO health endpoint, identify the observed address and retrieve its known marker.
 
-00:00:30.303 --> 00:00:38.362
+00:00:30.091 --> 00:00:37.975
 On a Pi, the course keeps the teaching service on loopback and uses authenticated SSH forwarding for remote access.
 
-00:00:38.512 --> 00:00:45.275
+00:00:38.125 --> 00:00:44.858
 A service needs logs, supervision and a recovery procedure as well as a successful first request.
 
-00:00:45.500 --> 00:00:48.317
+00:00:45.083 --> 00:00:47.956
 An SDR adds a different data path.
 
-00:00:48.467 --> 00:00:51.893
+00:00:48.106 --> 00:00:51.045
 IQ means in-phase and quadrature samples.
 
-00:00:52.043 --> 00:00:59.343
+00:00:51.195 --> 00:00:58.249
 In the common HackRF raw format, signed eight-bit I and eight-bit Q use two bytes per complex sample.
 
-00:00:59.493 --> 00:01:05.319
+00:00:58.399 --> 00:01:03.620
 Eight million samples per second therefore produce about sixteen megabytes per second.
 
-00:01:05.469 --> 00:01:10.538
+00:01:03.770 --> 00:01:07.886
 Record rate, format, center frequency, gain and duration.
 
-00:01:10.688 --> 00:01:14.781
+00:01:08.036 --> 00:01:11.923
 An uncalibrated spectrum is not an absolute power meter.
 
-00:01:14.931 --> 00:01:25.837
+00:01:12.073 --> 00:01:23.137
 The course's synthetic tone tool teaches analysis without a radio, and a separate bounded receive exercise can be completed when compatible physical equipment is available.
 
-00:01:26.000 --> 00:01:29.399
+00:01:23.333 --> 00:01:26.495
 Check input protection before connecting RF.
 
-00:01:29.549 --> 00:01:36.811
+00:01:26.645 --> 00:01:33.463
 HackRF One is half duplex, and its documented maximum input is minus five dBm.
 
-00:01:36.961 --> 00:01:42.053
+00:01:33.613 --> 00:01:37.959
 That limit belongs to that model and is not a desired operating level.
 
-00:01:42.203 --> 00:01:52.479
+00:01:38.109 --> 00:01:49.781
 A characterized ten-dBm source followed by forty dB of attenuation and one dB of cable loss gives an estimated minus thirty-one dBm at the receiver.
 
-00:01:52.629 --> 00:01:58.651
+00:01:49.931 --> 00:01:55.224
 Still verify uncertainty, frequency, impedance and component power ratings.
 
-00:01:58.801 --> 00:02:02.813
+00:01:55.374 --> 00:01:59.239
 Never connect a transmitter directly because the connectors fit.
 
-00:02:02.963 --> 00:02:07.125
+00:01:59.389 --> 00:02:03.317
 No transmission is required to complete this radio track.
 
-00:02:07.333 --> 00:02:10.718
+00:02:03.500 --> 00:02:06.344
 Hak5 products observe different boundaries.
 
-00:02:10.868 --> 00:02:23.788
+00:02:06.494 --> 00:02:20.125
 Pineapples support wireless workflows; Rubber Ducky, Bunny and O.MG variants involve USB interaction; Squirrel, Plunder Bug, Shark Jack and Turtle serve different Ethernet and management roles.
 
-00:02:23.938 --> 00:02:28.394
+00:02:20.275 --> 00:02:24.641
 Key Croc and Screen Crab involve keyboard and video observation.
 
-00:02:28.544 --> 00:02:33.927
+00:02:24.791 --> 00:02:29.903
 Identify the actual generation before selecting firmware or instructions.
 
-00:02:34.077 --> 00:02:38.733
+00:02:30.053 --> 00:02:34.965
 TETRA is legacy, and a Pager guide is not a TETRA recovery procedure.
 
-00:02:38.883 --> 00:02:45.431
+00:02:35.115 --> 00:02:41.497
 The visible USB exercise types only a reviewed marker into an editor you manually focus.
 
-00:02:45.581 --> 00:02:53.478
+00:02:41.647 --> 00:02:49.351
 The final project should use tools for a clear purpose and label observed, simulated and unverified results honestly.
