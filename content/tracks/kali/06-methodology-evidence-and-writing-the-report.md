@@ -7,52 +7,72 @@
     {
       "question": "Why must scanner results be validated?",
       "options": [
+        "Scanners can report false positives and guesses",
         "Scanners never work",
-        "Validation is optional for clients",
-        "Scanners can report false positives and guesses"
+        "Validation is optional for clients"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "A candidate becomes a finding only after you confirm it with minimal impact."
     },
     {
       "question": "Which element makes a finding actionable?",
       "options": [
-        "A specific recommendation the owner can implement",
         "A longer title",
+        "A specific recommendation the owner can implement",
         "A bigger screenshot"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Owners need to know what to change."
     },
     {
       "question": "What should you do on discovering signs of an earlier compromise during testing?",
       "options": [
         "Keep exploring the attacker's foothold",
-        "Stop and notify your contact",
-        "Delete the evidence"
+        "Delete the evidence",
+        "Stop and notify your contact"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "It is outside the planned work and may be an active incident that the owner must handle."
     },
     {
       "question": "What is the purpose of a retest?",
       "options": [
+        "Verify that fixes actually resolved the finding",
         "Increase the severity",
-        "Replace the report",
-        "Verify that fixes actually resolved the finding"
+        "Replace the report"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Retesting confirms remediation rather than assuming it."
     },
     {
       "question": "Which of these is a framework for testing technical security?",
       "options": [
-        "NIST SP 800-115",
         "IEEE 802.3",
+        "NIST SP 800-115",
         "RFC 791"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "NIST SP 800-115 is a technical guide to information security testing and assessment."
+    },
+    {
+      "question": "Why combine CVSS with business context?",
+      "options": [
+        "CVSS is always wrong",
+        "It makes reports shorter",
+        "A base score ignores the system's role and exposure"
+      ],
+      "answer": 2,
+      "explanation": "Priority depends on likelihood and impact in your environment."
+    },
+    {
+      "question": "What belongs in an executive summary?",
+      "options": [
+        "Overall risk and the most important fixes in plain language",
+        "Raw scan output",
+        "Every command run"
+      ],
+      "answer": 0,
+      "explanation": "Executives need decisions, not logs."
     }
   ]
 }
@@ -73,6 +93,12 @@ A good finding has: a clear title, affected asset, a plain description, **eviden
 ## Worked example
 
 Weak finding: "Port 22 open." Strong finding: "SSH on 192.168.56.101 permits password authentication (observed with `ssh -o PreferredAuthentications=password` at 14:05). Impact: password guessing is possible from any host that can reach the service. Recommendation: disable PasswordAuthentication in sshd_config, require keys, and restrict the source addresses." The second is verifiable, scoped and actionable.
+
+## Going deeper: severity, structure and tone
+
+Rate severity with a stated method. **CVSS** scores vulnerabilities from vectors such as attack complexity, privileges required and impact, but a base score ignores your context; combine it with **likelihood** and **business impact** to prioritise (a medium-scored flaw on an internet-facing payment system may outrank a high-scored one on an isolated test box). State the method and your assumptions in the report.
+
+Structure reports for two readers. The **executive summary** is half a page in plain language: what was tested, the overall risk, the three most important fixes. The **technical findings** hold evidence, reproduction steps and remediation. Use consistent evidence names (`F03-ssh-password-auth.png`) and timestamps. Keep the tone factual and blame-free: "the control did not prevent X" rather than "the team failed". Mark false positives you ruled out, because they show the clients that you validated rather than pasted scanner output. Agree retention and deletion of evidence in advance, and finish with a clear retest plan.
 
 ## Practice
 

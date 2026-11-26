@@ -7,52 +7,72 @@
     {
       "question": "What is RAG?",
       "options": [
+        "Retrieving relevant documents and adding them to the prompt for grounded answers",
         "A type of GPU",
-        "A network protocol",
-        "Retrieving relevant documents and adding them to the prompt for grounded answers"
+        "A network protocol"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Retrieval-augmented generation grounds answers in provided sources."
     },
     {
       "question": "Which practice helps reduce hallucination?",
       "options": [
-        "Supplying source material and asking for citations you can verify",
         "Using shorter prompts only",
+        "Supplying source material and asking for citations you can verify",
         "Raising the temperature"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Grounding gives the model facts to rely on."
     },
     {
       "question": "Why build a small evaluation set?",
       "options": [
         "To train the model",
-        "To measure prompt or model changes objectively",
-        "To speed up inference"
+        "To speed up inference",
+        "To measure prompt or model changes objectively"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Systematic tests beat impressions."
     },
     {
       "question": "What should you do with AI-generated code?",
       "options": [
+        "Review and run it before trusting it",
         "Deploy it immediately",
-        "Never read it",
-        "Review and run it before trusting it"
+        "Never read it"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Generated code may be wrong or insecure."
     },
     {
       "question": "What is a safe rule for sensitive data?",
       "options": [
-        "Do not paste secrets or personal data into services you do not control",
         "Paste everything to get better answers",
+        "Do not paste secrets or personal data into services you do not control",
         "Share passwords for convenience"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Data sent to a service may be stored or reviewed."
+    },
+    {
+      "question": "Why validate model output against a schema?",
+      "options": [
+        "Schemas make the model smarter",
+        "It is optional",
+        "Free text may not parse or contain the expected fields"
+      ],
+      "answer": 2,
+      "explanation": "Software needs reliable structure."
+    },
+    {
+      "question": "What should you test separately in a RAG system?",
+      "options": [
+        "The retriever, separately from the generator",
+        "The monitor",
+        "The keyboard"
+      ],
+      "answer": 0,
+      "explanation": "If the right passage is not retrieved, no prompt can fix it."
     }
   ]
 }
@@ -79,6 +99,14 @@ A practical split for learning: use a model as a **tutor and sparring partner** 
 ## Worked example
 
 Bad prompt: "Explain DNS." Better: "You are a networking tutor. Explain how a recursive DNS lookup for www.example.org works for a student who knows IP addressing but not DNS. Use five numbered steps, define each term once, then give three quiz questions with answers." The second constrains audience, structure and output, so you can judge the result.
+
+## Going deeper: structured outputs, retrieval design and evaluation
+
+When software consumes a model's answer, ask for a **structured format** (a JSON object with named fields), validate it against a schema, and retry or reject on failure; never trust free text to parse reliably. **Function calling** lets the model request a named tool with arguments that your code checks before executing.
+
+For **retrieval-augmented generation**, quality depends on the pipeline. **Chunking** splits documents into passages small enough to retrieve precisely but large enough to carry meaning; overlap helps. A **vector store** finds passages by embedding similarity, often combined with keyword search. Include the source in every passage so the answer can cite it, and instruct the model to say it does not know when the passages do not contain the answer. Test the retriever separately from the generator: if the right passage is not retrieved, no prompt will save you.
+
+Build an **evaluation set** of real questions with expected answers, run it after every change (a regression suite for prompts), and track accuracy, refusal behaviour, latency and cost. Log failures and add them to the set. For sensitive data, prefer local or contractually protected services, and strip personal information from prompts.
 
 ## Practice
 

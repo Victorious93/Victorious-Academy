@@ -7,52 +7,72 @@
     {
       "question": "What does the A in ACID stand for?",
       "options": [
+        "Atomicity",
         "Availability",
-        "Authentication",
-        "Atomicity"
+        "Authentication"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Atomicity means a transaction either fully succeeds or has no effect."
     },
     {
       "question": "What prevents SQL injection in application code?",
       "options": [
-        "Parameterised queries",
         "Longer passwords",
+        "Parameterised queries",
         "Bigger servers"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Parameters keep data from being executed as SQL."
     },
     {
       "question": "What does an index do?",
       "options": [
         "Encrypts the table",
-        "Speeds up lookups at the cost of storage and write speed",
-        "Deletes duplicates"
+        "Deletes duplicates",
+        "Speeds up lookups at the cost of storage and write speed"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Indexes trade write cost and space for read speed."
     },
     {
       "question": "Which join keeps customers who have no orders?",
       "options": [
+        "LEFT JOIN from customers to orders",
         "INNER JOIN",
-        "CROSS JOIN only",
-        "LEFT JOIN from customers to orders"
+        "CROSS JOIN only"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "LEFT JOIN preserves rows from the left table with no match."
     },
     {
       "question": "What links tables in a relational database?",
       "options": [
-        "Foreign keys",
         "Fonts",
+        "Foreign keys",
         "Cables"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "A foreign key refers to a primary key in another table."
+    },
+    {
+      "question": "What is the N+1 query problem?",
+      "options": [
+        "A database with N+1 tables",
+        "A failed backup",
+        "One query for a list followed by one per item"
+      ],
+      "answer": 2,
+      "explanation": "Joins or batching fix it."
+    },
+    {
+      "question": "Which isolation level behaves as if transactions ran one after another?",
+      "options": [
+        "Serializable",
+        "Read committed",
+        "Read uncommitted"
+      ],
+      "answer": 0,
+      "explanation": "It is the strictest and most expensive level."
     }
   ]
 }
@@ -96,6 +116,14 @@ for row in con.execute("SELECT * FROM hosts WHERE ip = ?", ("192.0.2.10",)):
 ```
 
 The `?` placeholders keep data separate from the SQL text.
+
+## Going deeper: design, isolation and performance
+
+**Normalisation** removes redundancy. In first normal form each field holds a single value; in second, every non-key column depends on the whole key; in third, columns depend only on the key and nothing else. A table that repeats a customer's address on every order should be split so the address lives in one place and orders reference the customer. Over-normalising has costs, and read-heavy systems sometimes denormalise deliberately.
+
+Most indexes are **B-trees**, which keep data sorted and find rows in logarithmic time. Check that a query uses an index with `EXPLAIN`. **Isolation levels** define what concurrent transactions can see: *read committed* avoids reading uncommitted data, *repeatable read* keeps a stable view of rows read, and *serializable* behaves as if transactions ran one after another, at the highest cost. A common application bug is the **N+1 query**, where code runs one query to get a list and then one more per item; fix it with a join or a batched query.
+
+Use the right store for the job: key-value for caches, document stores for flexible records, graph databases for relationships, relational databases for consistent structured data. Always back up, test restores, and never grant applications more database privilege than they need.
 
 ## Practice
 

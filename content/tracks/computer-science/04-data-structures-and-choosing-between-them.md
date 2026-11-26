@@ -63,6 +63,26 @@
       ],
       "answer": 2,
       "explanation": "Tables must resolve such collisions with chaining or probing."
+    },
+    {
+      "question": "Why can an unbalanced binary search tree be slow?",
+      "options": [
+        "Sorted insertions can turn it into a long chain",
+        "It cannot store numbers",
+        "It uses too many hashes"
+      ],
+      "answer": 0,
+      "explanation": "Self-balancing trees keep the height logarithmic."
+    },
+    {
+      "question": "Which structure finds shortest paths level by level in an unweighted graph?",
+      "options": [
+        "Depth-first search with a stack",
+        "Breadth-first search with a queue",
+        "A hash table"
+      ],
+      "answer": 1,
+      "explanation": "BFS explores in increasing distance from the start."
     }
   ]
 }
@@ -88,6 +108,29 @@ A **data structure** organises data for efficient operations. Choosing one is mo
 ## Worked example
 
 You need to check quickly whether an IP address is on a blocklist of 500,000 entries, many thousands of times per second. A list requires scanning (O(n)); a **set** (hash-based) answers in about O(1). Choosing the right structure changes an impossible workload into a trivial one.
+
+## Going deeper: hashing, balancing and graph traversal
+
+A good **hash function** spreads keys evenly. The **load factor** (items divided by buckets) controls collisions; hash tables resize when it grows too high. Hash tables need keys whose hash does not change, which is why Python allows tuples but not lists as dictionary keys. An ordinary binary search tree can degrade into a linked list if you insert sorted data, so production systems use **self-balancing trees** (AVL, red-black, B-trees) that keep height logarithmic.
+
+Python's `heapq` module provides a **heap** for priority queues. Store graphs as **adjacency lists** (a dictionary mapping each node to its neighbours), which is compact for sparse networks. **Breadth-first search** explores level by level and finds shortest paths in unweighted graphs:
+
+```python
+from collections import deque
+
+def bfs(graph: dict[str, list[str]], start: str) -> list[str]:
+    seen, order, queue = {start}, [], deque([start])
+    while queue:
+        node = queue.popleft()
+        order.append(node)
+        for nxt in graph.get(node, []):
+            if nxt not in seen:
+                seen.add(nxt)
+                queue.append(nxt)
+    return order
+```
+
+Choosing a structure is a design decision: state the operations you need, their frequency, and the size of the data.
 
 ## Practice
 

@@ -53,6 +53,26 @@
       ],
       "answer": 1,
       "explanation": "Checksums let the file system notice corrupted blocks."
+    },
+    {
+      "question": "Why do many builders avoid SMR drives in arrays?",
+      "options": [
+        "They are too fast",
+        "They use too much power",
+        "Sustained writes and rebuilds can become very slow"
+      ],
+      "answer": 2,
+      "explanation": "SMR write behaviour can hurt RAID and ZFS rebuilds."
+    },
+    {
+      "question": "What does IOMMU enable in virtualisation?",
+      "options": [
+        "Passing a device such as a GPU directly to a VM",
+        "Faster Wi-Fi",
+        "Larger disks"
+      ],
+      "answer": 0,
+      "explanation": "It isolates and assigns hardware to a virtual machine."
     }
   ]
 }
@@ -77,6 +97,12 @@ An experienced builder thinks beyond first boot. Four areas separate a one-time 
 ## Worked example
 
 Plan a 4-bay home server: low-power CPU with ECC support, 32 GB ECC RAM, a mirrored pair of SSDs for the OS and VMs, four HDDs in a ZFS pool with redundancy, a UPS, and a weekly scrub schedule. Document the pool layout and the restore test you performed.
+
+## Going deeper: storage and virtualisation choices for a server
+
+For a NAS or server, drive type matters. **CMR** drives write data conventionally and rebuild predictably; **SMR** drives can slow dramatically during sustained writes and RAID or ZFS rebuilds, so many builders avoid them for arrays. Match drive count and redundancy to the data's value, remember that RAID is not backup, and follow 3-2-1. ZFS likes ECC memory and sufficient RAM, but treat the old "one gigabyte per terabyte" rule as a rough guide, not a law.
+
+For virtualisation, enable **VT-x or AMD-V**, and **VT-d or AMD-Vi (IOMMU)** if you want to pass a device such as a GPU straight to a virtual machine. Hypervisors such as Proxmox make this manageable but need compatible hardware, so check the board's documentation first. Plan the **network**: two network ports let you separate management from services, and a managed switch lets you create VLANs for lab traffic. Consider noise and heat for a machine in a living space, and mark drive bays clearly so you pull the right disk when one fails.
 
 ## Practice
 

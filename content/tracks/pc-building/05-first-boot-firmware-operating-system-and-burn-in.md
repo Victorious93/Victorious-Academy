@@ -8,51 +8,71 @@
       "question": "What does POST stand for?",
       "options": [
         "Primary operating system tool",
-        "Processor output signal test",
-        "Power-on self-test"
+        "Power-on self-test",
+        "Processor output signal test"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The firmware checks core hardware at startup."
     },
     {
       "question": "Why verify the OS image checksum?",
       "options": [
-        "To confirm the download is intact and authentic",
         "To speed up installation",
-        "To rename the file"
+        "To rename the file",
+        "To confirm the download is intact and authentic"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "A checksum detects corruption or tampering."
     },
     {
       "question": "What does enabling XMP or EXPO do?",
       "options": [
-        "Overclocks the GPU",
         "Runs RAM at its rated speed",
+        "Overclocks the GPU",
         "Installs drivers"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Memory profiles apply the speeds and timings the kit is rated for."
     },
     {
       "question": "Why run a burn-in test?",
       "options": [
         "To install updates",
-        "To reduce heat",
-        "To expose faults that appear under sustained load"
+        "To expose faults that appear under sustained load",
+        "To reduce heat"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Stress tests reveal weak RAM, cooling or power delivery."
     },
     {
       "question": "What key combination commonly enters the firmware setup?",
       "options": [
-        "Delete or F2 during boot",
         "Ctrl+Alt+Del after boot",
-        "Alt+F4"
+        "Alt+F4",
+        "Delete or F2 during boot"
+      ],
+      "answer": 2,
+      "explanation": "The exact key depends on the board; check the manual."
+    },
+    {
+      "question": "How can you check that RAM runs at its rated speed on Linux?",
+      "options": [
+        "sudo dmidecode -t memory",
+        "ls /dev",
+        "uname -r"
       ],
       "answer": 0,
-      "explanation": "The exact key depends on the board; check the manual."
+      "explanation": "dmidecode reports configured memory speed."
+    },
+    {
+      "question": "What does a CPU that throttles within minutes suggest?",
+      "options": [
+        "A good build",
+        "A cooler mounting or cooling problem",
+        "A bad monitor"
+      ],
+      "answer": 1,
+      "explanation": "Rapid thermal limits indicate poor heat transfer."
     }
   ]
 }
@@ -73,6 +93,12 @@ After installation: install **all updates**, then **drivers** (GPU and chipset w
 ## Worked example
 
 You boot, install Linux, and run a stress tool for 30 minutes while watching sensors. The CPU reaches its maximum temperature in two minutes and throttles. You reseat the cooler, replace paste, and the problem disappears. The burn-in turned a future crash into a fixed mount.
+
+## Going deeper: verification and stability
+
+After your first boot, confirm that the system sees what you installed: in the firmware setup and again in the operating system (Task Manager on Windows, `lscpu` and `free -h` and `lsblk` on Linux). Check that the RAM is actually running at its rated speed (`sudo dmidecode -t memory` on Linux) rather than a slow default. Update the BIOS only if there is a reason, and never interrupt an update; use a stable power source.
+
+For stability, run a **memory test** such as MemTest86 for at least one full pass, then a combined CPU stress test for 30 minutes while watching temperatures, then a GPU load test. Temperatures vary by chip, but a CPU hitting its throttle limit within minutes signals a mounting or cooling problem, while a stable plateau well below the limit is healthy. Set **fan curves** for quiet idle and a steady ramp under load. Keep screenshots or notes of the idle and load temperatures; they are your baseline when something changes in a year.
 
 ## Practice
 

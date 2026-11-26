@@ -53,6 +53,26 @@
       ],
       "answer": 2,
       "explanation": "Written steps and exports let you rebuild quickly and consistently."
+    },
+    {
+      "question": "Where is it legal to practise offensive techniques?",
+      "options": [
+        "On ranges and targets you own or a platform explicitly permits",
+        "On any public website",
+        "On your employer's network without permission"
+      ],
+      "answer": 0,
+      "explanation": "Platform terms and ownership define what is allowed."
+    },
+    {
+      "question": "Why ask a peer to repeat your steps from your notes?",
+      "options": [
+        "It is required by law",
+        "It shows whether your documentation is complete",
+        "It saves disk space"
+      ],
+      "answer": 1,
+      "explanation": "Reproducibility is the test of good notes."
     }
   ]
 }
@@ -77,6 +97,12 @@ Finally, protect the data you collect: encrypted disks, per-client folders, no c
 ## Worked example
 
 Create `lab-notes/setup.md` with: Kali version, date, installed metapackages, network adapters, snapshot names, and the three commands that verify the lab works (`ip -br addr`, `nmap -sn`, `curl` to the target). Rebuild the VM from this file and measure the time.
+
+## Going deeper: practice ranges, notes and review
+
+Build skill on **legal practice platforms**: intentionally vulnerable applications such as OWASP Juice Shop and DVWA that you run yourself, and hosted ranges and capture-the-flag platforms such as TryHackMe and Hack The Box, whose rules define what is allowed. Follow each platform's terms, and never carry techniques from a range onto systems you are not authorised to test.
+
+Keep your notes in plain text under version control, with one folder per exercise: the question, commands, output, interpretation, and the defender's view. Review them monthly and turn repeated steps into small scripts. Ask a peer to **review a report** or to repeat your steps from your notes; if they cannot, your documentation is incomplete. Time-box exercises, because open-ended tinkering is how learning stalls. Finally, track what you do *not* understand in a short list, and attack that list deliberately, since the goal is understanding rather than a collection of commands.
 
 ## Practice
 

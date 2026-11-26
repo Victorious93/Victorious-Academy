@@ -53,6 +53,26 @@
       ],
       "answer": 1,
       "explanation": "Intent does not replace permission."
+    },
+    {
+      "question": "Why does monitoring people need extra care legally?",
+      "options": [
+        "Monitoring is always allowed",
+        "It is only a technical issue",
+        "Consent and privacy laws may apply even on your own network"
+      ],
+      "answer": 2,
+      "explanation": "Laws on recording keystrokes, screens and traffic vary."
+    },
+    {
+      "question": "What should you do with hardware whose origin is unknown?",
+      "options": [
+        "Treat it as untrustworthy",
+        "Plug it into your main PC",
+        "Sell it"
+      ],
+      "answer": 0,
+      "explanation": "Tampered or counterfeit devices are a supply-chain risk."
     }
   ]
 }
@@ -77,6 +97,12 @@ The rule that comes first, for every device in this track, is **authorisation**.
 ## Worked example
 
 For each family, write one lawful lab use: "A Rubber Ducky types a harmless line into a text editor on my own VM" or "A Shark Jack runs a short network inventory on my own isolated lab switch". Then write one prohibited use for contrast. The contrast makes the boundary concrete.
+
+## Going deeper: law, consent and device lifecycle
+
+Beyond unauthorised-access laws, **monitoring laws** matter. Capturing keystrokes, screens or network traffic can require the **consent** of the people monitored, and in some places even on your own network you must notify users or obtain agreement; wiretap and privacy rules differ by country and state. This is another reason that the tools which observe people (keyboard and display observers) need the strictest care.
+
+Hardware has a lifecycle. Vendors retire models, release new generations, and change features, so keep a short **inventory** with model, generation, firmware version, purchase date and where documentation was obtained. Check the maker's current documentation before following any tutorial, because payload syntax, modes and limits often differ between generations. Treat a device that you did not buy, or whose origin you cannot confirm, as untrustworthy: counterfeit or tampered hardware is a supply-chain risk. Finally, decide in advance who in your organisation may possess these devices, how they are stored, and how loss is reported.
 
 ## Practice
 
