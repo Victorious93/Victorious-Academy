@@ -14,7 +14,7 @@ Confidence labels: **[Certain]** verified by running or inspecting it in this bu
 | Learning mechanics | Finished | Spaced repetition, flashcards, drills, packet simulator, light/dark theme, ranked search |
 | Academy tracks (11 subjects, 79 lessons) | **Finished (first release)** | Computer science, AI, Linux, Kali, Arch, BlackArch, A+, Network+, Security+, PC building, Hak5. About 32,000 words and 411 quiz questions (5 to 6 per lesson), validated by `tests/tracks.test.mjs`. **Not run on a device.** Depth is lower than the expanded core lessons (roughly 350 to 600 words each); see section 6 |
 | Deeper lesson content | **In progress** | Levels 1 and 2 (lessons 1 to 12) expanded to roughly 900 to 1,250 words each with six questions each. Lessons 13 to 72 unchanged from v1.0.0 |
-| Video | **Deferred** | Not re-produced. Added lesson links and scene markers only |
+| Video | Updated | Six offline lessons with Kokoro narration, 48 kHz AAC-LC audio, English captions, transcripts, and chapter links. Playback speed and position are saved per video and included in progress backups. |
 | Ebook (PDF/EPUB) and lab kit | **Stale** | Still the v1.0.0 files. They do not contain the Level 1 expansion |
 
 ## 2. Artifacts
@@ -77,8 +77,7 @@ Known lint warnings (9, none are errors): three newer androidx versions availabl
 1. **Deepen lessons 13 to 72** in batches of one level (6 lessons). Target 900+ words, 6+ questions, every number and answer checked by script, citations only from `content/sources.json` (add sources first; Level 2 added S154 to S156). Levels 1 and 2 are the template: insert sections into the existing text, keep the original three questions first, balance answer positions, then add the lesson ids to `EXPANDED` in `tests/content.test.mjs`.
 2. **Regenerate the ebook and lab kit** from `content/` (pandoc can produce the EPUB; a PDF needs a renderer). They are currently stale.
 3. **Run the APK on real devices** (Android 7, a mid-range phone, a tablet, large font size, dark mode, TalkBack). Nothing in this repository has exercised the native shell at runtime.
-4. **Video**: no text-to-speech engine was available in the build environment, so no new narrated video could be produced. v1 videos are 720p at 12 fps with 22 kHz mono synthetic narration and cover 26 of 72 lessons.
-5. Interactive labs (an in-app terminal sandbox) and more simulator scenarios (DHCP, DNS, TCP handshake).
+4. Interactive labs (an in-app terminal sandbox) and more simulator scenarios (DHCP, DNS, TCP handshake).
 
 ## 7. Future improvements
 

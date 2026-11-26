@@ -1,6 +1,6 @@
 Calculate a subnet and plan address space
 
-Synthetic voice narration. Original course script.
+Neural synthetic voice narration: Kokoro af_heart. Original course script.
 
 Scene 1
 An IPv4 address has thirty-two bits. A slash twenty-six prefix assigns twenty-six leading bits to the network and leaves six variable bits. Two to the power of six gives sixty-four total addresses. In a conventional multi-access IPv4 subnet, two are reserved for the subnet identifier and directed broadcast, leaving sixty-two usable. Do not apply that subtraction blindly. A supported point-to-point slash thirty-one can use both addresses, and a slash thirty-two represents a single address. IPv6 has different rules and no broadcast. Always state the address family and use case.

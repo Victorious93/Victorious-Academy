@@ -1,6 +1,6 @@
 Connect hardware without losing the model
 
-Synthetic voice narration. Original course script.
+Neural synthetic voice narration: Kokoro af_heart. Original course script.
 
 Scene 1
 Hardware work adds electrical and firmware assumptions to the network model. A Raspberry Pi is a Linux computer, while an ESP32 usually runs constrained firmware directly. The exact board determines power, pin and radio capabilities. USB power support does not mean every GPIO accepts five-volt logic. Begin with the no-GPIO health endpoint, identify the observed address and retrieve its known marker. On a Pi, the course keeps the teaching service on loopback and uses authenticated SSH forwarding for remote access. A service needs logs, supervision and a recovery procedure as well as a successful first request.
