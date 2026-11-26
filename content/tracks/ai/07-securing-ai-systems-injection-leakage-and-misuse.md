@@ -53,6 +53,26 @@
       ],
       "answer": 2,
       "explanation": "A model can expose any content that retrieval passes to it."
+    },
+    {
+      "question": "What is membership inference?",
+      "options": [
+        "Testing whether a record was in the training data",
+        "Joining a club",
+        "A type of loss function"
+      ],
+      "answer": 0,
+      "explanation": "It is a privacy attack on trained models."
+    },
+    {
+      "question": "What is unbounded consumption?",
+      "options": [
+        "A long prompt",
+        "Abuse that exhausts capacity or runs up cost",
+        "A bigger GPU"
+      ],
+      "answer": 1,
+      "explanation": "Rate limits and quotas help prevent it."
     }
   ]
 }
@@ -79,6 +99,12 @@ AI systems add new attack surfaces on top of ordinary software, so the Security+
 ## Worked example
 
 A support assistant summarises incoming emails and can also issue refunds. An attacker emails text instructing the assistant to refund an order. Mitigation: the summariser has no refund tool; refunds require a separate, authenticated workflow with human approval; and logs flag any model output that requests privileged actions. Remove the capability, rather than trusting the model to refuse.
+
+## Going deeper: the main risk categories
+
+The OWASP project's list of LLM application risks is worth reading in full and re-checking, since it is revised as the field changes. The recurring categories include **prompt injection**, **sensitive information disclosure**, **supply-chain risk** (models, datasets and plugins from untrusted sources), **data and model poisoning**, **improper output handling**, **excessive agency**, **system-prompt leakage**, **weaknesses in vector and embedding stores**, **misinformation** and **unbounded consumption** (abuse that runs up cost or exhausts capacity) [Likely; verify the current edition].
+
+Classical ML has its own attacks: **adversarial examples** (tiny input changes that flip a classifier), **membership inference** (testing whether a record was in the training data), and **model extraction** (copying a model through its API). Controls are familiar: authenticate and rate-limit the API, log requests, give each user access only to their own data in retrieval, validate and sanitise outputs, sign and verify model artefacts, and keep humans in the loop for consequential actions. **Red-team** AI features before release with explicit permission and in a test environment, and keep the findings in a risk register. Remember that privacy duties apply to training data as well as to prompts.
 
 ## Practice
 

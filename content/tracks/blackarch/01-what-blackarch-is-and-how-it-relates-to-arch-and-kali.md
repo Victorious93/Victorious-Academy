@@ -53,6 +53,26 @@
       ],
       "answer": 1,
       "explanation": "Counts in documentation go out of date quickly."
+    },
+    {
+      "question": "What should you do with a downloaded ISO before writing it to media?",
+      "options": [
+        "Rename it",
+        "Skip verification",
+        "Verify the published checksum or signature"
+      ],
+      "answer": 2,
+      "explanation": "Verification protects against corruption and tampering."
+    },
+    {
+      "question": "Which is a benefit of adding the repository to plain Arch?",
+      "options": [
+        "You control the base system and package set",
+        "No updates are needed",
+        "It removes Arch"
+      ],
+      "answer": 0,
+      "explanation": "You choose which tool groups to install."
     }
   ]
 }
@@ -81,6 +101,12 @@ Both are rolling releases, and both are tools for authorized work. The BlackArch
 ## Worked example
 
 Write down three jobs: a quick web-application check, a long forensic lab, a one-off radio experiment. For each, decide which distribution you would reach for and why. The point of the exercise is to name your criteria (tool availability, stability, documentation, your own familiarity), not to pick a winner.
+
+## Going deeper: installation options and verification
+
+BlackArch distributes installable images and a tool repository; the project has offered several ISO flavours (a full image with many tools, a slim image, and a network installer) [Likely, confirm on the project site]. Choose by purpose: a full image for an offline lab, a slim or network install for a lean machine where you add only the tool groups you need. Whichever you download, **verify the checksum or signature** the project publishes, over the project's own site, before you write the image to media.
+
+Compare with installing the repository on a plain Arch system: you control the base and the package set, you inherit Arch's rolling updates, and you can remove the repository later. Decide where the machine will live: a VM that you snapshot, a USB stick for portable work, or an installed system. Whatever you choose, write the image name, date and checksum in your notes. Tool availability and categories evolve, so treat the project documentation as the source of truth.
 
 ## Practice
 

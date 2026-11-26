@@ -8,51 +8,71 @@
       "question": "What goes on a tool card?",
       "options": [
         "Only its logo",
-        "The question it answers, a main command, and how to read the result",
-        "Its price"
+        "Its price",
+        "The question it answers, a main command, and how to read the result"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Cards force you to understand what the tool is actually for."
     },
     {
       "question": "Why snapshot before large rolling updates?",
       "options": [
+        "So you can roll back if tools or dependencies break",
         "To make updates slower",
-        "Snapshots speed up scans",
-        "So you can roll back if tools or dependencies break"
+        "Snapshots speed up scans"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Rolling updates can change behaviour unexpectedly."
     },
     {
       "question": "Why might two scanners disagree?",
       "options": [
-        "They use different probes, timing and logic",
         "One is broken always",
+        "They use different probes, timing and logic",
         "Disagreement is impossible"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Understanding the difference is part of professional analysis."
     },
     {
       "question": "What is a good practice for client work on a rolling system?",
       "options": [
         "Update randomly",
-        "Use a stable, well-documented environment and record versions",
-        "Delete notes"
+        "Delete notes",
+        "Use a stable, well-documented environment and record versions"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Reproducibility matters in client reports."
     },
     {
       "question": "What should you do with a tool you cannot explain?",
       "options": [
+        "Study it or remove it",
         "Use it in a report anyway",
-        "Install more like it",
-        "Study it or remove it"
+        "Install more like it"
+      ],
+      "answer": 0,
+      "explanation": "Using results you cannot interpret is risky."
+    },
+    {
+      "question": "Why does pip install fail system-wide on Arch?",
+      "options": [
+        "Pip is banned",
+        "The system Python is marked externally managed",
+        "The kernel blocks it"
+      ],
+      "answer": 1,
+      "explanation": "Using venv or pipx avoids breaking system packages."
+    },
+    {
+      "question": "Why keep older package files from the cache?",
+      "options": [
+        "To save disk",
+        "They speed up boot",
+        "To reinstall the exact version needed to reproduce a result"
       ],
       "answer": 2,
-      "explanation": "Using results you cannot interpret is risky."
+      "explanation": "Downgrading from cache restores a known version."
     }
   ]
 }
@@ -81,6 +101,12 @@ Choose three tools from your list. For each, create a card in your notes, run it
 Use the same small template for every tool. **Name and version.** **Question:** the one question this tool answers ("Which services respond on this host?"). **Command I use most:** one line you have actually run in your lab. **Reading the result:** two or three lines explaining the key output, and one thing that would make you distrust it. **Known limits:** what the tool cannot see (UDP, encrypted payloads, hosts behind filtering). **Legal and safe use:** where it may be run (your lab, written scope) and what it must never touch.
 
 Review the cards monthly and prune. A toolbox of twenty cards you understand beats two thousand packages you installed once. When two tools answer the same question differently, write the disagreement in the card, because those notes become the most valuable part of your toolbox.
+
+## Going deeper: reproducibility on a rolling system
+
+Rolling updates mean a tool that worked last month may behave differently now. Protect your results. Record versions in your notes (`pacman -Q toolname`), and keep an **archive of the package files** you relied on for a report (`/var/cache/pacman/pkg`) so you can reinstall the same version if you need to reproduce a finding.
+
+Python tools are a common friction: Arch marks the system Python as **externally managed**, so installing packages system-wide with `pip` is blocked to protect the system. Use the tool's own package from the repository when one exists, or isolate it in a **virtual environment** (`python -m venv .venv`) or with `pipx`. Containers are another clean option for tools with awkward dependencies. When a tool breaks after an update, check its upstream issues and the package page before assuming you did something wrong; then downgrade from the cache if you must finish a task, and note it. A toolbox that you can rebuild and re-run is the difference between a hobbyist and a professional.
 
 ## Practice
 

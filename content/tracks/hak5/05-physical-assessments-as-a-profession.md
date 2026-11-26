@@ -8,51 +8,71 @@
       "question": "Why carry an authorisation letter during a physical test?",
       "options": [
         "To get a discount",
-        "To improve Wi-Fi",
-        "To prove permission if challenged by staff or police"
+        "To prove permission if challenged by staff or police",
+        "To improve Wi-Fi"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "It protects testers from being treated as intruders."
     },
     {
       "question": "Who should sign off on a physical assessment?",
       "options": [
-        "A person with real authority over the premises",
         "Any employee",
-        "Nobody"
+        "Nobody",
+        "A person with real authority over the premises"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Authorisation must come from someone entitled to give it."
     },
     {
       "question": "What must be done with every placed device at the end of an engagement?",
       "options": [
-        "Leave it as a test",
         "Recover it and record that it was removed",
+        "Leave it as a test",
         "Sell it"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Leftover devices are a real risk to the client."
     },
     {
       "question": "What should a good report focus on?",
       "options": [
         "Blaming staff",
-        "Screenshots only",
-        "Control failures and how to fix them"
+        "Control failures and how to fix them",
+        "Screenshots only"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The aim is to improve security."
     },
     {
       "question": "What happens after remediation?",
       "options": [
-        "Retest to confirm the fix",
         "Nothing",
-        "Delete the report"
+        "Delete the report",
+        "Retest to confirm the fix"
+      ],
+      "answer": 2,
+      "explanation": "Retesting closes the loop."
+    },
+    {
+      "question": "Why include controls that worked in a report?",
+      "options": [
+        "They recognise good practice and show what to keep",
+        "They fill space",
+        "They hide weaknesses"
       ],
       "answer": 0,
-      "explanation": "Retesting closes the loop."
+      "explanation": "Reports should be balanced and useful."
+    },
+    {
+      "question": "What is a tabletop exercise?",
+      "options": [
+        "Testing a table",
+        "Discussing a scenario without touching equipment",
+        "A network capture"
+      ],
+      "answer": 1,
+      "explanation": "It examines response without operational risk."
     }
   ]
 }
@@ -79,6 +99,12 @@ Professional physical and hardware assessments, where authorised testers try to 
 ## Worked example
 
 Scope: test whether an unattended meeting-room network port allows access to the corporate network. Rules: no access to systems beyond proving the port gives a DHCP lease on a VLAN that should be guest-only, then stop. Finding: the port is on the corporate VLAN with no 802.1X. Fix: disable unused ports, apply NAC, and place meeting rooms on a guest VLAN. Retest in 30 days.
+
+## Going deeper: reports, drills and risk to people
+
+A physical-assessment report needs more than technical findings. Include a **timeline** with timestamps, **locations** and **what was observed**, **evidence handling**, the **controls that worked** (good staff behaviour deserves recognition) and **prioritised recommendations** with owners. Describe impact in terms of the organisation's assets, such as "an unsupervised port gave access to the guest network, which is separated from servers", rather than in dramatic terms.
+
+Consider **people safety**. Plan how testers will behave if challenged: stay calm, show the authorisation letter, call the emergency contact, and stop. Brief the small group who know about the test so that no one escalates a drill into a genuine incident. Avoid tests that put staff at personal risk or create fear. **Purple-team** work, where testers and defenders cooperate openly, often teaches more than a hidden exercise, and a **tabletop** discussion can examine a scenario without touching any equipment. After remediation, retest, record the result, and update the organisation's policy and training. The measure of success is a safer workplace, not a surprising story.
 
 ## Practice
 

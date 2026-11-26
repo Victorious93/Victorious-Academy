@@ -8,51 +8,71 @@
       "question": "What does arch-chroot /mnt do?",
       "options": [
         "Mounts the internet",
-        "Deletes the live ISO",
-        "Enters the newly installed system so you can configure it"
+        "Enters the newly installed system so you can configure it",
+        "Deletes the live ISO"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "It changes root into the mounted new system with the needed pseudo-filesystems available."
     },
     {
       "question": "What command installs the base system onto the mounted target?",
       "options": [
-        "pacstrap",
         "apt install",
-        "rsync"
+        "rsync",
+        "pacstrap"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "pacstrap installs packages into a new root."
     },
     {
       "question": "Why generate an fstab with UUIDs?",
       "options": [
-        "UUIDs are faster",
         "Device names can change between boots",
+        "UUIDs are faster",
         "Required by GRUB"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "UUIDs identify filesystems reliably."
     },
     {
       "question": "What is the authoritative guide while installing?",
       "options": [
         "A video from years ago",
-        "Memory",
-        "The current Arch Wiki Installation guide"
+        "The current Arch Wiki Installation guide",
+        "Memory"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Steps and commands evolve, so use the maintained document."
     },
     {
       "question": "What is archinstall?",
       "options": [
-        "An official guided installer script",
         "A virus scanner",
-        "A kernel"
+        "A kernel",
+        "An official guided installer script"
+      ],
+      "answer": 2,
+      "explanation": "archinstall automates many of the manual steps."
+    },
+    {
+      "question": "Why install the CPU microcode package?",
+      "options": [
+        "To load processor fixes early at boot",
+        "To speed up the disk",
+        "To enable Wi-Fi"
       ],
       "answer": 0,
-      "explanation": "archinstall automates many of the manual steps."
+      "explanation": "Microcode updates address stability and security issues."
+    },
+    {
+      "question": "Which command installs systemd-boot on a UEFI system?",
+      "options": [
+        "mkfs.ext4",
+        "bootctl install",
+        "ping"
+      ],
+      "answer": 1,
+      "explanation": "bootctl installs and manages systemd-boot."
     }
   ]
 }
@@ -82,6 +102,12 @@ There is also an official guided installer, `archinstall`, which automates these
 ## Worked example
 
 In a VM with a blank disk, complete the install to the point of a working bootloader. After the first reboot, run `lsblk`, `ip -br addr` and `systemctl --failed`. A clean result means each stage worked.
+
+## Going deeper: a concrete UEFI layout and bootloader choice
+
+A simple, sound layout for a UEFI machine is a **1 GiB EFI system partition** (FAT32) and the rest as a root partition (ext4 or Btrfs), with swap as a file or small partition if wanted. Install the CPU **microcode** package for your processor (`intel-ucode` or `amd-ucode`) so that security and stability fixes load early.
+
+For the bootloader, **systemd-boot** is small and simple on UEFI (`bootctl install`, then entries in `/boot/loader/entries/`), while **GRUB** is more flexible (`grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=GRUB` and `grub-mkconfig -o /boot/grub/grub.cfg`). Whichever you use, verify the entry points to the right root partition (use a UUID) and that the initramfs and kernel paths exist. After the first reboot, run `bootctl status` or `efibootmgr` to confirm the firmware has a boot entry. Practise the install in a VM until you can finish without the guide open, then do it once on hardware. Keep the installation guide beside you for the real run, and tick off each step as you go; skipping the bootloader or fstab steps is the usual cause of a machine that installs and then will not start.
 
 ## Practice
 

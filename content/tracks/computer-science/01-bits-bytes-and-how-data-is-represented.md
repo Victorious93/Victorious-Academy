@@ -53,6 +53,26 @@
       ],
       "answer": 1,
       "explanation": "UTF-8 is the common Unicode encoding on the web and in files."
+    },
+    {
+      "question": "How is -5 represented in 8-bit two's complement?",
+      "options": [
+        "10000101",
+        "00000101",
+        "11111011"
+      ],
+      "answer": 2,
+      "explanation": "Invert 00000101 to get 11111010 and add one, giving 11111011."
+    },
+    {
+      "question": "What is 192.168.10.77 AND 255.255.255.192?",
+      "options": [
+        "192.168.10.64",
+        "192.168.10.0",
+        "192.168.10.77"
+      ],
+      "answer": 0,
+      "explanation": "77 AND 192 equals 64, so the network address is 192.168.10.64."
     }
   ]
 }
@@ -73,6 +93,12 @@ Everything else is an **encoding** layered on bits. Whole numbers use binary; ne
 ## Worked example
 
 Convert 203 to binary. 203 − 128 = 75; 75 − 64 = 11; 11 − 8 = 3; 3 − 2 = 1; 1 − 1 = 0. The bits set are 128, 64, 8, 2 and 1, so 203 = 11001011. In hex, split into 1100 and 1011, giving C and B: 0xCB.
+
+## Going deeper: negative numbers, floating point and bit operations
+
+**Two's complement** stores negative integers by inverting the bits of the positive number and adding one. In 8 bits, 5 is 00000101, so -5 is 11111011. The advantage is that addition works the same for positive and negative numbers. The range of an n-bit signed integer is -2^(n-1) to 2^(n-1) - 1, so 8 bits cover -128 to 127. **Floating point** stores a sign, an exponent and a fraction, which is why 0.1 cannot be represented exactly in binary and 0.1 + 0.2 prints as 0.30000000000000004 in many languages; compare with a tolerance and use decimal types for money.
+
+**Bitwise operations** are the bridge to networking. AND keeps bits set in both operands, OR sets bits set in either, XOR flips where they differ, and shifts move bits left or right. To find a network address, AND the host address with the mask: 192.168.10.77 AND 255.255.255.192 gives 192.168.10.64, because 77 (01001101) AND 192 (11000000) is 64 (01000000). **Endianness** is the byte order used for multi-byte values: network protocols use big-endian ("network byte order"), while many processors are little-endian internally.
 
 ## Practice
 

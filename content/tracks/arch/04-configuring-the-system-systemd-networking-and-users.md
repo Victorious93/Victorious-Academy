@@ -53,6 +53,26 @@
       ],
       "answer": 1,
       "explanation": "On a self-assembled system your notes are the documentation."
+    },
+    {
+      "question": "What do you use if the graphical desktop breaks?",
+      "options": [
+        "Reinstall at once",
+        "Disconnect the power",
+        "A text console such as Ctrl+Alt+F3"
+      ],
+      "answer": 2,
+      "explanation": "You can log in on a virtual console and repair it."
+    },
+    {
+      "question": "Why keep dotfiles in Git?",
+      "options": [
+        "To rebuild your environment quickly",
+        "To make the kernel faster",
+        "Arch requires it"
+      ],
+      "answer": 0,
+      "explanation": "Version control makes your setup reproducible."
     }
   ]
 }
@@ -84,6 +104,12 @@ Set up wired networking with systemd-networkd by creating `/etc/systemd/network/
 After the first successful boot, work through the same short list every time so that nothing is forgotten. Update the system with `pacman -Syu` and reboot if the kernel changed. Confirm the clock with `timedatectl` and the hostname with `hostnamectl`. Create your normal user, test `sudo`, then **lock the root account's password login** if you do not need it (`passwd -l root`) so that the only way to administrative power is your own account. Enable a firewall with a default-deny inbound policy and add rules only for services you deliberately run. Install `man-db` and `man-pages` so documentation works offline, and `pacman-contrib` for `paccache` and `pacdiff`. Finally, record every package and setting in your notes, because on Arch the notes *are* the system's documentation.
 
 Verify the result: `systemctl --failed` should list nothing, `ss -tulpn` should show only services you recognise, and `journalctl -p warning -b` should have no unexplained entries. A habit of ending each configuration session with those three commands catches most mistakes before they become mysteries.
+
+## Going deeper: choosing and building a desktop
+
+A desktop is a stack of choices. The **display server** is either X11 or Wayland, and most modern environments favour Wayland. A **desktop environment** (KDE Plasma, GNOME, Xfce) is complete and friendly; a **window manager or compositor** (i3, Sway, Hyprland) is lean and keyboard-driven but needs more configuration. Add a **display manager** to log in, **PipeWire** for audio, **NetworkManager** for laptop networking, and the right **GPU driver** (Mesa for most Intel and AMD GPUs, vendor drivers for NVIDIA). Install `linux-firmware` so hardware loads its firmware, and fonts so text looks right.
+
+On a laptop add power management (`power-profiles-daemon` or `tlp`) and check suspend. Keep your **dotfiles** (shell, editor, window manager settings) in a Git repository so you can rebuild your environment in minutes. Introduce changes one at a time and test, because a graphical failure is harder to diagnose than a failed service. If the desktop breaks, you can still log in on a text console with Ctrl+Alt+F3 and repair it there.
 
 ## Practice
 

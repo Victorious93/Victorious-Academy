@@ -53,6 +53,26 @@
       ],
       "answer": 1,
       "explanation": "The text itself provides the training target."
+    },
+    {
+      "question": "What should you ask first when evaluating an AI claim?",
+      "options": [
+        "What colour is the logo?",
+        "How many users follow it?",
+        "What exactly is the task and what data was used?"
+      ],
+      "answer": 2,
+      "explanation": "Clear task and data definitions expose weak claims."
+    },
+    {
+      "question": "Which is an example of narrow AI?",
+      "options": [
+        "A spam filter",
+        "A hypothetical general intelligence",
+        "A fixed spreadsheet formula"
+      ],
+      "answer": 0,
+      "explanation": "Narrow AI does one specific job."
     }
   ]
 }
@@ -75,6 +95,12 @@ Be precise about limits. A model is a **statistical pattern** learned from data.
 ## Worked example
 
 Problem: detect unusual login attempts. A rule says "more than five failures in a minute". A supervised model learns from past labelled attacks which features (time, location, device, failure rate) predict compromise. The ML approach can catch patterns you did not think of, but needs good labelled data and ongoing evaluation.
+
+## Going deeper: the project lifecycle and hype detection
+
+An ML project follows a loop rather than a line: **define** the problem and the success measure, **collect and prepare** data, **build** a baseline and then better models, **evaluate** honestly, **deploy**, **monitor**, and return to earlier steps as the world changes. Most effort goes into data and into operating the system, not into choosing an algorithm.
+
+Be a sceptical reader of AI claims. Ask: what exactly is the task, and is it narrow (one specific job) or claimed to be general? What data was it trained and tested on? What is the baseline, and how much better is the model? How does it fail, and what happens when it does? Is a human responsible for the outcome? Distinguish **narrow AI** (a spam filter, a translator, which exist today) from speculative **general intelligence**. Many problems are better solved with simple rules or statistics; use machine learning when patterns are too complex to write by hand and you have the data to learn them.
 
 ## Practice
 

@@ -8,51 +8,71 @@
       "question": "Why use a harmless visible marker first?",
       "options": [
         "It is required by law",
-        "It proves the pipeline works and any failure is obvious",
-        "It is faster to type"
+        "It is faster to type",
+        "It proves the pipeline works and any failure is obvious"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Small visible tests reduce risk and aid debugging."
     },
     {
       "question": "Why do keystroke scripts need delays?",
       "options": [
+        "Applications need time to open and take focus",
         "Keyboards are slow",
-        "Delays encrypt the text",
-        "Applications need time to open and take focus"
+        "Delays encrypt the text"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Typing before the target is ready loses or misdirects input."
     },
     {
       "question": "Before running a downloaded payload you should:",
       "options": [
-        "Read and understand every line",
         "Run it on your daily laptop",
+        "Read and understand every line",
         "Share it"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Unknown scripts may be destructive."
     },
     {
       "question": "Why does keyboard layout matter?",
       "options": [
         "It changes the USB speed",
-        "Characters typed may differ on a different layout",
-        "Layouts change the device price"
+        "Layouts change the device price",
+        "Characters typed may differ on a different layout"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The device sends key codes, which map to different characters per layout."
     },
     {
       "question": "What should you do after a test run?",
       "options": [
+        "Record the result and restore the clean snapshot",
         "Delete the notes",
-        "Run it twice more without looking",
-        "Record the result and restore the clean snapshot"
+        "Run it twice more without looking"
+      ],
+      "answer": 0,
+      "explanation": "Documentation and restoration keep experiments reproducible."
+    },
+    {
+      "question": "What should a payload file header contain?",
+      "options": [
+        "Only a joke",
+        "Author, date, purpose, target and expected visible result",
+        "A password"
+      ],
+      "answer": 1,
+      "explanation": "Clear metadata makes payloads reviewable."
+    },
+    {
+      "question": "Why test payloads across a matrix of OS versions and layouts?",
+      "options": [
+        "It is required by law",
+        "It makes them longer",
+        "Timing and layout differences cause most failures"
       ],
       "answer": 2,
-      "explanation": "Documentation and restoration keep experiments reproducible."
+      "explanation": "A payload that works on one setup may type garbage on another."
     }
   ]
 }
@@ -82,6 +102,12 @@ The workflow: **write** in a version-controlled text file, **read it aloud** to 
 ## Worked example
 
 Prediction: opening a text editor, then typing the marker, takes about one second. Test shows the first characters are lost because the editor is slow to take focus. Fix: increase the delay from 1000 to 2000 ms. The documented adjustment is more valuable than the first success.
+
+## Going deeper: payload hygiene and version control
+
+Treat payloads as code. Start each file with a comment header: author, date, purpose, target OS and layout, device model and firmware, and the **expected visible result**. Keep payloads in a Git repository with meaningful commit messages and tags, so you can see what changed and revert. Review changes with a second person where possible.
+
+Design for **fail-safe behaviour**: no destructive commands, no deletion, no privilege changes, no secrets inside the script, and a clear visible indication of what it did. Test across a small **matrix**: operating system version, keyboard layout and a slow or busy machine, because timing and layout bugs are the main cause of failure. Record the delays you needed. If a payload ever touches data, the lab target must contain only synthetic data. Finally, write a **removal note** with each payload: how to detect and undo any change it makes. If you cannot write that note, the payload is too complicated for a learning lab.
 
 ## Practice
 

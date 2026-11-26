@@ -53,6 +53,26 @@
       ],
       "answer": 1,
       "explanation": "Fewer privileges mean fewer possible actions."
+    },
+    {
+      "question": "Which Windows event records a new external device?",
+      "options": [
+        "Event 4624",
+        "Event 7036",
+        "Event 6416"
+      ],
+      "answer": 2,
+      "explanation": "Audit PNP Activity records new external devices as event 6416."
+    },
+    {
+      "question": "What is a sensible way to roll out a USBGuard policy?",
+      "options": [
+        "Start in monitoring, learn normal, then enforce",
+        "Block everything on day one",
+        "Disable it"
+      ],
+      "answer": 0,
+      "explanation": "Staged rollout avoids locking out legitimate devices."
     }
   ]
 }
@@ -77,6 +97,14 @@ Anyone who understands these devices should also understand how to stop them. De
 ## Worked example
 
 A company sees repeated "new keyboard connected" events at 3 a.m. on a locked workstation in a reception area. Investigation finds a visitor's cable, which was a malicious implant. Controls added: USB device allow-listing, port covers at reception, an alert on new HID devices followed by rapid input, and a policy to give visitors approved charging points only.
+
+## Going deeper: concrete defensive controls and logs
+
+On Windows, **Device Installation Restrictions** in Group Policy can allow only approved device classes or IDs, and removable-storage policies can block storage while leaving keyboards working. The **Security log** can record when new external devices are recognised (the "Audit PNP Activity" setting generates event 6416, "A new external device was recognized"), which feeds your alerts. Combine this with endpoint detection that notices a new keyboard followed by very rapid typing.
+
+On Linux, **USBGuard** implements an allow-list. Useful commands: `usbguard list-devices` shows what is attached, `usbguard generate-policy` records the current devices as an initial policy, and `usbguard allow-device ID` permits a specific one after review. Watch kernel messages with `journalctl -k` or `udevadm monitor` to see devices appear. Apply policy in stages: start in monitoring mode, learn what is normal, then enforce.
+
+Pair technical controls with **physical** ones (port blockers in public areas, locked rooms, cable-lock policies) and **awareness** (never plug in unknown devices; hand them to security). Test the controls with an authorised, documented drill and record how long detection took.
 
 ## Practice
 

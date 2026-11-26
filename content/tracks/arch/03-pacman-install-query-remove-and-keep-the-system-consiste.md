@@ -8,51 +8,71 @@
       "question": "What does pacman -Syu do?",
       "options": [
         "Searches for packages",
-        "Refreshes the database and upgrades the entire system",
-        "Removes unused packages"
+        "Removes unused packages",
+        "Refreshes the database and upgrades the entire system"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "This is the standard full update."
     },
     {
       "question": "Why avoid pacman -Sy followed by installing one package?",
       "options": [
+        "It can create a partial upgrade with mismatched libraries",
         "It is slower",
-        "It deletes the cache",
-        "It can create a partial upgrade with mismatched libraries"
+        "It deletes the cache"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Arch expects the whole system to move forward together."
     },
     {
       "question": "Which command shows which package owns a file?",
       "options": [
-        "pacman -Qo /usr/bin/htop",
         "pacman -Ss htop",
+        "pacman -Qo /usr/bin/htop",
         "pacman -Sc"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "-Qo queries ownership of an installed path."
     },
     {
       "question": "What does pacman -Rns do?",
       "options": [
         "Reinstalls",
-        "Removes the package, unneeded dependencies and its config files",
-        "Searches"
+        "Searches",
+        "Removes the package, unneeded dependencies and its config files"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "-n removes saved configuration, -s removes dependencies no longer required."
     },
     {
       "question": "Signature errors often point to what?",
       "options": [
+        "An outdated archlinux-keyring",
         "A broken monitor",
-        "Too much RAM",
-        "An outdated archlinux-keyring"
+        "Too much RAM"
+      ],
+      "answer": 0,
+      "explanation": "Updating the keyring package resolves many signature failures."
+    },
+    {
+      "question": "What does pacman -Qk check?",
+      "options": [
+        "Free disk space",
+        "Whether files of installed packages are present",
+        "Network speed"
+      ],
+      "answer": 1,
+      "explanation": "It is a quick integrity check of installed files."
+    },
+    {
+      "question": "Why is IgnorePkg risky?",
+      "options": [
+        "It deletes packages",
+        "It disables mirrors",
+        "Holding one package back can cause partial-upgrade breakage"
       ],
       "answer": 2,
-      "explanation": "Updating the keyring package resolves many signature failures."
+      "explanation": "Arch expects the system to move forward together."
     }
   ]
 }
@@ -93,6 +113,12 @@ pacman -Qdt                      # orphans you may review
 Before pressing Y at a pacman prompt, read what it says. The list of **packages to be upgraded** shows old and new versions, and a large jump in a core library (such as `glibc` or the kernel) is a reason to be near power and to reboot afterwards. The **total download size** and **net upgrade size** tell you whether you have enough disk space. Warnings mention files that already exist, which usually points to a package installed outside pacman or a leftover from an old version.
 
 Hooks run after the transaction and do work such as rebuilding the initramfs or updating the font cache, and their output is part of the update, so scroll back if something looks off. If an update fails halfway, do not reboot. Run `pacman -Syu` again, read the error, and fix the cause (a full disk, a failed signature, a mirror problem) before you continue. Keep `/var/log/pacman.log` in mind: it records every transaction with a timestamp, which is exactly what you need to answer "what changed yesterday?".
+
+## Going deeper: configuring pacman and mirrors
+
+Open `/etc/pacman.conf` and review the options. `Color` makes output readable, `ParallelDownloads` speeds large updates, and `VerbosePkgLists` shows old and new versions side by side. The `[multilib]` repository provides 32-bit libraries and is needed by some games and older software; enable it only if you need it. `IgnorePkg` holds packages back, which is a warning sign: holding back one package while upgrading others can create the same partial-upgrade problems you are trying to avoid.
+
+Mirrors affect speed and reliability. The `reflector` tool can rank them, for example `sudo reflector --country Germany --latest 10 --sort rate --save /etc/pacman.d/mirrorlist`, and it can run on a timer. List packages that did not come from your enabled repositories with `pacman -Qm`; these are usually AUR packages that you must update yourself. Check file integrity of installed packages with `pacman -Qk`, which finds missing files, a quick test when something behaves strangely after an interrupted update.
 
 ## Practice
 

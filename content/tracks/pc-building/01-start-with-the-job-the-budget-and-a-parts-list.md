@@ -53,6 +53,26 @@
       ],
       "answer": 1,
       "explanation": "Requirements first, parts second."
+    },
+    {
+      "question": "How many kWh does a machine idling at 100 W continuously use in a year?",
+      "options": [
+        "About 100",
+        "About 8,760",
+        "About 876"
+      ],
+      "answer": 2,
+      "explanation": "100 W x 8,760 hours = 876,000 Wh, which is 876 kWh."
+    },
+    {
+      "question": "Why add roughly ten percent contingency to a build budget?",
+      "options": [
+        "Cables, paste and small items always appear",
+        "Parts are cheaper later",
+        "Retailers require it"
+      ],
+      "answer": 0,
+      "explanation": "Small unplanned items add up."
     }
   ]
 }
@@ -73,6 +93,12 @@ Make a **parts list** in a spreadsheet with columns for part, model, price, key 
 ## Worked example
 
 Job: a home lab to run Kali, a Windows target and two Linux servers in virtual machines. Requirements: 8 or more CPU cores, at least 32 GB RAM (64 GB gives headroom), a 1 TB NVMe SSD, integrated or modest graphics, and a quiet case. Rough budget split: CPU and board 40%, RAM 20%, storage 15%, PSU and case 20%, cooler 5%.
+
+## Going deeper: total cost and where to put the money
+
+Parts are only part of the cost. Include **electricity**: watts multiplied by hours gives watt-hours. A machine idling at 100 W around the clock uses 876 kWh a year, which at 0.30 per kWh is about 263 per year; an efficient 20 W machine uses 175 kWh, about 53 per year. For an always-on server, a lower-power build repays a higher purchase price quickly.
+
+Consider **second-hand parts** for components that rarely fail silently (cases, coolers, some CPUs) and be cautious with others (PSUs, storage). Check **warranty length** and the **return window**, and keep receipts and serial numbers. Plan the **upgrade path**: a socket and board that will accept a later, faster CPU, and a PSU with headroom, extend the life of the build. Finally, write the budget with a contingency of around ten percent for cables, thermal paste, an adapter or a wrong-size screw, which every build seems to need.
 
 ## Practice
 

@@ -8,51 +8,71 @@
       "question": "What is a better way to learn Kali tools than memorising names?",
       "options": [
         "Install all of them",
-        "Organise them by the question each answers",
-        "Only use GUI tools"
+        "Only use GUI tools",
+        "Organise them by the question each answers"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Questions persist while tool names change."
     },
     {
       "question": "Which tool family answers \"what services are exposed?\"",
       "options": [
+        "Port and service scanning",
         "Forensics",
-        "Packet crafting",
-        "Port and service scanning"
+        "Packet crafting"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Scanners like Nmap enumerate open ports and services."
     },
     {
       "question": "What does kali-linux-headless provide?",
       "options": [
-        "A tool set without graphical tools",
         "Only the kernel",
+        "A tool set without graphical tools",
         "A web server"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Headless is for servers or VMs without a desktop."
     },
     {
       "question": "Why avoid installing everything on a small VM?",
       "options": [
         "It breaks the kernel",
-        "It slows updates and obscures what you actually use",
-        "Kali forbids it"
+        "Kali forbids it",
+        "It slows updates and obscures what you actually use"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Large unused toolsets cost disk space and update time."
     },
     {
       "question": "Password auditing tools should be used on:",
       "options": [
+        "Hashes from systems you own or are authorized to test",
         "Any leaked database you find",
-        "Your neighbour's Wi-Fi",
-        "Hashes from systems you own or are authorized to test"
+        "Your neighbour's Wi-Fi"
+      ],
+      "answer": 0,
+      "explanation": "Authorization applies to credential testing exactly as it does to scanning."
+    },
+    {
+      "question": "What is passive information gathering?",
+      "options": [
+        "Scanning ports",
+        "Using data already published without sending traffic to the target",
+        "Guessing passwords"
+      ],
+      "answer": 1,
+      "explanation": "It avoids contacting the target directly."
+    },
+    {
+      "question": "What should you read first when learning an unfamiliar tool?",
+      "options": [
+        "Its source code",
+        "Nothing",
+        "The examples in its help or manual page"
       ],
       "answer": 2,
-      "explanation": "Authorization applies to credential testing exactly as it does to scanning."
+      "explanation": "Examples show the intended use quickly."
     }
   ]
 }
@@ -81,6 +101,12 @@ Kali organises these under its application menu and publishes **metapackages** s
 ## Worked example
 
 Question: "Which services does my lab target expose?" Tool family: port scanner. Command: `nmap -sV 192.168.56.101`. Evidence: a list of open ports with service and version. Next question: "Is that web server version known to have problems?" Move to a vulnerability assessment tool or a vendor advisory, and record the source.
+
+## Going deeper: passive versus active, and learning a tool fast
+
+**Passive** information gathering uses data that others already published (public records, search engines, certificate transparency logs, your own DNS records) without sending traffic to the target. **Active** gathering sends packets to the target, so it needs authorisation and leaves traces in logs. Many questions can be answered passively first, which is quieter, safer and often enough.
+
+To learn an unfamiliar tool quickly, use a repeatable routine. Run `tool --help` and `man tool`, read the **examples** section first, and run the simplest example against your lab target. Then change *one* option at a time and compare the output. Save each command in your notes with the question it answers. Kali's tools page on kali.org lists each tool with its purpose and usage, and `kali-tweaks` offers common configuration shortcuts. The goal is not to know every option but to reach a correct, explained result without help.
 
 ## Practice
 

@@ -8,51 +8,71 @@
       "question": "What is a PKGBUILD?",
       "options": [
         "A compiled binary",
-        "A kernel module",
-        "A shell recipe describing how to build and package software"
+        "A shell recipe describing how to build and package software",
+        "A kernel module"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "makepkg reads it to download, build and package the program."
     },
     {
       "question": "Why must you read a PKGBUILD before building?",
       "options": [
-        "It is user-submitted code that you run and then install as root",
         "It is always long",
-        "It is required by pacman"
+        "It is required by pacman",
+        "It is user-submitted code that you run and then install as root"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "AUR packages are not vetted by Arch, so you are responsible for judging them."
     },
     {
       "question": "What does makepkg -si do?",
       "options": [
-        "Only searches",
         "Builds the package, installs missing dependencies and installs the result",
+        "Only searches",
         "Removes it"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "-s syncs dependencies and -i installs the built package."
     },
     {
       "question": "Is the AUR officially supported by Arch?",
       "options": [
         "Yes, same as official repos",
-        "Only for -git packages",
-        "No, it is community maintained and unsupported"
+        "No, it is community maintained and unsupported",
+        "Only for -git packages"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The AUR is a community resource; use at your own risk."
     },
     {
       "question": "Why build packages as a normal user?",
       "options": [
-        "A malicious or buggy build script cannot damage the whole system directly",
         "It is faster",
-        "It saves RAM"
+        "It saves RAM",
+        "A malicious or buggy build script cannot damage the whole system directly"
+      ],
+      "answer": 2,
+      "explanation": "Least privilege limits the damage of a bad build script."
+    },
+    {
+      "question": "What do sha256sums in a PKGBUILD do?",
+      "options": [
+        "Verify that downloaded sources match expected checksums",
+        "Compress the package",
+        "Set the version"
       ],
       "answer": 0,
-      "explanation": "Least privilege limits the damage of a bad build script."
+      "explanation": "Checksums detect altered or corrupted sources."
+    },
+    {
+      "question": "What does a -bin AUR package mean?",
+      "options": [
+        "It builds from the newest source",
+        "It installs a prebuilt binary from upstream",
+        "It is an official package"
+      ],
+      "answer": 1,
+      "explanation": "You must trust the upstream binary."
     }
   ]
 }
@@ -82,6 +102,12 @@ makepkg -si
 ```
 
 Write down what the PKGBUILD downloaded, from where, and what it installs, before running the last command.
+
+## Going deeper: anatomy of a PKGBUILD
+
+A PKGBUILD declares variables and functions. **pkgname**, **pkgver** and **pkgrel** identify the package and version; **source** lists what to download; **sha256sums** (or similar) are the checksums that verify those downloads; **depends** and **makedepends** list runtime and build requirements; **build()** compiles; **package()** copies the results into a staging directory. Read these in order and ask: do the sources come from the project's real site, are checksums present rather than `SKIP`, and does `package()` install only what the package claims?
+
+Use signals of trust: the **votes and popularity**, the **last-updated date**, comments from other users, and whether the maintainer is active. Packages ending in **-bin** install a prebuilt binary from upstream, which saves time but means you trust that binary; **-git** packages build the latest source and can change at any time. The `namcap` tool lints PKGBUILDs and built packages for common problems. After building, inspect what will be installed with `pacman -Qlp package.pkg.tar.zst` before you run `pacman -U`.
 
 ## Practice
 

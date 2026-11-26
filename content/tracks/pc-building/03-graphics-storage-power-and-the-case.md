@@ -8,51 +8,71 @@
       "question": "What should you check about a GPU and case?",
       "options": [
         "The brand matches the case",
-        "The card length and thickness fit the case",
-        "The case has a window"
+        "The case has a window",
+        "The card length and thickness fit the case"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Many builds fail because the card is longer than the case allows."
     },
     {
       "question": "How much headroom is typical when sizing a PSU?",
       "options": [
+        "About 20 to 30%",
         "0%",
-        "300%",
-        "About 20 to 30%"
+        "300%"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Headroom covers spikes, efficiency curves and future upgrades."
     },
     {
       "question": "What is the standard primary drive for a modern build?",
       "options": [
-        "An NVMe SSD",
         "A floppy disk",
+        "An NVMe SSD",
         "An optical drive"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "NVMe SSDs give the best general performance."
     },
     {
       "question": "What airflow direction is typical for a PC case?",
       "options": [
         "Random",
-        "Front intake to rear or top exhaust",
-        "Side to side only"
+        "Side to side only",
+        "Front intake to rear or top exhaust"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "This follows how heat naturally moves through the case."
     },
     {
       "question": "Why check shared lanes between M.2 and SATA ports?",
       "options": [
+        "Using one may disable another",
         "They share colours",
-        "They must be identical",
-        "Using one may disable another"
+        "They must be identical"
+      ],
+      "answer": 0,
+      "explanation": "Board manuals list which ports share bandwidth."
+    },
+    {
+      "question": "Why not buy a power supply far larger than you need?",
+      "options": [
+        "They stop working",
+        "Supplies are most efficient around the middle of their range",
+        "They void warranties"
+      ],
+      "answer": 1,
+      "explanation": "Excessive headroom wastes money and efficiency."
+    },
+    {
+      "question": "Which clearances should you check against the case?",
+      "options": [
+        "Wallpaper size",
+        "Monitor weight",
+        "Cooler height, GPU length and radiator size"
       ],
       "answer": 2,
-      "explanation": "Board manuals list which ports share bandwidth."
+      "explanation": "Fit problems are common and avoidable."
     }
   ]
 }
@@ -75,6 +95,12 @@ The graphics card is the sports engine, the power supply is the fuel line and th
 ## Worked example
 
 A GPU is 330 mm long and the case lists "maximum GPU length 320 mm". Stop: it will not fit, even if the board and PSU are right. Choose a longer case or a shorter card, and record the measurement in the parts list.
+
+## Going deeper: sizing and clearances
+
+Estimate power by adding component maximums: CPU, GPU, a few watts per drive and fan, plus the board and memory, then add 20 to 30 percent. For example, a 125 W CPU, a 250 W GPU and about 75 W for everything else total 450 W, so a quality 650 to 750 W supply leaves comfortable headroom and runs efficiently. Do not buy far more than you need; a supply is most efficient around the middle of its range.
+
+Measure the case's clearances against your parts: **CPU cooler height**, **GPU length and thickness** (some cards occupy three slots), **radiator size** for liquid coolers, and the number of **drive bays**. Fans come in common sizes (120 and 140 mm); larger, slower fans move air more quietly. Check **dust filters** and how easy they are to remove, because cleaning habits decide long-term temperatures. For storage, confirm the board has the M.2 slots you need and whether any share lanes with SATA ports. Photograph or sketch the layout before buying anything you cannot return.
 
 ## Practice
 
