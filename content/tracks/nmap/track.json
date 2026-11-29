@@ -1,0 +1,29 @@
+{
+  "id": "nmap",
+  "order": 150,
+  "title": "Nmap for Network Inventory",
+  "pathway": "Security tools",
+  "summary": "Inventory owned hosts and ports, read Nmap XML, and document changes with repeatable scope.",
+  "outcomes": [
+    "Preview an approved target list",
+    "Verify a TCP listener and interpret XML",
+    "Compare a baseline and a retest"
+  ],
+  "prerequisites": [
+    "Nmap, Python 3 and curl for the live loopback lab"
+  ],
+  "core": [
+    {
+      "lesson": 7,
+      "why": "Recognize IPv4 loopback and private addresses."
+    },
+    {
+      "lesson": 20,
+      "why": "Distinguish TCP and UDP endpoints."
+    },
+    {
+      "lesson": 44,
+      "why": "Tie inventory to service verification."
+    }
+  ]
+}

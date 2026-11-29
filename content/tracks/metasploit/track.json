@@ -1,0 +1,30 @@
+{
+  "id": "metasploit",
+  "order": 170,
+  "title": "Metasploit Findings and Defensive Validation",
+  "pathway": "Security tools",
+  "summary": "Interpret assessment evidence, check exposure and deployed builds, and verify detection and remediation.",
+  "outcomes": [
+    "Separate a module reference from observed impact",
+    "Prioritize remediation with local and vendor evidence",
+    "Correlate telemetry and write a verification report"
+  ],
+  "prerequisites": [
+    "The networking lessons on threat boundaries and incident response",
+    "Use synthetic assessment and incident records for practice"
+  ],
+  "core": [
+    {
+      "lesson": 23,
+      "why": "Separate an observation from its interpretation."
+    },
+    {
+      "lesson": 38,
+      "why": "Express exposure as a trust boundary question."
+    },
+    {
+      "lesson": 48,
+      "why": "Interpret testing tools in assessment reports."
+    }
+  ]
+}

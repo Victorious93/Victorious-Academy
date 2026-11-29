@@ -381,6 +381,47 @@ await check('tracks: lab can be recorded and the final exam graded, and both per
   await page.context().close();
 });
 
+await check('security tools: six tracks are visible and lesson, lab, and exam progress persist', async () => {
+  const page = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  try {
+    await go(page, 'tracks');
+    await page.getByRole('heading', { name: 'Security tools', exact: true }).waitFor();
+    for (const id of ['wireguard', 'nmap', 'burp-suite', 'metasploit', 'beef', 'set']) {
+      const card = page.locator(`.card.track[href="#track/${id}"]`);
+      assert.equal(await card.count(), 1, id);
+      assert.match(await card.textContent(), /4 lessons/);
+    }
+    await page.locator('.card.track[href="#track/nmap"]').click();
+    await page.locator('.lesson-row[href="#track/nmap/2"]').click();
+    const lesson = page.locator('form[data-tquiz]');
+    await lesson.waitFor();
+    assert.match(await page.textContent('.reader-body'), /nmap -n -sT -p 18080,18081/);
+    assert.equal(await lesson.locator('fieldset.question').count(), 7);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await page.click('[data-taction="done"]');
+
+    await go(page, 'track/nmap/lab');
+    await page.click('[data-taction="lab-done"]');
+    await go(page, 'track/nmap/exam');
+    const exam = page.locator('form[data-texam]');
+    await exam.waitFor();
+    const questions = exam.locator('fieldset.question');
+    assert.equal(await questions.count(), 12);
+    for (const field of await questions.all()) await field.locator('input').first().check();
+    await exam.locator('button[type=submit]').click();
+    await page.waitForSelector('.quiz-summary');
+    await page.reload();
+    await page.waitForSelector('.quiz-summary');
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('victorious-academy-tracks-v1')));
+    assert.deepEqual(saved.done.nmap, [2]);
+    assert.equal(saved.labs.nmap, true);
+    assert.equal(saved.exams.nmap.total, 12);
+    assert.deepEqual(page.problems, []);
+  } finally {
+    await page.context().close();
+  }
+});
+
 await check('tracks: search finds track lessons and a progress backup round-trips track progress', async () => {
   const page = await newPage();
   await go(page, 'search/LUKS');

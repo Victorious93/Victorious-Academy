@@ -1,0 +1,122 @@
+[
+  {
+    "question": "What should you do if a build remains uncertain?",
+    "options": [
+      "Close the incident as resolved",
+      "Invent a likely patch build",
+      "Assign a specific owner-side verification task"
+    ],
+    "answer": 2,
+    "explanation": "A bounded check can resolve the unknown."
+  },
+  {
+    "question": "What does a log retention limit affect?",
+    "options": [
+      "Which events the available evidence could cover",
+      "Which user owns the asset",
+      "Whether the module has a name"
+    ],
+    "answer": 0,
+    "explanation": "Signal absence outside coverage cannot support a definitive result."
+  },
+  {
+    "question": "What should happen to a host with missing build evidence?",
+    "options": [
+      "Record it as pending and ask the owner to verify",
+      "State the old banner is definitely correct",
+      "Close it based on another host"
+    ],
+    "answer": 0,
+    "explanation": "Applicability must be confirmed for the actual system."
+  },
+  {
+    "question": "What makes a strong post-patch pair of checks?",
+    "options": [
+      "Time and course theme",
+      "Active fixed build and normal service behavior",
+      "Number of slides and file length"
+    ],
+    "answer": 1,
+    "explanation": "Both the deployed correction and basic functionality matter."
+  },
+  {
+    "question": "Which record could tie activity to R-107?",
+    "options": [
+      "An unrelated firewall screenshot",
+      "An application trace using the same request ID",
+      "A search result about another project"
+    ],
+    "answer": 1,
+    "explanation": "Shared identifiers strengthen correlation."
+  },
+  {
+    "question": "How should the case report describe the implicated tool?",
+    "options": [
+      "As definitively named by the generic alert",
+      "As the cause of all events on the domain",
+      "As unknown unless supported by further evidence"
+    ],
+    "answer": 2,
+    "explanation": "The synthetic records show behavior without tool attribution."
+  },
+  {
+    "question": "Why use dated evidence after rollout?",
+    "options": [
+      "To remove the need for a service test",
+      "To prove all future changes work",
+      "To connect the observations to the actual change"
+    ],
+    "answer": 2,
+    "explanation": "The timing shows that evidence is relevant to the new state."
+  },
+  {
+    "question": "What should the reviewer be able to trace?",
+    "options": [
+      "Each closure claim to an evidence reference and measured scope",
+      "Only the report's title",
+      "A total of closed items without details"
+    ],
+    "answer": 0,
+    "explanation": "Traceability makes closure auditable."
+  },
+  {
+    "question": "A scanner labels a service potentially affected and the owner shows a backported patch. Which evidence is needed before deciding?",
+    "options": [
+      "The earlier scanner label alone",
+      "A generic exploitability score",
+      "The vendor release channel and verified active package build"
+    ],
+    "answer": 2,
+    "explanation": "Release and deployment evidence resolve actual applicability."
+  },
+  {
+    "question": "Logs show a blocked process and denied flow in the same minute on different hosts. How should you proceed?",
+    "options": [
+      "Verify asset identity and other correlation fields before connecting the events",
+      "Treat both as the same incident automatically",
+      "Ignore host identity when timing matches"
+    ],
+    "answer": 0,
+    "explanation": "The shared time alone is weak evidence of a common event."
+  },
+  {
+    "question": "Two instances pass health checks and one is unavailable for verification. What is the best status?",
+    "options": [
+      "All three verified",
+      "The measured instances pass and the unverified instance remains pending",
+      "All three have confirmed compromise"
+    ],
+    "answer": 1,
+    "explanation": "Record the scope and confidence of each verification."
+  },
+  {
+    "question": "An approved mitigation is active but the patched process hasn't restarted. What should the closure note say?",
+    "options": [
+      "The mitigation implies the patch is running",
+      "Every follow-up can be deleted",
+      "The mitigation is verified and build remediation remains pending"
+    ],
+    "answer": 2,
+    "explanation": "Mitigation and active patch evidence support independent claims."
+  }
+]

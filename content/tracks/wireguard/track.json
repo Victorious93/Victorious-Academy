@@ -1,0 +1,30 @@
+{
+  "id": "wireguard",
+  "order": 140,
+  "title": "WireGuard VPN Setup and Troubleshooting",
+  "pathway": "Security tools",
+  "summary": "Configure a split tunnel, test Linux and Android peer paths, and verify key rotation and revocation.",
+  "outcomes": [
+    "Explain tunnel addresses, public keys, and AllowedIPs",
+    "Build and troubleshoot a two-peer Linux tunnel",
+    "Plan Android access and verify peer changes"
+  ],
+  "prerequisites": [
+    "IP addressing and basic Linux administration",
+    "Two owned Ubuntu VMs for the live lab"
+  ],
+  "core": [
+    {
+      "lesson": 11,
+      "why": "Identify which route selects a tunnel."
+    },
+    {
+      "lesson": 25,
+      "why": "Check tunnel and underlay firewall policies."
+    },
+    {
+      "lesson": 26,
+      "why": "Apply peer identity and overlays."
+    }
+  ]
+}
