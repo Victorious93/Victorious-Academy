@@ -80,7 +80,7 @@ await check('home loads with no console errors, CSP violations or failed request
 });
 
 await check('every route renders and nothing overflows horizontally (desktop + phone, light + dark)', async () => {
-  const routes = ['home', 'course', 'lesson/1', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/72', 'tracks', 'track/linux', 'track/linux/1', 'track/kali/3', 'track/a-plus/5', 'track/network-plus/3', 'track/ai/4', 'track/hak5/5', 'track/raspberry-pi/3', 'track/esp32/4', 'track/linux/lab', 'track/linux/exam', 'track/ai/lab', 'track/esp32/exam', 'track/computer-science/7', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'glossary', 'progress', 'guide', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
+  const routes = ['home', 'course', 'lesson/1', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/72', 'tracks', 'track/linux', 'track/linux/1', 'track/kali/3', 'track/a-plus/5', 'track/network-plus/3', 'track/ai/4', 'track/hak5/5', 'track/raspberry-pi/3', 'track/esp32/4', 'track/linux/lab', 'track/linux/exam', 'track/ai/lab', 'track/esp32/exam', 'track/computer-science/7', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'inventory', 'glossary', 'progress', 'guide', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
   for (const [label, opts] of [['desktop', {}], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
     for (const theme of ['dark', 'light']) {
       const page = await newPage(opts);
@@ -416,6 +416,136 @@ await check('security tools: six tracks are visible and lesson, lab, and exam pr
     assert.deepEqual(saved.done.nmap, [2]);
     assert.equal(saved.labs.nmap, true);
     assert.equal(saved.exams.nmap.total, 12);
+    assert.deepEqual(page.problems, []);
+  } finally {
+    await page.context().close();
+  }
+});
+
+await check('Nmap inventory: compare samples offline from the XML lesson on a phone viewport', async () => {
+  const page = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  try {
+    await go(page, 'track/nmap/3');
+    await page.getByRole('link', { name: 'Nmap inventory comparison', exact: true }).click();
+    await page.getByRole('heading', { name: 'Compare Nmap inventories' }).waitFor();
+    const storage = await page.evaluate(() => JSON.stringify(localStorage));
+    const requests = [];
+    page.on('request', request => requests.push(request.url()));
+    await page.getByRole('button', { name: 'Load sample reports' }).click();
+    await page.getByRole('button', { name: 'Compare reports' }).click();
+
+    const rows = page.locator('#inventory-table tbody tr');
+    assert.deepEqual(await page.locator('#inventory-counts strong').allTextContents(), ['1', '1', '1', '1']);
+    const cells = await Promise.all((await rows.all()).map(row => row.locator('td').allTextContents()));
+    assert.deepEqual(cells, [
+      ['192.0.2.25', '8080/tcp', 'closed', 'filtered', 'Changed'],
+      ['192.0.2.25', '8443/tcp', 'open', 'No explicit row', 'Baseline only'],
+      ['192.0.2.25', '9443/tcp', 'No explicit row', 'open', 'Follow-up only'],
+    ]);
+    assert.match(await page.textContent('#inventory-grouped'), /Baseline 3 closed\. Follow-up 3 closed\./);
+    assert.equal(await page.locator('#inventory-scope').isVisible(), false);
+    await page.getByLabel('Show rows').selectOption('all');
+    assert.deepEqual(await rows.first().locator('td').allTextContents(), ['192.0.2.25', '443/tcp', 'open', 'open', 'Unchanged']);
+    assert.equal(await rows.count(), 4);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    assert.equal(await page.evaluate(() => JSON.stringify(localStorage)), storage);
+    assert.deepEqual(requests, []);
+
+    await page.getByRole('button', { name: 'Clear reports' }).click();
+    assert.equal(await page.getByLabel('Baseline XML', { exact: true }).inputValue(), '');
+    assert.equal(await page.getByLabel('Follow-up XML', { exact: true }).inputValue(), '');
+    assert.equal(await page.locator('#inventory-results').isVisible(), false);
+    assert.deepEqual(page.problems, []);
+  } finally {
+    await page.context().close();
+  }
+});
+
+await check('Nmap inventory: import XML, normalize IPv6, paginate, and report invalid input', async () => {
+  const page = await newPage();
+  try {
+    await go(page, 'toolkit');
+    await page.getByRole('link', { name: 'Compare Nmap inventories', exact: true }).click();
+    const ports = Array.from({ length: 42 }, (_, i) => i + 1);
+    const scan = (address, scope, state) => `<nmaprun scanner="nmap">
+      <scaninfo type="udp" protocol="udp" services="${scope}"/>
+      <host><address addrtype="ipv6" addr="${address}"/>
+        <ports>${ports.map(port => `<port protocol="udp" portid="${port}"><state state="${state}"/></port>`).join('')}</ports>
+      </host></nmaprun>`;
+    const baseline = page.getByLabel('Baseline XML', { exact: true });
+    const followUp = page.getByLabel('Follow-up XML', { exact: true });
+    const compare = page.getByRole('button', { name: 'Compare reports' });
+    const status = page.locator('#inventory-status');
+    const results = page.locator('#inventory-results');
+
+    await page.getByLabel('Choose baseline XML', { exact: true }).setInputFiles({
+      name: 'baseline.xml', mimeType: 'application/xml', buffer: Buffer.from(scan('2001:db8:0:0:0:0:0:1', '1-42', 'open|filtered')),
+    });
+    await page.getByText('Baseline XML loaded.', { exact: true }).waitFor();
+    await followUp.fill(scan('2001:db8::1', '1-43', 'closed'));
+    await compare.click();
+    assert.deepEqual(await page.locator('#inventory-counts strong').allTextContents(), ['42', '0', '0', '0']);
+    assert.match(await page.textContent('#inventory-scope'), /port lists differ/);
+    assert.equal(await page.locator('#inventory-table tbody tr').count(), 40);
+    await page.getByRole('button', { name: 'Next page' }).click();
+    assert.match(await page.textContent('#inventory-range'), /41–42 of 42/);
+    assert.equal(await page.locator('#inventory-table tbody tr').count(), 2);
+    assert.deepEqual(await page.locator('#inventory-table tbody tr').first().locator('td').allTextContents(), [
+      '2001:db8::1', '41/udp', 'open|filtered', 'closed', 'Changed',
+    ]);
+
+    for (const [xml, error] of [
+      ['<nmaprun scanner="nmap"><host>', /incomplete or malformed/],
+      ['<inventory/>', /Choose an Nmap XML/],
+      ['<!DOCTYPE nmaprun SYSTEM "nmap.dtd"><nmaprun scanner="nmap"/>', /no custom declarations/],
+    ]) {
+      await followUp.fill(xml);
+      await compare.click();
+      assert.match(await status.textContent(), error);
+      assert.equal(await results.isVisible(), false);
+    }
+    assert.match(await baseline.inputValue(), /2001:db8:0:0:0:0:0:1/);
+    await page.getByLabel('Choose follow-up XML', { exact: true }).setInputFiles({
+      name: 'oversized.xml', mimeType: 'application/xml', buffer: Buffer.alloc(2 * 1024 * 1024 + 1, 32),
+    });
+    await page.getByText('Follow-up XML. Use an XML report of 2 MiB or less.', { exact: true }).waitFor();
+    assert.deepEqual(page.problems, []);
+  } finally {
+    await page.context().close();
+  }
+});
+
+await check('Nmap inventory: Android picker callback handles cancellation and ignores an old route request', async () => {
+  const page = await newPage();
+  try {
+    await page.addInitScript(() => {
+      window.inventoryRequests = [];
+      window.AndroidCourse = { importInventoryReport: id => window.inventoryRequests.push(id) };
+    });
+    await page.reload();
+    await page.locator('.hero').waitFor();
+    await go(page, 'inventory');
+    const picker = page.getByRole('button', { name: 'Choose baseline XML', exact: true });
+    const baseline = page.getByLabel('Baseline XML', { exact: true });
+    const compare = page.getByRole('button', { name: 'Compare reports' });
+    await picker.click();
+    assert.equal(await compare.isDisabled(), true);
+    await go(page, 'toolkit');
+    await go(page, 'inventory');
+    await picker.click();
+    await page.evaluate(() => {
+      const [stale, current] = window.inventoryRequests;
+      window.VictoriousAndroid.receiveInventoryReport(stale, '<nmaprun scanner="nmap"/>', null);
+      window.VictoriousAndroid.receiveInventoryReport(current, null, 'cancelled');
+    });
+    assert.equal(await baseline.inputValue(), '');
+    assert.equal(await compare.isDisabled(), false);
+    await picker.click();
+    await page.evaluate(() => {
+      window.VictoriousAndroid.receiveInventoryReport(window.inventoryRequests.at(-1), '<nmaprun scanner="nmap"/>', null);
+    });
+    await page.getByText('Baseline XML loaded.', { exact: true }).waitFor();
+    assert.equal(await baseline.inputValue(), '<nmaprun scanner="nmap"/>');
     assert.deepEqual(page.problems, []);
   } finally {
     await page.context().close();
