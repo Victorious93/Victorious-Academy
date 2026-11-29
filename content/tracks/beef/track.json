@@ -1,0 +1,30 @@
+{
+  "id": "beef",
+  "order": 180,
+  "title": "BeEF Browser Defense",
+  "pathway": "Security tools",
+  "summary": "Identify unexpected browser code, stage a content policy, and verify a trusted recovery.",
+  "outcomes": [
+    "Recognize browser integrity warning signs",
+    "Plan and test Content Security Policy",
+    "Correlate browser records and document recovery"
+  ],
+  "prerequisites": [
+    "Basic HTTP, TLS, and origin concepts",
+    "Synthetic browser evidence is provided"
+  ],
+  "core": [
+    {
+      "lesson": 21,
+      "why": "Link browser resources to HTTP origins."
+    },
+    {
+      "lesson": 38,
+      "why": "Identify the script trust boundary."
+    },
+    {
+      "lesson": 39,
+      "why": "Make a traceable recovery decision."
+    }
+  ]
+}

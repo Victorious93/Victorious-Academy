@@ -1,0 +1,122 @@
+[
+  {
+    "question": "What should an independent route come from?",
+    "options": [
+      "A contact supplied only by the request",
+      "A record or service known before the suspicious request",
+      "A guessed account address"
+    ],
+    "answer": 1,
+    "explanation": "The verification route needs independent provenance."
+  },
+  {
+    "question": "Who should review possible sign-in exposure?",
+    "options": [
+      "The suspicious sender",
+      "A random chat participant",
+      "The identity or authorized incident owner"
+    ],
+    "answer": 2,
+    "explanation": "The responsible owner can inspect provider events and decide response actions."
+  },
+  {
+    "question": "What should happen to an unusual payment request after DMARC pass?",
+    "options": [
+      "Approve it based solely on DMARC",
+      "Publish raw mail records",
+      "Verify it through the ordinary independent process"
+    ],
+    "answer": 2,
+    "explanation": "Authentication does not establish business approval."
+  },
+  {
+    "question": "Which condition can support DMARC pass?",
+    "options": [
+      "A passing and aligned SPF or DKIM identity",
+      "Any display name that looks expected",
+      "An unaligned SPF pass alone"
+    ],
+    "answer": 0,
+    "explanation": "DMARC requires at least one aligned passing identity."
+  },
+  {
+    "question": "What can a positive recovery check show?",
+    "options": [
+      "A normal approved access path works with the expected account state",
+      "Every earlier activity is understood",
+      "The original request was genuine"
+    ],
+    "answer": 0,
+    "explanation": "Recovery testing checks current intended behavior."
+  },
+  {
+    "question": "What may remain open after containment is verified?",
+    "options": [
+      "Whether the response owner exists",
+      "Which earlier actions or data might have been affected",
+      "Whether a timeline can include multiple sources"
+    ],
+    "answer": 1,
+    "explanation": "Historical impact needs its own evidence."
+  },
+  {
+    "question": "Which material fits the tabletop?",
+    "options": [
+      "Real passwords and sessions",
+      "Fictional records and identities",
+      "Unapproved live messages"
+    ],
+    "answer": 1,
+    "explanation": "Synthetic exercises protect real identities and account data."
+  },
+  {
+    "question": "What makes a future improvement verifiable?",
+    "options": [
+      "A generic label with no specific criterion",
+      "An unsupported success claim",
+      "A named owner, scheduled check, and measurable result"
+    ],
+    "answer": 2,
+    "explanation": "Explicit responsibility and criteria make the follow-up actionable."
+  },
+  {
+    "question": "An authenticated message asks for an unexpected payment change. What evidence is needed first?",
+    "options": [
+      "Only the DMARC result",
+      "Independent business verification through the existing vendor record",
+      "The branding used in the message"
+    ],
+    "answer": 1,
+    "explanation": "Domain authentication and the business approval step are separate."
+  },
+  {
+    "question": "A user reports approving an unexpected sign-in prompt. What is the first useful handoff?",
+    "options": [
+      "A request to share the account credential",
+      "The name of a suspected tool with no timeline",
+      "The time, account, actual action, and authorized identity owner"
+    ],
+    "answer": 2,
+    "explanation": "The owner needs specific facts to verify scope and act."
+  },
+  {
+    "question": "Your friend observed a message but reports taking no action. What should you preserve?",
+    "options": [
+      "The verified report and its scope with the interaction accurately recorded",
+      "A made-up credential exposure",
+      "Private account secrets unrelated to the case"
+    ],
+    "answer": 0,
+    "explanation": "The exact interaction guides a proportionate response."
+  },
+  {
+    "question": "A strong sign-in method has an undocumented recovery route. What should the tabletop test?",
+    "options": [
+      "Only the UI's menu labels",
+      "The authorized recovery path and its access requirements",
+      "An unrelated VPN's speed"
+    ],
+    "answer": 1,
+    "explanation": "Account fallback policy affects the real protection."
+  }
+]

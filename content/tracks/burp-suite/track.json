@@ -1,0 +1,30 @@
+{
+  "id": "burp-suite",
+  "order": 160,
+  "title": "Burp Suite for HTTP Analysis",
+  "pathway": "Security tools",
+  "summary": "Inspect a local HTTP exchange, compare requests and responses, and verify web policy changes.",
+  "outcomes": [
+    "Inspect the intended request in Proxy history",
+    "Repeat a known read-only request and analyze response differences",
+    "Write a reproducible HTTP regression record"
+  ],
+  "prerequisites": [
+    "HTTP basics and Python 3",
+    "Burp Suite Desktop for live proxy exercises"
+  ],
+  "core": [
+    {
+      "lesson": 21,
+      "why": "Interpret HTTP and TLS layers."
+    },
+    {
+      "lesson": 45,
+      "why": "Relate browser observations to packet records."
+    },
+    {
+      "lesson": 46,
+      "why": "Use HTTP clients and a proxy as complementary observations."
+    }
+  ]
+}
