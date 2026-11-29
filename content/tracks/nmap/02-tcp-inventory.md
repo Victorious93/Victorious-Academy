@@ -108,8 +108,8 @@ While the fixture runs, expect port 18080 to report open and 18081 to report clo
 Start the fixture on your own Linux machine.
 
 ```sh
-lab_dir=$(mktemp -d)
-printf 'academy-ok\n' > "$lab_dir/status.txt"
+lab_dir=$(mktemp -d) &&
+printf 'academy-ok\n' > "$lab_dir/status.txt" &&
 python3 -m http.server 18080 --bind 127.0.0.1 --directory "$lab_dir"
 ```
 

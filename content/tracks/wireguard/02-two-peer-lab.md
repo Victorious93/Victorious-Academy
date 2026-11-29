@@ -95,9 +95,9 @@ Create a private work directory in the shell on each VM and generate the two key
 
 ```sh
 umask 077
-wg_dir=$(mktemp -d)
-wg genkey > "$wg_dir/private.key"
-wg pubkey < "$wg_dir/private.key" > "$wg_dir/public.key"
+wg_dir=$(mktemp -d) &&
+wg genkey > "$wg_dir/private.key" &&
+wg pubkey < "$wg_dir/private.key" > "$wg_dir/public.key" &&
 cat "$wg_dir/public.key"
 ```
 
@@ -106,8 +106,8 @@ cat "$wg_dir/public.key"
 Choose a fresh interface name, such as `wg-academy`. Use a private configuration directory. The command below protects a new file and uses noclobber to avoid overwriting an existing file. If the file already exists, choose another name and use that name consistently rather than editing the existing connection.
 
 ```sh
-sudo install -d -m 0700 /etc/wireguard
-sudo sh -c 'umask 077; set -C; : > /etc/wireguard/wg-academy.conf'
+sudo install -d -m 0700 /etc/wireguard &&
+sudo sh -c 'umask 077; set -C; : > /etc/wireguard/wg-academy.conf' &&
 sudoedit /etc/wireguard/wg-academy.conf
 ```
 

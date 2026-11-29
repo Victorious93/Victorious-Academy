@@ -108,8 +108,8 @@ The local fixture responds to `GET /status.txt` with `200` and body `academy-htt
 Check that port 18080 is free on your own machine, then serve the temporary file.
 
 ```sh
-lab_dir=$(mktemp -d)
-printf 'academy-http-ok\n' > "$lab_dir/status.txt"
+lab_dir=$(mktemp -d) &&
+printf 'academy-http-ok\n' > "$lab_dir/status.txt" &&
 python3 -m http.server 18080 --bind 127.0.0.1 --directory "$lab_dir"
 ```
 
