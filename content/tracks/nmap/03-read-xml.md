@@ -112,7 +112,7 @@ The synthetic 8080 result changed from a reachable closed observation to a filte
 ## Practice
 
 1. Open the two XML files from [lesson 2](#track/nmap/2) or use the table above.
-2. Match rows by endpoint and write both states with UTC times and an observation point.
+2. Match rows by endpoint and write both states with UTC times and an observation point. Open [Nmap inventory comparison](#inventory) to check your matches with the files or try the built-in samples. Compare the tool's list of explicit endpoints with the grouped counts in the original XML.
 3. Identify one observation that is suitable as a control. Describe how losing it changes your certainty about the comparison.
 4. For the filtered result, identify one route observation and one firewall record that an owner could use to verify the path.
 5. Write a short sanitized finding. Include which endpoints were explicitly measured and which inferences still require corroboration. Keep an original record identifier for each row so another reviewer can trace your claims to the same run.

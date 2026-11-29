@@ -14,6 +14,7 @@ class CourseBridge(private val host: Host) {
     interface Host {
         fun exportProgress(json: String)
         fun importProgress()
+        fun importInventoryReport(requestId: Int)
         fun openEbook()
         fun openExternal(url: String)
         fun saveAsset(path: String)
@@ -27,6 +28,11 @@ class CourseBridge(private val host: Host) {
 
     @JavascriptInterface
     fun importProgress() = host.importProgress()
+
+    @JavascriptInterface
+    fun importInventoryReport(requestId: Int) {
+        if (requestId > 0) host.importInventoryReport(requestId)
+    }
 
     @JavascriptInterface
     fun openEbook() = host.openEbook()

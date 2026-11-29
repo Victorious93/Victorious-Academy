@@ -72,3 +72,37 @@ select.field{appearance:auto}
   outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
+
+.inventory-form .field {
+  max-width: none;
+}
+.inventory-form textarea {
+  display: block;
+  resize: vertical;
+  font: 14px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.inventory-form [data-report-pick] {
+  margin-top: 12px;
+}
+.inventory-status:empty {
+  margin: 0;
+}
+.inventory-results {
+  margin-top: 32px;
+}
+.inventory-results .field {
+  max-width: 280px;
+}
+.inventory-results table {
+  min-width: 560px;
+  font-size: 14px;
+}
+.inventory-results .table-wrap {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.inventory-form button:disabled,
+.inventory-results button:disabled {
+  opacity: .55;
+  cursor: default;
+}
