@@ -1,0 +1,166 @@
+[
+  {
+    "question": "What does structural typing mean?",
+    "options": [
+      "Types must be declared in one file",
+      "Compatibility depends on the shape of a type, not its name",
+      "Only classes can be types"
+    ],
+    "answer": 1,
+    "explanation": "Two unrelated declarations with the same properties are interchangeable."
+  },
+  {
+    "question": "Which command type-checks without writing JavaScript?",
+    "options": [
+      "tsc --erase",
+      "node --check",
+      "tsc --noEmit"
+    ],
+    "answer": 2,
+    "explanation": "Use it in CI so type errors fail the build."
+  },
+  {
+    "question": "Does readonly make an object immutable at run time?",
+    "options": [
+      "Yes, always",
+      "Only in strict mode",
+      "No, it is checked only at compile time"
+    ],
+    "answer": 2,
+    "explanation": "Use Object.freeze for run-time protection."
+  },
+  {
+    "question": "What is a tuple type?",
+    "options": [
+      "A fixed-length array with a known type at each position",
+      "A type with no members",
+      "A class with two methods"
+    ],
+    "answer": 0,
+    "explanation": "For example [number, string]."
+  },
+  {
+    "question": "Why model states as a union instead of several optional fields?",
+    "options": [
+      "Impossible combinations cannot be represented",
+      "It uses less memory",
+      "Optional fields are not allowed"
+    ],
+    "answer": 0,
+    "explanation": "Each state carries only the data valid in it."
+  },
+  {
+    "question": "What is a literal type?",
+    "options": [
+      "A type for literal strings only",
+      "A type with exactly one value, such as \"circle\"",
+      "A type that cannot be exported"
+    ],
+    "answer": 1,
+    "explanation": "Unions of literals replace many stringly-typed flags."
+  },
+  {
+    "question": "Why derive related types from one source of truth?",
+    "options": [
+      "It makes the build faster",
+      "A change in one place updates every dependent type",
+      "It removes the need for tests"
+    ],
+    "answer": 1,
+    "explanation": "The compiler then flags every place that needs attention."
+  },
+  {
+    "question": "What does satisfies do?",
+    "options": [
+      "Casts the value",
+      "Skips checking",
+      "Checks a value against a type without widening it"
+    ],
+    "answer": 2,
+    "explanation": "It keeps precise inferred types and still catches mistakes."
+  },
+  {
+    "question": "What does Promise.allSettled return?",
+    "options": [
+      "Only the first result",
+      "Only the errors",
+      "Every outcome, fulfilled or rejected, without failing early"
+    ],
+    "answer": 2,
+    "explanation": "Use it when each result matters independently."
+  },
+  {
+    "question": "What is a floating Promise?",
+    "options": [
+      "A promise that is neither awaited nor handled",
+      "A promise with no value",
+      "A promise created in a loop"
+    ],
+    "answer": 0,
+    "explanation": "Its failure would go unnoticed."
+  },
+  {
+    "question": "What is prototype pollution?",
+    "options": [
+      "Untrusted keys modifying an object's prototype and affecting the whole program",
+      "Compiling slowly",
+      "A type error"
+    ],
+    "answer": 0,
+    "explanation": "Validate keys and prefer Map or Object.create(null) for arbitrary keys."
+  },
+  {
+    "question": "Why generate types from a schema when possible?",
+    "options": [
+      "Schemas run faster than code",
+      "There is one source of truth instead of hand-copied shapes",
+      "It removes the need for validation"
+    ],
+    "answer": 1,
+    "explanation": "The type and the data check cannot drift apart."
+  },
+  {
+    "question": "A function receives the result of `JSON.parse` and the team annotates it as `User` to make the code compile. What is the real problem?",
+    "options": [
+      "The annotation checks nothing, so bad data flows through unvalidated",
+      "JSON.parse is deprecated",
+      "User must be a class",
+      "The code should use any instead"
+    ],
+    "answer": 0,
+    "explanation": "Validate at the boundary and only then rely on the type."
+  },
+  {
+    "question": "A status field is `string` and a typo like \"dnoe\" slipped into production. What is the best fix?",
+    "options": [
+      "Add a comment listing valid values",
+      "Use a union of literal types and an exhaustive switch",
+      "Convert the field to a number",
+      "Use any so typos are allowed"
+    ],
+    "answer": 1,
+    "explanation": "The compiler can then reject the typo and flag unhandled values."
+  },
+  {
+    "question": "Two independent requests are awaited one after another and the page feels slow. What should change?",
+    "options": [
+      "Add a longer timeout",
+      "Convert to callbacks",
+      "Start both and await them together with Promise.all",
+      "Cache the first request forever"
+    ],
+    "answer": 2,
+    "explanation": "Independent waits should overlap."
+  },
+  {
+    "question": "A teammate sets `innerHTML` from a user-supplied comment. What is the right correction?",
+    "options": [
+      "Add a TypeScript interface for the comment",
+      "Wrap it in a try block",
+      "Lower-case the string",
+      "Use textContent, or sanitise with a vetted library"
+    ],
+    "answer": 3,
+    "explanation": "Types do not prevent cross-site scripting; escape or sanitise untrusted text."
+  }
+]
