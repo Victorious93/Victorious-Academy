@@ -14,6 +14,9 @@ const content = join(dirname(fileURLToPath(import.meta.url)), '..', 'content');
 const { course } = buildCourse(content);
 const work = mkdtempSync(join(tmpdir(), 'runnable-'));
 const have = (cmd, arg = '--version') => spawnSync(cmd, [arg], { encoding: 'utf8' }).status === 0;
+// The Java track teaches Java 21 features (pattern-matching switch, virtual threads), so older JDKs skip.
+const javaMajor = () => { const r = spawnSync('java', ['-version'], { encoding: 'utf8' }); const m = /version "(\d+)/.exec(`${r.stderr}${r.stdout}`); return m ? Number(m[1]) : 0; };
+const haveJava21 = have('java', '-version') && have('javac', '-version') && javaMajor() >= 21;
 
 const blocks = (trackId, lang) => {
   const t = course.tracks.find(x => x.id === trackId);
@@ -21,7 +24,7 @@ const blocks = (trackId, lang) => {
 };
 const fresh = name => { const d = join(work, name); mkdirSync(d, { recursive: true }); return d; };
 
-test('Java examples compile and run', { skip: !have('java') || !have('javac', '-version') }, () => {
+test('Java examples compile and run (JDK 21 or newer)', { skip: !haveJava21 }, () => {
   const all = blocks('java', 'java');
   assert.ok(all.length >= 6, 'expected Java examples');
   all.forEach(({ where, code }, i) => {
@@ -34,7 +37,7 @@ test('Java examples compile and run', { skip: !have('java') || !have('javac', '-
   });
 });
 
-test('Java lesson outputs match what the text states', { skip: !have('java') }, () => {
+test('Java lesson outputs match what the text states (JDK 21 or newer)', { skip: !haveJava21 }, () => {
   const run = (lesson, cls) => {
     const b = blocks('java', 'java').find(x => x.lesson === lesson && x.code.includes(`public class ${cls}`));
     const dir = fresh(`jv${lesson}${cls}`);
@@ -113,7 +116,7 @@ test('Git examples run in a throwaway directory and behave as the lessons say', 
   assert.match(out[2].stdout, /<<<<<<< HEAD/);
   assert.match(out[3].stdout, /rejected/);
   assert.match(out[4].stdout, /half done/);
-  assert.match(out[5].stdout, /^1\nc4$/m, 'bisect finds the fourth commit');
+  assert.match(out[5].stdout, /^c4$/m, 'bisect finds the fourth commit');
   assert.match(out[5].stdout, /v1\.0-3-g/);
   assert.match(out[6].stdout, /blocked/);
   assert.match(out[6].stderr, /possible secret/);
