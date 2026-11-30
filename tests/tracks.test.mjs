@@ -15,7 +15,8 @@ test('tracks build without validation problems', () => assert.deepEqual(problems
 
 test('every requested subject area has a track', () => {
   const ids = tracks.map(t => t.id);
-  for (const id of ['computer-science', 'ai', 'linux', 'kali', 'arch', 'blackarch', 'a-plus', 'network-plus', 'security-plus', 'pc-building', 'hak5', 'raspberry-pi', 'esp32', 'python', 'kotlin', 'android', 'ios']) assert.ok(ids.includes(id), id);
+  for (const id of ['computer-science', 'ai', 'linux', 'kali', 'arch', 'blackarch', 'a-plus', 'network-plus', 'security-plus', 'pc-building', 'hak5', 'raspberry-pi', 'esp32', 'python', 'kotlin', 'android', 'ios',
+    'wireguard', 'nmap', 'burp-suite', 'metasploit', 'beef', 'set']) assert.ok(ids.includes(id), id);
 });
 
 test('every track climbs from an early tier to a later one with real depth', () => {

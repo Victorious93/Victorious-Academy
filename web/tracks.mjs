@@ -7,12 +7,13 @@ import { escapeHtml as e, grade } from './core.mjs';
 
 export const TRACKS_KEY = 'victorious-academy-tracks-v1';
 const TIER_CLASS = { Beginner: 'tier-beginner', Intermediate: 'tier-intermediate', Advanced: 'tier-advanced', Pro: 'tier-pro' };
-const PATHWAY_ORDER = ['Foundations', 'Programming', 'Mobile', 'Operating systems', 'Hardware', 'Certifications', 'Security distributions'];
+const PATHWAY_ORDER = ['Foundations', 'Programming', 'Mobile', 'Operating systems', 'Hardware', 'Certifications', 'Security distributions', 'Security tools'];
 const ROADMAPS = [
   { name: 'Brand new to computers', steps: ['pc-building', 'a-plus', 'linux', 'network-plus'] },
   { name: 'Aspiring security professional', steps: ['linux', 'network-plus', 'security-plus', 'kali', 'blackarch'] },
   { name: 'Builder and tinkerer', steps: ['pc-building', 'linux', 'arch', 'hak5'] },
   { name: 'Embedded and IoT maker', steps: ['raspberry-pi', 'esp32', 'linux', 'security-plus'] },
+  { name: 'Network security tools', steps: ['nmap', 'wireguard', 'burp-suite', 'metasploit', 'beef', 'set'] },
   { name: 'Software and AI', steps: ['computer-science', 'python', 'linux', 'ai'] },
   { name: 'Mobile app developer', steps: ['python', 'kotlin', 'android', 'ios'] },
 ];
@@ -78,7 +79,7 @@ export function createTracks({ getCourse, persistState, toast }) {
     const groups = PATHWAY_ORDER.map(p => [p, list.filter(t => t.pathway === p)]).filter(([, g]) => g.length);
     const roadmaps = ROADMAPS.map(r => ({ name: r.name, steps: r.steps.map(find).filter(Boolean) })).filter(r => r.steps.length);
     const resume = state.last && find(state.last.track);
-    return head('ACADEMY TRACKS', 'Beginner to pro, in every direction.', `${list.length} tracks and ${total} lessons across computer science, AI, Python, Kotlin, Android, iPhone and Swift, Linux, Kali, Arch, BlackArch, CompTIA A+, Network+, Security+, PC building, Raspberry Pi, ESP32 and Hak5 hardware. Every lesson is short, ends with a quiz, and links back to the full networking course where it goes deeper.`)
+    return head('ACADEMY TRACKS', 'Beginner to pro, in every direction.', `Each track includes lessons, a lab, and a final assessment.`)
       + `<div class="stats"><div class="stat"><strong>${list.length}</strong><span>tracks</span></div><div class="stat"><strong>${total}</strong><span>lessons</span></div><div class="stat"><strong>${done}</strong><span>read so far</span></div><div class="stat"><strong>4</strong><span>levels: Beginner, Intermediate, Advanced, Pro</span></div></div>`
       + (resume ? `<div class="flow-band"><div><h3>Pick up where you left off</h3><p>${e(resume.title)}, lesson ${state.last.n}.</p></div><a class="button secondary" href="#track/${e(resume.id)}/${state.last.n}">Continue</a></div>` : '')
       + `<div class="section-head"><h2>Suggested roadmaps</h2></div><div class="grid two">${roadmaps.map(r => `<section class="card roadmap"><h3>${e(r.name)}</h3><ol class="roadmap-steps">${r.steps.map(t => `<li><a href="#track/${e(t.id)}">${e(t.title)}</a></li>`).join('')}</ol></section>`).join('')}</div>`

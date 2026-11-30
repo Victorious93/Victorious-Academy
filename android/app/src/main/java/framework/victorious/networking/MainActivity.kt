@@ -2,6 +2,7 @@ package framework.victorious.networking
 
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
+import android.content.ContentResolver
 import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Color
@@ -33,10 +34,13 @@ import java.io.ByteArrayInputStream
 import java.io.FileNotFoundException
 import java.io.IOException
 import java.io.InputStream
+import java.nio.ByteBuffer
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.concurrent.Executors
+
+private const val MAX_INVENTORY_BYTES = 2 * 1024 * 1024
 
 /**
  * Victorious Framework: hosts the offline course in a locked-down WebView.
@@ -55,6 +59,8 @@ class MainActivity : ComponentActivity(), CourseBridge.Host {
 
     private var pendingExport: String? = null
     private var pendingAsset: String? = null
+    private data class InventoryRequest(val id: Int, val view: WebView)
+    private var pendingInventory: InventoryRequest? = null
 
     private val exportLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val uri = result.data?.data
@@ -77,6 +83,16 @@ class MainActivity : ComponentActivity(), CourseBridge.Host {
     private val importLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val uri = result.data?.data
         if (result.resultCode == RESULT_OK && uri != null) io.execute { readBackup(uri) }
+    }
+
+    private val inventoryLauncher = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        val request = pendingInventory ?: return@registerForActivityResult
+        pendingInventory = null
+        when {
+            uri == null -> deliverInventory(request, error = "cancelled")
+            uri.scheme != ContentResolver.SCHEME_CONTENT -> deliverInventory(request, error = "read-failed")
+            else -> io.execute { readInventory(uri, request) }
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -269,6 +285,22 @@ class MainActivity : ComponentActivity(), CourseBridge.Host {
         )
     }
 
+    override fun importInventoryReport(requestId: Int) = runOnUiThread {
+        val view = webView ?: return@runOnUiThread
+        val request = InventoryRequest(requestId, view)
+        if (view.url != "${AssetPolicy.START_URL}#inventory" || pendingInventory != null) {
+            deliverInventory(request, error = "picker-unavailable")
+            return@runOnUiThread
+        }
+        pendingInventory = request
+        try {
+            inventoryLauncher.launch(arrayOf("application/xml", "text/xml", "text/plain", "application/octet-stream"))
+        } catch (_: ActivityNotFoundException) {
+            pendingInventory = null
+            deliverInventory(request, error = "picker-unavailable")
+        }
+    }
+
     override fun saveAsset(path: String) = runOnUiThread {
         if (!AssetPolicy.isDownloadable(path)) return@runOnUiThread
         pendingAsset = path
@@ -329,17 +361,7 @@ class MainActivity : ComponentActivity(), CourseBridge.Host {
 
     private fun readBackup(uri: Uri) {
         try {
-            val limit = CourseBridge.MAX_JSON_CHARS
-            val bytes = contentResolver.openInputStream(uri)?.use { stream ->
-                val buffer = ByteArray(limit + 1)
-                var total = 0
-                while (total < buffer.size) {
-                    val n = stream.read(buffer, total, buffer.size - total)
-                    if (n < 0) break
-                    total += n
-                }
-                if (total > limit) null else buffer.copyOf(total)
-            }
+            val bytes = readDocument(uri, CourseBridge.MAX_JSON_CHARS)
             if (bytes == null) {
                 main.post { toast(R.string.backup_too_large) }
                 return
@@ -348,6 +370,46 @@ class MainActivity : ComponentActivity(), CourseBridge.Host {
             main.post { webView?.evaluateJavascript("window.VictoriousAndroid&&window.VictoriousAndroid.importProgress($literal)", null) }
         } catch (_: IOException) {
             main.post { toast(R.string.backup_failed) }
+        }
+    }
+
+    private fun readInventory(uri: Uri, request: InventoryRequest) {
+        val (text, error) = try {
+            val bytes = readDocument(uri, MAX_INVENTORY_BYTES)
+            if (bytes == null) {
+                null to "too-large"
+            } else {
+                Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString() to null
+            }
+        } catch (_: IOException) {
+            null to "read-failed"
+        } catch (_: SecurityException) {
+            null to "read-failed"
+        }
+        main.post { deliverInventory(request, text, error) }
+    }
+
+    private fun deliverInventory(request: InventoryRequest, text: String? = null, error: String? = null) {
+        if (webView !== request.view) return
+        val xml = text?.let(JSONObject::quote) ?: "null"
+        val status = error?.let(JSONObject::quote) ?: "null"
+        request.view.evaluateJavascript(
+            "window.VictoriousAndroid && window.VictoriousAndroid.receiveInventoryReport(${request.id}, $xml, $status)",
+            null,
+        )
+    }
+
+    private fun readDocument(uri: Uri, limit: Int): ByteArray? {
+        val input = contentResolver.openInputStream(uri) ?: throw IOException("No input stream")
+        return input.use { stream ->
+            val buffer = ByteArray(limit + 1)
+            var total = 0
+            while (total < buffer.size) {
+                val n = stream.read(buffer, total, buffer.size - total)
+                if (n < 0) break
+                total += n
+            }
+            if (total > limit) null else buffer.copyOf(total)
         }
     }
 

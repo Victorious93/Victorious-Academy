@@ -1,6 +1,6 @@
 {
   "id": "ios",
-  "order": 170,
+  "order": 230,
   "title": "iPhone Development with Swift: Beginner to Pro",
   "pathway": "Mobile",
   "summary": "Build iPhone apps in Swift and SwiftUI: Xcode and project anatomy, the language essentials, state and navigation, networking and concurrency, then privacy, signing, TestFlight and the App Store.",

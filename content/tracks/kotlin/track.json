@@ -1,6 +1,6 @@
 {
   "id": "kotlin",
-  "order": 150,
+  "order": 210,
   "title": "Kotlin: Beginner to Pro",
   "pathway": "Programming",
   "summary": "From val and null safety to coroutines, Flow, generics and testing: the language behind modern Android apps and a strong choice for servers and multiplatform code.",

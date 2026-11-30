@@ -1,0 +1,122 @@
+[
+  {
+    "question": "Why give each device its own key?",
+    "options": [
+      "One key must be used across all devices",
+      "Device names become automatically trusted",
+      "One peer can be revoked independently"
+    ],
+    "answer": 2,
+    "explanation": "Distinct public keys represent distinct access identities."
+  },
+  {
+    "question": "What does a split tunnel send through WireGuard in this lab?",
+    "options": [
+      "Traffic for the explicit remote tunnel address",
+      "Every Internet destination",
+      "Traffic directed to every local UDP socket"
+    ],
+    "answer": 0,
+    "explanation": "The narrow host route selects the allowed remote address."
+  },
+  {
+    "question": "Which command tears down the lab link after recording results?",
+    "options": [
+      "sudo wg-quick down wg-academy",
+      "wg genkey",
+      "wg pubkey"
+    ],
+    "answer": 0,
+    "explanation": "The down command removes the lab interface and associated routes."
+  },
+  {
+    "question": "How should you share proof of the configuration?",
+    "options": [
+      "Post both key files",
+      "Redact private keys and preserve public peer and route evidence",
+      "Record only the visual theme of the terminal"
+    ],
+    "answer": 1,
+    "explanation": "Public and routing records can prove the setup without sharing secrets."
+  },
+  {
+    "question": "Which check follows a healthy handshake and failed HTTP request?",
+    "options": [
+      "Ignore the reported failure",
+      "Verify the intended TCP listener and access rules",
+      "Replace all VPN keys immediately"
+    ],
+    "answer": 1,
+    "explanation": "Application access requires its own listener and firewall checks."
+  },
+  {
+    "question": "What does a successful ping confirm?",
+    "options": [
+      "All applications can authenticate",
+      "The default route must use the VPN",
+      "The tested ICMP exchange worked for that path"
+    ],
+    "answer": 2,
+    "explanation": "The observation is limited to ICMP and the measured path."
+  },
+  {
+    "question": "When can immediate revocation take priority over staged rotation?",
+    "options": [
+      "The client theme changed",
+      "The owner renamed a lab worksheet",
+      "An authorized peer device was lost"
+    ],
+    "answer": 2,
+    "explanation": "A lost endpoint remains a useful identity until revoked."
+  },
+  {
+    "question": "What belongs in the ordinary evidence record?",
+    "options": [
+      "Public peer identifier, old and new access decisions, and measured times",
+      "A raw private-key export",
+      "An arbitrary firewall rule copied from elsewhere"
+    ],
+    "answer": 0,
+    "explanation": "Public evidence supports review without disclosing practical secrets."
+  },
+  {
+    "question": "The tunnel is enabled, but the intended route still selects the default gateway. What setup should you inspect?",
+    "options": [
+      "All client display settings",
+      "The time zone of the documentation",
+      "The peer's remote host prefix and installed system route"
+    ],
+    "answer": 2,
+    "explanation": "Traffic has to reach the WireGuard interface for the peer map to apply."
+  },
+  {
+    "question": "A verified handshake succeeds while an application stays unreachable. Which evidence narrows the cause?",
+    "options": [
+      "Its bind address, intended port, and host firewall policy",
+      "The file's font size",
+      "A screenshot of the latest handshake alone"
+    ],
+    "answer": 0,
+    "explanation": "The application and overlay transport have separate checks."
+  },
+  {
+    "question": "Your retired peer reappears after restarting. What should you review?",
+    "options": [
+      "The label of the new peer only",
+      "The configuration used to start the interface",
+      "The default output format of ping"
+    ],
+    "answer": 1,
+    "explanation": "Persistent configuration determines which entries return."
+  },
+  {
+    "question": "The phone uses an unreachable VM host-only address as Endpoint. Which change is appropriate for this lab?",
+    "options": [
+      "Use the phone's own tunnel address as the endpoint",
+      "Trust the enabled indicator as proof",
+      "Use a WireGuard server address on the owned LAN that the phone can reach"
+    ],
+    "answer": 2,
+    "explanation": "An endpoint must be reachable through the existing network."
+  }
+]

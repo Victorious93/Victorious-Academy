@@ -1,0 +1,122 @@
+[
+  {
+    "question": "Which record can support a legitimate new dependency?",
+    "options": [
+      "An owner-approved deployment and dependency record",
+      "The substring in its URL alone",
+      "A different application's home page"
+    ],
+    "answer": 0,
+    "explanation": "Known approval and build evidence can explain the new resource."
+  },
+  {
+    "question": "What should be stated first in a report?",
+    "options": [
+      "The assumed actor",
+      "The exact observed page, source, time, and outcome",
+      "The name of every suspected tool"
+    ],
+    "answer": 1,
+    "explanation": "A bounded observation gives the next responder useful evidence."
+  },
+  {
+    "question": "Why review artifact integrity too?",
+    "options": [
+      "Policy makes every script secure automatically",
+      "Approved origins may serve unexpected build content",
+      "The same origin guarantees owner approval"
+    ],
+    "answer": 1,
+    "explanation": "Content provenance and source policy are separate controls."
+  },
+  {
+    "question": "What establishes a useful enforcement gate?",
+    "options": [
+      "One browser screenshot has the right colors",
+      "The header was typed in a worksheet",
+      "Expected functionality passes and recorded violations have been reviewed"
+    ],
+    "answer": 2,
+    "explanation": "Deployments require tested behavior and policy evidence."
+  },
+  {
+    "question": "Which field helps relate two records from different sources?",
+    "options": [
+      "The analyst's display settings",
+      "A generic alert label",
+      "A matching affected resource and initiator or event identifier"
+    ],
+    "answer": 2,
+    "explanation": "Correlation fields make the link auditable."
+  },
+  {
+    "question": "What remains open after a single denial?",
+    "options": [
+      "Other possible requests or code execution outside that observation",
+      "Whether the recorded time is an integer",
+      "Ownership of all browsers automatically"
+    ],
+    "answer": 0,
+    "explanation": "One denied operation is bounded evidence."
+  },
+  {
+    "question": "Who should review identity actions after suspected exposure?",
+    "options": [
+      "The approved identity or incident owner",
+      "Any viewer of a screenshot",
+      "An unverified external sender"
+    ],
+    "answer": 0,
+    "explanation": "The owner can make scoped account decisions safely."
+  },
+  {
+    "question": "Which event supports reopening the issue?",
+    "options": [
+      "The recorder changes their display name",
+      "An unapproved build or origin returns in the observed scope",
+      "A new worksheet is printed"
+    ],
+    "answer": 1,
+    "explanation": "A repeated integrity discrepancy is a measurable trigger."
+  },
+  {
+    "question": "A report-only policy warns about a source, but an approved test observes the script load. What is the appropriate interpretation?",
+    "options": [
+      "Record the report-only violation and the observed load as separate evidence",
+      "Declare an enforced block",
+      "Dismiss the report due to missing evidence"
+    ],
+    "answer": 0,
+    "explanation": "Report-only predicts enforcement impact while the observation records actual behavior."
+  },
+  {
+    "question": "A known same-origin script unexpectedly changes after a release. What should a defender compare?",
+    "options": [
+      "Only the host name in the address bar",
+      "Verified build artifacts and the deployed script record",
+      "A tool brand guessing list"
+    ],
+    "answer": 1,
+    "explanation": "Same-origin execution must still come from the intended deployment."
+  },
+  {
+    "question": "Only one affected profile still sees the old build. What should remain open?",
+    "options": [
+      "The entire verified deployment without explanation",
+      "An attribution claim naming a specific attacker",
+      "A client-state follow-up for that profile"
+    ],
+    "answer": 2,
+    "explanation": "The remaining discrepancy has a specific scope."
+  },
+  {
+    "question": "Which controls make a useful rollout check?",
+    "options": [
+      "Confirm approved features still work and review enforced policy on the intended route",
+      "Disable all warnings and ignore new sources",
+      "Report success from a single unknown route"
+    ],
+    "answer": 0,
+    "explanation": "Verification should measure feature behavior and relevant policy together."
+  }
+]

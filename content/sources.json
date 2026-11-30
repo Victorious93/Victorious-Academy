@@ -622,5 +622,73 @@
   "S156": {
     "title": "RFC 3849: IPv6 Address Prefix Reserved for Documentation",
     "url": "https://www.rfc-editor.org/rfc/rfc3849.html"
+  },
+  "S158": {
+    "title": "WireGuard wg-quick manual",
+    "url": "https://git.zx2c4.com/wireguard-tools/about/src/man/wg-quick.8"
+  },
+  "S159": {
+    "title": "WireGuard installation",
+    "url": "https://www.wireguard.com/install/"
+  },
+  "S160": {
+    "title": "Nmap host discovery",
+    "url": "https://nmap.org/book/man-host-discovery.html"
+  },
+  "S161": {
+    "title": "Nmap TCP connect scan",
+    "url": "https://nmap.org/book/scan-methods-connect-scan.html"
+  },
+  "S162": {
+    "title": "Nmap output formats",
+    "url": "https://nmap.org/book/man-output.html"
+  },
+  "S164": {
+    "title": "PortSwigger Burp Proxy HTTP history",
+    "url": "https://portswigger.net/burp/documentation/desktop/tools/proxy/http-history"
+  },
+  "S165": {
+    "title": "PortSwigger Burp Repeater HTTP messages",
+    "url": "https://portswigger.net/burp/documentation/desktop/tools/repeater/http-messages"
+  },
+  "S166": {
+    "title": "PortSwigger Burp target scope",
+    "url": "https://portswigger.net/burp/documentation/desktop/tools/target/scope"
+  },
+  "S167": {
+    "title": "PortSwigger Burp Comparer",
+    "url": "https://portswigger.net/burp/documentation/desktop/tools/comparer"
+  },
+  "S169": {
+    "title": "CISA Known Exploited Vulnerabilities data",
+    "url": "https://github.com/cisagov/kev-data"
+  },
+  "S170": {
+    "title": "MDN Content Security Policy guide",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP"
+  },
+  "S171": {
+    "title": "MDN report-only policy header",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy-Report-Only"
+  },
+  "S172": {
+    "title": "NIST SP 800-177 Rev. 1, Trustworthy Email",
+    "url": "https://csrc.nist.gov/pubs/sp/800/177/r1/final"
+  },
+  "S173": {
+    "title": "NIST SP 800-63B-4, Authentication and Authenticator Management",
+    "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+  },
+  "S174": {
+    "title": "FTC guidance on phishing recognition",
+    "url": "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams"
+  },
+  "S175": {
+    "title": "Python http.server",
+    "url": "https://docs.python.org/3/library/http.server.html"
+  },
+  "S176": {
+    "title": "MDN Cache-Control",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control"
   }
 }

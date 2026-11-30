@@ -1,6 +1,6 @@
 {
   "id": "python",
-  "order": 140,
+  "order": 200,
   "title": "Python: Beginner to Pro",
   "pathway": "Programming",
   "summary": "From your first script to tested, typed, secure Python: values, functions, data structures, files and errors, classes, concurrency, packaging and safe habits.",
