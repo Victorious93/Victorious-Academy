@@ -1,0 +1,31 @@
+{
+  "id": "android",
+  "order": 160,
+  "title": "Android App Development: Beginner to Pro",
+  "pathway": "Mobile",
+  "summary": "Build real Android apps in Kotlin: project anatomy, the activity lifecycle, Jetpack Compose, architecture, storage and networking, then security, testing and release.",
+  "outcomes": [
+    "Explain how an Android app is built, installed and run",
+    "Build screens with Jetpack Compose and manage state correctly",
+    "Structure an app with ViewModel, StateFlow, repositories and navigation",
+    "Store data, call the network, ask for permissions and ship a signed release safely"
+  ],
+  "prerequisites": [
+    "The Kotlin track lessons 1 to 4 are strongly recommended"
+  ],
+  "exam": null,
+  "core": [
+    {
+      "lesson": 20,
+      "why": "TCP, UDP and ports: the transport under every request your app makes."
+    },
+    {
+      "lesson": 21,
+      "why": "HTTP, TLS and certificates: how an app trusts a server."
+    },
+    {
+      "lesson": 19,
+      "why": "DNS: why a request can fail before it ever leaves the phone."
+    }
+  ]
+}
