@@ -1,0 +1,166 @@
+[
+  {
+    "question": "What does the `var` keyword do for a local variable?",
+    "options": [
+      "Lets the compiler infer the static type",
+      "Makes the variable dynamically typed",
+      "Makes the variable constant"
+    ],
+    "answer": 0,
+    "explanation": "The type is still fixed at compile time."
+  },
+  {
+    "question": "Which Java version policy is best for a new project?",
+    "options": [
+      "Always the oldest available",
+      "A long-term support release such as 17 or 21",
+      "Whatever the first search result recommends"
+    ],
+    "answer": 1,
+    "explanation": "LTS releases receive updates for years, which suits applications."
+  },
+  {
+    "question": "What is wrong with an empty catch block?",
+    "options": [
+      "It does not compile",
+      "It silently hides real failures",
+      "It runs slowly"
+    ],
+    "answer": 1,
+    "explanation": "At minimum log the exception."
+  },
+  {
+    "question": "What does `finally` guarantee?",
+    "options": [
+      "The program never crashes",
+      "The exception is ignored",
+      "The block runs whether or not an exception was thrown"
+    ],
+    "answer": 2,
+    "explanation": "It is used for cleanup, though try-with-resources is usually better."
+  },
+  {
+    "question": "A record contains a mutable List field. Is it fully immutable?",
+    "options": [
+      "Yes, records are always deeply immutable",
+      "Only if the list is empty",
+      "No, only the reference is fixed; copy the list defensively"
+    ],
+    "answer": 2,
+    "explanation": "Use List.copyOf in the constructor to make a safe copy."
+  },
+  {
+    "question": "What can an enum have besides its constants?",
+    "options": [
+      "Fields and methods",
+      "Nothing",
+      "Only static imports"
+    ],
+    "answer": 0,
+    "explanation": "Enums are full classes with a fixed set of instances."
+  },
+  {
+    "question": "What does Optional help you avoid?",
+    "options": [
+      "Unchecked null returns",
+      "Compile errors",
+      "All exceptions"
+    ],
+    "answer": 0,
+    "explanation": "It makes a possibly missing result explicit."
+  },
+  {
+    "question": "What goes wrong if you mutate a HashMap key after inserting it?",
+    "options": [
+      "The map becomes immutable",
+      "The entry may become unfindable",
+      "Nothing, hashing is dynamic"
+    ],
+    "answer": 1,
+    "explanation": "The hash code that placed it no longer matches the key."
+  },
+  {
+    "question": "What should you do after catching InterruptedException you cannot handle?",
+    "options": [
+      "Ignore it completely",
+      "Restore the interrupt flag or exit cleanly",
+      "Retry in an endless loop"
+    ],
+    "answer": 1,
+    "explanation": "Swallowing it breaks cooperative cancellation."
+  },
+  {
+    "question": "Which feature of ExecutorService since Java 19 lets try-with-resources wait for tasks?",
+    "options": [
+      "It is static",
+      "It is generic",
+      "It is AutoCloseable"
+    ],
+    "answer": 2,
+    "explanation": "Closing the executor waits for submitted work to complete."
+  },
+  {
+    "question": "Which class should generate security tokens?",
+    "options": [
+      "Random",
+      "Math.random",
+      "SecureRandom"
+    ],
+    "answer": 2,
+    "explanation": "The plain random classes are predictable."
+  },
+  {
+    "question": "What should you do before tuning performance?",
+    "options": [
+      "Profile to find the real bottleneck",
+      "Rewrite in another language",
+      "Add more threads"
+    ],
+    "answer": 0,
+    "explanation": "Flight Recorder, thread dumps and GC logs show where time goes."
+  },
+  {
+    "question": "A method returns null when a customer is not found and callers occasionally crash. What is the best design change?",
+    "options": [
+      "Catch NullPointerException in main",
+      "Return an empty string for everything",
+      "Return Optional or an empty result so callers must handle absence",
+      "Make the method static"
+    ],
+    "answer": 2,
+    "explanation": "Making absence part of the type removes a whole class of surprise crashes."
+  },
+  {
+    "question": "Two threads increment a shared int counter 100,000 times each and the total is sometimes below 200,000. What is the fix?",
+    "options": [
+      "Add a Thread.sleep",
+      "Make the field private",
+      "Declare the counter long",
+      "Use AtomicInteger or another thread-safe mechanism"
+    ],
+    "answer": 3,
+    "explanation": "A plain increment is read, add and write, which can interleave and lose updates."
+  },
+  {
+    "question": "A new subtype is added to a sealed interface and a switch over it does not mention it. What happens?",
+    "options": [
+      "The switch fails to compile until the case is handled",
+      "It silently returns null",
+      "It throws at run time only for that type",
+      "Nothing, the default is used"
+    ],
+    "answer": 0,
+    "explanation": "Exhaustiveness checking turns a forgotten case into a build error."
+  },
+  {
+    "question": "A login feature stores passwords with a single SHA-256 and no salt. What should change?",
+    "options": [
+      "Encode the hashes in Base64",
+      "Use a slow salted hash such as PBKDF2, bcrypt or Argon2",
+      "Use a longer SHA",
+      "Store them in a separate file"
+    ],
+    "answer": 1,
+    "explanation": "Fast unsalted hashes are cheap to guess at scale."
+  }
+]

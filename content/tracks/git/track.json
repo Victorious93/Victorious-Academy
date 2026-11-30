@@ -1,0 +1,23 @@
+{
+  "id": "git",
+  "order": 260,
+  "title": "Git and GitHub: Beginner to Pro",
+  "pathway": "Programming",
+  "summary": "From your first commit to rebasing, bisecting and protecting a shared repository: snapshots, branches, remotes, undoing mistakes safely, rewriting history carefully and keeping secrets out.",
+  "outcomes": [
+    "Create commits and read history with confidence",
+    "Branch, merge and resolve conflicts without fear",
+    "Collaborate through remotes and pull requests, and undo mistakes safely",
+    "Rewrite and search history deliberately, and protect a repository from leaks and bad merges"
+  ],
+  "prerequisites": [
+    "None. Git installed (git --version) and a text editor"
+  ],
+  "exam": null,
+  "core": [
+    {
+      "lesson": 21,
+      "why": "HTTP and TLS: how Git talks to a hosting service over HTTPS."
+    }
+  ]
+}

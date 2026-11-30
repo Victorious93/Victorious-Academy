@@ -1,0 +1,166 @@
+[
+  {
+    "question": "What is a branch in Git?",
+    "options": [
+      "A copy of every file",
+      "A remote server",
+      "A small pointer to a commit"
+    ],
+    "answer": 2,
+    "explanation": "This is why creating one is instant."
+  },
+  {
+    "question": "What makes a good commit message?",
+    "options": [
+      "A short imperative summary and, where useful, why the change was made",
+      "The word update",
+      "The full diff pasted in"
+    ],
+    "answer": 0,
+    "explanation": "Messages are for the people reading history later."
+  },
+  {
+    "question": "What does HEAD point to?",
+    "options": [
+      "The commit or branch you currently have checked out",
+      "The oldest commit",
+      "The remote server"
+    ],
+    "answer": 0,
+    "explanation": "It is your position in history."
+  },
+  {
+    "question": "Why keep branches short-lived?",
+    "options": [
+      "Git deletes old branches",
+      "Smaller differences mean fewer and easier conflicts",
+      "Branches use disk space quickly"
+    ],
+    "answer": 1,
+    "explanation": "Frequent integration keeps changes small."
+  },
+  {
+    "question": "What does `git pull --rebase` do differently from plain pull?",
+    "options": [
+      "Deletes your commits",
+      "Replays your local commits on top of the fetched ones",
+      "Creates a merge commit always"
+    ],
+    "answer": 1,
+    "explanation": "The result is a linear history."
+  },
+  {
+    "question": "What does branch protection typically require?",
+    "options": [
+      "Deleting old branches",
+      "Disabling CI",
+      "A PR, passing checks and review before merging"
+    ],
+    "answer": 2,
+    "explanation": "It guards important branches from direct or unsafe changes."
+  },
+  {
+    "question": "What does `git clean -n` do?",
+    "options": [
+      "Deletes them",
+      "Cleans the log",
+      "Previews which untracked files would be removed"
+    ],
+    "answer": 2,
+    "explanation": "Always dry-run before the real thing."
+  },
+  {
+    "question": "Why is reflog not a backup?",
+    "options": [
+      "It is local only and entries expire",
+      "It is encrypted",
+      "It records only the server"
+    ],
+    "answer": 0,
+    "explanation": "Create a branch or push if you want to keep something."
+  },
+  {
+    "question": "What does `git log -S text` find?",
+    "options": [
+      "Commits that added or removed that text",
+      "Commits by an author named text",
+      "Files named text"
+    ],
+    "answer": 0,
+    "explanation": "It is called the pickaxe search."
+  },
+  {
+    "question": "After rebasing your own pushed branch, how should you push?",
+    "options": [
+      "git push --force",
+      "git push --force-with-lease",
+      "git pull"
+    ],
+    "answer": 1,
+    "explanation": "It refuses to overwrite work you have not seen."
+  },
+  {
+    "question": "What is a good practice for large binary files?",
+    "options": [
+      "Commit them directly",
+      "Use Git LFS or an artifact store",
+      "Compress them into the commit message"
+    ],
+    "answer": 1,
+    "explanation": "Large binaries bloat every clone permanently."
+  },
+  {
+    "question": "What is a shallow clone useful for?",
+    "options": [
+      "Recovering deleted commits",
+      "Signing commits",
+      "Fast CI checkouts that need only recent history"
+    ],
+    "answer": 2,
+    "explanation": "git clone --depth 1 downloads only the latest snapshot."
+  },
+  {
+    "question": "You pushed a commit containing an API key to a shared repository an hour ago. What is the correct first action?",
+    "options": [
+      "Delete the line and push again",
+      "Force-push an older commit and say nothing",
+      "Revoke and rotate the key, then consider cleaning history",
+      "Make the repository private and keep the key"
+    ],
+    "answer": 2,
+    "explanation": "The key may already be copied; only rotation makes it safe."
+  },
+  {
+    "question": "A teammate's push to main is rejected. They suggest `git push --force`. What do you recommend?",
+    "options": [
+      "Force push, it is quicker",
+      "Delete the remote branch",
+      "Disable branch protection",
+      "Fetch, integrate with rebase or merge, then push normally"
+    ],
+    "answer": 3,
+    "explanation": "Forcing would overwrite commits they do not have."
+  },
+  {
+    "question": "A bug appeared somewhere in the last 200 commits and you have a command that detects it. What is the fastest way to find the culprit?",
+    "options": [
+      "git bisect run with that command",
+      "Read every commit by hand",
+      "Revert half the commits randomly",
+      "Rebase the branch interactively"
+    ],
+    "answer": 0,
+    "explanation": "Binary search needs about eight tests for 200 commits."
+  },
+  {
+    "question": "You ran `git reset --hard HEAD~3` and now need those commits back. What do you try?",
+    "options": [
+      "git clean -f",
+      "git reflog, then reset to the earlier HEAD entry",
+      "Delete the repository and clone again",
+      "git stash pop"
+    ],
+    "answer": 1,
+    "explanation": "The reflog records where HEAD was, so the commits are usually still reachable."
+  }
+]

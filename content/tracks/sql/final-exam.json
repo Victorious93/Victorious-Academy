@@ -1,0 +1,166 @@
+[
+  {
+    "question": "Why is REAL a poor choice for money?",
+    "options": [
+      "Binary floating point cannot represent most decimal fractions exactly",
+      "It is too small",
+      "SQL forbids it"
+    ],
+    "answer": 0,
+    "explanation": "Use integer cents or a DECIMAL type where available."
+  },
+  {
+    "question": "Which clause limits the number of rows returned?",
+    "options": [
+      "TOP in SQLite",
+      "LIMIT",
+      "ROWNUM in every database"
+    ],
+    "answer": 1,
+    "explanation": "LIMIT is used by SQLite, PostgreSQL and MySQL, while other databases use different syntax."
+  },
+  {
+    "question": "What is CASE used for?",
+    "options": [
+      "Creating tables",
+      "Conditional logic inside an expression",
+      "Locking rows"
+    ],
+    "answer": 1,
+    "explanation": "It works like an if-else in any part of a query."
+  },
+  {
+    "question": "Why can a join distort a SUM?",
+    "options": [
+      "Joins delete rows",
+      "SUM ignores joined tables",
+      "Rows can be duplicated by the join, so values are counted more than once"
+    ],
+    "answer": 2,
+    "explanation": "Aggregate first or count distinct keys."
+  },
+  {
+    "question": "Why is a comma-separated list in one column a poor design?",
+    "options": [
+      "SQL forbids text",
+      "It uses too much memory",
+      "It cannot be indexed, constrained or joined properly"
+    ],
+    "answer": 2,
+    "explanation": "Use a related table instead."
+  },
+  {
+    "question": "What does a join without a matching condition produce?",
+    "options": [
+      "A cross product of every row pairing",
+      "An empty result",
+      "An error always"
+    ],
+    "answer": 0,
+    "explanation": "Missing conditions can create enormous results."
+  },
+  {
+    "question": "What does SUM(x) OVER (ORDER BY id) compute?",
+    "options": [
+      "A running total",
+      "The grand total on every row only",
+      "An average"
+    ],
+    "answer": 0,
+    "explanation": "Each row sums from the first row up to itself."
+  },
+  {
+    "question": "What is a correlated subquery?",
+    "options": [
+      "A subquery with no FROM",
+      "One that refers to the outer query's current row",
+      "A subquery that returns many columns"
+    ],
+    "answer": 1,
+    "explanation": "It conceptually runs once per outer row, so check performance."
+  },
+  {
+    "question": "What is the safest way to subtract from a balance concurrently?",
+    "options": [
+      "Select the balance, compute in code, then update",
+      "One atomic UPDATE with a condition on the balance",
+      "Update twice"
+    ],
+    "answer": 1,
+    "explanation": "The database applies the change and checks the condition in one step."
+  },
+  {
+    "question": "What does a composite index on (a, b) help with?",
+    "options": [
+      "Queries filtering only on b",
+      "Queries with no filter",
+      "Queries filtering on a, or on a and b"
+    ],
+    "answer": 2,
+    "explanation": "The leading column matters."
+  },
+  {
+    "question": "Why is an ORM not automatically safe from injection?",
+    "options": [
+      "ORMs cannot run queries",
+      "ORMs always use string formatting",
+      "Raw query and string-building escape hatches can reintroduce it"
+    ],
+    "answer": 2,
+    "explanation": "Audit every place that builds SQL text."
+  },
+  {
+    "question": "What should happen to database errors shown to end users?",
+    "options": [
+      "Show a generic message and log the details privately",
+      "Show the full SQL and stack trace",
+      "Hide that an error occurred"
+    ],
+    "answer": 0,
+    "explanation": "Detailed errors help attackers."
+  },
+  {
+    "question": "A report shows each order counted several times after joining orders to order items and summing the order total. What is the best fix?",
+    "options": [
+      "Aggregate items first or sum the order total once per distinct order",
+      "Add DISTINCT to the whole query",
+      "Use a RIGHT JOIN",
+      "Change the column type"
+    ],
+    "answer": 0,
+    "explanation": "The join duplicates the order row once per item, so values must be summed before or without the duplication."
+  },
+  {
+    "question": "A query `WHERE status != 'closed'` seems to skip rows with no status. Why, and what is the fix?",
+    "options": [
+      "The != operator is deprecated",
+      "Comparisons with NULL are unknown; use IS NULL OR status != 'closed' or COALESCE",
+      "The table is corrupted",
+      "Strings cannot be compared"
+    ],
+    "answer": 1,
+    "explanation": "NULL rows are neither equal nor unequal to a value."
+  },
+  {
+    "question": "A login query is built as \"... WHERE user = '\" + input + \"'\". What is the correct repair?",
+    "options": [
+      "Escape quotes in a custom function",
+      "Hash the input",
+      "Use a parameterised query with a placeholder",
+      "Make the table read-only"
+    ],
+    "answer": 2,
+    "explanation": "Parameters keep values from being interpreted as SQL."
+  },
+  {
+    "question": "A lookup on a 50-million-row table is slow and its plan shows a full scan on a column you filter by. What should you try?",
+    "options": [
+      "Add LIMIT 1 everywhere",
+      "Convert the column to text",
+      "Run the query twice",
+      "Create an index on that column and compare the new plan and timings"
+    ],
+    "answer": 3,
+    "explanation": "Indexes let the database jump to matching rows, and the plan proves it."
+  }
+]

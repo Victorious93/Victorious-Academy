@@ -16,6 +16,7 @@ const ROADMAPS = [
   { name: 'Network security tools', steps: ['nmap', 'wireguard', 'burp-suite', 'metasploit', 'beef', 'set'] },
   { name: 'Software and AI', steps: ['computer-science', 'python', 'linux', 'ai'] },
   { name: 'Mobile app developer', steps: ['python', 'kotlin', 'android', 'ios'] },
+  { name: 'Software developer foundations', steps: ['git', 'python', 'sql', 'java', 'typescript'] },
 ];
 
 export const freshTrackState = () => ({ done: {}, quizzes: {}, labs: {}, exams: {}, last: null });
