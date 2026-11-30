@@ -1,0 +1,31 @@
+{
+  "id": "python",
+  "order": 200,
+  "title": "Python: Beginner to Pro",
+  "pathway": "Programming",
+  "summary": "From your first script to tested, typed, secure Python: values, functions, data structures, files and errors, classes, concurrency, packaging and safe habits.",
+  "outcomes": [
+    "Write, run and debug Python scripts with confidence",
+    "Choose the right data structure and write clear functions",
+    "Handle files, errors and dependencies in an isolated environment",
+    "Test, type, profile and secure a program before sharing it"
+  ],
+  "prerequisites": [
+    "None. A computer with Python 3 installed (python3 --version) is all you need"
+  ],
+  "exam": null,
+  "core": [
+    {
+      "lesson": 19,
+      "why": "DNS names and caching: the first thing most scripts do over a network."
+    },
+    {
+      "lesson": 20,
+      "why": "TCP, UDP and ports: what sockets and HTTP libraries sit on top of."
+    },
+    {
+      "lesson": 21,
+      "why": "HTTP and TLS: what happens inside every requests or urllib call."
+    }
+  ]
+}

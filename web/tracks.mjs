@@ -7,14 +7,15 @@ import { escapeHtml as e, grade } from './core.mjs';
 
 export const TRACKS_KEY = 'victorious-academy-tracks-v1';
 const TIER_CLASS = { Beginner: 'tier-beginner', Intermediate: 'tier-intermediate', Advanced: 'tier-advanced', Pro: 'tier-pro' };
-const PATHWAY_ORDER = ['Foundations', 'Operating systems', 'Hardware', 'Certifications', 'Security distributions', 'Security tools'];
+const PATHWAY_ORDER = ['Foundations', 'Programming', 'Mobile', 'Operating systems', 'Hardware', 'Certifications', 'Security distributions', 'Security tools'];
 const ROADMAPS = [
   { name: 'Brand new to computers', steps: ['pc-building', 'a-plus', 'linux', 'network-plus'] },
   { name: 'Aspiring security professional', steps: ['linux', 'network-plus', 'security-plus', 'kali', 'blackarch'] },
   { name: 'Builder and tinkerer', steps: ['pc-building', 'linux', 'arch', 'hak5'] },
   { name: 'Embedded and IoT maker', steps: ['raspberry-pi', 'esp32', 'linux', 'security-plus'] },
   { name: 'Network security tools', steps: ['nmap', 'wireguard', 'burp-suite', 'metasploit', 'beef', 'set'] },
-  { name: 'Software and AI', steps: ['computer-science', 'linux', 'ai'] },
+  { name: 'Software and AI', steps: ['computer-science', 'python', 'linux', 'ai'] },
+  { name: 'Mobile app developer', steps: ['python', 'kotlin', 'android', 'ios'] },
 ];
 
 export const freshTrackState = () => ({ done: {}, quizzes: {}, labs: {}, exams: {}, last: null });

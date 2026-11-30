@@ -21,7 +21,7 @@
 ## Features
 
 - **Self-contained offline course:** 72 networking lessons, 24 labs, 280+ quiz questions, a glossary, a hardware guide and videos, shipped inside the app.
-- **Academy tracks** cover 19 subjects with 117 lessons, a capstone lab for each track, and final assessments.
+- **Academy tracks** cover 23 subjects with 141 lessons, including Python, Kotlin, Android app development and iPhone development with Swift,, a capstone lab for each track, and final assessments.
 - **Security tools** adds hands-on WireGuard setup, Nmap inventory, and Burp Suite HTTP analysis, with defensive case studies for Metasploit, BeEF, and the Social-Engineer Toolkit.
 - **Nmap inventory comparison** opens from Calculators and the Nmap track. Compare two saved XML reports offline, with samples and a separate view of one-sided port observations.
 - **Edition 2.x learning tools:** spaced-repetition review and flashcards, randomized subnetting drills, a packet-journey simulator, ranked search, a light/dark theme, video scene markers and an expanded Level 1 and Level 2 (lessons 1 to 12).

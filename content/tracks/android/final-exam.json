@@ -1,0 +1,166 @@
+[
+  {
+    "question": "What does R8 do in a release build?",
+    "options": [
+      "Runs unit tests",
+      "Shrinks and obfuscates code",
+      "Draws the interface"
+    ],
+    "answer": 1,
+    "explanation": "It removes unused code and renames symbols, which can require keep rules."
+  },
+  {
+    "question": "Which is the safest way to try an app without a phone?",
+    "options": [
+      "Editing the APK by hand",
+      "Running it on a web server",
+      "An Android emulator (AVD)"
+    ],
+    "answer": 2,
+    "explanation": "The emulator provides a virtual device for development."
+  },
+  {
+    "question": "What is an implicit intent?",
+    "options": [
+      "An intent that names its target class",
+      "A saved state bundle",
+      "A request describing an action for the system to match to an app"
+    ],
+    "answer": 2,
+    "explanation": "For example, view a URL and let the system choose a handler."
+  },
+  {
+    "question": "How can you simulate process death during testing?",
+    "options": [
+      "Enable Don't keep activities, or use adb shell am kill",
+      "Rotate the screen only",
+      "Clear the logcat"
+    ],
+    "answer": 0,
+    "explanation": "These show whether your state survives being recreated from saved data."
+  },
+  {
+    "question": "Why use LazyColumn for long lists?",
+    "options": [
+      "It composes only the items that are visible",
+      "It sorts the items automatically",
+      "It saves the list to disk"
+    ],
+    "answer": 0,
+    "explanation": "Rendering every item would be slow and memory hungry."
+  },
+  {
+    "question": "Which input style helps Compose skip unnecessary recomposition?",
+    "options": [
+      "A mutable list changed in place",
+      "Immutable, stable parameters",
+      "Random values"
+    ],
+    "answer": 1,
+    "explanation": "Stable inputs let Compose confidently reuse previous results."
+  },
+  {
+    "question": "What should you pass as a navigation argument?",
+    "options": [
+      "A large object with all its data",
+      "A small id or key, then load the details",
+      "The whole database"
+    ],
+    "answer": 1,
+    "explanation": "Small arguments survive process recreation and keep routes simple."
+  },
+  {
+    "question": "Why avoid giving a ViewModel a Context?",
+    "options": [
+      "ViewModels cannot use strings",
+      "It is not allowed by Gradle",
+      "It can leak an Activity and makes testing harder"
+    ],
+    "answer": 2,
+    "explanation": "Depend on specific abstractions instead."
+  },
+  {
+    "question": "What is a good response to a denied permission?",
+    "options": [
+      "Crash the app",
+      "Ask repeatedly in a loop",
+      "Explain the limitation and keep the rest of the app usable"
+    ],
+    "answer": 2,
+    "explanation": "Graceful degradation respects the user's choice."
+  },
+  {
+    "question": "Why is cleartext HTTP discouraged?",
+    "options": [
+      "Traffic can be read or altered on the path",
+      "It is slower than HTTPS in all cases",
+      "Android cannot parse it"
+    ],
+    "answer": 0,
+    "explanation": "HTTPS with certificate checks protects confidentiality and integrity."
+  },
+  {
+    "question": "What does android:exported control?",
+    "options": [
+      "Whether a component can be started by other apps",
+      "Whether the app exports data to a file",
+      "The icon size"
+    ],
+    "answer": 0,
+    "explanation": "Export only components that other apps genuinely need to call."
+  },
+  {
+    "question": "Why can certificate pinning be risky?",
+    "options": [
+      "It makes HTTPS slower than HTTP",
+      "An expired or changed pinned certificate can lock users out without an update plan",
+      "It is forbidden on Android"
+    ],
+    "answer": 1,
+    "explanation": "Understand the operational cost before adding it."
+  },
+  {
+    "question": "Your app loses its list when the phone rotates. Where is the best place to keep the list?",
+    "options": [
+      "In a field of the Activity",
+      "In a top-level mutable list",
+      "In a ViewModel, backed by storage if it must outlive the app",
+      "In a Composable's local variable without remember"
+    ],
+    "answer": 2,
+    "explanation": "A ViewModel survives configuration changes, and storage covers process death."
+  },
+  {
+    "question": "A teammate suggests putting a payment-provider secret key in the app's strings so the app can call the provider directly. What is the right response?",
+    "options": [
+      "Obfuscate the string with R8",
+      "Encode the key in Base64",
+      "Hide the key in a native library",
+      "Keep the key on your server and have the app call your server"
+    ],
+    "answer": 3,
+    "explanation": "Anything shipped in the client can be extracted; move privileged actions to a server."
+  },
+  {
+    "question": "A list screen stutters while scrolling and logcat shows frequent skipped frames. What do you check first?",
+    "options": [
+      "Heavy work on the main thread and unstable or needlessly changing inputs",
+      "The application id",
+      "The manifest label",
+      "The launcher icon"
+    ],
+    "answer": 0,
+    "explanation": "Use the profiler and StrictMode to find main-thread work and excess recomposition."
+  },
+  {
+    "question": "A crash report from production shows unreadable single-letter method names. What did you forget to keep?",
+    "options": [
+      "The emulator image",
+      "The R8 mapping file for that release",
+      "The debug key",
+      "The Gradle wrapper"
+    ],
+    "answer": 1,
+    "explanation": "The mapping translates obfuscated names back to your source for diagnosis."
+  }
+]
