@@ -1,6 +1,6 @@
 {
   "id": "android",
-  "order": 160,
+  "order": 220,
   "title": "Android App Development: Beginner to Pro",
   "pathway": "Mobile",
   "summary": "Build real Android apps in Kotlin: project anatomy, the activity lifecycle, Jetpack Compose, architecture, storage and networking, then security, testing and release.",

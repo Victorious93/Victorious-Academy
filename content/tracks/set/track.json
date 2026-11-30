@@ -1,0 +1,30 @@
+{
+  "id": "set",
+  "order": 190,
+  "title": "Social-Engineer Toolkit (SET) Defense",
+  "pathway": "Security tools",
+  "summary": "Recognize impersonation, interpret email authentication, triage account exposure, and measure a defensive tabletop.",
+  "outcomes": [
+    "Verify suspicious requests through a trusted route",
+    "Read SPF, DKIM, and DMARC evidence",
+    "Test phishing-resistant sign-in and account response plans"
+  ],
+  "prerequisites": [
+    "Basic account and DNS concepts",
+    "Use synthetic messages and event records"
+  ],
+  "core": [
+    {
+      "lesson": 19,
+      "why": "Link email authentication to DNS and domain ownership."
+    },
+    {
+      "lesson": 38,
+      "why": "Review identity and approval boundaries."
+    },
+    {
+      "lesson": 39,
+      "why": "Practice a scoped incident handoff."
+    }
+  ]
+}

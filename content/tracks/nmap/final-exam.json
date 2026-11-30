@@ -1,0 +1,122 @@
+[
+  {
+    "question": "How should you describe a host with no reply?",
+    "options": [
+      "Unobserved from the measured source",
+      "Confirmed absent permanently",
+      "An approved new host"
+    ],
+    "answer": 0,
+    "explanation": "Missing replies leave device state uncertain."
+  },
+  {
+    "question": "Which record can corroborate a host's assignment?",
+    "options": [
+      "The terminal theme",
+      "The owner's inventory or current lease",
+      "An unrelated website"
+    ],
+    "answer": 1,
+    "explanation": "Independent owner evidence can identify the expected device."
+  },
+  {
+    "question": "What is the expected post-cleanup observation?",
+    "options": [
+      "The alternate port becomes open automatically",
+      "The fixture port closes if no other listener starts",
+      "The address changes to an IPv6 literal"
+    ],
+    "answer": 1,
+    "explanation": "Removing the listener changes its measured TCP state."
+  },
+  {
+    "question": "Why write the protocol with the port number?",
+    "options": [
+      "The address becomes a hostname",
+      "All scans are UDP by default",
+      "TCP and UDP use distinct port namespaces"
+    ],
+    "answer": 2,
+    "explanation": "A numbered endpoint requires its protocol."
+  },
+  {
+    "question": "What can corroborate why 8080 changed?",
+    "options": [
+      "The address's visual appearance",
+      "A new unrelated port scan",
+      "Owner-side route or firewall records"
+    ],
+    "answer": 2,
+    "explanation": "Independent path evidence can explain the measured change."
+  },
+  {
+    "question": "Why keep original scan files separate from your report?",
+    "options": [
+      "Reviewers can audit how you derived each conclusion",
+      "The edited report replaces every timestamp",
+      "It removes the need for stable scope"
+    ],
+    "answer": 0,
+    "explanation": "Raw data lets someone reconstruct the comparison."
+  },
+  {
+    "question": "What belongs with reported scope?",
+    "options": [
+      "The observation point and scan settings",
+      "A claim about every unmeasured host",
+      "An edited guess with no source"
+    ],
+    "answer": 0,
+    "explanation": "Scope and settings show what the report can establish."
+  },
+  {
+    "question": "What should happen if the method changes?",
+    "options": [
+      "Compare without mentioning it",
+      "Record the changed method and its limitations",
+      "State that the two datasets are equivalent"
+    ],
+    "answer": 1,
+    "explanation": "A changed route or scan method can explain changed observations."
+  },
+  {
+    "question": "Your second run comes from a different interface and shows a new filtered result. What should you do first?",
+    "options": [
+      "Repeat at the original approved observation point",
+      "Declare the service removed",
+      "Replace the old report with the latest"
+    ],
+    "answer": 0,
+    "explanation": "The comparison needs a stable source before assigning cause."
+  },
+  {
+    "question": "An open fixture port serves a different marker. Which verification fits best?",
+    "options": [
+      "Approve the unknown application",
+      "Verify which local process owns the exact listener",
+      "Assume the old marker still appears"
+    ],
+    "answer": 1,
+    "explanation": "An unexpected response calls for owner-side confirmation."
+  },
+  {
+    "question": "A colleague gives you a scan without a target list. What evidence would improve it?",
+    "options": [
+      "A larger screen capture",
+      "A list of unrelated open ports",
+      "The exact run parameters and authorized scope"
+    ],
+    "answer": 2,
+    "explanation": "The method and scope make the data reproducible."
+  },
+  {
+    "question": "Which evidence supports the cleanup acceptance criterion?",
+    "options": [
+      "Same-scope closed state plus the stopped fixture record",
+      "Any closed port on another host",
+      "A claim of no exposure without a measurement"
+    ],
+    "answer": 0,
+    "explanation": "The observed endpoint and independent process record support the result."
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "question": "Which field belongs in a short report?",
+    "options": [
+      "A complete session cookie",
+      "Method and path for the observed response",
+      "The private token from another request"
+    ],
+    "answer": 1,
+    "explanation": "Evidence can be shared without live credentials."
+  },
+  {
+    "question": "Which address keeps the practice service local?",
+    "options": [
+      "A publicly advertised name",
+      "The owner's external firewall address",
+      "127.0.0.1"
+    ],
+    "answer": 2,
+    "explanation": "The IPv4 loopback address limits connections to the local machine."
+  },
+  {
+    "question": "What should you check if both paths return 404?",
+    "options": [
+      "Every external site you can reach",
+      "The number of tabs in Burp",
+      "The configured document root and listener ownership"
+    ],
+    "answer": 2,
+    "explanation": "Owner-side records establish where the fixture looks for files."
+  },
+  {
+    "question": "Which evidence supports a useful comparison?",
+    "options": [
+      "Matching method and target with an explicit path change",
+      "Two screenshots without URLs",
+      "A list of status codes without request details"
+    ],
+    "answer": 0,
+    "explanation": "The controlled conditions tie a response difference to the intended change."
+  },
+  {
+    "question": "What can one response conclusively show?",
+    "options": [
+      "The policy value reported for that exchange",
+      "Identical behavior by every intermediary",
+      "The success of every app route"
+    ],
+    "answer": 0,
+    "explanation": "A single exchange supports a scoped claim."
+  },
+  {
+    "question": "Which result should keep the receipt case open?",
+    "options": [
+      "Both expected cases pass",
+      "The new header appears on an unrelated 404",
+      "The expected marker and new policy appear together"
+    ],
+    "answer": 1,
+    "explanation": "An unrelated response cannot satisfy the intended path and success criteria."
+  },
+  {
+    "question": "Which evidence can be shared in this practice report?",
+    "options": [
+      "A real bearer token",
+      "Synthetic marker and measured status for the exact path",
+      "Every browser session"
+    ],
+    "answer": 1,
+    "explanation": "Minimal scoped evidence protects sensitive fields."
+  },
+  {
+    "question": "What does a passing regression record prove?",
+    "options": [
+      "Every web application policy is correct",
+      "An unrelated server passed its functions",
+      "The two measured local requests matched their expected behavior"
+    ],
+    "answer": 2,
+    "explanation": "The record supports the exact verified cases."
+  },
+  {
+    "question": "A 200 appears in history after your own request gets 404. Where should you look first?",
+    "options": [
+      "Approve the 404 based on the other row",
+      "Check the target and path on both rows",
+      "Open unrelated browser sessions"
+    ],
+    "answer": 1,
+    "explanation": "The rows need to match the precise request under review."
+  },
+  {
+    "question": "An added security header appears only on an error page. What should the team do?",
+    "options": [
+      "Mark the success route verified",
+      "Remove the expected status from the case",
+      "Recheck the intended success route and record separate findings"
+    ],
+    "answer": 2,
+    "explanation": "A report must associate the header with the measured response."
+  },
+  {
+    "question": "A reviewer needs proof that the known file stayed available after a change. Which evidence helps?",
+    "options": [
+      "Matching positive request and successful marker observed after the change",
+      "A planned header value without an observation",
+      "One unrelated request"
+    ],
+    "answer": 0,
+    "explanation": "Post-change success must be measured on the controlled case."
+  },
+  {
+    "question": "The capture contains a session token from a personal tab. What belongs in the shared worksheet?",
+    "options": [
+      "The complete token and every unrelated record",
+      "The approved synthetic results with sensitive entries excluded",
+      "A link to the personal session"
+    ],
+    "answer": 1,
+    "explanation": "Redaction keeps unrelated credentials out of the exercise."
+  }
+]
