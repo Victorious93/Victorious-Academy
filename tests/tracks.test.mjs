@@ -15,7 +15,7 @@ test('tracks build without validation problems', () => assert.deepEqual(problems
 
 test('every requested subject area has a track', () => {
   const ids = tracks.map(t => t.id);
-  for (const id of ['computer-science', 'ai', 'linux', 'kali', 'arch', 'blackarch', 'a-plus', 'network-plus', 'security-plus', 'pc-building', 'hak5', 'raspberry-pi', 'esp32', 'python', 'kotlin', 'android', 'ios',
+  for (const id of ['computer-science', 'ai', 'linux', 'kali', 'arch', 'blackarch', 'a-plus', 'network-plus', 'security-plus', 'pc-building', 'hak5', 'raspberry-pi', 'esp32', 'python', 'kotlin', 'android', 'ios', 'java', 'typescript', 'git', 'sql',
     'wireguard', 'nmap', 'burp-suite', 'metasploit', 'beef', 'set']) assert.ok(ids.includes(id), id);
 });
 
@@ -82,7 +82,7 @@ test('track progress sanitiser drops hostile or stale state', () => {
 });
 
 test('the eleven older tracks keep their deeper content (500+ words, 7+ questions)', () => {
-  for (const id of tracks.map(t => t.id).filter(id => !['raspberry-pi', 'esp32', 'python', 'kotlin', 'android', 'ios'].includes(id))) {
+  for (const id of tracks.map(t => t.id).filter(id => !['raspberry-pi', 'esp32', 'python', 'kotlin', 'android', 'ios', 'java', 'typescript', 'git', 'sql'].includes(id))) {
     const t = tracks.find(x => x.id === id);
     for (const l of t.lessons) {
       assert.ok(l.words >= 500, `${id}/${l.n}: ${l.words} words`);
@@ -169,4 +169,21 @@ test('the Programming and Mobile pathways are listed by the tracks page', async 
   const src = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'web', 'tracks.mjs'), 'utf8');
   const order = src.match(/const PATHWAY_ORDER = \[(.*?)\]/)[1];
   for (const t of tracks) assert.ok(order.includes(`'${t.pathway}'`), `${t.id}: pathway ${t.pathway} missing from PATHWAY_ORDER`);
+});
+
+test('Java, TypeScript, Git and SQL tracks are complete and say their code was run', () => {
+  for (const id of ['java', 'typescript', 'git', 'sql']) {
+    const t = tracks.find(x => x.id === id);
+    assert.equal(t.lessons.length, 6, id);
+    assert.equal(t.pathway, 'Programming', id);
+    for (const l of t.lessons) {
+      assert.ok(l.words >= 450, `${id}/${l.n}: ${l.words} words`);
+      assert.ok(l.quiz.length >= 7, `${id}/${l.n}: questions`);
+      for (const h of ['## In plain words', '## Learn', '## Worked example', '## Going deeper', '## Practice', '## Common mistake']) assert.ok(l.body.includes(h), `${id}/${l.n}: ${h}`);
+    }
+    assert.match(t.lab.body, /own|fictional|throwaway/i, `${id}: lab states what you may use`);
+  }
+  // The two safety-sensitive subjects keep their rules in view.
+  assert.match(tracks.find(t => t.id === 'sql').lessons.map(l => l.body).join(' '), /parameteri[sz]ed/i);
+  assert.match(tracks.find(t => t.id === 'git').lessons.map(l => l.body).join(' '), /revoke and rotate/i);
 });

@@ -1,0 +1,23 @@
+{
+  "id": "sql",
+  "order": 270,
+  "title": "SQL and Databases: Beginner to Pro",
+  "pathway": "Programming",
+  "summary": "From SELECT and WHERE to joins, window functions, transactions, indexes and injection-proof queries, taught on SQLite so every example runs on your own machine, with notes on PostgreSQL and MySQL differences.",
+  "outcomes": [
+    "Create tables and write SELECT queries with filters, sorting and NULL handled correctly",
+    "Aggregate and join data across tables and design a sensible schema",
+    "Use subqueries, common table expressions and window functions",
+    "Protect data with transactions and constraints, speed queries with indexes and stop SQL injection"
+  ],
+  "prerequisites": [
+    "None. Python 3 is enough to run every example (its sqlite3 module needs no installation), or any SQLite tool"
+  ],
+  "exam": null,
+  "core": [
+    {
+      "lesson": 20,
+      "why": "TCP, UDP and ports: how an application reaches a database server."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "java",
+  "order": 240,
+  "title": "Java: Beginner to Pro",
+  "pathway": "Programming",
+  "summary": "From javac and the JVM to records, sealed types, streams, virtual threads and secure, testable production code: the language under most of Android's history and a great deal of server software.",
+  "outcomes": [
+    "Compile and run Java and explain what the JVM does",
+    "Model data with classes, interfaces, records, enums and sealed types",
+    "Use collections, generics, lambdas and streams without surprises",
+    "Handle files and concurrency, then build, test, tune and secure a Java application"
+  ],
+  "prerequisites": [
+    "None. A JDK, version 17 or newer, installed (java -version and javac -version)"
+  ],
+  "exam": null,
+  "core": [
+    {
+      "lesson": 20,
+      "why": "TCP, UDP and ports: what every Java socket and HTTP client sits on."
+    },
+    {
+      "lesson": 21,
+      "why": "HTTP and TLS: the protocol behind java.net.http and every web service you call."
+    }
+  ]
+}
