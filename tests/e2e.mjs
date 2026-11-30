@@ -328,7 +328,7 @@ await check('tracks: index lists every track, a lesson can be read, quizzed and 
   await go(page, 'tracks');
   await page.waitForSelector('.card.track');
   const cards = await page.locator('.card.track').count();
-  assert.ok(cards >= 13, `expected at least 13 track cards, saw ${cards}`);
+  assert.ok(cards >= 23, `expected at least 23 track cards, saw ${cards}`);
   assert.match(await page.textContent('#tracks-count'), /^\d+$/);
   await go(page, 'track/linux/3');
   await page.waitForSelector('form[data-tquiz]');

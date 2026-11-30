@@ -1,0 +1,31 @@
+{
+  "id": "ios",
+  "order": 230,
+  "title": "iPhone Development with Swift: Beginner to Pro",
+  "pathway": "Mobile",
+  "summary": "Build iPhone apps in Swift and SwiftUI: Xcode and project anatomy, the language essentials, state and navigation, networking and concurrency, then privacy, signing, TestFlight and the App Store.",
+  "outcomes": [
+    "Set up Xcode, understand an iOS project and run an app in the simulator",
+    "Write safe Swift with optionals, value types, enums and protocols",
+    "Build SwiftUI screens with correct state, data flow and navigation",
+    "Fetch data with async and await, store it safely and ship through TestFlight and the App Store"
+  ],
+  "prerequisites": [
+    "A Mac is required to build and run iPhone apps with Xcode; the Kotlin track lessons 1 to 3 make a good comparison"
+  ],
+  "exam": null,
+  "core": [
+    {
+      "lesson": 20,
+      "why": "TCP, UDP and ports: the transport under every URLSession request."
+    },
+    {
+      "lesson": 21,
+      "why": "HTTP, TLS and certificates: why iOS requires secure connections by default."
+    },
+    {
+      "lesson": 19,
+      "why": "DNS: why a request can fail before it leaves the phone."
+    }
+  ]
+}
