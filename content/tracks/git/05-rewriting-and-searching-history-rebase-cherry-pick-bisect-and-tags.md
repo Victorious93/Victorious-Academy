@@ -101,8 +101,7 @@ git init -q -b main hist && cd hist
 for n in 1 2 3; do printf 'ok\n' > v.txt; printf "$n\n" >> log.txt; git add .; git commit -qm "c$n"; done
 for n in 4 5 6; do printf 'broken\n' > v.txt; printf "$n\n" >> log.txt; git add .; git commit -qm "c$n"; done
 git bisect start HEAD HEAD~5 > /dev/null
-git bisect run sh -c 'grep -qx ok v.txt' > bisect.out
-grep -c "is the first bad commit" bisect.out
+git bisect run sh -c 'grep -qx ok v.txt' > /dev/null
 git log -1 --format=%s refs/bisect/bad
 git bisect reset > /dev/null 2>&1
 git tag -a v1.0 -m "First release" HEAD~3
@@ -112,7 +111,7 @@ GIT_SEQUENCE_EDITOR="sed -i '2,3s/^pick/squash/'" GIT_EDITOR=true git rebase -q 
 git log --oneline | head -3
 ```
 
-The bisect output contains one line ending `is the first bad commit`, and the next line prints `c4`, the commit that introduced `broken`. The tag lands on `c3`, so `git describe --tags` prints `v1.0-3-g` followed by an abbreviated hash, meaning three commits after the tag `v1.0`. The `-S` search finds `c4` as the commit that added the word, and the interactive rebase squashes `c5` and `c6` into the `c4` commit, so the final log has the squashed commit on top of `c3`.
+Bisect reports the first bad commit in its own output (the wording differs between Git versions, so the script reads the result from `refs/bisect/bad` instead), and the next line prints `c4`, the commit that introduced `broken`. The tag lands on `c3`, so `git describe --tags` prints `v1.0-3-g` followed by an abbreviated hash, meaning three commits after the tag `v1.0`. The `-S` search finds `c4` as the commit that added the word, and the interactive rebase squashes `c5` and `c6` into the `c4` commit, so the final log has the squashed commit on top of `c3`.
 
 ## Going deeper: preserving the ability to understand history
 
