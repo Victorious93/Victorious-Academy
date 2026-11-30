@@ -1,0 +1,23 @@
+{
+  "id": "typescript",
+  "order": 250,
+  "title": "TypeScript: Beginner to Pro",
+  "pathway": "Programming",
+  "summary": "JavaScript with a type system that catches mistakes before they run: types and inference, interfaces, unions and narrowing, generics, async code, validated external data and a production-grade configuration.",
+  "outcomes": [
+    "Write typed code and read the compiler's errors with confidence",
+    "Model real data with interfaces, unions, literal types and generics",
+    "Write asynchronous code and validate data that arrives from outside",
+    "Configure strict builds, test your code and avoid the unsafe escape hatches"
+  ],
+  "prerequisites": [
+    "Basic JavaScript or any other language's functions, objects and arrays; the Python track lessons 1 to 3 are enough to start"
+  ],
+  "exam": null,
+  "core": [
+    {
+      "lesson": 21,
+      "why": "HTTP and TLS: what fetch and every web API call rely on."
+    }
+  ]
+}
