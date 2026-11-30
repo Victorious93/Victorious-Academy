@@ -21,7 +21,7 @@
 ## Features
 
 - **Self-contained offline course:** 72 networking lessons, 24 labs, 280+ quiz questions, a glossary, a hardware guide and videos, shipped inside the app.
-- **Academy tracks (new in 2.2):** 13 beginner-to-pro tracks and 93 more lessons: Linux, Raspberry Pi, ESP32, Kali Linux, Arch Linux, BlackArch, computer science, AI and machine learning, PC building, CompTIA A+, Network+ and Security+ study maps, and Hak5 hardware with the defender's view. Each lesson ends with a quiz and links back to the networking course, and every track has a hands-on lab and a final assessment.
+- **Academy tracks (new in 2.2):** 17 beginner-to-pro tracks and 117 more lessons: Python, Kotlin, Android app development, iPhone development with Swift, Linux, Raspberry Pi, ESP32, Kali Linux, Arch Linux, BlackArch, computer science, AI and machine learning, PC building, CompTIA A+, Network+ and Security+ study maps, and Hak5 hardware with the defender's view. Each lesson ends with a quiz and links back to the networking course, and every track has a hands-on lab and a final assessment.
 - **Edition 2.x learning tools:** spaced-repetition review and flashcards, randomized subnetting drills, a packet-journey simulator, ranked search, a light/dark theme, video scene markers and an expanded Level 1 and Level 2 (lessons 1 to 12).
 - **Private by design:** the app declares **no `INTERNET` permission** and requests no permissions at all. It runs the course in a locked-down Android WebView.
 - **Companion videos:** Six offline lessons feature Kokoro narration, captions, transcripts, and chapter links. The app remembers each video's playback speed and position.

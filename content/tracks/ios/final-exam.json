@@ -1,0 +1,166 @@
+[
+  {
+    "question": "What does Swift Package Manager do?",
+    "options": [
+      "Compiles Swift to JavaScript",
+      "Signs the app",
+      "Adds third-party libraries to a project by URL and version"
+    ],
+    "answer": 2,
+    "explanation": "It is built into Xcode for managing dependencies."
+  },
+  {
+    "question": "What does #Preview let you do?",
+    "options": [
+      "See a view live in Xcode's canvas while you edit",
+      "Publish the app",
+      "Run unit tests"
+    ],
+    "answer": 0,
+    "explanation": "Previews give quick feedback on a view without launching the whole app."
+  },
+  {
+    "question": "Why can a closure that captures self create a problem?",
+    "options": [
+      "A strong reference cycle can leak memory",
+      "Closures cannot access self",
+      "It always crashes"
+    ],
+    "answer": 0,
+    "explanation": "Use a weak capture where an object owns a closure that refers back to it."
+  },
+  {
+    "question": "What does the nil-coalescing operator ?? do?",
+    "options": [
+      "Compares two optionals",
+      "Supplies a default when the left side is nil",
+      "Throws an error"
+    ],
+    "answer": 1,
+    "explanation": "name ?? \"Guest\" uses Guest only when name is nil."
+  },
+  {
+    "question": "Where should a view start asynchronous loading when it appears?",
+    "options": [
+      "Directly inside body",
+      "In a .task modifier",
+      "In the app icon"
+    ],
+    "answer": 1,
+    "explanation": "Task runs async work tied to the view's lifetime and cancels it when it goes away."
+  },
+  {
+    "question": "Why are SwiftUI views structs?",
+    "options": [
+      "Classes are not supported",
+      "To save to disk",
+      "They are cheap descriptions that can be recreated often"
+    ],
+    "answer": 2,
+    "explanation": "The framework compares and rebuilds them as data changes."
+  },
+  {
+    "question": "What does the environment provide?",
+    "options": [
+      "The operating system version only",
+      "A faster compiler",
+      "Values and objects passed implicitly down the view tree"
+    ],
+    "answer": 2,
+    "explanation": "It avoids threading a dependency through many intermediate views."
+  },
+  {
+    "question": "Why keep a model free of UI imports?",
+    "options": [
+      "It is easier to unit test and reuse",
+      "It compiles faster in every case",
+      "UI code is not allowed in classes"
+    ],
+    "answer": 0,
+    "explanation": "Pure logic can be tested without launching views."
+  },
+  {
+    "question": "Why check the HTTP status code before decoding?",
+    "options": [
+      "An error response is not the data you expect",
+      "Status codes encrypt the data",
+      "Decoding does not need data"
+    ],
+    "answer": 0,
+    "explanation": "A 404 or 500 body should be handled as a failure, not decoded as your model."
+  },
+  {
+    "question": "What does App Transport Security do by default?",
+    "options": [
+      "Blocks all network traffic",
+      "Requires secure HTTPS connections",
+      "Encrypts the disk"
+    ],
+    "answer": 1,
+    "explanation": "Exceptions should be rare and justified."
+  },
+  {
+    "question": "What is a common cause of App Store rejection?",
+    "options": [
+      "Using SwiftUI",
+      "Crashes, missing privacy information or placeholder content",
+      "Using dark mode"
+    ],
+    "answer": 1,
+    "explanation": "Test the exact build you submit and make the listing truthful."
+  },
+  {
+    "question": "Why keep debug symbols for each release?",
+    "options": [
+      "To make the app smaller",
+      "To pass review automatically",
+      "To read crash reports clearly"
+    ],
+    "answer": 2,
+    "explanation": "Symbolication turns addresses into function names."
+  },
+  {
+    "question": "A view re-creates its observable model every time it redraws and the list keeps resetting. What is the fix?",
+    "options": [
+      "Have one owner create the model once with the correct state property wrapper",
+      "Make the list a global variable",
+      "Add more modifiers",
+      "Switch the model to a struct and ignore the error"
+    ],
+    "answer": 0,
+    "explanation": "The model must be owned by exactly one stable place; children only receive it."
+  },
+  {
+    "question": "A function reads `user.address!.city` and the app sometimes crashes in the field. What should replace it?",
+    "options": [
+      "A try without catch",
+      "Optional chaining or guard let with a defined fallback",
+      "A bigger timeout",
+      "Removing the address field"
+    ],
+    "answer": 1,
+    "explanation": "Handle the nil case explicitly instead of trapping at runtime."
+  },
+  {
+    "question": "Your app crashes at launch on a tester's phone when they tap Scan, but works in the Simulator. What is the first thing to check?",
+    "options": [
+      "The size of the app icon",
+      "Whether the Simulator has Wi-Fi",
+      "Whether the camera usage description is set in the target's settings",
+      "The bundle's display name"
+    ],
+    "answer": 2,
+    "explanation": "A missing purpose string crashes the app when it requests protected access, and the Simulator hides this."
+  },
+  {
+    "question": "A background task updates `@Published` values and the console warns about publishing from a background thread. What is the right correction?",
+    "options": [
+      "Remove the published properties",
+      "Add a sleep",
+      "Switch to UserDefaults",
+      "Isolate the UI-facing type to the main actor"
+    ],
+    "answer": 3,
+    "explanation": "Mark the type @MainActor so UI state is only changed on the main thread."
+  }
+]
