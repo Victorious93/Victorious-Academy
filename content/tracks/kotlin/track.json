@@ -1,0 +1,23 @@
+{
+  "id": "kotlin",
+  "order": 150,
+  "title": "Kotlin: Beginner to Pro",
+  "pathway": "Programming",
+  "summary": "From val and null safety to coroutines, Flow, generics and testing: the language behind modern Android apps and a strong choice for servers and multiplatform code.",
+  "outcomes": [
+    "Read and write idiomatic Kotlin with null safety and expressions",
+    "Model data with data classes, sealed types and objects",
+    "Transform collections and write asynchronous code with coroutines and Flow",
+    "Test Kotlin code and understand generics, delegation, DSLs and Java interop"
+  ],
+  "prerequisites": [
+    "Basic programming ideas help; the Python track lessons 1 to 3 are a good warm-up"
+  ],
+  "exam": null,
+  "core": [
+    {
+      "lesson": 21,
+      "why": "HTTP and TLS: what a Kotlin network client does for you."
+    }
+  ]
+}

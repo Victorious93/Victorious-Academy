@@ -1,0 +1,166 @@
+[
+  {
+    "question": "What are platform types?",
+    "options": [
+      "Types from Java whose nullability the compiler does not know",
+      "Types that only exist on Android",
+      "Types that are always null"
+    ],
+    "answer": 0,
+    "explanation": "Values returned from Java carry no null information, so the programmer takes responsibility."
+  },
+  {
+    "question": "Does Kotlin automatically widen an Int to a Long in arithmetic assignments?",
+    "options": [
+      "Yes, always",
+      "No, you convert explicitly",
+      "Only for Double"
+    ],
+    "answer": 1,
+    "explanation": "Explicit conversions avoid hidden precision and overflow surprises."
+  },
+  {
+    "question": "How can callers avoid many overloads of a function?",
+    "options": [
+      "Global variables",
+      "Default parameter values and named arguments",
+      "Reflection"
+    ],
+    "answer": 1,
+    "explanation": "Defaults let callers supply only what differs."
+  },
+  {
+    "question": "What does `for (i in 10 downTo 1 step 4)` visit?",
+    "options": [
+      "10, 7, 4, 1",
+      "1, 5, 9",
+      "10, 6, 2"
+    ],
+    "answer": 2,
+    "explanation": "It starts at 10 and subtracts four each time while staying at or above 1."
+  },
+  {
+    "question": "What is a companion object used for?",
+    "options": [
+      "Giving a class a second constructor name",
+      "Making a class final",
+      "Holding members that belong to the class rather than an instance"
+    ],
+    "answer": 2,
+    "explanation": "It plays the role static members play in some other languages."
+  },
+  {
+    "question": "Why is `copy` on a data class only a shallow copy?",
+    "options": [
+      "Nested mutable objects are shared with the original",
+      "It copies only the first field",
+      "It cannot copy strings"
+    ],
+    "answer": 0,
+    "explanation": "Prefer immutable collections inside data classes."
+  },
+  {
+    "question": "What does `groupBy { it.customer }` return?",
+    "options": [
+      "A map from each key to the list of items with that key",
+      "A sorted list",
+      "A set of strings"
+    ],
+    "answer": 0,
+    "explanation": "It partitions the collection by the lambda's result."
+  },
+  {
+    "question": "Why are many standard-library higher-order functions inline?",
+    "options": [
+      "To make code longer",
+      "The lambda is copied into the call site, avoiding an object allocation",
+      "To hide the source"
+    ],
+    "answer": 1,
+    "explanation": "Inlining removes the overhead of creating a function object."
+  },
+  {
+    "question": "What best describes a cold Flow?",
+    "options": [
+      "It is always running",
+      "It does no work until collected, and each collector triggers it again",
+      "It stores values on disk"
+    ],
+    "answer": 1,
+    "explanation": "Cold streams are recipes executed per collector."
+  },
+  {
+    "question": "Why avoid swallowing CancellationException?",
+    "options": [
+      "It slows the compiler",
+      "It deletes the scope",
+      "It would stop the coroutine from cancelling properly"
+    ],
+    "answer": 2,
+    "explanation": "Cancellation travels as an exception, so rethrow it."
+  },
+  {
+    "question": "What is Kotlin Multiplatform for?",
+    "options": [
+      "Running Kotlin only on phones",
+      "Replacing Gradle",
+      "Sharing code across Android, iOS, server and other targets"
+    ],
+    "answer": 2,
+    "explanation": "Common code is shared, and expect and actual declarations cover platform differences."
+  },
+  {
+    "question": "What does class delegation with `by` do?",
+    "options": [
+      "Forwards an interface's methods to another object",
+      "Deletes the interface",
+      "Makes the class abstract"
+    ],
+    "answer": 0,
+    "explanation": "You override only the members that need different behaviour."
+  },
+  {
+    "question": "A function receives `String?` from Java and the code calls `name.length`. Which is the safest fix?",
+    "options": [
+      "Use name?.length ?: 0 after deciding what null should mean",
+      "Add !! so it compiles",
+      "Change the Java code to return an empty string everywhere",
+      "Catch NullPointerException at the top of the program"
+    ],
+    "answer": 0,
+    "explanation": "A safe call plus an explicit fallback keeps the null decision visible and local."
+  },
+  {
+    "question": "A UI state class has `isLoading`, `error` and `data` fields and sometimes shows both an error and a spinner. What is the best redesign?",
+    "options": [
+      "More boolean flags",
+      "A sealed type with Loading, Error and Content subtypes",
+      "Making every field a var",
+      "A global variable"
+    ],
+    "answer": 1,
+    "explanation": "Each case carries only valid data, and when over the type is checked for completeness."
+  },
+  {
+    "question": "Two independent network calls take 300 ms each and are written one after another. How can you get the pair near 300 ms?",
+    "options": [
+      "Wrap both in runBlocking",
+      "Increase the delay",
+      "Start both with async and then await each result",
+      "Use GlobalScope.launch for each and ignore the result"
+    ],
+    "answer": 2,
+    "explanation": "Concurrent children in one scope overlap their waiting."
+  },
+  {
+    "question": "A coroutine keeps running after its screen is closed. What is the most likely cause and fix?",
+    "options": [
+      "The dispatcher is wrong; switch to IO",
+      "Kotlin does not support cancellation",
+      "The function should be marked inline",
+      "It was launched in a scope that outlives the screen; use a scope tied to the lifecycle"
+    ],
+    "answer": 3,
+    "explanation": "Structured concurrency requires launching work in a scope whose lifetime matches the owner."
+  }
+]

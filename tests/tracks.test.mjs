@@ -15,7 +15,7 @@ test('tracks build without validation problems', () => assert.deepEqual(problems
 
 test('every requested subject area has a track', () => {
   const ids = tracks.map(t => t.id);
-  for (const id of ['computer-science', 'ai', 'linux', 'kali', 'arch', 'blackarch', 'a-plus', 'network-plus', 'security-plus', 'pc-building', 'hak5', 'raspberry-pi', 'esp32']) assert.ok(ids.includes(id), id);
+  for (const id of ['computer-science', 'ai', 'linux', 'kali', 'arch', 'blackarch', 'a-plus', 'network-plus', 'security-plus', 'pc-building', 'hak5', 'raspberry-pi', 'esp32', 'python', 'kotlin', 'android', 'ios']) assert.ok(ids.includes(id), id);
 });
 
 test('every track climbs from an early tier to a later one with real depth', () => {
@@ -80,8 +80,8 @@ test('track progress sanitiser drops hostile or stale state', () => {
   assert.equal(sanitizeTrackState({ last: { track: 'linux', n: 500 } }, tracks).last, null);
 });
 
-test('every track except the two newest keeps its deeper content (500+ words, 7+ questions)', () => {
-  for (const id of tracks.map(t => t.id).filter(id => !['raspberry-pi', 'esp32'].includes(id))) {
+test('the eleven older tracks keep their deeper content (500+ words, 7+ questions)', () => {
+  for (const id of tracks.map(t => t.id).filter(id => !['raspberry-pi', 'esp32', 'python', 'kotlin', 'android', 'ios'].includes(id))) {
     const t = tracks.find(x => x.id === id);
     for (const l of t.lessons) {
       assert.ok(l.words >= 500, `${id}/${l.n}: ${l.words} words`);
@@ -139,4 +139,33 @@ test('lab and exam progress is validated against the known course', () => {
   assert.equal(Object.keys(s.exams).join(','), 'linux');
   assert.ok(s.exams.linux.score <= s.exams.linux.total);
   assert.equal(s.exams.linux.total, linux.finalExam.length);
+});
+
+test('programming and mobile tracks are complete, honest about verification and show their pathway', () => {
+  const ids = ['python', 'kotlin', 'android', 'ios'];
+  for (const id of ids) {
+    const t = tracks.find(x => x.id === id);
+    assert.equal(t.lessons.length, 6, id);
+    assert.ok(['Programming', 'Mobile'].includes(t.pathway), `${id}: pathway`);
+    for (const l of t.lessons) {
+      assert.ok(l.words >= 450, `${id}/${l.n}: ${l.words} words`);
+      assert.ok(l.quiz.length >= 7, `${id}/${l.n}: questions`);
+      for (const h of ['## In plain words', '## Learn', '## Worked example', '## Going deeper', '## Practice', '## Common mistake']) assert.ok(l.body.includes(h), `${id}/${l.n}: ${h}`);
+    }
+  }
+  // Code that was not compiled in the authoring environment must say so.
+  for (const id of ['kotlin', 'android', 'ios']) {
+    const t = tracks.find(x => x.id === id);
+    for (const l of t.lessons) if (/```(kotlin|swift)/.test(l.body)) assert.match(l.body, /not been compiled/i, `${id}/${l.n}: unverified code is labelled`);
+  }
+  // Mobile labs must say a physical or virtual device is the learner's own and that nothing is published.
+  assert.match(tracks.find(t => t.id === 'android').lab.body, /Play/);
+  assert.match(tracks.find(t => t.id === 'ios').lab.body, /Mac/);
+});
+
+test('the Programming and Mobile pathways are listed by the tracks page', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'web', 'tracks.mjs'), 'utf8');
+  const order = src.match(/const PATHWAY_ORDER = \[(.*?)\]/)[1];
+  for (const t of tracks) assert.ok(order.includes(`'${t.pathway}'`), `${t.id}: pathway ${t.pathway} missing from PATHWAY_ORDER`);
 });

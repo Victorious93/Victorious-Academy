@@ -1,0 +1,166 @@
+[
+  {
+    "question": "Which of these values is falsy in an `if` test?",
+    "options": [
+      "The string \"False\"",
+      "The number 0.5",
+      "An empty list"
+    ],
+    "answer": 2,
+    "explanation": "Empty containers, zero, empty strings and None are false; a non-empty string is true even if it says \"False\"."
+  },
+  {
+    "question": "How do you run a file called tool.py with Python 3 on Linux or macOS?",
+    "options": [
+      "python3 tool.py",
+      "tool.py --run",
+      "compile tool.py"
+    ],
+    "answer": 0,
+    "explanation": "The interpreter takes the script path as an argument."
+  },
+  {
+    "question": "What defines a block of code in Python?",
+    "options": [
+      "Indentation",
+      "Curly braces",
+      "The end keyword"
+    ],
+    "answer": 0,
+    "explanation": "Consistent indentation is part of the syntax."
+  },
+  {
+    "question": "Why is a function that both computes and prints hard to test?",
+    "options": [
+      "Print is slower",
+      "A test cannot easily check a printed result, but it can check a returned one",
+      "Python forbids it"
+    ],
+    "answer": 1,
+    "explanation": "Returning values separates logic from presentation, so tests can assert on the result."
+  },
+  {
+    "question": "What does `sorted(data, key=len)` do to `data`?",
+    "options": [
+      "Sorts data in place",
+      "Returns a new list ordered by length and leaves data unchanged",
+      "Deletes short items"
+    ],
+    "answer": 1,
+    "explanation": "sorted always returns a new list; the list method sort() is the in-place one."
+  },
+  {
+    "question": "Why is a shallow copy not enough for a list of lists?",
+    "options": [
+      "Python cannot copy nested data",
+      "It copies only the first element",
+      "The inner lists are still shared between the copy and the original"
+    ],
+    "answer": 2,
+    "explanation": "Use copy.deepcopy when nested mutable objects must be independent."
+  },
+  {
+    "question": "What can happen if you save your own file as `json.py`?",
+    "options": [
+      "Nothing, Python ignores it",
+      "It speeds up JSON parsing",
+      "It can shadow the standard library module and break imports"
+    ],
+    "answer": 2,
+    "explanation": "The script directory is searched first, so your file may be imported instead of the standard one."
+  },
+  {
+    "question": "What is the purpose of `raise ... from err`?",
+    "options": [
+      "To keep the original error attached as the cause",
+      "To retry the failed operation",
+      "To ignore the error"
+    ],
+    "answer": 0,
+    "explanation": "Chaining preserves the underlying traceback for whoever debugs it."
+  },
+  {
+    "question": "Which tool style describes \"any object with these methods\" without inheritance?",
+    "options": [
+      "typing.Protocol",
+      "global",
+      "lambda"
+    ],
+    "answer": 0,
+    "explanation": "Protocols give structural typing, so unrelated classes can satisfy an interface."
+  },
+  {
+    "question": "Why prefer composition over deep inheritance?",
+    "options": [
+      "Inheritance is not allowed",
+      "It keeps coupling low and behaviour easier to change",
+      "It is always faster"
+    ],
+    "answer": 1,
+    "explanation": "Objects that hold other objects are easier to test and swap than tall class hierarchies."
+  },
+  {
+    "question": "Why is unpickling untrusted data dangerous?",
+    "options": [
+      "It is slow",
+      "Pickle can execute arbitrary code while loading",
+      "It loses data"
+    ],
+    "answer": 1,
+    "explanation": "Only load pickles you created yourself or can verify."
+  },
+  {
+    "question": "What should you do before optimising?",
+    "options": [
+      "Rewrite everything in a faster language",
+      "Add threads",
+      "Profile to find the real bottleneck"
+    ],
+    "answer": 2,
+    "explanation": "cProfile and timeit show where time is spent, so effort goes where it pays."
+  },
+  {
+    "question": "A script handles one million records and spends most time asking \"have I seen this ID before?\" using a list. What is the best change?",
+    "options": [
+      "Add more threads",
+      "Convert the IDs to strings",
+      "Keep seen IDs in a set",
+      "Sort the list on every record"
+    ],
+    "answer": 2,
+    "explanation": "Hash-based membership is roughly constant time, while scanning a list grows with its size."
+  },
+  {
+    "question": "A web helper calls `os.system(\"ping \" + user_input)`. What is the most important fix?",
+    "options": [
+      "Wrap the call in try and except",
+      "Convert the input to lower case",
+      "Run it in a thread",
+      "Use subprocess.run with an argument list and validate the input"
+    ],
+    "answer": 3,
+    "explanation": "String-built shell commands allow injection; an argument list avoids the shell."
+  },
+  {
+    "question": "Two tests pass alone but fail when run together because they share a module-level list. What is the best repair?",
+    "options": [
+      "Give each test its own fresh data and avoid shared mutable state",
+      "Run the tests in reverse order",
+      "Delete the failing test",
+      "Add a sleep between tests"
+    ],
+    "answer": 0,
+    "explanation": "Independent tests do not rely on state left by others."
+  },
+  {
+    "question": "A downloader waits on hundreds of slow network responses. Which approach gives the biggest gain with the least complexity?",
+    "options": [
+      "A process pool sized to the number of cores",
+      "asyncio or a thread pool, because the work is I/O-bound",
+      "Rewriting the loop with a list comprehension",
+      "Calling the GIL's release function manually"
+    ],
+    "answer": 1,
+    "explanation": "Overlapping waits is what I/O concurrency is for; extra processes add cost without removing the wait."
+  }
+]
