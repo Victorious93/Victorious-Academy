@@ -552,6 +552,27 @@ await check('Nmap inventory: Android picker callback handles cancellation and ig
   }
 });
 
+await check('review: a track lesson quiz unlocks spaced-review cards, labelled with the track', async () => {
+  const page = await newPage();
+  await go(page, 'review');
+  await page.waitForSelector('.stats');
+  assert.match(await page.textContent('main'), /Review cards unlock as you go/);
+  await go(page, 'track/linux/3');
+  await page.waitForSelector('form[data-tquiz]');
+  const n = await page.locator('form[data-tquiz] fieldset.question').count();
+  for (let i = 0; i < n; i++) await page.locator(`input[name="q${i}"]`).first().check();
+  await page.click('form[data-tquiz] button[type=submit]');
+  await page.waitForSelector('.quiz-summary');
+  await go(page, 'review');
+  await page.waitForSelector('[data-feature="rv-start"]');
+  assert.match(await page.textContent('[data-feature="rv-start"]'), new RegExp(`\\(${Math.min(n, 8)} card`));
+  await page.click('[data-feature="rv-start"]');
+  await page.waitForSelector('progress');
+  assert.match(await page.textContent('main'), /Linux: Beginner to Pro, lesson 3/);
+  assert.deepEqual(page.problems, []);
+  await page.context().close();
+});
+
 await check('tracks: search finds track lessons and a progress backup round-trips track progress', async () => {
   const page = await newPage();
   await go(page, 'search/LUKS');
