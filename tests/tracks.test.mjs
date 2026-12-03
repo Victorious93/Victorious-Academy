@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { buildCourse, TIERS } from '../scripts/lib/content.mjs';
 import { sanitizeTrackState, freshTrackState } from '../web/tracks.mjs';
 import { search } from '../web/search.mjs';
+import { buildCards, buildSession, summarize, review, mulberry32 } from '../web/srs.mjs';
+import { freshProgress, sanitizeProgress } from '../web/core.mjs';
 
 const content = join(dirname(fileURLToPath(import.meta.url)), '..', 'content');
 const { course, problems } = buildCourse(content);
@@ -186,4 +188,36 @@ test('Java, TypeScript, Git and SQL tracks are complete and say their code was r
   // The two safety-sensitive subjects keep their rules in view.
   assert.match(tracks.find(t => t.id === 'sql').lessons.map(l => l.body).join(' '), /parameteri[sz]ed/i);
   assert.match(tracks.find(t => t.id === 'git').lessons.map(l => l.body).join(' '), /revoke and rotate/i);
+});
+
+test('every track lesson question becomes a unique review card with a valid id', () => {
+  const cards = buildCards(course).filter(c => c.track);
+  const expected = tracks.reduce((n, t) => n + t.lessons.reduce((m, l) => m + l.quiz.length, 0), 0);
+  assert.equal(cards.length, expected);
+  assert.equal(new Set(cards.map(c => c.id)).size, cards.length, 'ids are unique');
+  const p = freshProgress();
+  for (const c of cards.slice(0, 1500)) p.srs[c.id] = { box: 1, due: 1, reps: 1, lapses: 0 };
+  assert.doesNotThrow(() => sanitizeProgress(JSON.parse(JSON.stringify(p))), 'saved review records for track cards are accepted');
+  const bad = freshProgress(); bad.srs['t.Bad Track.1.0'] = { box: 1, due: 1, reps: 1, lapses: 0 };
+  assert.throws(() => sanitizeProgress(bad), 'malformed track card ids are still rejected');
+});
+
+test('track cards unlock from track progress, weak cards first, and are reviewable', () => {
+  const cards = buildCards(course), p = freshProgress();
+  assert.equal(buildSession(cards, p, 100).length, 0, 'nothing before any progress');
+  const linux = tracks.find(t => t.id === 'linux'), lesson = linux.lessons[2];
+  const trackState = freshTrackState();
+  p.trackState = trackState;
+  assert.equal(buildSession(cards, p, 100).length, 0, 'empty track state unlocks nothing');
+  trackState.quizzes.linux = { 3: { answers: lesson.quiz.map(q => (q.answer + 1) % q.options.length), score: 0, total: lesson.quiz.length } };
+  trackState.done.linux = [1];
+  const session = buildSession(cards, p, 100, { newLimit: lesson.quiz.length, rng: mulberry32(2) });
+  assert.equal(session.length, lesson.quiz.length);
+  assert.ok(session.every(c => c.track && c.track.id === 'linux' && c.track.n === 3), 'the lesson with missed answers comes first');
+  const all = buildSession(cards, p, 100, { newLimit: 999, max: 999, rng: mulberry32(2) });
+  assert.ok(all.some(c => c.track?.n === 1), 'a lesson marked read also unlocks its cards');
+  const first = session[0];
+  p.srs[first.id] = review(undefined, 'good', 100);
+  assert.equal(summarize(cards, p, 100).learning, 1);
+  assert.ok(!buildSession(cards, p, 100, { newLimit: 999, max: 999 }).some(c => c.id === first.id), 'a reviewed card waits for its interval');
 });
