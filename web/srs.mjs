@@ -37,6 +37,16 @@ export function buildCards(course) {
   course.glossary.forEach((g, i) => cards.push({
     id: `g.${i}`, type: 'term', lesson: null, index: i, prompt: g.term, definition: g.definition,
   }));
+  // Academy track lesson questions. They unlock from the separate track progress (see eligibleNew).
+  for (const track of course.tracks ?? []) {
+    for (const lesson of track.lessons) {
+      lesson.quiz.forEach((q, i) => cards.push({
+        id: `t.${track.id}.${lesson.n}.${i}`, type: 'mcq', lesson: null, index: i,
+        track: { id: track.id, n: lesson.n, title: track.title },
+        prompt: q.question, options: q.options, answer: q.answer, explanation: q.explanation,
+      }));
+    }
+  }
   return cards;
 }
 
@@ -82,6 +92,10 @@ export function shuffle(list, rng = Math.random) {
 
 /** Was this quiz card answered wrongly in the learner's most recent lesson attempt? */
 function missedInQuiz(card, progress) {
+  if (card.track) {
+    const attempt = progress.trackState?.quizzes?.[card.track.id]?.[card.track.n];
+    return Boolean(attempt) && attempt.answers[card.index] !== card.answer;
+  }
   if (card.lesson === null) return false;
   const attempt = progress.quizzes[card.lesson];
   return Boolean(attempt) && attempt.answers[card.index] !== card.answer;
@@ -94,6 +108,10 @@ function missedInQuiz(card, progress) {
  */
 function eligibleNew(card, progress) {
   if (progress.srs[card.id]) return false;
+  if (card.track) {
+    const t = progress.trackState;
+    return Boolean(t) && ((t.done?.[card.track.id] ?? []).includes(card.track.n) || Boolean(t.quizzes?.[card.track.id]?.[card.track.n]));
+  }
   if (card.lesson !== null) {
     return progress.completed.includes(card.lesson) || Boolean(progress.quizzes[card.lesson]);
   }

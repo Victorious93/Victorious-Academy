@@ -12,13 +12,15 @@ import { journey, SCENARIOS } from './sim.mjs';
 
 const LETTERS = 'ABCD';
 
-export function createFeatures({ main, getCourse, getProgress, persist, toast }) {
+export function createFeatures({ main, getCourse, getProgress, getTrackState = () => null, persist, toast }) {
   let cards = null;
   let rv = null;   // review session
   let dr = null;   // drill session
   let sim = { scenario: 'remote', nat: true, ttl: 64, gateway: true, step: 0 };
 
   const allCards = () => (cards ??= buildCards(getCourse()));
+  // Read-only view for scheduling: the core progress plus the separate Academy track progress.
+  const view = () => Object.assign(Object.create(getProgress()), { trackState: getTrackState() });
   const root = () => main.querySelector('#feature-root');
 
   function paint(html, focusSelector = '[data-autofocus]') {
@@ -43,7 +45,7 @@ export function createFeatures({ main, getCourse, getProgress, persist, toast })
   // ---- review and flashcards ----------------------------------------------
 
   function reviewHome() {
-    const p = getProgress(), today = dayNumber();
+    const p = view(), today = dayNumber();
     const s = summarize(allCards(), p, today);
     const available = s.due + Math.min(s.available, 8);
     const streak = liveStreak(p.streak, today);
@@ -57,12 +59,11 @@ export function createFeatures({ main, getCourse, getProgress, persist, toast })
       <div class="stats">${stat(s.due, 'due now')}${stat(s.learning, 'still learning')}${stat(s.mature, 'well known')}${stat(streak ? `${streak} day${streak === 1 ? '' : 's'}` : '—', 'study streak')}</div>
       ${body}
       ${s.leeches ? `<div class="alert">${s.leeches} card${s.leeches === 1 ? ' keeps' : 's keep'} slipping. Re-read the matching lesson, then try again.</div>` : ''}
-      <p class="muted small">${s.total} cards in total: lesson checkpoints, the final assessment and the glossary. Progress is stored on this device and included in progress backups.</p>`;
+      <p class="muted small">${s.total} cards in total: core lesson checkpoints, Academy track lesson questions, the final assessment and the glossary. Progress is stored on this device and included in progress backups.</p>`;
   }
 
   function startReview() {
-    const p = getProgress();
-    const queue = buildSession(allCards(), p, dayNumber(), { rng: Math.random });
+    const queue = buildSession(allCards(), view(), dayNumber(), { rng: Math.random });
     rv = queue.length ? { queue, pos: 0, presentedPos: -1, retried: new Set(), reviewed: 0, right: 0, order: null, chosen: null, revealed: false } : null;
     paint(rv ? reviewCard() : reviewHome());
   }
@@ -79,7 +80,7 @@ export function createFeatures({ main, getCourse, getProgress, persist, toast })
   function reviewCard() {
     if (rv.presentedPos !== rv.pos) present();
     const card = rv.queue[rv.pos];
-    const progressBar = `<progress value="${rv.pos}" max="${rv.queue.length}" aria-label="Session progress"></progress><p class="muted small">Card ${rv.pos + 1} of ${rv.queue.length}${card.lesson ? ` · Lesson ${card.lesson}` : ''}</p>`;
+    const progressBar = `<progress value="${rv.pos}" max="${rv.queue.length}" aria-label="Session progress"></progress><p class="muted small">Card ${rv.pos + 1} of ${rv.queue.length}${card.lesson ? ` · Lesson ${card.lesson}` : ''}${card.track ? ` · ${e(card.track.title)}, lesson ${card.track.n}` : ''}</p>`;
     if (card.type === 'term') {
       return `${progressBar}<section class="card flash" aria-live="polite"><span class="tag">GLOSSARY</span><h2 tabindex="-1" data-autofocus>${e(card.prompt)}</h2>
         ${rv.revealed
@@ -299,17 +300,17 @@ export function createFeatures({ main, getCourse, getProgress, persist, toast })
     },
     /** Leaving a view abandons its in-progress session (progress is already saved per card). */
     leave() { rv = null; dr = null; },
-    dueCount() { return summarize(allCards(), getProgress(), dayNumber()).due; },
+    dueCount() { return summarize(allCards(), view(), dayNumber()).due; },
     /** Compact "today" band for the overview page. */
     todayBand() {
-      const p = getProgress(), today = dayNumber();
+      const p = view(), today = dayNumber();
       const s = summarize(allCards(), p, today), streak = liveStreak(p.streak, today);
       const msg = s.due ? `${s.due} card${s.due === 1 ? '' : 's'} due for review` : s.available ? `${s.available} new card${s.available === 1 ? '' : 's'} ready` : 'Finish a lesson to unlock review cards';
       return `<div class="flow-band today-band"><div><h3>Today</h3><p>${e(msg)}${streak ? ` · ${streak}-day streak` : ''}</p></div><div class="button-row"><a class="button" href="#review">Review</a><a class="button secondary" href="#drills">Subnet drills</a></div></div>`;
     },
     /** Extra statistics for the progress page. */
     progressExtras() {
-      const p = getProgress(), today = dayNumber();
+      const p = view(), today = dayNumber();
       const s = summarize(allCards(), p, today);
       const d = p.drills;
       return `<div class="section-head"><h2>Retention and practice</h2></div><div class="stats">${stat(s.mature, 'cards well known')}${stat(s.due, 'cards due now')}${stat(p.streak.best + ' d', 'best study streak')}${stat(d.attempted ? Math.round(d.correct / d.attempted * 100) + '%' : '—', `drill accuracy (${d.attempted})`)}</div>`;
