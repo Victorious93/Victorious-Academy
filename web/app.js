@@ -20,7 +20,7 @@ catch {storageAvailable=false;}
 
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(progress));storageAvailable=true;return true;}catch{storageAvailable=false;toast('Progress could not be saved. Export a backup from My progress.');return false;}}
 function toast(message){const t=document.querySelector('#toast');t.textContent=message;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true;},6000);}
-const features=createFeatures({main,getCourse:()=>course,getProgress:()=>progress,persist:()=>persist(),toast:m=>toast(m)});
+const features=createFeatures({main,getCourse:()=>course,getProgress:()=>progress,getTrackState:()=>tracksApi.exportState(),persist:()=>persist(),toast:m=>toast(m)});
 const tracksApi=createTracks({getCourse:()=>course,persistState:s=>{try{localStorage.setItem(TRACKS_KEY,JSON.stringify(s));return true;}catch{toast('Track progress could not be saved. Export a backup from My progress.');return false;}},toast:m=>toast(m)});
 function questionCount(){return course.lessons.reduce((n,l)=>n+l.quiz.length,0)+course.finalExam.length;}
 function toggle(list,id){return list.includes(id)?list.filter(x=>x!==id):[...list,id];}

@@ -8,7 +8,9 @@ export const SCHEMA=2;
 export const LESSON_COUNT=72;
 export const LAB_COUNT=24;
 const MAX_OPTIONS=4;
-const CARD_ID=/^(q\d{1,2}\.\d{1,2}|f\.\d{1,2}|g\.\d{1,3})$/;
+// q = core lesson question, f = final exam, g = glossary, t = Academy track lesson question (t.<track>.<lesson>.<question>)
+const CARD_ID=/^(q\d{1,2}\.\d{1,2}|f\.\d{1,2}|g\.\d{1,3}|t\.[a-z0-9-]{1,40}\.\d{1,3}\.\d{1,2})$/;
+const MAX_SRS_CARDS=5000;
 
 export function freshProgress() {
   return {schema:SCHEMA, completed:[], bookmarks:[], notes:{}, quizzes:{}, labs:[], final:null, lastLesson:1,
@@ -35,7 +37,7 @@ function int(value,min,max,label) {
 
 function sanitizeSrs(value) {
   if(value===undefined) return {};
-  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length>500) throw new Error('Invalid review records.');
+  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length>MAX_SRS_CARDS) throw new Error('Invalid review records.');
   const out={};
   for(const [id,c] of Object.entries(value)) {
     if(!CARD_ID.test(id)||!c||typeof c!=='object') throw new Error('Invalid review card.');
