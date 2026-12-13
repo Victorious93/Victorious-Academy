@@ -11,6 +11,16 @@ This manual describes what the app does today, edition 2.2.0. Everything here wo
 * **Text size.** The app follows the font size set in Android settings, between 80% and 200%.
 * **Your place is remembered.** Opening a lesson saves it as your last lesson, and Academy tracks remember your last track lesson.
 
+### Daily goal and next best action
+
+The overview page has a **Daily goal and next step** panel. Everything in it is worked out on this device; nothing is sent anywhere.
+
+* **Study activities** are: marking a lesson or track lesson as read, checking a whole quiz or final assessment with **Check answers**, recording a lab, and answering a review card or a drill question. The per-question **Check** button does not count.
+* **Daily goal**: choose 1, 3, 5 or 10 activities a day (3 to start). The bar shows today's count against it, and "goal met" appears once you reach it.
+* **Study streak**: consecutive days with at least one study activity, with your best streak beside it.
+* **This week**: activities in the last seven days, how many of those days you studied, how many met the goal, and a count for each day. The app keeps about 60 days of daily counts.
+* **Next best action** picks one step, in this order: review cards that are due; retry your last lesson's quiz if it scored under 80%; continue with the first lesson not yet marked read; take the final assessment; then the Academy tracks.
+
 ## 2. The networking course
 
 The **Course library** holds **72 lessons** in **12 levels** of six lessons each: Connections, Addressing, Local networks, Applications, Operations, Advanced networks, Engineering, Kali Linux, Pi and ESP32, Radio and HackRF, Hak5 foundations, and Hak5 practice.
@@ -65,7 +75,7 @@ The runnable lab files are in the lab kit on **Study guide and downloads**, whic
 * **Question cards** are multiple choice. A correct answer moves the card to a longer gap; a wrong answer sends it back to the shortest gap and counts a lapse. A card you miss comes back once more in the same session.
 * **Glossary cards** show a term. Say the definition to yourself, press **Show definition**, then rate yourself **Again**, **Good** or **Easy**. Easy moves the card up two steps instead of one.
 * **Gaps** grow through seven boxes: 1, 2, 4, 8, 16, 32 and 64 days.
-* **Streak and badge.** The sidebar badge shows how many cards are due. Your study streak counts consecutive days with a review or drill answer. A card that has lapsed four times is flagged: re-read the lesson, then try again.
+* **Streak and badge.** The sidebar badge shows how many cards are due. Your study streak counts consecutive days with any study activity (see the daily goal on the overview page). A card that has lapsed four times is flagged: re-read the lesson, then try again.
 * Review data is stored on the device and is part of progress backups.
 
 ## 7. Subnet drills
@@ -124,7 +134,7 @@ Your progress lives only on this device, in the app's own storage. It is not sen
 
 * **Export progress backup** saves a JSON file. On Android you choose the location in the system file picker; the suggested name is Victorious-Networking-Progress- followed by the date. In a desktop browser the file is called Victorious-Networking-Progress.json.
 * **Import progress backup** reads a JSON file you choose (up to about 1 MB) and, after you confirm, **replaces** the current progress and notes.
-* The backup contains: lessons marked read, bookmarks, notes, quiz attempts, final assessment, practice records, review schedule, drill statistics, study streak, video positions and speeds, and Academy track progress.
+* The backup contains: lessons marked read, bookmarks, notes, quiz attempts, final assessment, practice records, review schedule, drill statistics, study streak, daily goal and recent daily activity counts, video positions and speeds, and Academy track progress.
 * **Version 1.0.0 backups work.** A backup exported from the older v1 app imports and is upgraded to the current format. Imported quiz scores are re-graded against the current questions. If a lesson's quiz changed shape, that lesson's old attempt is dropped instead of being scored wrongly.
 * If a file is not a valid backup, the app shows a message ("Import did not change progress") and keeps your current progress.
 * **Reset this device's progress** clears everything the app stores for the course (reading, quiz, lab, bookmark, note, review, drill, video and Academy track records) after a confirmation. Export first.
