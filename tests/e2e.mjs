@@ -755,6 +755,29 @@ await check('accessibility: text size and spacing persist, focus order through a
   await page.context().close();
 });
 
+await check('placement and mastery: suggestion from existing questions, meters on progress and track pages', async () => {
+  const page = await newPage();
+  await page.waitForSelector('.placement-band');
+  const qs = await page.evaluate(async () => { const c = await (await fetch('course.json')).json(); return c.levels.map(v => { const ls = c.lessons.filter(l => l.level === v.id); return ls[Math.min(2, ls.length - 1)].quiz[0]; }); });
+  await go(page, 'placement');
+  await page.waitForSelector('form[data-placement]');
+  for (let i = 0; i < qs.length; i++) await page.check('form[data-placement] input[name="q' + i + '"][value="' + (i === 2 ? (qs[i].answer + 1) % qs[i].options.length : qs[i].answer) + '"]');
+  await page.click('form[data-placement] button[type=submit]');
+  await page.waitForSelector('.quiz-result .flow-band');
+  assert.match(await page.textContent('.quiz-result'), /11 of 12 correct[\s\S]*Suggested start: Level 3/);
+  assert.equal(await page.getAttribute('.quiz-result a.button', 'href'), '#lesson/13');
+  assert.equal((await progress(page)).placement.level, 3);
+  await go(page, 'home'); assert.equal(await page.locator('.placement-band').count(), 0);
+  await go(page, 'progress');
+  await page.waitForSelector('.mastery-list');
+  assert.equal(await page.locator('.mastery-list').first().locator('.mastery-row').count(), 12);
+  assert.match(await page.textContent('main'), /Mastery by Academy track/);
+  await go(page, 'track/git');
+  assert.match(await page.textContent('.mastery-row'), /Track mastery[\s\S]*NOT STARTED · 0%/);
+  assert.deepEqual(page.problems, []);
+  await page.context().close();
+});
+
 await check('keyboard: skip link, menu escape and focus management on phone', async () => {
   const page = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await page.click('#menu-btn');

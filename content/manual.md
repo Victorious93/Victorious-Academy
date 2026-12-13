@@ -21,6 +21,10 @@ The overview page has a **Daily goal and next step** panel. Everything in it is 
 * **This week**: activities in the last seven days, how many of those days you studied, how many met the goal, and a count for each day. The app keeps about 60 days of daily counts.
 * **Next best action** picks one step, in this order: review cards that are due; retry your last lesson's quiz if it scored under 80%; continue with the first lesson not yet marked read; take the final assessment; then the Academy tracks.
 
+### Placement check
+
+**Not sure where to start?** appears on the overview page until you mark a lesson read or take the check. The [placement check](#placement) asks 12 questions, one existing quiz question from each level. The suggested start is the first level where you missed a question (or the last level if you answered all 12 correctly). It is only a suggestion: every lesson stays open, and **Ignore and start at Lesson 1** is always offered. Your last result is saved on this device and shown when you open the check again.
+
 ## 2. The networking course
 
 The **Course library** holds **72 lessons** in **12 levels** of six lessons each: Connections, Addressing, Local networks, Applications, Operations, Advanced networks, Engineering, Kali Linux, Pi and ESP32, Radio and HackRF, Hak5 foundations, and Hak5 practice.
@@ -143,13 +147,17 @@ Your progress lives only on this device, in the app's own storage. It is not sen
 
 * **Export progress backup** saves a JSON file. On Android you choose the location in the system file picker; the suggested name is Victorious-Networking-Progress- followed by the date. In a desktop browser the file is called Victorious-Networking-Progress.json.
 * **Import progress backup** reads a JSON file you choose (up to about 1 MB) and, after you confirm, **replaces** the current progress and notes.
-* The backup contains: lessons marked read, bookmarks, notes, quiz attempts, final assessment, practice records, review schedule, drill statistics, study streak, daily goal and recent daily activity counts, video positions and speeds, and Academy track progress.
+* The backup contains: lessons marked read, bookmarks, notes, quiz attempts, final assessment, practice records, review schedule, drill statistics, study streak, daily goal and recent daily activity counts, your last placement result, video positions and speeds, and Academy track progress.
 * **Version 1.0.0 backups work.** A backup exported from the older v1 app imports and is upgraded to the current format. Imported quiz scores are re-graded against the current questions. If a lesson's quiz changed shape, that lesson's old attempt is dropped instead of being scored wrongly.
 * If a file is not a valid backup, the app shows a message ("Import did not change progress") and keeps your current progress.
 * **Reset this device's progress** clears everything the app stores for the course (reading, quiz, lab, bookmark, note, review, drill, video and Academy track records) after a confirmation. Export first.
 * If the app says local storage is unavailable, export a backup before you close it.
 
 Export a backup before you uninstall the app, clear its storage, or change phones. Uninstalling deletes the progress.
+
+### Mastery
+
+**My progress** shows a mastery meter for each of the 12 levels and each Academy track, and each track page shows its own **Track mastery**. For every lesson, mastery is 60% your latest quiz score plus 40% how well its questions are known in spaced review (a card counts fully once it reaches the well-known stage). Levels and tracks average their lessons. Labels: Not started (0%), Learning (under 50%), Developing (under 80%), Mastered (80% or more). It is a study guide, not a grade.
 
 ## 14. Offline and privacy
 

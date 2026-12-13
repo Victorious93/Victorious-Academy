@@ -95,6 +95,7 @@ export function sanitizeProgress(value) {
   out.srs=sanitizeSrs(value.srs);out.drills=sanitizeDrills(value.drills);out.streak=sanitizeStreak(value.streak);
   out.videoState=sanitizeVideoState(value.videoState);
   out.activity=sanitizeActivity(value.activity);
+  if(value.placement!==undefined&&value.placement!==null){const pl=value.placement;if(!pl||typeof pl!=='object')throw new Error('Invalid placement record.');const total=int(pl.total,1,60,'placement total');out.placement={level:int(pl.level,1,12,'placement level'),lesson:int(pl.lesson,1,LESSON_COUNT,'placement lesson'),score:int(pl.score,0,total,'placement score'),total};}
   if(value.goal!==undefined) out.goal=int(value.goal,1,50,'daily goal');
   return out;
 }
