@@ -2,7 +2,7 @@
 //
 // Source layout (content/):
 //   meta.json  levels.json  atlas.json  sources.json  catalog.json  glossary.json  final-exam.json
-//   intro.md   guide.md
+//   intro.md   guide.md   manual.md (the in-app how-to manual)
 //   lessons/NN-slug.md   labs/NN-slug.md
 // A lesson/lab file is a JSON front-matter block between `---` lines, then a Markdown body.
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
@@ -155,9 +155,11 @@ export function buildCourse(root) {
 
   const intro = renderMarkdown(readFileSync(join(root, 'intro.md'), 'utf8'));
   const guide = renderMarkdown(readFileSync(join(root, 'guide.md'), 'utf8'));
+  if (!existsSync(join(root, 'manual.md'))) fail('content/manual.md (the in-app how-to manual) is missing');
+  const manual = renderMarkdown(readFileSync(join(root, 'manual.md'), 'utf8'));
 
   return {
     problems,
-    course: { ...meta, levels, lessons, labs, finalExam, sources, atlas, catalog, glossary, tracks, introHtml: intro, guideHtml: guide },
+    course: { ...meta, levels, lessons, labs, finalExam, sources, atlas, catalog, glossary, tracks, introHtml: intro, guideHtml: guide, manualHtml: manual },
   };
 }

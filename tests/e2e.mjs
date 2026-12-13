@@ -80,7 +80,7 @@ await check('home loads with no console errors, CSP violations or failed request
 });
 
 await check('every route renders and nothing overflows horizontally (desktop + phone, dim + dark)', async () => {
-  const routes = ['home', 'course', 'lesson/1', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/72', 'tracks', 'track/linux', 'track/linux/1', 'track/kali/3', 'track/a-plus/5', 'track/network-plus/3', 'track/ai/4', 'track/hak5/5', 'track/raspberry-pi/3', 'track/esp32/4', 'track/linux/lab', 'track/linux/exam', 'track/ai/lab', 'track/esp32/exam', 'track/computer-science/7', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'inventory', 'glossary', 'progress', 'guide', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
+  const routes = ['home', 'course', 'lesson/1', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/72', 'tracks', 'track/linux', 'track/linux/1', 'track/kali/3', 'track/a-plus/5', 'track/network-plus/3', 'track/ai/4', 'track/hak5/5', 'track/raspberry-pi/3', 'track/esp32/4', 'track/linux/lab', 'track/linux/exam', 'track/ai/lab', 'track/esp32/exam', 'track/computer-science/7', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'inventory', 'glossary', 'progress', 'guide', 'manual', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
   for (const [label, opts] of [['desktop', {}], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
     for (const theme of ['dark', 'dim']) {
       const page = await newPage(opts);
@@ -111,6 +111,30 @@ await check('guide page labels the PDF, EPUB and lab kit downloads as v1.0.0 edi
   const text = await page.textContent('main');
   assert.ok(!/FULL EBOOK|All 72 lessons, diagrams/.test(text), 'no wording that presents the downloads as the current full course');
   await page.context().close();
+});
+
+await check('how-to manual: reachable from the main navigation, readable, and its links navigate', async () => {
+  const page = await newPage();
+  await page.click('#main-nav a[data-section=manual]');
+  await page.waitForSelector('.manual h1');
+  assert.equal(await page.evaluate(() => location.hash), '#manual');
+  assert.match((await page.textContent('.manual h1')).replace(/\s+/g, ' '), /How to use Victorious Networking Academy/);
+  assert.ok(await page.locator('.manual h2').count() >= 16, 'sixteen sections');
+  assert.match(await page.textContent('#main-nav a.active'), /How-to manual/);
+  const text = await page.textContent('.manual');
+  for (const s of ['apk-debug-signed', 'framework.victorious.networking.v2', 'INTERNET', 'Subnet drills', 'Packet simulator', 'scene buttons']) assert.ok(text.includes(s), s);
+  await page.click('.manual a[href="#review"]');
+  await page.waitForSelector('#feature-root');
+  assert.equal(await page.evaluate(() => location.hash), '#review');
+  await page.context().close();
+  const phone = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await phone.click('#menu-btn');
+  await phone.click('#main-nav a[data-section=manual]');
+  await phone.waitForSelector('.manual h1');
+  assert.equal(await phone.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, 'no horizontal overflow on a phone');
+  assert.deepEqual(phone.problems, []);
+  await phone.screenshot({ path: join(shots, 'manual-phone.png') });
+  await phone.context().close();
 });
 
 await check('theme toggle cycles auto -> dim -> dark and persists', async () => {
