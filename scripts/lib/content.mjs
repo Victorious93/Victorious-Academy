@@ -5,6 +5,7 @@
 //   intro.md   guide.md   manual.md (the in-app how-to manual)
 //   lessons/NN-slug.md   labs/NN-slug.md
 // A lesson/lab file is a JSON front-matter block between `---` lines, then a Markdown body.
+import { questionProblems } from '../../web/qtypes.mjs';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -62,14 +63,7 @@ export function buildCourse(root) {
   const checkQuiz = (quiz, where, min, max) => {
     if (!Array.isArray(quiz) || quiz.length < min || quiz.length > max) return fail(`${where}: needs ${min}-${max} questions`);
     quiz.forEach((q, i) => {
-      const w = `${where} question ${i + 1}`;
-      if (!q.question?.trim()) fail(`${w}: empty question`);
-      if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 4) fail(`${w}: needs 2-4 options`);
-      else {
-        if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) fail(`${w}: answer index out of range`);
-        if (new Set(q.options.map(o => o.trim().toLowerCase())).size !== q.options.length) fail(`${w}: duplicate options`);
-      }
-      if (!q.explanation?.trim()) fail(`${w}: missing explanation`);
+      for (const problem of questionProblems(q)) fail(`${where} question ${i + 1}: ${problem}`);
     });
   };
 
