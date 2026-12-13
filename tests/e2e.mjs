@@ -691,6 +691,32 @@ await check('quiz engine: instant check, retry missed only, pass marks read, ass
   await page.context().close();
 });
 
+await check('goals: daily goal persists, any study activity counts, next best action links onward', async () => {
+  const page = await newPage();
+  await page.waitForSelector('.goals-band');
+  assert.equal(await page.getAttribute('#next-best-action', 'href'), '#lesson/1');
+  await page.selectOption('#daily-goal', '1');
+  await page.waitForSelector('#daily-goal option[value="1"][selected]', { state: 'attached' });
+  assert.equal((await progress(page)).goal, 1);
+  await go(page, 'lesson/1');
+  await page.click('[data-action=complete]');
+  await go(page, 'home');
+  await page.waitForSelector('.goals-band');
+  assert.match(await page.textContent('.goals-band'), /1 of 1 study activities today · goal met/);
+  assert.match(await page.textContent('.goals-band'), /1 d\s*study streak/);
+  assert.equal(await page.getAttribute('#next-best-action', 'href'), '#lesson/2');
+  await page.reload(); await page.waitForSelector('.goals-band');
+  assert.equal(await page.inputValue('#daily-goal'), '1');
+  const p = await progress(page);
+  assert.equal(Object.values(p.activity).reduce((a, b) => a + b, 0), 1);
+  // a track lab also counts
+  await go(page, 'track/git/lab');
+  await page.click('[data-taction="lab-done"]');
+  assert.equal(Object.values((await progress(page)).activity).reduce((a, b) => a + b, 0), 2);
+  assert.deepEqual(page.problems, []);
+  await page.context().close();
+});
+
 await check('keyboard: skip link, menu escape and focus management on phone', async () => {
   const page = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await page.click('#menu-btn');

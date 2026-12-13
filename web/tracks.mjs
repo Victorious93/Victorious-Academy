@@ -53,7 +53,7 @@ export function sanitizeTrackState(value, tracks) {
   return out;
 }
 
-export function createTracks({ getCourse, persistState, toast }) {
+export function createTracks({ getCourse, persistState, toast, onActivity = () => {} }) {
   let state = freshTrackState();
   const tracks = () => getCourse().tracks ?? [];
   const find = id => tracks().find(t => t.id === id);
@@ -164,13 +164,14 @@ export function createTracks({ getCourse, persistState, toast }) {
       const cur = state.done[id] ?? [];
       const next = cur.includes(n) ? cur.filter(x => x !== n) : [...cur, n];
       if (next.length) state.done[id] = next; else delete state.done[id];
+      if (next.includes(n)) onActivity();
       save();
       b.textContent = next.includes(n) ? 'Marked as read' : 'Mark as read';
       b.setAttribute('aria-pressed', String(next.includes(n)));
     } else if (b.dataset.taction === 'lab-done') {
       const id = b.dataset.track;
       if (!find(id)?.lab) return true;
-      if (state.labs[id]) delete state.labs[id]; else state.labs[id] = true;
+      if (state.labs[id]) delete state.labs[id]; else { state.labs[id] = true; onActivity(); }
       save();
       b.textContent = state.labs[id] ? 'Practice recorded' : 'Record practice completed';
       b.setAttribute('aria-pressed', String(!!state.labs[id]));
@@ -185,6 +186,7 @@ export function createTracks({ getCourse, persistState, toast }) {
       if (!t?.finalExam.length) return true;
       try {
         state.exams[t.id] = gradeForm(examForm, t.finalExam);
+        onActivity();
         save();
         examForm.querySelector('.quiz-result').innerHTML = feedbackHtml(t.finalExam, state.exams[t.id]);
       } catch (err) { toast(err.message); }
@@ -198,6 +200,7 @@ export function createTracks({ getCourse, persistState, toast }) {
       const result = gradeForm(form, l.quiz);
       resetRetry(form);
       (state.quizzes[id] ??= {})[String(l.n)] = result;
+      onActivity();
       let marked = false;
       if (passed(result) && !isDone(id, l.n)) { state.done[id] = [...(state.done[id] ?? []), l.n]; marked = true; }
       save();
