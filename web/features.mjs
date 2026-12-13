@@ -6,6 +6,7 @@
 // styles).
 
 import { escapeHtml as e } from './core.mjs';
+import { logActivity } from './goals.mjs';
 import { buildCards, buildSession, review, summarize, touchStreak, liveStreak, dayNumber, shuffle, isLeech } from './srs.mjs';
 import { DRILL_TYPES, makeDrill, checkAnswer, pickType, recordDrill } from './drills.mjs';
 import { journey, SCENARIOS } from './sim.mjs';
@@ -39,7 +40,7 @@ export function createFeatures({ main, getCourse, getProgress, getTrackState = (
 
   function recordStudy() {
     const p = getProgress();
-    p.streak = touchStreak(p.streak, dayNumber());
+    logActivity(p, dayNumber());
   }
 
   // ---- review and flashcards ----------------------------------------------

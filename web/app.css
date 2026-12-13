@@ -111,3 +111,5 @@ select.field{appearance:auto}
 
 /* Quiz engine: per-question check, inline feedback and retry-missed mode. */
 .question[hidden]{display:none}.question .button-row{margin-top:10px}.small-button{padding:8px 14px;font-size:14px}.q-feedback:empty{display:none}.q-feedback .feedback{margin-top:10px}.retry-note{margin:8px 0 12px}
+/* Goals dashboard on the overview page. */
+.goals-band{margin-top:18px}.goals-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px}.goal-line{margin:0 0 8px}#goal-progress{width:100%;margin-bottom:14px}.goals-band select{max-width:260px}.week-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;list-style:none;padding:0;margin:14px 0 0}.week-bars li{display:flex;flex-direction:column;align-items:center;padding:8px 0;background:var(--raised);border:1px solid var(--line2);border-radius:10px}.bar-count{font-weight:700;color:var(--accent)}.bar-day{font-size:13px;color:var(--muted)}.next-action{margin-top:18px}@media(max-width:850px){.goals-grid{grid-template-columns:1fr}}
