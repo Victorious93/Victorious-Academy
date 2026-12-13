@@ -66,7 +66,7 @@ The app records study progress on the device. Marking a lesson complete is a stu
 
 ## Assessment and completion
 
-There are three quiz questions per lesson, level gates, 24 guided labs and a 30-question final assessment. Recommended completion: at least 80 percent on the quizzes and final assessment, every core lab completed with evidence, and at least 80 out of 100 on the capstone rubric. These are course standards, not an accredited degree or a claim of professional certification. Practical skill is demonstrated through reproducible outcomes and explanations.
+Lessons 1 to 12 have six quiz questions each and lessons 13 to 72 have three. The study guide describes a practical gate for each level; the gates are self-checks that help you choose where to start, and the app does not lock any lesson behind them. There are also 24 guided labs and a 30-question final assessment. Recommended completion: at least 80 percent on the quizzes and final assessment, every core lab completed with evidence, and at least 80 out of 100 on the capstone rubric. These are course standards, not an accredited degree or a claim of professional certification. Practical skill is demonstrated through reproducible outcomes and explanations.
 
 Begin each hands-on activity with the named practice target and an agreed scope. RF work in this course uses synthetic signals, receive-only observation or a properly attenuated, enclosed test setup. USB demonstrations type visible text into a practice editor. Radio emission, electrical compatibility and firmware recovery have specific constraints explained where they affect the exercise.
 
