@@ -122,3 +122,5 @@ select.field{appearance:auto}
 .mastery-list{display:grid;gap:12px;margin:12px 0 8px}.mastery-row progress{width:100%}.mastery-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:4px}.mastery-head a{color:var(--accent)}.placement-band{margin-top:18px}
 /* Question types: ordering slots and typed answers. */
 .order-slot{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}.typed-answer{max-width:360px}
+/* Notes hub and mistakes notebook. */
+.mistake-list{list-style:none;padding:0;display:grid;gap:12px}.mistake h3{font-size:17px;margin:10px 0}.wrong-answer{color:var(--danger-fg)}.note-text{white-space:pre-wrap;color:var(--text-body)}.note-card h3 a{color:var(--accent)}
