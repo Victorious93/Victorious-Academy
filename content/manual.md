@@ -1,6 +1,6 @@
 # How to use Victorious Networking Academy
 
-This manual describes what the app does today, edition 2.3.0. Everything here works offline. Nothing in the app needs an account or a network connection.
+This manual describes what the app does today, edition 2.4.0. Everything here works offline. Nothing in the app needs an account or a network connection.
 
 ## 1. Getting around
 
@@ -159,6 +159,15 @@ Two buttons at the bottom of the sidebar, under the theme button, make reading e
 * **Notes** shows every note you saved on a core lesson, with a search box. In a browser, **Export notes (Markdown)** saves them as a text file. In the Android app, notes are included in the progress backup.
 * **Bookmarks** lists your bookmarked lessons.
 * Nothing new is stored for this page; it is built from your existing progress.
+### Practice exams and the progress certificate
+
+**Practice exams** in the sidebar builds a timed practice exam from questions already in the course. These are **practice exams from course content: not official exams, and not mapped to any certification's objectives.**
+
+* Choose where the questions come from (the networking course, or one Academy track), how many (10, 20, 30 or 50) and a time limit (10 to 60 minutes, or untimed). Questions are spread across the levels or lessons of that source and shuffled, so each exam is different.
+* A timer counts down at the top. When it reaches zero the exam is submitted, and unanswered questions count as wrong. **Submit exam** asks first if any question is unanswered. **Quit without saving** or leaving the page ends the exam without a result.
+* The result shows your score against the 80% practice mark, a **weak-area report** (each level, track level or assessment, weakest first, linking back to the lessons), and every missed question with the answer and explanation.
+* The last 20 results are kept on this device under their own storage key; they are not part of the progress backup.
+* **Progress certificate** (from the exam page) turns your own progress into a one-page record: lessons read, quiz accuracy, final assessment, labs, fully read Academy tracks and your best practice exam per source, with your name and today's date. It is dark on screen; **Print or save as PDF** prints it black on white in a browser. The Android app may not offer printing, so take a screenshot there. The certificate says plainly that it is a self-reported study record, not an official certificate or exam result.
 
 ## 13. My progress: backup, export and import
 
@@ -189,7 +198,7 @@ Export a backup before you uninstall the app, clear its storage, or change phone
 
 ## 15. Installing and updating the APK
 
-* **App identity.** Package id **framework.victorious.networking.v2**, launcher name **Victorious Networking**, version 2.3.0 (version code 5), for Android 7.0 (API 24) and newer.
+* **App identity.** Package id **framework.victorious.networking.v2**, launcher name **Victorious Networking**, version 2.4.0 (version code 6), for Android 7.0 (API 24) and newer.
 * **Installs beside v1.** The version 1.0.0 app used a different package id and its signing key is no longer available, so Android cannot update it. This app has its own package id and installs **next to** v1. Your v1 progress is not shared automatically: export a backup in v1, then import it here (section 13).
 * **Where the APK comes from.** The project's GitHub Actions workflow builds the APK and uploads it as an artifact named **apk-debug-signed**. As the name says, that APK is signed with the **debug** key. It is fine for your own phone and testing, and it is not a Play Store release. You may need to allow installs from the app you use to open the file (Android asks).
 * **Updating.** Android only updates an app when the new APK is signed with the same key as the installed one. The debug key is created on the build machine, so APKs from different CI runs may be signed with different keys [Likely]. If Android refuses the update, **export a backup first**, uninstall the app, install the new APK, then import the backup.

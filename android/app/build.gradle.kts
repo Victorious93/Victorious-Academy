@@ -23,8 +23,8 @@ android {
         applicationId = "framework.victorious.networking.v2" // new id: installs beside v1.0.0 (whose signing key is unavailable)
         minSdk = 24
         targetSdk = 36
-        versionCode = 5
-        versionName = "2.3.0"
+        versionCode = 6
+        versionName = "2.4.0"
     }
 
     signingConfigs {
