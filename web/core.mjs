@@ -14,7 +14,7 @@ const MAX_SRS_CARDS=5000;
 
 export function freshProgress() {
   return {schema:SCHEMA, completed:[], bookmarks:[], notes:{}, quizzes:{}, labs:[], final:null, lastLesson:1,
-    srs:{}, drills:{attempted:0,correct:0,byType:{}}, streak:{last:null,count:0,best:0}, videoState:{}};
+    srs:{}, drills:{attempted:0,correct:0,byType:{}}, streak:{last:null,count:0,best:0}, videoState:{}, activity:{}, goal:3};
 }
 
 function ids(values,max) {
@@ -66,6 +66,14 @@ function sanitizeStreak(value) {
   return {last,count:int(value.count,0,100000,'streak'),best:int(value.best,0,100000,'best streak')};
 }
 
+function sanitizeActivity(value) {
+  if(value===undefined) return {};
+  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length>400) throw new Error('Invalid activity record.');
+  const out={};
+  for(const [d,n] of Object.entries(value)) { if(!/^\d{1,6}$/.test(d)) throw new Error('Invalid activity day.'); out[String(Number(d))]=int(n,0,100000,'activity count'); }
+  return out;
+}
+
 export function sanitizeProgress(value) {
   if (!value || typeof value!=='object' || (value.schema!==1 && value.schema!==SCHEMA)) throw new Error('Unsupported progress file.');
   const out=freshProgress();
@@ -86,6 +94,8 @@ export function sanitizeProgress(value) {
   if(Number.isInteger(value.lastLesson)&&value.lastLesson>=1&&value.lastLesson<=72) out.lastLesson=value.lastLesson;
   out.srs=sanitizeSrs(value.srs);out.drills=sanitizeDrills(value.drills);out.streak=sanitizeStreak(value.streak);
   out.videoState=sanitizeVideoState(value.videoState);
+  out.activity=sanitizeActivity(value.activity);
+  if(value.goal!==undefined) out.goal=int(value.goal,1,50,'daily goal');
   return out;
 }
 
