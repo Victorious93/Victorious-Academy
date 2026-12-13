@@ -2,6 +2,7 @@ import {escapeHtml as e,freshProgress,sanitizeProgress,reconcile,subnet,lookup,p
 import {createFeatures} from './features.mjs';
 import {search} from './search.mjs';
 import {initThemeToggle} from './theme.mjs';
+import {initReadingControls} from './reading.mjs';
 import {createTracks,TRACKS_KEY} from './tracks.mjs';
 import {goalsBand,logActivity} from './goals.mjs';
 import {dayNumber} from './srs.mjs';
@@ -182,6 +183,7 @@ window.addEventListener('pagehide',pauseVideos);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseVideos();});
 async function boot(){try{const responses=await Promise.all([fetch('course.json'),fetch('videos.json')]);if(responses.some(r=>!r.ok))throw new Error('Course files are unavailable.');[course,videos]=await Promise.all(responses.map(r=>r.json()));reconcile(progress,course);let rawTracks=null;try{rawTracks=localStorage.getItem(TRACKS_KEY);}catch{}tracksApi.load(rawTracks);const tc=document.querySelector('#tracks-count');if(tc)tc.textContent=String(tracksApi.count());render();}catch(err){main.innerHTML=title('COURSE LOADING','The course could not open.',err.message)+'<p class="muted">Reload this page. Your existing progress is kept on this device.</p>';}}
 initThemeToggle(document.querySelector('#theme-btn'));
+initReadingControls(document.querySelector('#text-btn'),document.querySelector('#spacing-btn'));
 // Native bridges accept packaged assets and documents selected by the user.
 window.VictoriousAndroid={pauseVideos,receiveInventoryReport,importProgress(json){
  try{
