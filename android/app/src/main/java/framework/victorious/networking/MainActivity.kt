@@ -168,7 +168,7 @@ class MainActivity : ComponentActivity(), CourseBridge.Host {
             setSupportZoom(false)
             setGeolocationEnabled(false)
         }
-        // The course implements its own light and dark themes; do not let the WebView invert them.
+        // The course implements its own dark and dim themes; do not let the WebView re-colour them.
         if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
             WebSettingsCompat.setAlgorithmicDarkeningAllowed(view.settings, false)
         }
@@ -339,12 +339,13 @@ class MainActivity : ComponentActivity(), CourseBridge.Host {
         }
     }
 
-    override fun setTheme(light: Boolean) = runOnUiThread {
+    override fun setTheme(dim: Boolean) = runOnUiThread {
+        // Both themes are dark, so the system-bar icons are always light-on-dark.
         WindowCompat.getInsetsController(window, root).apply {
-            isAppearanceLightStatusBars = light
-            isAppearanceLightNavigationBars = light
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
         }
-        root.setBackgroundColor(if (light) 0xFFF3F6FA.toInt() else 0xFF0C1420.toInt())
+        root.setBackgroundColor(if (dim) 0xFF151C2E.toInt() else 0xFF0B0F1A.toInt())
     }
 
     // ---- File helpers (run on the io thread) --------------------------------------------------
