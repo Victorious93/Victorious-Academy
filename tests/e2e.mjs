@@ -79,10 +79,10 @@ await check('home loads with no console errors, CSP violations or failed request
   await page.context().close();
 });
 
-await check('every route renders and nothing overflows horizontally (desktop + phone, light + dark)', async () => {
+await check('every route renders and nothing overflows horizontally (desktop + phone, dim + dark)', async () => {
   const routes = ['home', 'course', 'lesson/1', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/72', 'tracks', 'track/linux', 'track/linux/1', 'track/kali/3', 'track/a-plus/5', 'track/network-plus/3', 'track/ai/4', 'track/hak5/5', 'track/raspberry-pi/3', 'track/esp32/4', 'track/linux/lab', 'track/linux/exam', 'track/ai/lab', 'track/esp32/exam', 'track/computer-science/7', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'inventory', 'glossary', 'progress', 'guide', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
   for (const [label, opts] of [['desktop', {}], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
-    for (const theme of ['dark', 'light']) {
+    for (const theme of ['dark', 'dim']) {
       const page = await newPage(opts);
       await page.evaluate(t => { localStorage.setItem('victorious-theme', t); }, theme);
       await page.reload(); await page.waitForSelector('.hero');
@@ -113,15 +113,41 @@ await check('guide page labels the PDF, EPUB and lab kit downloads as v1.0.0 edi
   await page.context().close();
 });
 
-await check('theme toggle cycles auto -> light -> dark and persists', async () => {
+await check('theme toggle cycles auto -> dim -> dark and persists', async () => {
   const page = await newPage({ colorScheme: 'dark' });
   assert.equal(await page.textContent('#theme-btn'), 'Theme: Auto');
-  await page.click('#theme-btn'); assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'light');
+  await page.click('#theme-btn'); assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dim');
+  assert.equal(await page.textContent('#theme-btn'), 'Theme: Dim');
   await page.click('#theme-btn'); assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
   await page.click('#theme-btn'); assert.equal(await page.textContent('#theme-btn'), 'Theme: Auto');
   await page.click('#theme-btn'); await page.reload(); await page.waitForSelector('.hero');
-  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'light');
-  await page.screenshot({ path: join(shots, 'home-light.png') });
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dim');
+  await page.screenshot({ path: join(shots, 'home-dim.png') });
+  await page.context().close();
+});
+
+await check('there is no white UI: auto under a light operating system, a stored light value and the dark neon palette', async () => {
+  const paint = page => page.evaluate(() => {
+    const rgb = sel => getComputedStyle(document.querySelector(sel)).backgroundColor;
+    return { theme: document.documentElement.dataset.theme, body: rgb('body'), sidebar: rgb('.sidebar'), card: rgb('.card'), meta: document.querySelector('meta[name=theme-color]').content };
+  });
+  const notWhite = p => { for (const k of ['body', 'sidebar', 'card']) { const sum = p[k].match(/\d+/g).slice(0, 3).reduce((x, y) => x + Number(y), 0); assert.ok(sum < 240, k + ' is not dark: ' + p[k]); } };
+  // Auto while the operating system asks for a light appearance: dim, never white.
+  let page = await newPage({ colorScheme: 'light' });
+  let p = await paint(page); assert.equal(p.theme, 'dim'); assert.equal(p.body, 'rgb(21, 28, 46)'); notWhite(p);
+  await page.context().close();
+  // A preference saved by an older edition as "light" reads as dim and is rewritten.
+  page = await newPage({ colorScheme: 'light' });
+  await page.evaluate(() => localStorage.setItem('victorious-theme', 'light')); await page.reload(); await page.waitForSelector('.hero');
+  p = await paint(page); assert.equal(p.theme, 'dim'); notWhite(p);
+  assert.equal(await page.textContent('#theme-btn'), 'Theme: Dim');
+  assert.equal(await page.evaluate(() => localStorage.getItem('victorious-theme')), 'dim');
+  await page.context().close();
+  // Auto under a dark operating system is the neon default.
+  page = await newPage({ colorScheme: 'dark' });
+  p = await paint(page); assert.equal(p.theme, 'dark'); assert.equal(p.body, 'rgb(11, 15, 26)'); assert.equal(p.meta, '#0B0F1A'); notWhite(p);
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.button')).backgroundColor), 'rgb(0, 229, 255)');
+  await page.screenshot({ path: join(shots, 'home-dark.png') });
   await page.context().close();
 });
 
