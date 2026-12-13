@@ -25,6 +25,7 @@
 - **Security tools** adds hands-on WireGuard setup, Nmap inventory, and Burp Suite HTTP analysis, with defensive case studies for Metasploit, BeEF, and the Social-Engineer Toolkit.
 - **Nmap inventory comparison** opens from Calculators and the Nmap track. Compare two saved XML reports offline, with samples and a separate view of one-sided port observations.
 - **Edition 2.x learning tools:** spaced-repetition review (core questions, glossary and every Academy track lesson question) and flashcards, randomized subnetting drills, a packet-journey simulator, ranked search, a dark neon theme with a dim variant, video scene markers and an expanded Level 1 and Level 2 (lessons 1 to 12).
+- **How-to manual** built into every APK (sidebar: *How-to manual*): navigation, lessons, labs, quizzes, tracks, review, drills, simulator, progress backups, privacy, and installing and updating the APK.
 - **Private by design:** the app declares **no `INTERNET` permission** and requests no permissions at all. It runs the course in a locked-down Android WebView.
 - **Companion videos:** Six offline lessons feature Kokoro narration, captions, transcripts, and chapter links. The app remembers each video's playback speed and position.
 - Planned work includes deeper core and track lessons and updated ebook and lab files. The current ebook and lab kit match edition 1.0.0.

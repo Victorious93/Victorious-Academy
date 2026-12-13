@@ -15,6 +15,7 @@ Confidence labels: **[Certain]** verified by running or inspecting it in this bu
 | Academy tracks (27 subjects, 165 lessons) | Available offline | The six security tools tracks add 24 lessons, 168 lesson quiz questions, six capstones and six final assessments. The Programming and Mobile pathways (Python, Kotlin, Android, iPhone with Swift) add 24 more lessons, and the Java, TypeScript, Git and SQL tracks add 24 more (see below). Kotlin, Android and Swift code samples were **not compiled**; see the Programming and Mobile tracks note below. |
 | Deeper lesson content | **In progress** | Levels 1 and 2 (lessons 1 to 12) expanded to roughly 900 to 1,250 words each with six questions each. Lessons 13 to 72 unchanged from v1.0.0 |
 | Video | Updated | Six offline lessons with Kokoro narration, 48 kHz AAC-LC audio, English captions, transcripts, and chapter links. Playback speed and position are saved per video and included in progress backups. |
+| In-app how-to manual | Finished | `content/manual.md`, rendered by the content pipeline and shown at `#manual` (sidebar: *How-to manual*). Covers navigation, the course, labs, quizzes, Academy tracks, review, drills, simulator, search, videos, the theme, progress backup and import (including v1 backups), privacy and offline use, installing and updating the APK, and troubleshooting. Written from the code as it behaves; the Android behaviour is **not device-tested**. |
 | Ebook (PDF/EPUB) and lab kit | **Stale** | Still the v1.0.0 files. They do not contain the Level 1 expansion |
 
 ## 2. Artifacts
@@ -33,6 +34,7 @@ web/*  ------------------------------------------------------+--> build/course/ 
 media/videos, legacy/downloads -------------------------------+
 ```
 
+* **How-to manual**: `content/manual.md` is rendered with pandoc into `course.manualHtml` (`scripts/lib/content.mjs`) and shown by `manual()` in `web/app.js` at `#manual`. Every APK ships it. Its links must be in-app routes only (the app is offline). `tests/manual.test.mjs` checks that it exists, is reachable from the sidebar, covers every required topic, and that its numbers (lesson, lab, track and question counts, review gaps, playback speeds, package id, version, no permissions) match the course data and the Android project, so it cannot silently go stale.
 * **Content**: each lesson is `content/lessons/NN-slug.md`, with a JSON front-matter block (id, title, level, visual, references, quiz) and a Markdown body. `scripts/build-content.mjs` validates everything (numbering, quiz shape, references exist, visuals exist, duplicate options) and renders HTML with `pandoc -f markdown -t html5 --no-highlight`.
 * **Web app**: ES modules, no framework, no network. `core.mjs` (progress schema, subnet maths), `srs.mjs` (Leitner scheduler), `drills.mjs`, `sim.mjs`, `search.mjs`, `features.mjs` (review, drills and simulator views), `theme.mjs`, `app.js` (router and the original views). Strict CSP (`style-src 'self'`): no inline styles anywhere.
 * **Android**: one `MainActivity` and a WebView. `AssetPolicy` (pure Kotlin) decides what may be served and which bridge calls are allowed. `CourseBridge` is the only door from JavaScript to native code. Every host other than the app's own origin is answered with HTTP 403, and the manifest has **no INTERNET permission**. **[Certain]** (`aapt2 dump xmltree`)
@@ -78,6 +80,8 @@ cd android && ./gradlew :app:lintRelease :app:testReleaseUnitTest :app:assembleR
 ```
 
 Signing: put `storeFile`, `storePassword`, `keyAlias`, `keyPassword` in `android/keystore.properties` (git-ignored) or set `VICTORIOUS_KEYSTORE`, `VICTORIOUS_KEYSTORE_PASSWORD`, `VICTORIOUS_KEY_ALIAS`, `VICTORIOUS_KEY_PASSWORD`. Without them the release build is signed with the debug key and Gradle warns. **Back up the release keystore: losing it means users must uninstall to update.**
+
+**When behaviour changes, update `content/manual.md` in the same PR.** The tests catch changed numbers and renamed sidebar items; they cannot catch a changed explanation, so read the matching manual section.
 
 Editing a lesson: change the `.md` file, run `npm run assemble`, run the tests. `tests/content.test.mjs` lists which lessons are expanded (`EXPANDED`); untouched lessons must still equal v1.0.0 exactly. Add a lesson id to that set when you expand it.
 
