@@ -11,7 +11,7 @@ Confidence labels: **[Certain]** verified by running or inspecting it in this bu
 | Source tree reconstructed from the v1.0.0 APK | Finished | `web/`, `content/`, `media/`, `legacy/` |
 | Content pipeline (Markdown to course JSON) | Finished | Reproduces all 96 v1.0.0 lessons and labs byte for byte. **[Certain]** (tests) |
 | Android shell (Kotlin, Gradle, API 24 to 36) | Finished, **not run on a device** | Compiles, lints, unit-tests, signs. No emulator was available. **[Certain]** for build, **[Guessing]** for runtime behaviour on hardware |
-| Learning mechanics | Finished | Spaced repetition, flashcards, drills, packet simulator, light/dark theme, ranked search |
+| Learning mechanics | Finished | Spaced repetition, flashcards, drills, packet simulator, dark neon theme with a dim variant, ranked search |
 | Academy tracks (27 subjects, 165 lessons) | Available offline | The six security tools tracks add 24 lessons, 168 lesson quiz questions, six capstones and six final assessments. The Programming and Mobile pathways (Python, Kotlin, Android, iPhone with Swift) add 24 more lessons, and the Java, TypeScript, Git and SQL tracks add 24 more (see below). Kotlin, Android and Swift code samples were **not compiled**; see the Programming and Mobile tracks note below. |
 | Deeper lesson content | **In progress** | Levels 1 and 2 (lessons 1 to 12) expanded to roughly 900 to 1,250 words each with six questions each. Lessons 13 to 72 unchanged from v1.0.0 |
 | Video | Updated | Six offline lessons with Kokoro narration, 48 kHz AAC-LC audio, English captions, transcripts, and chapter links. Playback speed and position are saved per video and included in progress backups. |
@@ -63,7 +63,8 @@ Verified by running in the build container **[Certain]**: every Python block in 
 2. **Own asset server instead of `WebViewAssetLoader`'s handler.** The stock handler guesses `.mjs` files as plain text, which breaks ES modules, and it does not do HTTP Range requests, which video seeking needs.
 3. **Progress schema v2** is a strict superset of v1; v1 backups import and upgrade. When a lesson's quiz changes shape, old attempts for that lesson are dropped (`reconcile` in `core.mjs`) rather than mis-graded. Expanded lessons keep their original questions first so review-card ids stay stable.
 4. **Strict validation at build time** rather than trusting content authors: a bad quiz answer index or a dangling reference fails the build.
-5. **Inline styles removed from rendered content.** v1 shipped pandoc tables with `style=` attributes that its own CSP silently blocked.
+5. **Dark only, no light theme.** Fleet rule: no white backgrounds. `web/app.css` defines the default dark theme (background `#0B0F1A`, accents cyan `#00E5FF` and magenta `#FF2BD6`) and a softer `dim` variant. The theme button cycles Auto, Dim, Dark. *Auto* uses Dark, or Dim when the phone asks for a light appearance, and never white. A saved "light" preference from an older edition is read as Dim. `tests/theme.test.mjs` checks the palette and that text meets WCAG AA contrast (4.5:1) on every panel colour. On Android the window, status bar and navigation bar are dark in every mode (`window_bg` is `#0B0F1A`). **Known exceptions:** (a) the 18 visual-atlas infographics are image files with light backgrounds baked in; they were not re-rendered and still show as light cards inside the dark page; (b) the print stylesheet stays black on white, because it targets paper. **[Certain]** for the CSS and tests; how it looks on a real phone has not been checked.
+6. **Inline styles removed from rendered content.** v1 shipped pandoc tables with `style=` attributes that its own CSP silently blocked.
 
 ## 5. Build, test, maintain
 
@@ -72,7 +73,7 @@ Requirements: Node 22+, pandoc, JDK 17+, Android SDK (platform 36, build-tools 3
 ```bash
 npm run assemble      # validate content, render course.json, build build/course/
 npm run test:unit     # node tests: schema, SRS, drills, simulator, search, content pipeline
-npm run test:e2e      # headless Chromium: every route, light/dark, phone width, flows
+npm run test:e2e      # headless Chromium: every route, dim/dark, phone width, flows
 cd android && ./gradlew :app:lintRelease :app:testReleaseUnitTest :app:assembleRelease
 ```
 

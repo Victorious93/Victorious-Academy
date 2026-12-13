@@ -18,7 +18,7 @@ class CourseBridge(private val host: Host) {
         fun openEbook()
         fun openExternal(url: String)
         fun saveAsset(path: String)
-        fun setTheme(light: Boolean)
+        fun setTheme(dim: Boolean)
     }
 
     @JavascriptInterface
@@ -47,9 +47,9 @@ class CourseBridge(private val host: Host) {
         if (AssetPolicy.isDownloadable(path)) host.saveAsset(path)
     }
 
-    /** Lets the web theme drive the system-bar icon colours. Anything other than "light" means dark. */
+    /** Lets the web theme drive the window colour behind the page. The course is dark only: "dim" is the softer dark variant, anything else is the default dark. */
     @JavascriptInterface
-    fun setTheme(theme: String) = host.setTheme(theme == "light")
+    fun setTheme(theme: String) = host.setTheme(theme == "dim")
 
     companion object {
         const val MAX_JSON_CHARS = 1_000_000
