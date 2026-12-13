@@ -1,0 +1,160 @@
+# How to use Victorious Networking Academy
+
+This manual describes what the app does today, edition 2.2.0. Everything here works offline. Nothing in the app needs an account or a network connection.
+
+## 1. Getting around
+
+* **Navigation.** On a wide screen the sidebar is always visible. On a phone, tap **Menu** at the top left to open it and **Close menu** (or press the Escape key) to close it. The sidebar lists: [Overview](#home), How-to manual (this page), [Academy tracks](#tracks), [Course library](#course), [Review and flashcards](#review), [Subnet drills](#drills), [Packet simulator](#simulator), [Practice labs](#labs), [Visual atlas](#atlas), [Video lessons](#videos), [Hardware field guide](#hardware), [Calculators](#toolkit), [Glossary and references](#glossary), [My progress](#progress), and [Study guide and downloads](#guide).
+* **Overview.** The home page shows a **Begin the course** button (it becomes **Continue learning** once you have marked a lesson as read and takes you to the lesson you opened last), a **Today** band with your review status, the twelve course levels, and a grid of every Academy track.
+* **Back button (Android).** Back moves to the previous page inside the app. When there is no previous page, it leaves the app.
+* **Skip link and keyboard.** The first Tab stop is **Skip to content**. The Escape key closes the phone menu.
+* **Text size.** The app follows the font size set in Android settings, between 80% and 200%.
+* **Your place is remembered.** Opening a lesson saves it as your last lesson, and Academy tracks remember your last track lesson.
+
+## 2. The networking course
+
+The **Course library** holds **72 lessons** in **12 levels** of six lessons each: Connections, Addressing, Local networks, Applications, Operations, Advanced networks, Engineering, Kali Linux, Pi and ESP32, Radio and HackRF, Hak5 foundations, and Hak5 practice.
+
+Each lesson page has:
+
+* the lesson text, with an estimated reading time;
+* a link to a companion video when one covers the lesson;
+* a list of primary references and course cross-references;
+* a checkpoint quiz (see section 4);
+* a notes box (up to 10,000 characters) with **Save note**;
+* **Bookmark lesson**, **Mark as read**, and **Previous lesson** and **Next lesson** buttons. On the last lesson, Next leads to the final assessment.
+
+Reading progress, quiz results and lab records are separate. Marking a lesson as read does not record a quiz score, and a quiz score does not mark the lesson as read.
+
+Lessons 1 to 12 (levels 1 and 2) were expanded in edition 2.x. Lessons 13 to 72 are still the version 1.0.0 text. Keep credentials and private data out of your notes.
+
+## 3. Practice labs
+
+**Practice labs** lists **24 labs**. Open one to read its steps. Start with the software topology and add physical equipment only where the lab needs it. The lab list page reminds you to use a disposable Ubuntu practice VM for privileged labs, and to read each prerequisite and cleanup step.
+
+Keep your prediction, exact commands, observations, explanation and cleanup note. **Record practice completed** is a checkbox for your own record. The app cannot check your equipment or your commands. Only run tools on systems and networks that you own or have written permission to test.
+
+The runnable lab files are in the lab kit on **Study guide and downloads**, which is the version 1.0.0 kit (section 11).
+
+## 4. Quizzes and the final assessment
+
+* Every lesson ends with a checkpoint quiz of multiple-choice questions. Answer every question, then press **Check answers**. You see your score and, for every question, the correct answer and an explanation. Your latest attempt for each lesson is saved on the device.
+* The **final assessment** has **30 questions** across the course. The recommended pass is at least 24 correct. Open it from [My progress](#progress) (**Take final assessment**), from the last lesson, or directly at [the final assessment](#final). Practical gates and capstone work are separate from this score.
+* **My progress** shows lessons marked read, the average on attempted lesson questions, practice activities recorded, and your latest final assessment score.
+
+## 5. Academy tracks
+
+**Academy tracks** holds **27 tracks** with **165 lessons**, grouped by pathway: Operating systems, Security distributions, Certifications, Hardware, Foundations, Security tools, Programming and Mobile. Examples are Linux, Arch Linux, Kali Linux, BlackArch, Python, Kotlin, Java, TypeScript, Git and GitHub, SQL and databases, Android app development, iPhone development with Swift, Raspberry Pi, ESP32, WireGuard, Nmap, Burp Suite, Metasploit, BeEF and the Social-Engineer Toolkit.
+
+* The tracks page shows suggested roadmaps, your overall count of lessons read, and a **Continue** button back to your last track lesson.
+* A track page lists what you will be able to do, what to know before you start, its lessons grouped by level (Beginner, Intermediate, Advanced, Pro as each track defines them), a **hands-on lab**, a **final assessment**, and links to related lessons in the full networking course. Certification tracks tell you what to verify with the official exam provider, because exam codes and objectives change.
+* Every track lesson has its own checkpoint quiz and a **Mark as read** button. Track progress is stored separately from the core course progress but is included in the same backup.
+* Every track has **one lab** (about the time shown on the lab page) and one **final assessment** drawn from the whole track. The recommended pass is at least 80% of the questions. **Record practice completed** on a track lab is your own statement that you did the work.
+* Security tools in these tracks are for equipment you own or are explicitly authorised to test.
+
+## 6. Review and flashcards
+
+**Review and flashcards** schedules questions so you see them again just before you would forget them.
+
+* **What becomes a card.** Lesson quiz questions unlock once you mark that lesson as read or take its quiz. Academy track lesson questions unlock the same way from track progress. Final assessment questions and glossary terms unlock after you have marked at least one core lesson as read.
+* **A session** contains every card that is due (the most overdue first), then up to 8 new cards, with at most 24 cards in total. New cards from questions you missed in a quiz come first.
+* **Question cards** are multiple choice. A correct answer moves the card to a longer gap; a wrong answer sends it back to the shortest gap and counts a lapse. A card you miss comes back once more in the same session.
+* **Glossary cards** show a term. Say the definition to yourself, press **Show definition**, then rate yourself **Again**, **Good** or **Easy**. Easy moves the card up two steps instead of one.
+* **Gaps** grow through seven boxes: 1, 2, 4, 8, 16, 32 and 64 days.
+* **Streak and badge.** The sidebar badge shows how many cards are due. Your study streak counts consecutive days with a review or drill answer. A card that has lapsed four times is flagged: re-read the lesson, then try again.
+* Review data is stored on the device and is part of progress backups.
+
+## 7. Subnet drills
+
+**Subnet drills** gives endless randomized subnetting questions with a worked answer after each one. The nine question types are: network address, broadcast address, last usable host, usable host count, prefix to mask, mask to prefix, size a subnet, same subnet?, and longest prefix match. Choose one type, or **Mixed**, which shows the types you get wrong more often.
+
+Do the arithmetic yourself first, then answer. Some questions are multiple choice and some ask you to type an answer. After each answer you see whether it was right, the correct answer, and the working. **Stop** returns to the drill summary, which lists questions answered and accuracy for each type.
+
+## 8. Packet simulator
+
+**Packet simulator** follows one request hop by hop. Choose a scenario: **Printer on the same subnet** or **Web server on another network**. Then change:
+
+* the **starting TTL** (a whole number from 1 to 255);
+* whether the **home router uses NAT**;
+* whether the **client has a default gateway**.
+
+Use **Next step**, **Previous step** and **Restart**. At each step the app shows the hop, an explanation, and the Ethernet, IP and TCP fields, with the fields that changed since the previous step highlighted. If you lower the TTL, remove the gateway, or turn NAT off, the journey changes and may fail with an explanation of why. The addresses come from documentation ranges, so the simulator models no real network and sends no traffic.
+
+## 9. Search
+
+Type in the box at the top of every page and press Enter or **Search**. Search covers lesson titles and text, lab titles and text, Academy track lessons, and glossary terms.
+
+* **Every word you type must appear** in an item for it to match.
+* A word in a title ranks above a word in the text.
+* Upper and lower case and accents do not matter. Letters, digits and the characters . / + # - are kept, other characters separate words.
+* Each group shows up to 25 results with a short snippet.
+
+## 10. Glossary, hardware guide, atlas, calculators and videos
+
+* **Glossary and references.** 132 terms with a filter box that searches terms and definitions, plus an expandable reference registry. Reference links that point outside the app open your phone's browser, which needs its own internet connection. The app itself does not connect.
+* **Hardware field guide.** A dated catalogue of 32 entries covering Hak5 and O.MG product families, legacy and earlier-generation devices, software, accessories and kits, with a filter box. Each card links to the matching lesson and to a primary reference. Treat the dates as a snapshot and check the manufacturer's current information before buying.
+* **Visual atlas.** 18 original diagrams. Open a diagram to see it full size and use Back to return.
+* **Calculators.** IPv4 subnet, longest-prefix route lookup, transfer time and bandwidth-delay product, and raw IQ storage and receiver input level. They calculate models and do not run any network command. There is also **Compare Nmap inventories**: paste or choose a baseline and a follow-up Nmap XML report (UTF-8, up to 2 MiB each), or press **Load sample reports**, then **Compare reports** to see which ports changed. Reports stay on the page and are not uploaded anywhere.
+* **Video lessons.** Six offline videos with English captions, a transcript and a downloadable MP4. Each video has **scene buttons** that jump to a scene, a **Playback speed** menu (0.75x, 1x, 1.25x, 1.5x, 2x), and a **Resume** button when you paused partway. The app remembers your position and speed for each video. Playing a video pauses when you leave the page or the app.
+
+## 11. Study guide and downloads
+
+The **Study guide and downloads** page holds the 36-week study plan and practical gates, plus the PDF, EPUB and lab kit. **These three files are the version 1.0.0 edition.** They were not regenerated and they do not include the edition 2.x expansion of lessons 1 to 12 or the 2.x learning tools. The lessons inside the app are the current course.
+
+* **Save PDF**, **Download EPUB**, **Download lab kit**, video **Transcript** and **Download MP4** open Android's file picker so you choose where to save the file.
+* **Read v1.0.0 ebook offline** opens the PDF in a PDF reader app. If none is installed the app says so, and you can use **Save PDF** instead.
+
+## 12. Dim and dark themes
+
+The app has dark themes only, so it never shows a white screen. The sidebar button cycles three settings:
+
+* **Theme: Auto**: dark, or the softer dim variant if your phone is set to a light appearance.
+* **Theme: Dim**: a softer dark.
+* **Theme: Dark**: the default dark neon theme.
+
+Your choice is remembered. A saved "light" choice from an older edition is shown as Dim. Printing a page uses black text on white paper. The 18 atlas diagrams are pictures with light backgrounds built in, so they still appear as light panels.
+
+## 13. My progress: backup, export and import
+
+Your progress lives only on this device, in the app's own storage. It is not sent anywhere.
+
+* **Export progress backup** saves a JSON file. On Android you choose the location in the system file picker; the suggested name is Victorious-Networking-Progress- followed by the date. In a desktop browser the file is called Victorious-Networking-Progress.json.
+* **Import progress backup** reads a JSON file you choose (up to about 1 MB) and, after you confirm, **replaces** the current progress and notes.
+* The backup contains: lessons marked read, bookmarks, notes, quiz attempts, final assessment, practice records, review schedule, drill statistics, study streak, video positions and speeds, and Academy track progress.
+* **Version 1.0.0 backups work.** A backup exported from the older v1 app imports and is upgraded to the current format. Imported quiz scores are re-graded against the current questions. If a lesson's quiz changed shape, that lesson's old attempt is dropped instead of being scored wrongly.
+* If a file is not a valid backup, the app shows a message ("Import did not change progress") and keeps your current progress.
+* **Reset this device's progress** clears everything the app stores for the course (reading, quiz, lab, bookmark, note, review, drill, video and Academy track records) after a confirmation. Export first.
+* If the app says local storage is unavailable, export a backup before you close it.
+
+Export a backup before you uninstall the app, clear its storage, or change phones. Uninstalling deletes the progress.
+
+## 14. Offline and privacy
+
+* The app declares **no INTERNET permission** and requests **no permissions at all**. It cannot reach a network.
+* All lessons, labs, videos, diagrams and the glossary are packaged inside the app. The web content security policy only allows files that ship inside the app.
+* Files are saved and loaded through Android's file picker, so the app needs no storage permission.
+* Links to websites are handed to your phone's browser. Only http and https links can leave the app.
+* There is no account, tracking or analytics.
+* The manifest allows Android's own backup and device-to-device transfer of app data. Whether your phone uses them depends on your phone's settings. Do not rely on that: export a backup yourself.
+
+## 15. Installing and updating the APK
+
+* **App identity.** Package id **framework.victorious.networking.v2**, launcher name **Victorious Networking**, version 2.2.0 (version code 4), for Android 7.0 (API 24) and newer.
+* **Installs beside v1.** The version 1.0.0 app used a different package id and its signing key is no longer available, so Android cannot update it. This app has its own package id and installs **next to** v1. Your v1 progress is not shared automatically: export a backup in v1, then import it here (section 13).
+* **Where the APK comes from.** The project's GitHub Actions workflow builds the APK and uploads it as an artifact named **apk-debug-signed**. As the name says, that APK is signed with the **debug** key. It is fine for your own phone and testing, and it is not a Play Store release. You may need to allow installs from the app you use to open the file (Android asks).
+* **Updating.** Android only updates an app when the new APK is signed with the same key as the installed one. The debug key is created on the build machine, so APKs from different CI runs may be signed with different keys [Likely]. If Android refuses the update, **export a backup first**, uninstall the app, install the new APK, then import the backup.
+* **Release signing.** A release build is signed with a private keystore that is not stored in the repository, supplied through a keystore.properties file or environment variables. Without it the release build falls back to the debug key. **Back up the release keystore.** If it is lost, nobody can update in place and everyone must uninstall first.
+* This app has built, linted and passed its unit tests in CI. It has not been tested on a real phone or emulator by the project, so please report problems.
+
+## 16. Troubleshooting
+
+* **"The course could not open".** Reload the page, or close and reopen the app. Your saved progress is kept.
+* **"Local storage is unavailable" or "Progress could not be saved".** Export a backup from My progress straight away, then restart the app. If it keeps happening, free some phone storage.
+* **Import says "Unsupported progress file", "Import did not change progress" or that the file is too large.** Choose a backup exported by this app or by v1, not an edited file. Files larger than about 1 MB are refused. On Android you may instead see "The progress backup could not be saved or read.", which means the file could not be read; pick it again.
+* **"No PDF reader is installed".** Install any PDF reader or use **Save PDF** and open the file from your files app.
+* **"No browser is available".** A reference link needs a web browser on the phone.
+* **"The file could not be saved or opened".** Pick a different location in the file picker.
+* **Review shows no cards.** Mark a lesson as read or take its checkpoint quiz. Glossary and final-assessment cards need at least one lesson marked read.
+* **A video does not resume.** Resume appears only after you stopped partway, and a video whose file was updated starts from the beginning.
+* **Text is too small or too large.** Change the font size in Android settings.
+* **Something looks wrong after an update.** Export a backup, then clear or reinstall the app and import it.
