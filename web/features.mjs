@@ -164,7 +164,7 @@ export function createFeatures({ main, getCourse, getProgress, getTrackState = (
         `<button class="choice ${stage === 'feedback' ? (i === drill.answer ? 'right' : i === result.picked ? 'wrong' : '') : ''}" type="button" data-feature="dr-choose" data-i="${i}" ${stage === 'feedback' ? 'disabled' : ''}><span class="choice-key">${LETTERS[i]}</span><span>${e(o)}</span></button>`).join('')}</div>`;
     } else {
       input = `<form data-feature-form="dr-answer"><label class="field-label" for="drill-answer">Your answer</label>
-        <input id="drill-answer" class="field" name="answer" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" ${stage === 'feedback' ? 'disabled' : 'data-autofocus'} value="${stage === 'feedback' ? e(result.input) : ''}">
+        <input id="drill-answer" class="field" name="answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" ${stage === 'feedback' ? 'disabled' : 'data-autofocus'} value="${stage === 'feedback' ? e(result.input) : ''}">
         ${stage === 'ask' ? '<button class="button">Check</button>' : ''}</form>`;
     }
     const feedback = stage === 'feedback'
@@ -201,8 +201,8 @@ export function createFeatures({ main, getCourse, getProgress, getTrackState = (
       <form class="card sim-controls" data-feature-form="sim-form" aria-label="Simulation settings">
         <div><label class="field-label" for="sim-scenario">Scenario</label><select id="sim-scenario" name="scenario" class="field">${Object.entries(SCENARIOS).map(([k, v]) => `<option value="${k}" ${sim.scenario === k ? 'selected' : ''}>${e(v)}</option>`).join('')}</select></div>
         <div><label class="field-label" for="sim-ttl">Starting TTL</label><input id="sim-ttl" name="ttl" class="field" type="number" min="1" max="255" value="${sim.ttl}"></div>
-        <label class="check-row"><input type="checkbox" name="nat" ${sim.nat ? 'checked' : ''}> <span>Home router uses NAT</span></label>
-        <label class="check-row"><input type="checkbox" name="gateway" ${sim.gateway ? 'checked' : ''}> <span>Client has a default gateway</span></label>
+        <label class="check-row"><input type="checkbox" name="nat" aria-label="Home router uses NAT" ${sim.nat ? 'checked' : ''}> <span>Home router uses NAT</span></label>
+        <label class="check-row"><input type="checkbox" name="gateway" aria-label="Client has a default gateway" ${sim.gateway ? 'checked' : ''}> <span>Client has a default gateway</span></label>
       </form><div id="sim-output"></div>
       <p class="muted small">Addresses come from the documentation ranges reserved by RFC 5737 and locally administered MAC addresses, so this models no real network.</p>`;
   }

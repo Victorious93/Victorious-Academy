@@ -717,6 +717,44 @@ await check('goals: daily goal persists, any study activity counts, next best ac
   await page.context().close();
 });
 
+await check('accessibility: text size and spacing persist, focus order through a quiz, every control has a name', async () => {
+  const page = await newPage();
+  const size = () => page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('main p')).fontSize));
+  const before = await size();
+  await page.click('#text-btn'); await page.click('#text-btn');
+  await page.click('#spacing-btn');
+  assert.equal(await page.getAttribute('html', 'data-text'), 'larger');
+  assert.equal(await page.getAttribute('html', 'data-spacing'), 'relaxed');
+  assert.ok((await size()) > before, 'text got larger');
+  assert.match(await page.textContent('#text-btn'), /Larger/);
+  await page.reload(); await page.waitForSelector('.hero');
+  assert.equal(await page.getAttribute('html', 'data-text'), 'larger');
+  assert.equal(await page.getAttribute('html', 'data-spacing'), 'relaxed');
+  // focus order: the first Tab reaches the skip link
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.className), 'skip');
+  // inside a quiz: radio group, then its Check button, then the next question
+  await go(page, 'lesson/3');
+  await page.waitForSelector('form[data-quiz="3"]');
+  await page.focus('fieldset[data-q="0"] input:first-of-type');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.qcheck), '0');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.closest('fieldset')?.dataset.q), '1');
+  // every form control on these routes has an accessible name
+  for (const route of ['home', 'lesson/3', 'review', 'drills', 'simulator', 'toolkit', 'glossary', 'progress', 'final', 'track/git/1']) {
+    await go(page, route);
+    await page.waitForTimeout(60);
+    const unnamed = await page.evaluate(() => [...document.querySelectorAll('main input:not([type=hidden]):not([hidden]), main select, main textarea, main button, aside button')]
+      .filter(el => !(el.getAttribute('aria-label') || el.labels?.length || el.closest('label') || (el.tagName === 'BUTTON' && el.textContent.trim()) || el.getAttribute('aria-labelledby')))
+      .map(el => el.outerHTML.slice(0, 80)));
+    assert.deepEqual(unnamed, [], route + ' has unnamed controls');
+  }
+  assert.ok(await page.locator('form.quiz[aria-label]').count() >= 1);
+  assert.deepEqual(page.problems, []);
+  await page.context().close();
+});
+
 await check('keyboard: skip link, menu escape and focus management on phone', async () => {
   const page = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await page.click('#menu-btn');

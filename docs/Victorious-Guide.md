@@ -1,6 +1,6 @@
 # Victorious Networking Academy: Victorious Framework Guide
 
-Living project guide. Update it whenever the project changes. Last updated: 2026-11-25 (version 2.2.0, deepening pass 1).
+Living project guide. Update it whenever the project changes. Last updated: 2026-12-13 (version 2.3.0, deepening pass 1).
 
 Confidence labels: **[Certain]** verified by running or inspecting it in this build session; **[Likely]** strong inference, not directly verified; **[Guessing]** assumption.
 
@@ -17,12 +17,13 @@ Confidence labels: **[Certain]** verified by running or inspecting it in this bu
 | Video | Updated | Six offline lessons with Kokoro narration, 48 kHz AAC-LC audio, English captions, transcripts, and chapter links. Playback speed and position are saved per video and included in progress backups. |
 | Quiz engine | Finished | `web/quiz.mjs` is shared by core lessons, track lessons and both kinds of final assessment. Options show in a deterministic shuffled order (seeded by quiz and question; inputs keep the original index, so stored answers and v1/v2 backups are unaffected). Practice quizzes have a per-question **Check** with the content's own explanation and **Retry missed questions**; a scored attempt at 80% or more marks the lesson read. Final assessments have no instant check or retry. The content has no per-option rationale, so none is shown. Tests: `tests/quiz.test.mjs` and an e2e check. **[Certain]** (tests) |
 | Goals dashboard | Finished | `web/goals.mjs`: the overview page shows a user-set daily goal (1, 3, 5 or 10 activities), a study streak that counts any study activity (lesson or track lesson marked read, quiz or assessment checked, lab recorded, review or drill answer), last-seven-day stats, and a next-best-action button (due reviews, a failed last quiz, the next unread lesson, the final assessment, then tracks). Stored as optional `goal` and `activity` fields in progress schema v2 (about 60 days kept); older v2 and v1 backups default cleanly. Tests: `tests/goals.test.mjs` and an e2e check. **[Certain]** (tests) |
+| Accessibility and reading comfort | Finished | `web/reading.mjs`: sidebar **Text size** (Normal, Large, Larger, Largest) and **Line spacing** (Normal, Relaxed, Loose) buttons, saved on the device and applied before first paint by `theme-init.js`. Quizzes are labelled forms, drill and simulator inputs have names. `tests/a11y.test.mjs` checks the accent, magenta, code and button-label contrast in both themes against WCAG AA, on top of the existing text-contrast checks in `tests/theme.test.mjs`. An e2e check covers the settings, keyboard focus order through a quiz, and that every control on the main routes has an accessible name. No screen reader was run. **[Certain]** for the tests, **[Guessing]** for real screen-reader behaviour |
 | In-app how-to manual | Finished | `content/manual.md`, rendered by the content pipeline and shown at `#manual` (sidebar: *How-to manual*). Covers navigation, the course, labs, quizzes, Academy tracks, review, drills, simulator, search, videos, the theme, progress backup and import (including v1 backups), privacy and offline use, installing and updating the APK, and troubleshooting. Written from the code as it behaves; the Android behaviour is **not device-tested**. |
 | Ebook (PDF/EPUB) and lab kit | **Stale** | Still the v1.0.0 files. They do not contain the Level 1 expansion |
 
 ## 2. Artifacts
 
-* `build/release/Victorious-Networking-Academy-2.2.0.apk` (generated, not in git). Package id `framework.victorious.networking.v2`, versionCode 4, targetSdk 36, minSdk 24. Signed with a release key that is **not** in this repository.
+* `build/release/Victorious-Networking-Academy-2.3.0.apk` (generated, not in git). Package id `framework.victorious.networking.v2`, versionCode 5, targetSdk 36, minSdk 24. Signed with a release key that is **not** in this repository.
 * `web/` application code. `content/` lesson, lab, quiz, glossary and reference sources. `media/videos/` video, captions, transcripts. `legacy/` the exact data extracted from v1.0.0, kept for provenance and regression tests.
 * `android/` Gradle project. `scripts/` build scripts. `tests/` unit and end-to-end tests.
 
