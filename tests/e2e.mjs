@@ -118,7 +118,7 @@ await check('how-to manual: reachable from the main navigation, readable, and it
   await page.click('#main-nav a[data-section=manual]');
   await page.waitForSelector('.manual h1');
   assert.equal(await page.evaluate(() => location.hash), '#manual');
-  assert.match(await page.textContent('.manual h1'), /How to use Victorious Networking Academy/);
+  assert.match((await page.textContent('.manual h1')).replace(/\s+/g, ' '), /How to use Victorious Networking Academy/);
   assert.ok(await page.locator('.manual h2').count() >= 16, 'sixteen sections');
   assert.match(await page.textContent('#main-nav a.active'), /How-to manual/);
   const text = await page.textContent('.manual');
