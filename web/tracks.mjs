@@ -4,6 +4,7 @@
 // CSS classes only (the page CSP forbids inline styles).
 
 import { escapeHtml as e, grade } from './core.mjs';
+import { trackMastery, meter } from './mastery.mjs';
 import { quizHtml as renderQuiz, feedbackHtml, gradeForm, resetRetry, passed } from './quiz.mjs';
 
 export const TRACKS_KEY = 'victorious-academy-tracks-v1';
@@ -53,7 +54,7 @@ export function sanitizeTrackState(value, tracks) {
   return out;
 }
 
-export function createTracks({ getCourse, persistState, toast, onActivity = () => {} }) {
+export function createTracks({ getCourse, persistState, toast, onActivity = () => {}, getSrs = () => ({}) }) {
   let state = freshTrackState();
   const tracks = () => getCourse().tracks ?? [];
   const find = id => tracks().find(t => t.id === id);
@@ -102,6 +103,7 @@ export function createTracks({ getCourse, persistState, toast, onActivity = () =
     const next = t.lessons.find(l => !isDone(t.id, l.n)) ?? t.lessons[0];
     return `<article class="reader"><a class="text-link" href="#tracks">All tracks</a>${head(t.pathway.toUpperCase(), t.title, t.summary)}`
       + `<div class="button-row"><a class="button" href="#track/${e(t.id)}/${next.n}">${doneCount(t) ? 'Continue this track' : 'Start this track'}</a><span class="muted small">${t.lessons.length} lessons · ${doneCount(t)} read</span></div>`
+      + `<div class="mastery-list">${meter('Track mastery', trackMastery(t, state, getSrs()))}</div>`
       + `<div class="section-head"><h2>What you will be able to do</h2></div><ul class="outcomes">${t.outcomes.map(o => `<li>${e(o)}</li>`).join('')}</ul>`
       + (t.prerequisites.length ? `<p class="muted"><strong>Before you start:</strong> ${t.prerequisites.map(e).join('; ')}</p>` : '')
       + (t.exam ? `<div class="alert"><strong>${e(t.exam.name)}.</strong> ${e(t.exam.note)}</div>` : '')
