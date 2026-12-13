@@ -6,6 +6,8 @@
 // gradually, and cards the learner already got wrong in a lesson quiz are
 // introduced first so practice targets weak spots.
 
+import { typeOf, isCorrect, answerText } from './qtypes.mjs';
+
 export const INTERVAL_DAYS = [0, 1, 2, 4, 8, 16, 32, 64];
 export const MAX_BOX = INTERVAL_DAYS.length - 1;
 export const LEECH_LAPSES = 4;
@@ -22,29 +24,28 @@ export function dayNumber(now = Date.now()) {
  * become flip cards. Card ids are stable so scheduling survives course edits
  * that append or reorder content only if the id scheme is preserved.
  */
+/**
+ * Single-choice questions become multiple-choice cards. Multi-select, ordering and typed questions
+ * become self-rated recall cards: the learner answers in their head, reveals the answer and rates recall.
+ */
+function questionCard(q, id, where) {
+  if (typeOf(q) === 'single') return { id, type: 'mcq', ...where, prompt: q.question, options: q.options, answer: q.answer, explanation: q.explanation };
+  return { id, type: 'term', kind: 'question', ...where, prompt: q.question, definition: 'Answer: ' + answerText(q) + '. ' + q.explanation, q };
+}
+
 export function buildCards(course) {
   const cards = [];
   for (const lesson of course.lessons) {
-    lesson.quiz.forEach((q, i) => cards.push({
-      id: `q${lesson.id}.${i}`, type: 'mcq', lesson: lesson.id, index: i,
-      prompt: q.question, options: q.options, answer: q.answer, explanation: q.explanation,
-    }));
+    lesson.quiz.forEach((q, i) => cards.push(questionCard(q, `q${lesson.id}.${i}`, { lesson: lesson.id, index: i })));
   }
-  course.finalExam.forEach((q, i) => cards.push({
-    id: `f.${i}`, type: 'mcq', lesson: null, index: i,
-    prompt: q.question, options: q.options, answer: q.answer, explanation: q.explanation,
-  }));
+  course.finalExam.forEach((q, i) => cards.push(questionCard(q, `f.${i}`, { lesson: null, index: i })));
   course.glossary.forEach((g, i) => cards.push({
     id: `g.${i}`, type: 'term', lesson: null, index: i, prompt: g.term, definition: g.definition,
   }));
   // Academy track lesson questions. They unlock from the separate track progress (see eligibleNew).
   for (const track of course.tracks ?? []) {
     for (const lesson of track.lessons) {
-      lesson.quiz.forEach((q, i) => cards.push({
-        id: `t.${track.id}.${lesson.n}.${i}`, type: 'mcq', lesson: null, index: i,
-        track: { id: track.id, n: lesson.n, title: track.title },
-        prompt: q.question, options: q.options, answer: q.answer, explanation: q.explanation,
-      }));
+      lesson.quiz.forEach((q, i) => cards.push(questionCard(q, `t.${track.id}.${lesson.n}.${i}`, { lesson: null, index: i, track: { id: track.id, n: lesson.n, title: track.title } })));
     }
   }
   return cards;
@@ -94,11 +95,11 @@ export function shuffle(list, rng = Math.random) {
 function missedInQuiz(card, progress) {
   if (card.track) {
     const attempt = progress.trackState?.quizzes?.[card.track.id]?.[card.track.n];
-    return Boolean(attempt) && attempt.answers[card.index] !== card.answer;
+    return Boolean(attempt) && (card.q ? !isCorrect(card.q, attempt.answers[card.index]) : attempt.answers[card.index] !== card.answer);
   }
   if (card.lesson === null) return false;
   const attempt = progress.quizzes[card.lesson];
-  return Boolean(attempt) && attempt.answers[card.index] !== card.answer;
+  return Boolean(attempt) && (card.q ? !isCorrect(card.q, attempt.answers[card.index]) : attempt.answers[card.index] !== card.answer);
 }
 
 /**

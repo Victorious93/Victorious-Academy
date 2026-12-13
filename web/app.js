@@ -143,7 +143,7 @@ const q=el.value.trim().toLowerCase();
 if(el.id==='glossary-filter')document.querySelector('#glossary-results').innerHTML=definitions(course.glossary.filter(g=>(g.term+' '+g.definition).toLowerCase().includes(q)));
 if(el.id==='hardware-filter')document.querySelector('#hardware-results').innerHTML=hardwareCards(course.catalog.filter(c=>(c.name+' '+c.status+' '+c.goal).toLowerCase().includes(q)));
 });
-main.addEventListener('change',ev=>{if(ev.target.matches('.quiz input')){const r=ev.target.closest('form').querySelector('.quiz-result');r.innerHTML='';const f=ev.target.closest('fieldset')?.querySelector('.q-feedback');if(f)f.innerHTML='';}});
+main.addEventListener('change',ev=>{if(ev.target.matches('.quiz input, .quiz select')){const r=ev.target.closest('form').querySelector('.quiz-result');r.innerHTML='';const f=ev.target.closest('fieldset')?.querySelector('.q-feedback');if(f)f.innerHTML='';}});
 function questionsFor(form){if(form.matches('[data-quiz]')){const id=form.dataset.quiz;return id==='final'?course.finalExam:course.lessons[Number(id)-1]?.quiz;}return tracksApi.questionsFor(form);}
 main.addEventListener('click',ev=>{onQuizClick(ev,questionsFor);});
 

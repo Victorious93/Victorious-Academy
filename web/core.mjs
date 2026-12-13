@@ -1,4 +1,5 @@
 import { sanitizeVideoState } from './video-playback.mjs';
+import { answered, isCorrect, plausibleAnswer } from './qtypes.mjs';
 
 export function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -7,7 +8,6 @@ export function escapeHtml(value) {
 export const SCHEMA=2;
 export const LESSON_COUNT=72;
 export const LAB_COUNT=24;
-const MAX_OPTIONS=4;
 // q = core lesson question, f = final exam, g = glossary, t = Academy track lesson question (t.<track>.<lesson>.<question>)
 const CARD_ID=/^(q\d{1,2}\.\d{1,2}|f\.\d{1,2}|g\.\d{1,3}|t\.[a-z0-9-]{1,40}\.\d{1,3}\.\d{1,2})$/;
 const MAX_SRS_CARDS=5000;
@@ -24,10 +24,10 @@ function ids(values,max) {
 }
 
 function attempt(q,[min,max]) {
-  if (!q || !Array.isArray(q.answers) || q.answers.length<min || q.answers.length>max || q.answers.some(a=>!Number.isInteger(a)||a<0||a>=MAX_OPTIONS)) throw new Error('Invalid quiz answers.');
+  if (!q || !Array.isArray(q.answers) || q.answers.length<min || q.answers.length>max || q.answers.some(a=>!plausibleAnswer(a))) throw new Error('Invalid quiz answers.');
   const total=q.answers.length;
   if (!Number.isInteger(q.score)||q.score<0||q.score>total||q.total!==total) throw new Error('Invalid quiz score.');
-  return {answers:q.answers.slice(),score:q.score,total};
+  return {answers:q.answers.map(a=>Array.isArray(a)?a.slice():a),score:q.score,total};
 }
 
 function int(value,min,max,label) {
@@ -144,6 +144,6 @@ export function positive(value,label,allowZero=false) {
   const n=Number(value);if(!Number.isFinite(n)||(allowZero?n<0:n<=0))throw new Error(`Enter a ${allowZero?'nonnegative':'positive'} ${label}.`);return n;
 }
 export function grade(questions,answers) {
-  if(answers.length!==questions.length||answers.some(a=>!Number.isInteger(a)||a<0||a>=MAX_OPTIONS))throw new Error('Answer every question first.');
-  return {answers:answers.slice(),score:questions.reduce((n,q,i)=>n+(q.answer===answers[i]?1:0),0),total:questions.length};
+  if(answers.length!==questions.length||questions.some((q,i)=>!answered(q,answers[i])))throw new Error('Answer every question first.');
+  return {answers:answers.map(a=>Array.isArray(a)?a.slice():a),score:questions.reduce((n,q,i)=>n+(isCorrect(q,answers[i])?1:0),0),total:questions.length};
 }
