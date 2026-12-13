@@ -4,6 +4,7 @@
 // CSS classes only (the page CSP forbids inline styles).
 
 import { escapeHtml as e, grade } from './core.mjs';
+import { quizHtml as renderQuiz, feedbackHtml, gradeForm, resetRetry, passed } from './quiz.mjs';
 
 export const TRACKS_KEY = 'victorious-academy-tracks-v1';
 const TIER_CLASS = { Beginner: 'tier-beginner', Intermediate: 'tier-intermediate', Advanced: 'tier-advanced', Pro: 'tier-pro' };
@@ -111,12 +112,7 @@ export function createTracks({ getCourse, persistState, toast }) {
   }
 
   function quizHtml(t, l) {
-    const saved = state.quizzes[t.id]?.[l.n];
-    return `<form class="quiz" data-tquiz="${e(t.id)}/${l.n}"><h2>Check your understanding</h2><p class="muted small">Answer every question. Your latest attempt is saved on this device.</p>${l.quiz.map((q, i) => `<fieldset class="question"><legend>${i + 1}. ${e(q.question)}</legend>${q.options.map((o, j) => `<label class="option"><input required type="radio" name="q${i}" value="${j}" ${saved?.answers[i] === j ? 'checked' : ''}><span>${e(o)}</span></label>`).join('')}</fieldset>`).join('')}<button class="button" type="submit">Check answers</button><div class="quiz-result" aria-live="polite">${saved ? feedback(l.quiz, saved) : ''}</div></form>`;
-  }
-
-  function feedback(questions, attempt) {
-    return `<div class="quiz-summary">${attempt.score} of ${attempt.total} correct · ${Math.round(attempt.score / attempt.total * 100)}%</div>${questions.map((q, i) => `<div class="feedback ${q.answer === attempt.answers[i] ? '' : 'wrong'}"><strong>Question ${i + 1}: ${q.answer === attempt.answers[i] ? 'Correct' : 'Review this concept'}</strong><p>Answer: ${e(q.options[q.answer])}</p><span>${e(q.explanation)}</span></div>`).join('')}`;
+    return renderQuiz({ questions: l.quiz, attr: 'data-tquiz', key: t.id + '/' + l.n, heading: 'Check your understanding', saved: state.quizzes[t.id]?.[l.n], practice: true });
   }
 
   function lessonView(id, n) {
@@ -143,7 +139,7 @@ export function createTracks({ getCourse, persistState, toast }) {
     const t = find(id);
     if (!t?.finalExam.length) return missing();
     const saved = state.exams[t.id];
-    return `<article class="reader"><a class="text-link" href="#track/${e(t.id)}">${e(t.title)}</a>${head('FINAL ASSESSMENT', `${t.title}: put it together`, `${t.finalExam.length} questions drawn from every lesson in the track, plus scenario questions that combine them. Recommended pass: at least ${Math.ceil(t.finalExam.length * 0.8)} correct. Practical labs are a separate requirement.`)}<form class="quiz" data-texam="${e(t.id)}"><h2>Final assessment</h2><p class="muted small">Answer every question. Your latest attempt is saved on this device.</p>${t.finalExam.map((q, i) => `<fieldset class="question"><legend>${i + 1}. ${e(q.question)}</legend>${q.options.map((o, j) => `<label class="option"><input required type="radio" name="q${i}" value="${j}" ${saved?.answers[i] === j ? 'checked' : ''}><span>${e(o)}</span></label>`).join('')}</fieldset>`).join('')}<button class="button" type="submit">Check answers</button><div class="quiz-result" aria-live="polite">${saved ? feedback(t.finalExam, saved) : ''}</div></form></article>`;
+    return `<article class="reader"><a class="text-link" href="#track/${e(t.id)}">${e(t.title)}</a>${head('FINAL ASSESSMENT', `${t.title}: put it together`, `${t.finalExam.length} questions drawn from every lesson in the track, plus scenario questions that combine them. Recommended pass: at least ${Math.ceil(t.finalExam.length * 0.8)} correct. Practical labs are a separate requirement.`)}${renderQuiz({ questions: t.finalExam, attr: 'data-texam', key: t.id, heading: 'Final assessment', saved, practice: false })}</article>`;
   }
 
   function view(id, n) {
@@ -188,11 +184,9 @@ export function createTracks({ getCourse, persistState, toast }) {
       const t = find(examForm.dataset.texam);
       if (!t?.finalExam.length) return true;
       try {
-        const fd = new FormData(examForm);
-        const answers = t.finalExam.map((_, i) => (fd.get('q' + i) === null ? NaN : Number(fd.get('q' + i))));
-        state.exams[t.id] = grade(t.finalExam, answers);
+        state.exams[t.id] = gradeForm(examForm, t.finalExam);
         save();
-        examForm.querySelector('.quiz-result').innerHTML = feedback(t.finalExam, state.exams[t.id]);
+        examForm.querySelector('.quiz-result').innerHTML = feedbackHtml(t.finalExam, state.exams[t.id]);
       } catch (err) { toast(err.message); }
       return true;
     }
@@ -201,18 +195,31 @@ export function createTracks({ getCourse, persistState, toast }) {
     const [id, nStr] = form.dataset.tquiz.split('/'), t = find(id), l = t?.lessons[Number(nStr) - 1];
     if (!l) return true;
     try {
-      const fd = new FormData(form);
-      const answers = l.quiz.map((_, i) => (fd.get('q' + i) === null ? NaN : Number(fd.get('q' + i))));
-      const result = grade(l.quiz, answers);
+      const result = gradeForm(form, l.quiz);
+      resetRetry(form);
       (state.quizzes[id] ??= {})[String(l.n)] = result;
+      let marked = false;
+      if (passed(result) && !isDone(id, l.n)) { state.done[id] = [...(state.done[id] ?? []), l.n]; marked = true; }
       save();
-      form.querySelector('.quiz-result').innerHTML = feedback(l.quiz, result);
+      form.querySelector('.quiz-result').innerHTML = feedbackHtml(l.quiz, result, { practice: true });
+      if (marked) {
+        const b = document.querySelector('[data-taction="done"]');
+        if (b) { b.textContent = 'Marked as read'; b.setAttribute('aria-pressed', 'true'); }
+        toast('Quiz passed. Lesson marked as read.');
+      }
     } catch (err) { toast(err.message); }
     return true;
   }
 
   return {
     load, view, index, homeBand, onClick, onSubmit,
+    /** Questions behind a track quiz or exam form, for the shared quiz click handler. */
+    questionsFor(form) {
+      if (form.dataset.texam) return find(form.dataset.texam)?.finalExam;
+      if (!form.dataset.tquiz) return null;
+      const [id, n] = form.dataset.tquiz.split('/');
+      return find(id)?.lessons[Number(n) - 1]?.quiz ?? null;
+    },
     count: () => tracks().length,
     exportState: () => state,
     importState(value) { state = sanitizeTrackState(value, tracks()); save(); },

@@ -108,3 +108,6 @@ select.field{appearance:auto}
   opacity: .55;
   cursor: default;
 }
+
+/* Quiz engine: per-question check, inline feedback and retry-missed mode. */
+.question[hidden]{display:none}.question .button-row{margin-top:10px}.small-button{padding:8px 14px;font-size:14px}.q-feedback:empty{display:none}.q-feedback .feedback{margin-top:10px}.retry-note{margin:8px 0 12px}
