@@ -24,7 +24,7 @@ Each lesson page has:
 * a notes box (up to 10,000 characters) with **Save note**;
 * **Bookmark lesson**, **Mark as read**, and **Previous lesson** and **Next lesson** buttons. On the last lesson, Next leads to the final assessment.
 
-Reading progress, quiz results and lab records are separate. Marking a lesson as read does not record a quiz score, and a quiz score does not mark the lesson as read.
+Reading progress, quiz results and lab records are kept separately. Marking a lesson as read does not record a quiz score. A checked lesson quiz with at least 80% correct marks that lesson as read for you; a lower score never unmarks it.
 
 Lessons 1 to 12 (levels 1 and 2) were expanded in edition 2.x. Lessons 13 to 72 are still the version 1.0.0 text. Keep credentials and private data out of your notes.
 
@@ -38,8 +38,12 @@ The runnable lab files are in the lab kit on **Study guide and downloads**, whic
 
 ## 4. Quizzes and the final assessment
 
-* Every lesson ends with a checkpoint quiz of multiple-choice questions. Answer every question, then press **Check answers**. You see your score and, for every question, the correct answer and an explanation. Your latest attempt for each lesson is saved on the device.
-* The **final assessment** has **30 questions** across the course. The recommended pass is at least 24 correct. Open it from [My progress](#progress) (**Take final assessment**), from the last lesson, or directly at [the final assessment](#final). Practical gates and capstone work are separate from this score.
+* Every lesson ends with a checkpoint quiz of multiple-choice questions. The answer options appear in a shuffled order that stays the same each time you open that quiz.
+* **Check** under a question shows straight away whether your choice is right, the correct answer and the explanation. It does not save a score.
+* **Check answers** grades the whole quiz once every question is answered. You see your score and, for every question, the correct answer and an explanation. Your latest attempt for each lesson is saved on this device. A score of at least 80% is shown as passed and marks the lesson as read.
+* **Retry missed questions** appears when you missed any. It hides the questions you got right (their answers are kept), clears the ones you missed, and lets you answer just those again before pressing **Check answers**.
+* Explanations come from the course content. The app does not add separate reasons for each wrong option.
+* The **final assessment** has **30 questions** across the course. The recommended pass is at least 24 correct. Open it from [My progress](#progress) (**Take final assessment**), from the last lesson, or directly at [the final assessment](#final). Practical gates and capstone work are separate from this score. The final assessment, and each track's final assessment, has no per-question **Check** button and no retry shortcut, so it stays a real assessment; its options are shuffled the same way.
 * **My progress** shows lessons marked read, the average on attempted lesson questions, practice activities recorded, and your latest final assessment score.
 
 ## 5. Academy tracks
@@ -48,7 +52,7 @@ The runnable lab files are in the lab kit on **Study guide and downloads**, whic
 
 * The tracks page shows suggested roadmaps, your overall count of lessons read, and a **Continue** button back to your last track lesson.
 * A track page lists what you will be able to do, what to know before you start, its lessons grouped by level (Beginner, Intermediate, Advanced, Pro as each track defines them), a **hands-on lab**, a **final assessment**, and links to related lessons in the full networking course. Certification tracks tell you what to verify with the official exam provider, because exam codes and objectives change.
-* Every track lesson has its own checkpoint quiz and a **Mark as read** button. Track progress is stored separately from the core course progress but is included in the same backup.
+* Every track lesson has its own checkpoint quiz and a **Mark as read** button. Track progress is stored separately from the core course progress but is included in the same backup. Track lesson quizzes work like the core quizzes: **Check** per question, **Retry missed questions**, and at least 80% marks the track lesson as read.
 * Every track has **one lab** (about the time shown on the lab page) and one **final assessment** drawn from the whole track. The recommended pass is at least 80% of the questions. **Record practice completed** on a track lab is your own statement that you did the work.
 * Security tools in these tracks are for equipment you own or are explicitly authorised to test.
 

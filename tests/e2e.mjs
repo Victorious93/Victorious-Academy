@@ -646,6 +646,51 @@ await check('tracks: search finds track lessons and a progress backup round-trip
   await page.context().close();
 });
 
+await check('quiz engine: instant check, retry missed only, pass marks read, assessments stay plain', async () => {
+  const page = await newPage();
+  const quiz = await page.evaluate(async () => (await (await fetch('course.json')).json()).lessons[1].quiz);
+  await go(page, 'lesson/2');
+  await page.waitForSelector('form[data-quiz="2"]');
+  const wrong0 = (quiz[0].answer + 1) % quiz[0].options.length;
+  await page.check('form[data-quiz="2"] input[name="q0"][value="' + wrong0 + '"]');
+  await page.click('[data-qcheck="0"]');
+  assert.match(await page.textContent('fieldset[data-q="0"] .q-feedback'), /Not quite[\s\S]*Answer:/);
+  for (let i = 1; i < quiz.length; i++) await page.check('form[data-quiz="2"] input[name="q' + i + '"][value="' + quiz[i].answer + '"]');
+  await page.click('form[data-quiz="2"] button[type=submit]');
+  await page.waitForSelector('[data-qretry]');
+  assert.match(await page.textContent('.quiz-summary'), new RegExp((quiz.length - 1) + ' of ' + quiz.length + ' correct'));
+  await page.click('[data-qretry]');
+  assert.equal(await page.locator('form[data-quiz="2"] fieldset.question:visible').count(), 1);
+  assert.equal(await page.isChecked('input[name="q0"][value="' + wrong0 + '"]'), false);
+  await page.check('input[name="q0"][value="' + quiz[0].answer + '"]');
+  await page.click('form[data-quiz="2"] button[type=submit]');
+  await page.waitForSelector('.quiz-summary');
+  assert.match(await page.textContent('.quiz-summary'), /100% · passed/);
+  assert.equal(await page.locator('form[data-quiz="2"] fieldset.question:visible').count(), quiz.length);
+  assert.equal(await page.getAttribute('[data-action=complete]', 'aria-pressed'), 'true');
+  const saved = await progress(page);
+  assert.ok(saved.completed.includes(2));
+  assert.equal(saved.quizzes['2'].score, quiz.length);
+  await go(page, 'final');
+  await page.waitForSelector('form[data-quiz="final"]');
+  assert.equal(await page.locator('form[data-quiz="final"] [data-qcheck]').count(), 0);
+  await go(page, 'track/linux/exam');
+  await page.waitForSelector('form[data-texam]');
+  assert.equal(await page.locator('form[data-texam] [data-qcheck]').count(), 0);
+  // a track lesson quiz passed at 100% marks the track lesson read
+  const tq = await page.evaluate(async () => (await (await fetch('course.json')).json()).tracks.find(t => t.id === 'git').lessons[0].quiz);
+  await go(page, 'track/git/1');
+  await page.waitForSelector('form[data-tquiz]');
+  for (let i = 0; i < tq.length; i++) await page.check('form[data-tquiz] input[name="q' + i + '"][value="' + tq[i].answer + '"]');
+  await page.click('form[data-tquiz] button[type=submit]');
+  await page.waitForSelector('.quiz-summary');
+  assert.equal(await page.getAttribute('[data-taction="done"]', 'aria-pressed'), 'true');
+  const ts = await page.evaluate(() => JSON.parse(localStorage.getItem('victorious-academy-tracks-v1')));
+  assert.deepEqual(ts.done.git, [1]);
+  assert.deepEqual(page.problems, []);
+  await page.context().close();
+});
+
 await check('keyboard: skip link, menu escape and focus management on phone', async () => {
   const page = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await page.click('#menu-btn');
