@@ -142,6 +142,16 @@ Two buttons at the bottom of the sidebar, under the theme button, make reading e
 * Both are saved on this device and applied before the page draws, so the app opens the way you left it. They work with every theme. Android's own font size and display size settings still apply as well.
 * Keyboard and screen reader users: every page starts with a skip link, quiz questions are grouped with their question as the label, answer feedback is announced politely, and the theme and reading buttons announce their current setting.
 
+### Notes and mistakes
+
+**Notes and mistakes** in the sidebar collects your study material in one place.
+
+* **Mistakes notebook** lists each question you got wrong in your latest attempt at a lesson quiz, an Academy track quiz, the final assessment or a track's final assessment, with your answer, the correct answer, the explanation and a link back to where it came from. It also lists review cards you recently forgot. A question leaves the list once a later attempt gets it right or review relearns it.
+* **Review my mistakes** starts a review session (up to 24 cards) made only of those questions. Your ratings update the normal review schedule. Track final-assessment questions are listed but are not review cards, so they are not in that session.
+* **Notes** shows every note you saved on a core lesson, with a search box. In a browser, **Export notes (Markdown)** saves them as a text file. In the Android app, notes are included in the progress backup.
+* **Bookmarks** lists your bookmarked lessons.
+* Nothing new is stored for this page; it is built from your existing progress.
+
 ## 13. My progress: backup, export and import
 
 Your progress lives only on this device, in the app's own storage. It is not sent anywhere.

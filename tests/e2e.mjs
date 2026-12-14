@@ -811,6 +811,35 @@ await check('question types: typed, multi-select and ordering questions render, 
   await page.context().close();
 });
 
+await check('notes and mistakes: notes hub searches notes, mistakes notebook lists a wrong answer and reviews it', async () => {
+  const page = await newPage();
+  const quiz = await page.evaluate(async () => (await (await fetch('course.json')).json()).lessons[3].quiz);
+  await go(page, 'lesson/4');
+  await page.fill('#lesson-note', 'Remember the switch MAC table');
+  await page.click('[data-action=save-note]');
+  for (let i = 0; i < quiz.length; i++) await page.check('form[data-quiz="4"] input[name="q' + i + '"][value="' + (i === 0 ? (quiz[0].answer + 1) % quiz[0].options.length : quiz[i].answer) + '"]');
+  await page.click('form[data-quiz="4"] button[type=submit]');
+  await page.waitForSelector('.quiz-summary');
+  await page.click('nav a[href="#notes"]');
+  await page.waitForSelector('.mistake-list');
+  assert.equal(await page.locator('.mistake').count(), 1);
+  assert.match(await page.textContent('.mistake'), new RegExp('Your answer: [\\s\\S]*Answer: '));
+  assert.match(await page.textContent('#notes-results'), /switch MAC table/);
+  await page.fill('#notes-filter', 'nothing-like-this');
+  assert.match(await page.textContent('#notes-results'), /No notes match/);
+  await page.fill('#notes-filter', 'mac');
+  assert.equal(await page.locator('#notes-results .note-card').count(), 1);
+  const [download] = await Promise.all([page.waitForEvent('download'), page.click('[data-action=export-notes]')]);
+  assert.equal(download.suggestedFilename(), 'Victorious-Networking-Notes.md');
+  await page.click('a[href="#review/mistakes"]');
+  await page.waitForSelector('#feature-root .flash');
+  assert.match(await page.textContent('#feature-root'), /Card 1 of 1 · Lesson 4/);
+  await page.click('[data-feature="rv-choose"][data-i="0"]');
+  assert.ok(Object.keys((await progress(page)).srs).includes('q4.0'));
+  assert.deepEqual(page.problems, []);
+  await page.context().close();
+});
+
 await check('keyboard: skip link, menu escape and focus management on phone', async () => {
   const page = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await page.click('#menu-btn');
