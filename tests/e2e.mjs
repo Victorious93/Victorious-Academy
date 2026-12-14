@@ -864,6 +864,38 @@ await check('practice terminal: simulated commands, a broken-gateway ticket is d
   await run('clear');
   assert.equal((await page.textContent('.term-out')).trim(), '');
   assert.deepEqual(page.problems, []);
+  assert.deepEqual(page.problems, []);
+  await page.context().close();
+});
+
+await check('practice exams: timed exam from course questions, weak-area report, results and certificate', async () => {
+  const page = await newPage();
+  await page.click('nav a[href="#exam"]');
+  await page.waitForSelector('form[data-exam-form="setup"]');
+  assert.match(await page.textContent('main .alert'), /Not an official exam, and not mapped/);
+  await page.selectOption('#exam-length', '10');
+  await page.selectOption('#exam-minutes', '10');
+  await page.click('form[data-exam-form="setup"] button[type=submit]');
+  await page.waitForSelector('.exam-timer');
+  assert.match(await page.textContent('.exam-timer'), /^(10:00|9:5\d)$/);
+  assert.equal(await page.locator('form[data-exam-form="answers"] fieldset').count(), 10);
+  for (let i = 0; i < 9; i++) await page.locator('fieldset[data-q="' + i + '"] input').first().check();
+  page.once('dialog', d => d.accept());
+  await page.click('form[data-exam-form="answers"] button[type=submit]');
+  await page.waitForSelector('.mastery-list');
+  assert.match(await page.textContent('main h1'), /of 10 · \d+%/);
+  assert.match(await page.textContent('main'), /Not answered/);
+  await page.click('[data-exam="again"]');
+  await page.waitForSelector('form[data-exam-form="setup"]');
+  assert.match(await page.textContent('main'), /Recent results[\s\S]*of 10 · 10-minute limit/);
+  await page.click('a[href="#certificate"]');
+  await page.fill('#cert-name', 'Test Learner');
+  await page.click('form[data-exam-form="name"] button[type=submit]');
+  await page.waitForSelector('.certificate');
+  assert.match(await page.textContent('.certificate'), /Test Learner[\s\S]*Best practice exam, Networking course[\s\S]*not an official certificate/);
+  const bg = await page.evaluate(() => getComputedStyle(document.querySelector('.certificate')).backgroundColor);
+  assert.notEqual(bg, 'rgb(255, 255, 255)');
+  assert.deepEqual(page.problems, [], page.problems.join(' | '));
   await page.context().close();
 });
 

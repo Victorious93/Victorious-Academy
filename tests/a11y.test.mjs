@@ -47,11 +47,11 @@ test('every text size and spacing has CSS, and theme-init applies them before fi
   assert.match(init, /dataset\.spacing/);
 });
 
-test('version is 2.3.0 (version code 5) everywhere it is shown', () => {
+test('version is 2.4.0 (version code 6) everywhere it is shown', () => {
   const gradle = read('android/app/build.gradle.kts');
-  assert.match(gradle, /versionCode = 5/);
-  assert.match(gradle, /versionName = "2\.3\.0"/);
-  assert.equal(JSON.parse(read('package.json')).version, '2.3.0');
-  assert.match(read('web/index.html'), /EDITION 2\.3\.0/);
-  assert.doesNotMatch(read('web/index.html'), /2\.2\.0/);
+  assert.match(gradle, /versionCode = 6/);
+  assert.match(gradle, /versionName = "2\.4\.0"/);
+  assert.equal(JSON.parse(read('package.json')).version, '2.4.0');
+  assert.match(read('web/index.html'), /EDITION 2\.4\.0/);
+  assert.doesNotMatch(read('web/index.html'), /2\.[23]\.0/);
 });
