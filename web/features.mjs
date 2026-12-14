@@ -83,13 +83,13 @@ export function createFeatures({ main, getCourse, getProgress, getTrackState = (
     const card = rv.queue[rv.pos];
     const progressBar = `<progress value="${rv.pos}" max="${rv.queue.length}" aria-label="Session progress"></progress><p class="muted small">Card ${rv.pos + 1} of ${rv.queue.length}${card.lesson ? ` · Lesson ${card.lesson}` : ''}${card.track ? ` · ${e(card.track.title)}, lesson ${card.track.n}` : ''}</p>`;
     if (card.type === 'term') {
-      return `${progressBar}<section class="card flash" aria-live="polite"><span class="tag">GLOSSARY</span><h2 tabindex="-1" data-autofocus>${e(card.prompt)}</h2>
+      return `${progressBar}<section class="card flash" aria-live="polite"><span class="tag">${card.kind === 'question' ? 'QUESTION' : 'GLOSSARY'}</span><h2 tabindex="-1" data-autofocus>${e(card.prompt)}</h2>
         ${rv.revealed
           ? `<p class="flash-def">${e(card.definition)}</p><p class="muted small">How well did you recall it?</p><div class="button-row">
               <button class="button danger" data-feature="rv-rate" data-rating="again">Again</button>
               <button class="button secondary" data-feature="rv-rate" data-rating="good">Good</button>
               <button class="button" data-feature="rv-rate" data-rating="easy">Easy</button></div>`
-          : `<p class="muted">Say the definition to yourself first.</p><button class="button" data-feature="rv-reveal">Show definition</button>`}
+          : `<p class="muted">${card.kind === 'question' ? 'Answer it in your head first.' : 'Say the definition to yourself first.'}</p><button class="button" data-feature="rv-reveal">${card.kind === 'question' ? 'Show answer' : 'Show definition'}</button>`}
         </section><div class="button-row"><button class="button subtle" data-feature="rv-end">End session</button></div>`;
     }
     const answered = rv.chosen !== null;
