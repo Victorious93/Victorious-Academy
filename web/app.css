@@ -118,3 +118,5 @@ select.field{appearance:auto}
 :root[data-text=large] main :is(p,li,legend,td,th,dd,blockquote,.option span,.feedback span,.lead,.flash-def){font-size:18px}:root[data-text=larger] main :is(p,li,legend,td,th,dd,blockquote,.option span,.feedback span,.lead,.flash-def){font-size:20px}:root[data-text=largest] main :is(p,li,legend,td,th,dd,blockquote,.option span,.feedback span,.lead,.flash-def){font-size:23px}
 :root[data-text=large] main h1{font-size:2.6em}:root[data-text=larger] main h1,:root[data-text=largest] main h1{overflow-wrap:anywhere}
 :root[data-spacing=relaxed] main :is(p,li,legend,td,th,dd,blockquote,.option span,.feedback span,.lead,.flash-def){line-height:1.9}:root[data-spacing=loose] main :is(p,li,legend,td,th,dd,blockquote,.option span,.feedback span,.lead,.flash-def){line-height:2.2}
+/* Mastery meters and placement. */
+.mastery-list{display:grid;gap:12px;margin:12px 0 8px}.mastery-row progress{width:100%}.mastery-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:4px}.mastery-head a{color:var(--accent)}.placement-band{margin-top:18px}
