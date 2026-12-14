@@ -55,7 +55,7 @@ test('the manual is reachable: main-nav entry and an app route', () => {
 });
 
 test('links inside the manual stay inside the app and point at real routes', () => {
-  const routes = new Set(['home', 'manual', 'tracks', 'track', 'course', 'lesson', 'labs', 'atlas', 'videos', 'hardware', 'toolkit', 'inventory', 'glossary', 'progress', 'guide', 'final', 'review', 'drills', 'simulator', 'search', 'placement', 'notes']);
+  const routes = new Set(['home', 'manual', 'tracks', 'track', 'course', 'lesson', 'labs', 'atlas', 'videos', 'hardware', 'toolkit', 'inventory', 'glossary', 'progress', 'guide', 'final', 'review', 'drills', 'simulator', 'search', 'placement', 'notes', 'terminal']);
   const hrefs = [...html.matchAll(/href="([^"]*)"/g)].map(m => m[1]);
   for (const h of hrefs) {
     assert.ok(h.startsWith('#'), 'external or relative link in an offline manual: ' + h);
