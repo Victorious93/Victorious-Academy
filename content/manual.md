@@ -99,6 +99,14 @@ Do the arithmetic yourself first, then answer. Some questions are multiple choic
 
 Use **Next step**, **Previous step** and **Restart**. At each step the app shows the hop, an explanation, and the Ethernet, IP and TCP fields, with the fields that changed since the previous step highlighted. If you lower the TTL, remove the gateway, or turn NAT off, the journey changes and may fail with an explanation of why. The addresses come from documentation ranges, so the simulator models no real network and sends no traffic.
 
+### Practice terminal
+
+**Practice terminal** in the sidebar is a **simulated** command line over a small practice network: this client (192.0.2.10/24), a gateway (192.0.2.1), a printer (192.0.2.50), a DNS server (192.0.2.53) and a web server, www.example.com (198.51.100.20). These are documentation addresses. Nothing runs on your device and nothing is sent anywhere; the outputs are shortened models of the real tools.
+
+* Type **help** for the commands: ip a, ip route, ip route get, ping (with -c), traceroute, dig, nslookup, resolvectl status and resolvectl query, plus the repairs sudo ip addr del/add, sudo ip route del/add default via, and sudo resolvectl dns eth0. **clear** empties the screen.
+* Pick a **scenario**. Free practice is a healthy network. Three tickets each break one setting on the client: a wrong default gateway, a wrong DNS server, and a wrong subnet mask. Investigate, repair the client with the repair commands, then press **Check my fix**. A fix counts when the client's address, prefix, gateway and DNS server match the working network; the check lists what is still wrong.
+* **Reset scenario** starts the ticket again. Solved scenarios are marked "(solved)" and remembered on this device. They are not part of the progress backup.
+
 ## 9. Search
 
 Type in the box at the top of every page and press Enter or **Search**. Search covers lesson titles and text, lab titles and text, Academy track lessons, and glossary terms.

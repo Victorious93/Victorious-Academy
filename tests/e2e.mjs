@@ -840,6 +840,33 @@ await check('notes and mistakes: notes hub searches notes, mistakes notebook lis
   await page.context().close();
 });
 
+await check('practice terminal: simulated commands, a broken-gateway ticket is diagnosed, fixed and checked', async () => {
+  const page = await newPage();
+  await page.click('nav a[href="#terminal"]');
+  await page.waitForSelector('#term-cmd');
+  assert.match(await page.textContent('main .alert'), /Simulated/);
+  await page.selectOption('#term-scenario', 'gateway');
+  const run = async cmd => { await page.fill('#term-cmd', cmd); await page.press('#term-cmd', 'Enter'); };
+  await run('ping -c 1 198.51.100.20');
+  assert.match(await page.textContent('.term-out'), /Destination Host Unreachable/);
+  await page.click('[data-term="check"]');
+  assert.match(await page.textContent('.term-result'), /Not fixed yet/);
+  await run('ip route');
+  await run('sudo ip route del default');
+  await run('sudo ip route add default via 192.0.2.1');
+  await run('ping -c 1 www.example.com');
+  assert.match(await page.textContent('.term-out'), /1 received, 0% packet loss/);
+  await page.click('[data-term="check"]');
+  assert.match(await page.textContent('.term-result'), /Fixed\./);
+  assert.equal(await page.evaluate(() => document.activeElement.id === 'term-cmd' || document.activeElement.dataset.term === 'check'), true);
+  await page.reload(); await page.waitForSelector('#term-scenario');
+  assert.match(await page.textContent('#term-scenario option[value="gateway"]'), /\(solved\)/);
+  await run('clear');
+  assert.equal((await page.textContent('.term-out')).trim(), '');
+  assert.deepEqual(page.problems, []);
+  await page.context().close();
+});
+
 await check('keyboard: skip link, menu escape and focus management on phone', async () => {
   const page = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await page.click('#menu-btn');
