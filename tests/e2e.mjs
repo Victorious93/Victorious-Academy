@@ -778,6 +778,39 @@ await check('placement and mastery: suggestion from existing questions, meters o
   await page.context().close();
 });
 
+await check('question types: typed, multi-select and ordering questions render, check, retry and grade', async () => {
+  const page = await newPage();
+  const fx = JSON.parse(await readFile(join(root, 'tests', 'fixtures', 'question-types.json'), 'utf8'));
+  // Serve a course whose lesson 72 quiz is the test fixture (the shipped course has no such questions yet).
+  await page.route('**/course.json', async route => { const res = await route.fetch(); const c = await res.json(); c.lessons[71].quiz = fx; await route.fulfill({ response: res, json: c }); });
+  await page.reload(); await page.waitForSelector('.hero');
+  await go(page, 'lesson/72');
+  await page.waitForSelector('form[data-quiz="72"] fieldset[data-type="order"]');
+  await page.fill('input[name="q0"]', '64');
+  await page.click('[data-qcheck="0"]');
+  assert.match(await page.textContent('fieldset[data-q="0"] .q-feedback'), /Not quite[\s\S]*Answer: 62/);
+  await page.fill('input[name="q1"]', ' 10.1.2.192 ');
+  await page.check('input[name="q2"][value="1"]'); await page.check('input[name="q2"][value="2"]');
+  for (let s = 0; s < 4; s++) await page.selectOption('select[name="q3.' + s + '"]', String(s));
+  await page.click('form[data-quiz="72"] button[type=submit]');
+  await page.waitForSelector('[data-qretry]');
+  assert.match(await page.textContent('.quiz-summary'), /3 of 4 correct/);
+  await page.click('[data-qretry]');
+  assert.equal(await page.locator('form[data-quiz="72"] fieldset.question:visible').count(), 1);
+  assert.equal(await page.inputValue('input[name="q0"]'), '');
+  await page.fill('input[name="q0"]', '62');
+  await page.click('form[data-quiz="72"] button[type=submit]');
+  await page.waitForSelector('.quiz-summary');
+  assert.match(await page.textContent('.quiz-summary'), /4 of 4 correct · 100% · passed/);
+  const saved = await progress(page);
+  assert.deepEqual(saved.quizzes['72'].answers, ['62', ' 10.1.2.192 ', [1, 2], [0, 1, 2, 3]]);
+  await page.reload(); await page.waitForSelector('form[data-quiz="72"]');
+  assert.equal(await page.inputValue('input[name="q0"]'), '62');
+  assert.equal(await page.inputValue('select[name="q3.2"]'), '2');
+  assert.deepEqual(page.problems, []);
+  await page.context().close();
+});
+
 await check('keyboard: skip link, menu escape and focus management on phone', async () => {
   const page = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await page.click('#menu-btn');
