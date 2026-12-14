@@ -294,6 +294,12 @@ export function createFeatures({ main, getCourse, getProgress, getTrackState = (
         : simulatorView();
       return `<div id="feature-root">${inner}</div>`;
     },
+    /** Start a review session over the given card ids (the mistakes notebook). Ratings update the normal schedule. */
+    startCustom(ids) {
+      const set = new Set(ids), queue = allCards().filter(c => set.has(c.id)).slice(0, 24);
+      rv = queue.length ? { queue, pos: 0, presentedPos: -1, retried: new Set(), reviewed: 0, right: 0, order: null, chosen: null, revealed: false } : null;
+      paint(rv ? reviewCard() : reviewHome());
+    },
     /** Called after the view is in the DOM. */
     afterRender(route) {
       if (route === 'simulator') refreshSim();
