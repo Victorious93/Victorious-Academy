@@ -165,3 +165,12 @@ select.field{appearance:auto}
 @media(prefers-reduced-motion:reduce){.vd-packet{display:none}}
 @media print{.vd-figure,.vd-textnote{display:none}.vdiagram{background:none;border-color:#000}}
 
+/* Lesson 22: interactive NAT lab (web/natlab.mjs, Konva). The canvas is decorative; menus, buttons, status and tables are the accessible version. */
+.vnatlab{margin:22px 0;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--inset)}
+.vnat-figure{margin:6px 0 10px}
+.vnat-stage{border-radius:12px;border:1px solid var(--line2);overflow:hidden;background:#0B0F1A;touch-action:none}
+.vnat-menus{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.vnat-menu{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--text-soft)}
+.vnat-menu select{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:8px;min-height:44px}
+.vnat-status{min-height:1.5em}
+@media print{.vnat-figure{display:none}}
