@@ -6,6 +6,7 @@ Scenarios (choose one with --scenario; only one runs at a time):
   switch  one Linux bridge and three hosts: MAC learning and flooding (lesson 13)
   vlan    the switch scenario with VLAN filtering: A and B in VLAN 10, C in VLAN 20 (lesson 14)
   stp     three bridges in a triangle with spanning tree on, plus two hosts (lesson 15)
+  nat     two inside clients behind a masquerading nftables router, plus an outside host (lesson 22)
 """
 import argparse
 import json
@@ -15,6 +16,8 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
+import time
 
 STATE = Path('/run/victorious-academy-netlab')
 OWNER = 'victorious-academy-v1'
@@ -24,11 +27,24 @@ SWITCH_NAMES = ('vn-sw', 'vn-ha', 'vn-hb', 'vn-hc')
 SWITCH_LINKS = ('vn-ea', 'vn-pa', 'vn-eb', 'vn-pb', 'vn-ec', 'vn-pc')
 STP_NAMES = ('vn-s1', 'vn-s2', 'vn-s3', 'vn-h1', 'vn-h3')
 STP_LINKS = ('vn-s12', 'vn-s21', 'vn-s23', 'vn-s32', 'vn-s13', 'vn-s31', 'vn-h1', 'vn-s1h', 'vn-h3', 'vn-s3h')
+NAT_NAMES = ('vn-c1', 'vn-c2', 'vn-nat', 'vn-out')
+NAT_LINKS = ('vn-c1e', 'vn-l1', 'vn-c2e', 'vn-l2', 'vn-wan', 'vn-oe')
+# Inside 10.30.0.0/24 (private, RFC 1918); outside 198.51.100.0/24 (TEST-NET-2, documentation only).
+NAT_RULES = '''table ip vnlab {
+  chain prerouting { type nat hook prerouting priority dstnat; }
+  chain postrouting { type nat hook postrouting priority srcnat; oifname "wan0" masquerade; }
+  chain forward { type filter hook forward priority filter; policy drop;
+    ct state established,related accept
+    iifname "br-lan" oifname "wan0" accept
+  }
+}
+'''
 SCENARIOS = {
     'routed': (NAMES, LINKS),
     'switch': (SWITCH_NAMES, SWITCH_LINKS),
     'vlan': (SWITCH_NAMES, SWITCH_LINKS),
     'stp': (STP_NAMES, STP_LINKS),
+    'nat': (NAT_NAMES, NAT_LINKS),
 }
 HOSTS = (('a', 1), ('b', 2), ('c', 3))  # switch hosts: 02:00:00:00:09:0N and 10.9.0.N/24
 
@@ -180,6 +196,44 @@ def build_stp(state):
           'Ports need about 30 seconds (two forward delays) before they forward.')
 
 
+def nft_path():
+    for path in (shutil.which('nft'), '/usr/sbin/nft', '/sbin/nft'):
+        if path and os.path.exists(path):
+            return path
+    raise RuntimeError('The nat scenario needs nftables (the nft command). Install it first.')
+
+
+def build_nat(state):
+    nft = nft_path()
+    add_namespaces(state, NAT_NAMES)
+    inside('vn-nat', 'ip', 'link', 'add', 'br-lan', 'type', 'bridge')
+    inside('vn-nat', 'ip', 'address', 'add', '10.30.0.1/24', 'dev', 'br-lan')
+    inside('vn-nat', 'ip', 'link', 'set', 'br-lan', 'up')
+    for n in ('1', '2'):
+        veth(state, 'vn-c%se' % n, 'vn-l' + n)
+        move('vn-c%se' % n, 'vn-c' + n, 'eth0')
+        move('vn-l' + n, 'vn-nat', 'lan' + n)
+        inside('vn-nat', 'ip', 'link', 'set', 'lan' + n, 'master', 'br-lan', 'up')
+        inside('vn-c' + n, 'ip', 'address', 'add', '10.30.0.1%s/24' % n, 'dev', 'eth0')
+        inside('vn-c' + n, 'ip', 'link', 'set', 'eth0', 'up')
+        inside('vn-c' + n, 'ip', 'route', 'add', 'default', 'via', '10.30.0.1')
+    veth(state, 'vn-wan', 'vn-oe')
+    move('vn-wan', 'vn-nat', 'wan0')
+    move('vn-oe', 'vn-out', 'eth0')
+    inside('vn-nat', 'ip', 'address', 'add', '198.51.100.1/24', 'dev', 'wan0')
+    inside('vn-nat', 'ip', 'link', 'set', 'wan0', 'up')
+    inside('vn-out', 'ip', 'address', 'add', '198.51.100.20/24', 'dev', 'eth0')
+    inside('vn-out', 'ip', 'link', 'set', 'eth0', 'up')
+    inside('vn-nat', 'sysctl', '-qw', 'net.ipv4.ip_forward=1')
+    rules = subprocess.run(['ip', 'netns', 'exec', 'vn-nat', nft, '-f', '-'], input=NAT_RULES, text=True,
+                           stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if rules.returncode != 0:
+        raise RuntimeError('nft could not load the lab ruleset: ' + rules.stderr.strip())
+    print('Created clients 10.30.0.11 and 10.30.0.12 behind router vn-nat (inside 10.30.0.1, outside 198.51.100.1) '
+          'and outside host 198.51.100.20. The router masquerades inside traffic and drops unsolicited inbound '
+          'connections. No internet uplink.')
+
+
 def up(scenario):
     root()
     state = reserve(scenario)
@@ -188,6 +242,8 @@ def up(scenario):
             build_routed(state)
         elif scenario in ('switch', 'vlan'):
             build_switch(state, scenario == 'vlan')
+        elif scenario == 'nat':
+            build_nat(state)
         else:
             build_stp(state)
     except BaseException:
@@ -224,6 +280,11 @@ def plan(scenario):
             result['vlans'] = {'10': ['pa', 'pb'], '20': ['pc']}
             result['needs'] = 'kernel support for bridge VLAN filtering'
         return result
+    if scenario == 'nat':
+        return {'scenario': 'nat', 'inside': {'vn-c1': '10.30.0.11/24', 'vn-c2': '10.30.0.12/24'},
+                'router': {'vn-nat': ['br-lan 10.30.0.1/24', 'wan0 198.51.100.1/24']},
+                'outside': {'vn-out': '198.51.100.20/24'}, 'nftables': 'masquerade on wan0; forward policy drop',
+                'namespaces': NAT_NAMES, 'host_route_changes': False}
     return {'scenario': 'stp', 'bridges': {'vn-s1': ['s12', 's13', 's1h'], 'vn-s2': ['s21', 's23'],
                                            'vn-s3': ['s31', 's32', 's3h']},
             'hosts': {'vn-h1': '10.9.1.1/24', 'vn-h3': '10.9.1.3/24'}, 'stp_state': 1,
@@ -241,6 +302,10 @@ def status(state):
         print(inside('vn-sw', 'bridge', 'fdb', 'show', 'br', 'br0').stdout, end='')
         if scenario == 'vlan':
             print(inside('vn-sw', 'bridge', 'vlan', 'show').stdout, end='')
+    elif scenario == 'nat':
+        print(inside('vn-nat', nft_path(), 'list', 'ruleset').stdout, end='')
+        print('Connection tracking (original tuple, then the reply tuple after translation):')
+        print(inside('vn-nat', 'cat', '/proc/net/nf_conntrack', check=False).stdout, end='')
     else:
         for s in ('vn-s1', 'vn-s2', 'vn-s3'):
             print(s)
@@ -264,9 +329,55 @@ def test(state):
         print('A to B: %s. A to C: %s.' % ('replies' if same else 'no replies', 'replies' if other else 'no replies'))
         if scenario == 'vlan':
             print('Expected: A to B replies (VLAN 10); A to C no replies (C is in VLAN 20).')
+    elif scenario == 'nat':
+        nat_test()
     else:
         status(state)
         ping('vn-h1', '-c', '2', '-W', '2', '10.9.1.3')
+
+
+CONNECT = '''import socket, sys
+s = socket.socket()
+s.settimeout(5)
+s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+s.bind(('', int(sys.argv[2])))
+try:
+    s.connect((sys.argv[1], 8080))
+    s.sendall(b'HEAD / HTTP/1.0\\r\\n\\r\\n')
+    print(s.recv(64).split(b'\\r\\n')[0].decode())
+except OSError as exc:
+    print('failed: %s' % exc)
+'''
+
+
+def connect(ns, target, port):
+    return inside(ns, sys.executable, '-c', CONNECT, target, str(port), check=False).stdout.strip()
+
+
+def nat_test():
+    # An empty directory, so the outside web server has nothing to serve but a listing of nothing.
+    with tempfile.TemporaryDirectory() as empty:
+        server = subprocess.Popen(['ip', 'netns', 'exec', 'vn-out', sys.executable, '-m', 'http.server', '8080',
+                                   '--bind', '198.51.100.20', '--directory', empty],
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            time.sleep(1.5)
+            port = 45000 + int(time.time()) % 1000  # both clients use the same source port
+            for ns, addr in (('vn-c1', '10.30.0.11'), ('vn-c2', '10.30.0.12')):
+                print('%s:%d to 198.51.100.20:8080: %s' % (addr, port, connect(ns, '198.51.100.20', port)))
+            table = inside('vn-nat', 'cat', '/proc/net/nf_conntrack', check=False).stdout
+            for line in table.splitlines():
+                f = line.split()
+                if 'dport=8080' not in f or 'sport=%d' % port not in f:
+                    continue
+                src = [x[4:] for x in f if x.startswith('src=')]
+                dport = [x[6:] for x in f if x.startswith('dport=')]
+                print('NAT: inside %s:%d is seen outside as %s:%s' % (src[0], port, '198.51.100.1', dport[1]))
+            print('Unsolicited inbound from the outside host to 198.51.100.1:8080: %s'
+                  % connect('vn-out', '198.51.100.1', 46000 + int(time.time()) % 1000))
+        finally:
+            server.terminate()
+            server.wait()
 
 
 def main():

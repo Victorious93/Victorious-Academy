@@ -104,7 +104,7 @@ await check('guide page labels the PDF, EPUB and lab kit downloads as v1.0.0 edi
   await go(page, 'guide');
   await page.waitForSelector('#legacy-downloads-note');
   const note = await page.textContent('#legacy-downloads-note');
-  assert.match(note, /v1\.0\.0/); assert.match(note, /2\.x expansions of Levels 1 to 3/);
+  assert.match(note, /v1\.0\.0/); assert.match(note, /2\.x expansions of Levels 1 to 4/);
   for (const href of ['Victorious-Networking-Course.pdf', 'Victorious-Networking-Course.epub', 'Victorious-Networking-Lab-Kit.zip']) {
     assert.match(await page.textContent(`a[href$="${href}"]`), /v1\.0\.0/, href);
   }
