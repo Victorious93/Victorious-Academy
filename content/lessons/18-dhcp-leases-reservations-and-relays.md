@@ -167,6 +167,17 @@ Now read a lease. The course's synthetic capture of one client contains six fram
 
 Frames 5 and 6 are a renewal with no Discover, exactly the case the lesson warned about.
 
+::: {.vdiagram data-kind="exchange"}
+**Diagram: the same six frames as a timeline.**
+
+1. Client → Server 192.0.2.1: DHCPDISCOVER at 0.000 s, 0.0.0.0 to 255.255.255.255. The client has no address yet and broadcasts
+2. Server 192.0.2.1 → Client: DHCPOFFER at 0.002 s, 192.0.2.1 to 255.255.255.255. Offers 192.0.2.100: lease 86,400 s, T1 43,200 s, T2 75,600 s
+3. Client → Server 192.0.2.1: DHCPREQUEST at 0.004 s, 0.0.0.0 to 255.255.255.255. Asks for 192.0.2.100 from server 192.0.2.1
+4. Server 192.0.2.1 → Client: DHCPACK at 0.006 s, 192.0.2.1 to 255.255.255.255. The lease starts
+5. Client → Server 192.0.2.1: DHCPREQUEST at 43,200 s, 192.0.2.100 to 192.0.2.1. Renewal at T1, unicast to the leasing server
+6. Server 192.0.2.1 → Client: DHCPACK at 43,200.002 s, 192.0.2.1 to 192.0.2.100. The lease is extended
+:::
+
 ## Practice
 
 Analyze the four-message exchange on paper, including which participant chooses and accepts the lease. On your practice VM, inspect how its network manager reports lease information. Do not start a DHCP server on your home LAN. Lab 07 uses a lease-planning exercise and an optional isolated server exercise.

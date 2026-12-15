@@ -909,6 +909,54 @@ await check('keyboard: skip link, menu escape and focus management on phone', as
   await page.context().close();
 });
 
+await check('lesson diagrams: animated, keyboard usable, text fallback, reduced motion, offline only', async () => {
+  const page = await newPage();
+  const remote = [];
+  page.on('request', r => { if (!r.url().startsWith(base) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) remote.push(r.url()); });
+  await go(page, '#lesson/5');
+  await page.waitForSelector('.vdiagram[data-enhanced="true"] .vd-stage');
+  assert.equal(await page.getAttribute('.vd-stage', 'aria-hidden'), 'true');
+  assert.equal(await page.locator('.vd-stage .vd-layer').count(), 5);
+  assert.ok(await page.locator('.vdiagram ol.vd-text li').first().isVisible(), 'the text version stays visible');
+  const layerBg = await page.evaluate(() => getComputedStyle(document.querySelector('.vd-stage')).backgroundColor);
+  assert.equal(layerBg, 'rgb(11, 15, 26)');
+  await page.focus('.vd-controls button:nth-child(2)');
+  await page.keyboard.press('Enter');
+  assert.match(await page.textContent('.vd-status'), /^Step 1 of 5: Application data: an HTTP message$/);
+  await page.click('.vd-controls button:nth-child(1)');
+  await page.waitForTimeout(3600);
+  assert.equal(await page.locator('.vd-stage .vd-off').count(), 0);
+  await page.screenshot({ path: join(shots, 'diagram-lesson-05.png'), fullPage: false });
+  await go(page, '#lesson/18');
+  await page.waitForSelector('.vdiagram[data-enhanced="true"] .vd-step');
+  assert.equal(await page.locator('.vd-step.vd-message').count(), 6);
+  assert.deepEqual(await page.locator('.vd-party').allTextContents(), ['Client', 'Server 192.0.2.1']);
+  await go(page, '#lesson/10');
+  await page.waitForSelector('.vdiagram[data-enhanced="true"] .vd-step');
+  assert.equal(await page.locator('.vd-step.vd-note').count(), 2);
+  assert.ok(await page.evaluate(() => [...document.scripts].some(s => s.src.endsWith('app.js'))));
+  assert.ok(await page.evaluate(() => performance.getEntriesByType('resource').some(e => e.name.endsWith('/vendor/anime/anime.esm.min.js'))), 'anime.js loads from the bundle');
+  assert.deepEqual(remote, [], 'no request leaves the app');
+  assert.deepEqual(page.problems, [], page.problems.join(' | '));
+  await page.context().close();
+
+  const still = await newPage({ reducedMotion: 'reduce' });
+  await go(still, '#lesson/5');
+  await still.waitForSelector('.vdiagram[data-enhanced="true"]');
+  await still.click('.vd-controls button:nth-child(1)');
+  assert.match(await still.textContent('.vd-status'), /Animation is off/);
+  assert.equal(await still.locator('.vd-stage .vd-off').count(), 0, 'reduced motion shows the finished diagram');
+  assert.deepEqual(still.problems, [], still.problems.join(' | '));
+  await still.context().close();
+
+  const noLib = await newPage();
+  await noLib.route('**/vendor/anime/anime.esm.min.js', r => r.abort());
+  await go(noLib, '#lesson/5');
+  await noLib.waitForSelector('.vdiagram[data-enhanced="true"]');
+  assert.ok(await noLib.locator('.vdiagram ol.vd-text li').first().isVisible(), 'without the library the text and a static diagram remain');
+  await noLib.context().close();
+});
+
 await browser.close(); server.close();
 console.log(results.join('\n'));
 console.log(`\n${results.length - failures}/${results.length} passed; screenshots in ${shots}`);

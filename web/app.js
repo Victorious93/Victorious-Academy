@@ -13,6 +13,7 @@ import {dayNumber} from './srs.mjs';
 import {quizHtml,feedbackHtml,gradeForm,resetRetry,onQuizClick,passed} from './quiz.mjs';
 import {bindInventory,inventoryView,receiveInventoryReport} from './nmap-inventory.mjs';
 import {bindVideoPlayback,formatVideoTime,PLAYBACK_RATES,videoResumeTime} from './video-playback.mjs';
+import {enhanceDiagrams,stopDiagrams} from './diagrams.mjs';
 
 const NATIVE=typeof window.AndroidCourse==='object';
 const KEY='victorious-networking-progress-v1';
@@ -123,7 +124,7 @@ function render(){
   if(lastRoute!==route){features.leave();if(lastRoute==='exam')leaveExam();}
   lastRoute=route;
 if(route==='home')body=home();else if(route==='tracks')body=tracksApi.index();else if(route==='track')body=tracksApi.view(value,sub);else if(route==='course')body=library(value);else if(route==='lesson')body=lesson(value);else if(route==='labs')body=labs(value);else if(route==='atlas')body=atlas();else if(route==='manual')body=manual();else if(route==='videos')body=videoView(value);else if(route==='review'||route==='drills'||route==='simulator')body=features.view(route);else if(route==='hardware')body=hardware();else if(route==='toolkit')body=toolkit();else if(route==='inventory')body=inventoryView(NATIVE);else if(route==='glossary')body=glossary();else if(route==='placement')body=placementView();else if(route==='notes')body=notesView();else if(route==='terminal')body='<div id="feature-terminal">'+terminalView()+'</div>';else if(route==='exam')body=examView(course);else if(route==='certificate')body=certificateView({course,progress,trackState:tracksApi.exportState()});else if(route==='progress')body=progressView();else if(route==='guide')body=guide();else if(route==='search'){let q='';try{q=decodeURIComponent(value);}catch{}body=searchView(q);}else if(route==='final')body=`<article class="reader">${title('FINAL ASSESSMENT','Put the full path together.','Thirty questions. Recommended pass: at least 24 correct. Practical gates and capstone evidence are separate requirements.')}${quizForm(course.finalExam,'final',progress.final)}</article>`;else body=missing();
-main.innerHTML=body;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.dataset.section===(route==='lesson'||route==='placement'?'course':route==='final'?'progress':route==='track'?'tracks':route==='inventory'?'toolkit':route==='certificate'?'exam':route)));
+stopDiagrams();main.innerHTML=body;enhanceDiagrams(main).catch(()=>{});document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.dataset.section===(route==='lesson'||route==='placement'?'course':route==='final'?'progress':route==='track'?'tracks':route==='inventory'?'toolkit':route==='certificate'?'exam':route)));
   setMenu(false);
   window.scrollTo(0,0);
   if(route==='videos'){
