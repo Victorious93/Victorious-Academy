@@ -194,12 +194,14 @@ Run this as root in a disposable Linux VM, from the lab kit folder. Lab 11's bro
 ```sh
 python3 labs/netlab.py up
 ip netns exec vn-server python3 labs/local_service.py --host 127.0.0.1 --port 8080 &
+sleep 1
 ip netns exec vn-client curl -sS -m 5 http://10.20.0.10:8080/health
 ip netns exec vn-server ss -lntp
-kill %1
+kill $!
 ip netns exec vn-server python3 labs/local_service.py --host 10.20.0.10 --port 8080 &
+sleep 1
 ip netns exec vn-client curl -sS -m 5 http://10.20.0.10:8080/health
-kill %1
+kill $!
 ip netns exec vn-client ping -c 1 -M do -s 1472 10.20.0.10
 ip -n vn-router link set dev lan1 mtu 1400
 ip netns exec vn-client ping -c 1 -M do -s 1472 10.20.0.10
@@ -207,7 +209,7 @@ ip netns exec vn-client ping -c 1 -M do -s 1372 10.20.0.10
 python3 labs/netlab.py down
 ```
 
-The first request is refused because `ss` shows the service listening on 127.0.0.1 only; rebinding it to the lab address fixes it. After the router's link drops to an MTU of 1,400, the 1,472-byte probe no longer fits and the router reports it; 1,372 bytes plus 28 bytes of headers is exactly 1,400 and passes. Write one report covering all the faults: symptom, tests, competing hypothesis, the smallest test that told them apart, retest and cleanup. LAB_RESULT_24
+The first request is refused because `ss` shows the service listening on 127.0.0.1 only; rebinding it to the lab address fixes it. After the router's link drops to an MTU of 1,400, the 1,472-byte probe no longer fits and the router reports it; 1,372 bytes plus 28 bytes of headers is exactly 1,400 and passes. Write one report covering all the faults: symptom, tests, competing hypothesis, the smallest test that told them apart, retest and cleanup. When this lab was run for the course, the first request failed at once with "Could not connect to server", `ss -lntp` showed `127.0.0.1:8080` owned by python3, and after rebinding the request returned the `victorious-course-ok` status. The 1,472-byte probe succeeded at first; after the MTU change it failed with "Frag needed and DF set (mtu = 1400)" from 10.10.0.1, and the 1,372-byte probe (1,400 bytes on the wire) succeeded. `kill $!` stops the most recently started background job; job numbers such as `%1` change when you start a second one.
 
 ## On Android
 
