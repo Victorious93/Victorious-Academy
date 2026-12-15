@@ -5,7 +5,7 @@ This manual describes what the app does today, edition 2.14.0. Everything here w
 ## 1. Getting around
 
 * **Navigation.** On a wide screen the sidebar is always visible. On a phone, tap **Menu** at the top left to open it and **Close menu** (or press the Escape key) to close it. The sidebar lists: [Overview](#home), How-to manual (this page), [Academy tracks](#tracks), [Course library](#course), [Review and flashcards](#review), [Subnet drills](#drills), [Packet simulator](#simulator), [Practice labs](#labs), [Visual atlas](#atlas), [Video lessons](#videos), [Hardware field guide](#hardware), [Calculators](#toolkit), [Glossary and references](#glossary), [My progress](#progress), and [Study guide and downloads](#guide).
-* **Overview.** The home page shows a **Begin the course** button (it becomes **Continue learning** once you have marked a lesson as read and takes you to the lesson you opened last), a **Today** band with your review status, the twelve course levels, and a grid of every Academy track.
+* **Overview.** The home page opens with **Build something that works.** and two buttons: **Start networking** (**Resume networking** once you have started), which opens the networking lesson you opened last or the next one, and **Browse tracks**. Under it, **Pick something to build** offers three starting points: **Try the LED lab** (the interactive status LED lab), **Work with an ESP32** and **Set up a Raspberry Pi**. Below those are a **Today** band with your review status, the course totals, the twelve course levels, and a grid of every Academy track under **Build a skill beyond networking**.
 * **Back button (Android).** Back moves to the previous page inside the app. When there is no previous page, it leaves the app.
 * **Skip link and keyboard.** The first Tab stop is **Skip to content**. The Escape key closes the phone menu.
 * **Text size.** The app follows the font size set in Android settings, between 80% and 200%.
@@ -51,9 +51,19 @@ Some lessons have an animated diagram: lesson 5 (how one web request is wrapped 
 
 Every diagram has a numbered **text version** right under it, built from the same words, so you can read it with a screen reader, search it or print it. The picture itself is skipped by screen readers. If your phone is set to reduce motion (on Android, **Remove animations** in the accessibility settings), the diagrams do not move: **Play animation** shows the finished picture, and **Next step** still works without motion. If the animation library ever fails to load, the diagram and its text version are still shown, just without movement.
 
+Lesson 22 also has an **interactive NAT lab diagram** for its "NAT you can watch" lab. Drag the two inside clients, the router and the outside host from the parts tray to their places, or pick each place from the menus under the diagram (the menus work with the keyboard and screen readers). A device dropped in the wrong place goes back, with a note saying where it belongs. When everything is in place:
+
+* **Send from Client 1** and **Send from Client 2** move a connection through the router and show the address and port before and after translation, then the reply coming back.
+* **Try an unsolicited inbound connection** shows a connection from the outside host being refused by the router.
+* **Reset** puts every device back in the tray.
+
+The status line under the buttons spells out each step, and the two tables under the diagram are its text version. The addresses and ports are the ones from the lab kit's nat scenario and the lesson's recorded run, so your own run can show different source ports. Like the other diagrams, it does not move when your phone is set to reduce motion, and if the drawing library fails to load, the tables are still there.
+
 ## 3. Practice labs
 
-**Practice labs** lists **24 labs**. Open one to read its steps. Start with the software topology and add physical equipment only where the lab needs it. The lab list page reminds you to use a disposable Ubuntu practice VM for privileged labs, and to read each prerequisite and cleanup step.
+**Practice labs** lists **24 labs**, plus the interactive **Diagnose a status LED** lab at the top of the list. In the LED lab you pick a series resistor (330 Ω or 1 kΩ) and tick or untick **Return path connected**. A circuit diagram drawn with the bundled Konva library shows the loop, and the text under it says whether the LED is on and how much current flows. It is a simulation with fixed assumptions (an ideal 3.3 V supply and a red LED with a 2.0 V forward drop), and the controls and text also work if the drawing cannot be shown.
+
+Open one to read its steps. Start with the software topology and add physical equipment only where the lab needs it. The lab list page reminds you to use a disposable Ubuntu practice VM for privileged labs, and to read each prerequisite and cleanup step.
 
 Keep your prediction, exact commands, observations, explanation and cleanup note. **Record practice completed** is a checkbox for your own record. The app cannot check your equipment or your commands. Only run tools on systems and networks that you own or have written permission to test.
 
@@ -212,7 +222,7 @@ Export a backup before you uninstall the app, clear its storage, or change phone
 The app includes two open-source libraries, both under the MIT License. Their full license texts ship inside the app next to each library (vendor/anime/LICENSE.txt and vendor/konva/LICENSE.txt in the course bundle), with a summary in vendor/THIRD-PARTY-NOTICES.txt.
 
 * **Anime.js 5.0.1** by Julian Garnier (https://github.com/juliangarnier/anime) animates the lesson diagrams.
-* **Konva 10.14.0** by Anton Lavrenov, based on KineticJS by Eric Rowell (https://github.com/konvajs/konva), is bundled for drag-and-drop lab diagrams.
+* **Konva 10.14.0** by Anton Lavrenov, based on KineticJS by Eric Rowell (https://github.com/konvajs/konva), draws the interactive status LED lab and the drag-and-drop NAT lab diagram in lesson 22.
 
 ## 15. Installing and updating the APK
 
@@ -221,7 +231,7 @@ The app includes two open-source libraries, both under the MIT License. Their fu
 * **Where the APK comes from.** The project's GitHub Actions workflow builds the APK and uploads it as an artifact named **apk-debug-signed**. As the name says, that APK is signed with the **debug** key. It is fine for your own phone and testing, and it is not a Play Store release. You may need to allow installs from the app you use to open the file (Android asks).
 * **Updating.** Android only updates an app when the new APK is signed with the same key as the installed one. The debug key is created on the build machine, so APKs from different CI runs may be signed with different keys [Likely]. If Android refuses the update, **export a backup first**, uninstall the app, install the new APK, then import the backup.
 * **Release signing.** A release build is signed with a private keystore that is not stored in the repository, supplied through a keystore.properties file or environment variables. Without it the release build falls back to the debug key. **Back up the release keystore.** If it is lost, nobody can update in place and everyone must uninstall first.
-* This app has built, linted and passed its unit tests in CI. It has not been tested on a real phone or emulator by the project, so please report problems.
+* This app has built, linted and passed its unit tests in CI. Two separate test branches in the project's CI installed the APK on an Android 35 emulator with the network off; it launched and the status LED lab worked there. It has still not been tested on a real phone, or with the TalkBack screen reader, so please report problems.
 
 ## 16. Troubleshooting
 
