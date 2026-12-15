@@ -123,6 +123,15 @@ If a destination on your own subnet does not answer and its entry is FAILED or I
 
 In the course lab, the client sends to 10.20.0.10 through 10.10.0.1. Its neighbor table should contain an entry for 10.10.0.1 on `eth0`, not necessarily an entry for the remote server. On the router's server-facing interface, the router resolves 10.20.0.10. This produces two separate local resolution events.
 
+::: {.vdiagram data-kind="exchange"}
+**Diagram: the client resolves its gateway, not the remote server.**
+
+1. Client: the route to 10.20.0.10 goes through 10.10.0.1, so the client resolves 10.10.0.1
+2. Client → Gateway 10.10.0.1: ARP request (operation 1) to the broadcast MAC address ff:ff:ff:ff:ff:ff, asking which device has 10.10.0.1
+3. Gateway 10.10.0.1 → Client: ARP reply (operation 2) with its MAC address 02:00:00:00:01:01
+4. Client: keeps the answer in its neighbor table, shown as 10.10.0.1 dev eth0 lladdr 02:00:00:00:01:01 REACHABLE
+:::
+
 ## Practice
 
 After creating the isolated lab, inspect the client neighbor table before and after pinging its gateway. Capture on that namespace's `eth0` using the provided instructions. Explain a `FAILED` or `INCOMPLETE` entry as evidence that resolution has not completed at that point, then investigate interface state, VLAN and target ownership. Do not publish real MAC inventories from other people's networks.

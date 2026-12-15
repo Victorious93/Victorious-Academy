@@ -130,3 +130,38 @@ select.field{appearance:auto}
 .exam-bar{position:sticky;top:0;z-index:5;display:flex;gap:16px;align-items:center;padding:10px 14px;margin-bottom:12px;background:var(--panel);border:1px solid var(--line2);border-radius:12px}.exam-timer{margin-left:auto;font:700 20px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--accent)}.exam-setup select{max-width:420px}
 .certificate{margin-top:20px;padding:32px;border:2px solid var(--accent);border-radius:18px;background:var(--panel);box-shadow:0 0 0 4px var(--tint)}.certificate h2{color:var(--magenta);font-size:28px;margin:6px 0 16px}.cert-name{font-size:26px;font-weight:700;color:var(--text-strong);margin:8px 0}.certificate li{margin:6px 0}.cert-note{color:var(--muted);font-size:14px;margin-top:18px}
 @media print{.no-print,.exam-bar{display:none}.certificate{border:2px solid #000;box-shadow:none;background:none;color:#000}.certificate h2,.cert-name,.cert-note{color:#000}}
+
+/* Victorious Framework: animated lesson diagrams (web/diagrams.mjs). Decorative; the list under each one is the text version. */
+.vdiagram{margin:22px 0;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--inset)}
+.vdiagram>p:first-child{margin-top:0}
+.vd-figure{margin:0 0 10px}
+.vd-stage{position:relative;padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--line2);overflow:hidden}
+.vd-layer{visibility:visible;display:flex;flex-direction:column;gap:2px;padding:8px 9px 9px;margin-top:6px;border:2px solid var(--cyan);border-radius:10px;background:rgba(11,15,26,.72);box-shadow:0 0 10px rgba(0,229,255,.35)}
+.vd-stack>.vd-layer{margin-top:0}
+.vd-layer.vd-magenta{border-color:var(--magenta);box-shadow:0 0 10px rgba(255,43,214,.35)}
+.vd-layer.vd-off{visibility:hidden}
+.vd-layer-label{font-weight:700;color:var(--text-strong);font-size:14px}
+.vd-layer-detail{color:var(--text-soft);font-size:13px;line-height:1.4}
+.vd-parties{display:grid;grid-template-columns:var(--vd-cols);gap:8px;margin-bottom:10px}
+.vd-exchange{--vd-cols:1fr 1fr}.vd-exchange.vd-cols-3{--vd-cols:1fr 1fr 1fr}
+.vd-party{text-align:center;font-weight:700;font-size:14px;padding:6px;border-radius:9px;border:2px solid var(--cyan);color:var(--text-strong);box-shadow:0 0 10px rgba(0,229,255,.3)}
+.vd-party.vd-magenta{border-color:var(--magenta);box-shadow:0 0 10px rgba(255,43,214,.3)}
+.vd-step{display:grid;grid-template-columns:var(--vd-cols);position:relative;margin:6px 0;min-height:44px}
+.vd-step.vd-off{visibility:hidden}
+.vd-step-label{grid-row:1;font-size:13px;line-height:1.35;color:var(--text-body);text-align:center;padding:0 4px 8px}
+.vd-wire{grid-row:2;position:relative;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--cyan),var(--magenta));box-shadow:0 0 8px rgba(0,229,255,.5);align-self:center}
+.vd-right .vd-wire::after,.vd-left .vd-wire::after{content:"";position:absolute;top:-5px;border:6px solid transparent}
+.vd-right .vd-wire::after{right:-2px;border-left:9px solid var(--magenta);border-right:0}
+.vd-left .vd-wire::after{left:-2px;border-right:9px solid var(--cyan);border-left:0}
+.vd-packet{position:absolute;top:-4px;left:0;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);opacity:0}
+.vd-span-0-1>*{grid-column:1/3}.vd-span-1-2>*{grid-column:2/4}.vd-span-0-2>*{grid-column:1/4}
+.vd-note .vd-step-label{border:1px dashed var(--magenta);border-radius:9px;padding:6px 8px;color:var(--text-soft)}
+.vd-note.vd-span-0-0>*{grid-column:1/2}.vd-note.vd-span-1-1>*{grid-column:2/3}.vd-note.vd-span-2-2>*{grid-column:3/4}
+.vd-current .vd-step-label,.vd-layer.vd-current>.vd-layer-label{color:var(--cyan)}
+.vd-controls{margin-top:10px}
+.vd-status:empty{display:none}
+.vd-textnote{margin:6px 0 4px}
+.vd-text{margin-top:0}
+@media(prefers-reduced-motion:reduce){.vd-packet{display:none}}
+@media print{.vd-figure,.vd-textnote{display:none}.vdiagram{background:none;border-color:#000}}
+

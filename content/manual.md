@@ -42,6 +42,15 @@ Reading progress, quiz results and lab records are kept separately. Marking a le
 
 Lessons 1 to 24 (levels 1 to 4) were expanded in edition 2.x. Lessons 13 to 24 also have labs you can run on your own Linux VM, mostly in network namespaces, and **On Android** sections only where an official Android page backs them. Each lab says whether it was run for the course; lesson 14's VLAN lab and the Wi-Fi labs in lessons 16 and 17 were not. Lesson 22's lab uses the lab kit's new `nat` scenario. Lessons 25 to 72 are still the version 1.0.0 text. Keep credentials and private data out of your notes.
 
+### Animated diagrams
+
+Some lessons have an animated diagram: lesson 5 (how one web request is wrapped in layers), lesson 10 (how a client uses ARP to find its gateway) and lesson 18 (the six frames of a DHCP lease). Each diagram shows its finished picture first. Use the buttons under it:
+
+* **Play animation** builds the diagram step by step.
+* **Next step** shows one step at a time and reads that step out loud to a screen reader. After the last step it changes to **Start again**.
+
+Every diagram has a numbered **text version** right under it, built from the same words, so you can read it with a screen reader, search it or print it. The picture itself is skipped by screen readers. If your phone is set to reduce motion (on Android, **Remove animations** in the accessibility settings), the diagrams do not move: **Play animation** shows the finished picture, and **Next step** still works without motion. If the animation library ever fails to load, the diagram and its text version are still shown, just without movement.
+
 ## 3. Practice labs
 
 **Practice labs** lists **24 labs**. Open one to read its steps. Start with the software topology and add physical equipment only where the lab needs it. The lab list page reminds you to use a disposable Ubuntu practice VM for privileged labs, and to read each prerequisite and cleanup step.
@@ -195,7 +204,15 @@ Export a backup before you uninstall the app, clear its storage, or change phone
 * Files are saved and loaded through Android's file picker, so the app needs no storage permission.
 * Links to websites are handed to your phone's browser. Only http and https links can leave the app.
 * There is no account, tracking or analytics.
+* The animated diagrams use two open-source libraries that ship inside the app and never load from the internet (see Third-party notices below).
 * The manifest allows Android's own backup and device-to-device transfer of app data. Whether your phone uses them depends on your phone's settings. Do not rely on that: export a backup yourself.
+
+### Third-party notices
+
+The app includes two open-source libraries, both under the MIT License. Their full license texts ship inside the app next to each library (vendor/anime/LICENSE.txt and vendor/konva/LICENSE.txt in the course bundle), with a summary in vendor/THIRD-PARTY-NOTICES.txt.
+
+* **Anime.js 5.0.1** by Julian Garnier (https://github.com/juliangarnier/anime) animates the lesson diagrams.
+* **Konva 10.14.0** by Anton Lavrenov, based on KineticJS by Eric Rowell (https://github.com/konvajs/konva), is bundled for drag-and-drop lab diagrams.
 
 ## 15. Installing and updating the APK
 
