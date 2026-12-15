@@ -1,0 +1,4 @@
+REM Visible text only. Manually focus a blank practice editor first.
+DELAY 3000
+STRING Victorious networking lab - visible keyboard demo
+ENTER

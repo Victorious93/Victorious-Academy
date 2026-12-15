@@ -1,0 +1,7 @@
+#!/bin/bash
+# Device-side Bash Bunny payload, not a generic PC shell script.
+# Verify model, firmware, layout and arming workflow in the official manual.
+ATTACKMODE HID
+sleep 3
+Q STRING Victorious networking lab - Bash Bunny visible demo
+Q ENTER

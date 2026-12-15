@@ -1,0 +1,86 @@
+{
+  "synthetic": true,
+  "note": "Constructed packet model, not recorded traffic. Documentation IP addresses.",
+  "frames": [
+    {
+      "frame": 1,
+      "direction": "client to server",
+      "seq": 1000,
+      "ack": 0,
+      "flags_hex": "0x2",
+      "payload_bytes": 0
+    },
+    {
+      "frame": 2,
+      "direction": "server to client",
+      "seq": 9000,
+      "ack": 1001,
+      "flags_hex": "0x12",
+      "payload_bytes": 0
+    },
+    {
+      "frame": 3,
+      "direction": "client to server",
+      "seq": 1001,
+      "ack": 9001,
+      "flags_hex": "0x10",
+      "payload_bytes": 0
+    },
+    {
+      "frame": 4,
+      "direction": "client to server",
+      "seq": 1001,
+      "ack": 9001,
+      "flags_hex": "0x18",
+      "payload_bytes": 62
+    },
+    {
+      "frame": 5,
+      "direction": "server to client",
+      "seq": 9001,
+      "ack": 1063,
+      "flags_hex": "0x10",
+      "payload_bytes": 0
+    },
+    {
+      "frame": 6,
+      "direction": "server to client",
+      "seq": 9001,
+      "ack": 1063,
+      "flags_hex": "0x18",
+      "payload_bytes": 124
+    },
+    {
+      "frame": 7,
+      "direction": "client to server",
+      "seq": 1063,
+      "ack": 9125,
+      "flags_hex": "0x10",
+      "payload_bytes": 0
+    },
+    {
+      "frame": 8,
+      "direction": "server to client",
+      "seq": 9125,
+      "ack": 1063,
+      "flags_hex": "0x11",
+      "payload_bytes": 0
+    },
+    {
+      "frame": 9,
+      "direction": "client to server",
+      "seq": 1063,
+      "ack": 9126,
+      "flags_hex": "0x11",
+      "payload_bytes": 0
+    },
+    {
+      "frame": 10,
+      "direction": "server to client",
+      "seq": 9126,
+      "ack": 1064,
+      "flags_hex": "0x10",
+      "payload_bytes": 0
+    }
+  ]
+}

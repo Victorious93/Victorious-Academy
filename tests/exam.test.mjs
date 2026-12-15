@@ -5,17 +5,22 @@ import { readFileSync } from 'node:fs';
 import { sources, pool, assemble, gradeExam, sanitizeResults, clock } from '../web/exam.mjs';
 import { certificateView } from '../web/exam-ui.mjs';
 import { freshProgress } from '../web/core.mjs';
+import { typeOf } from '../web/qtypes.mjs';
 
 const course = JSON.parse(readFileSync(new URL('../build/content/course.json', import.meta.url), 'utf8'));
 const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 
 test('pools contain only existing course questions', () => {
   const core = pool(course, 'core');
-  assert.equal(core.length, course.lessons.reduce((n, l) => n + l.quiz.length, 0) + course.finalExam.length);
+  const single = q => typeOf(q) === 'single';
+  assert.equal(core.length, course.lessons.reduce((n, l) => n + l.quiz.filter(single).length, 0) + course.finalExam.filter(single).length);
+  assert.ok(course.lessons.some(l => l.quiz.some(q => !single(q))), 'the course has multi-select, ordering or typed questions');
   const known = new Set([...course.lessons.flatMap(l => l.quiz), ...course.finalExam, ...course.tracks.flatMap(t => [...t.lessons.flatMap(l => l.quiz), ...t.finalExam])]);
   for (const s of sources(course)) for (const x of pool(course, s.id)) assert.ok(known.has(x.q));
   assert.equal(sources(course).length, 1 + course.tracks.length);
   assert.deepEqual(pool(course, 'track:nope'), []);
+  // The exam page renders one radio group per question, so only single-choice questions are drawn.
+  for (const s of sources(course)) for (const x of pool(course, s.id)) assert.equal(typeOf(x.q), 'single', x.ref);
 });
 
 test('assembly is deterministic per seed, has no repeats and spreads across areas', () => {
