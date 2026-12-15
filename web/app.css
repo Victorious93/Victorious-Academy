@@ -165,6 +165,7 @@ select.field{appearance:auto}
 @media(prefers-reduced-motion:reduce){.vd-packet{display:none}}
 @media print{.vd-figure,.vd-textnote{display:none}.vdiagram{background:none;border-color:#000}}
 
+<<<<<<< HEAD
 
 /* Academy entry points: keep the decision and the next action visible on a phone. */
 .hero.academy-hero{min-height:0;align-items:center;grid-template-columns:minmax(0,1.55fr) minmax(0,.75fr);gap:clamp(20px,4vw,52px);padding:clamp(22px,4.2vw,54px);background:radial-gradient(ellipse at 92% 20%,var(--hero-b),transparent 64%),linear-gradient(125deg,var(--hero-a),var(--hero-c) 85%)}
@@ -184,3 +185,14 @@ select.field{appearance:auto}
 .track-card-cta{color:var(--accent);font-weight:700}
 @media(max-width:700px){.hero.academy-hero{display:block}.academy-hero .hero-art{display:none}.academy-hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.academy-hero .academy-hero-actions .button{text-align:center;padding-inline:8px}.academy-start-grid{grid-template-columns:1fr;gap:8px}.academy-start{padding:12px 14px}}
 @media(max-width:360px){.academy-hero .academy-hero-actions .button{font-size:.8125rem}}
+=======
+/* Lesson 22: interactive NAT lab (web/natlab.mjs, Konva). The canvas is decorative; menus, buttons, status and tables are the accessible version. */
+.vnatlab{margin:22px 0;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--inset)}
+.vnat-figure{margin:6px 0 10px}
+.vnat-stage{border-radius:12px;border:1px solid var(--line2);overflow:hidden;background:#0B0F1A;touch-action:none}
+.vnat-menus{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.vnat-menu{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--text-soft)}
+.vnat-menu select{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:8px;min-height:44px}
+.vnat-status{min-height:1.5em}
+@media print{.vnat-figure{display:none}}
+>>>>>>> e91205a (WIP: lesson 22 NAT lab drag-and-drop diagram (Konva))
