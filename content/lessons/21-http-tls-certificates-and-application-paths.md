@@ -201,7 +201,7 @@ The exercise makes a one-day, self-signed certificate for `course.test` and dele
 ip netns exec vn-client curl -sS -o /dev/null --resolve course.test:8080:10.20.0.10 -w 'dns %{time_namelookup} connect %{time_connect} tls %{time_appconnect} first-byte %{time_starttransfer}\n' http://course.test:8080/health
 ```
 
-Plain HTTP has no TLS stage, so its `time_appconnect` stays 0. Never use `-k` to "fix" a certificate error, and test only your own lab. LAB_RESULT_21
+Plain HTTP has no TLS stage, so its `time_appconnect` stays 0. Never use `-k` to "fix" a certificate error, and test only your own lab. When this lab was run for the course (OpenSSL 3.5), the exercise printed `subject=CN=course.test` with the subject alternative name `DNS:course.test` and a one-day validity window, `-checkhost course.test` printed "Hostname course.test does match certificate", and `-checkhost other.test` printed "Hostname other.test does NOT match certificate". The timed request returned values of about `dns 0.000016 connect 0.000116 tls 0.000000 first-byte 0.000902` seconds (yours will differ); the TLS time is zero because the request is plain HTTP. The `openssl s_client` and HTTPS parts of this lesson were not run, because the kit has no TLS server.
 
 ## On Android
 
