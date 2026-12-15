@@ -1006,6 +1006,7 @@ await check('lesson 22 NAT lab: drag and menus place devices, flows show the rec
   const sends = page.locator('.vnat-actions button', { hasText: 'Send from' });
   assert.equal(await sends.first().isDisabled(), true, 'sending waits until every device is placed');
   // Drag Client 1 with the mouse onto the first inside position.
+  await page.locator('.vnat-stage').scrollIntoViewIfNeeded();
   const [from, to] = await page.evaluate(() => {
     const st = globalThis.Konva.stages[0], box = st.container().getBoundingClientRect();
     const n = st.findOne('.device-c1').getAbsolutePosition();
