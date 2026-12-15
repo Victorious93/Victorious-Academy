@@ -50,8 +50,8 @@ test('every text size and spacing has CSS, and theme-init applies them before fi
 test('version is 2.6.0 (version code 8) everywhere it is shown', () => {
   const gradle = read('android/app/build.gradle.kts');
   assert.match(gradle, /versionCode = 8/);
-  assert.match(gradle, /versionName = "2\.5\.0"/);
+  assert.match(gradle, /versionName = "2\.6\.0"/);
   assert.equal(JSON.parse(read('package.json')).version, '2.6.0');
-  assert.match(read('web/index.html'), /EDITION 2\.5\.0/);
-  assert.doesNotMatch(read('web/index.html'), /2\.[234]\.0/);
+  assert.match(read('web/index.html'), /EDITION 2\.6\.0/);
+  assert.doesNotMatch(read('web/index.html'), /2\.[2345]\.0/);
 });
