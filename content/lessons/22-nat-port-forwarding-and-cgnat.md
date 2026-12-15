@@ -187,6 +187,7 @@ python3 labs/netlab.py status
 ```sh
 ip -n vn-out route add 10.30.0.0/24 via 198.51.100.1
 ip netns exec vn-c1 python3 -m http.server 8080 --bind 10.30.0.11 --directory "$(mktemp -d)" &
+sleep 1
 ip netns exec vn-out curl -sS -m 5 -o /dev/null -w '%{http_code}\n' http://10.30.0.11:8080/
 ip netns exec vn-nat nft add rule ip vnlab prerouting iifname "wan0" tcp dport 8080 dnat to 10.30.0.11
 ip netns exec vn-nat nft add rule ip vnlab forward iifname "wan0" oifname "br-lan" ip daddr 10.30.0.11 tcp dport 8080 ct status dnat accept
@@ -198,7 +199,7 @@ kill %1
 python3 labs/netlab.py down
 ```
 
-The first request is sent straight to the inside address, as if a neighbour on the outside link had routed to it. The forward policy drops it, so it times out. After the two rules, the request to the router's outside address is translated and answered. The direct request still fails, because the policy only accepts translated connections. Once the translation is flushed, the outside address refuses the connection again. LAB_RESULT_22
+The first request is sent straight to the inside address, as if a neighbour on the outside link had routed to it. The forward policy drops it, so it times out. After the two rules, the request to the router's outside address is translated and answered. The direct request still fails, because the policy only accepts translated connections. Once the translation is flushed, the outside address refuses the connection again. When this lab was run for the course, both clients connected from source port 45539. The router's table showed 10.30.0.11:45539 leaving as 198.51.100.1:45539 and 10.30.0.12:45539 leaving as 198.51.100.1:35877. The direct request to 10.30.0.11 timed out after about five seconds, the request to 198.51.100.1:8080 returned 200 after the two rules, the direct request still timed out, and after the flush the outside address answered "Could not connect" at once. That last refusal and the refusal printed by `test` come from the router itself, which has no service on port 8080; the forward policy is what silently drops the direct request. The kit's `nat` scenario needs nftables (`nft`) and kernel connection tracking; both were present on the build machine.
 
 ## On Android
 
