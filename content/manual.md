@@ -1,6 +1,6 @@
 # How to use Victorious Networking Academy
 
-This manual describes what the app does today, edition 2.5.0. Everything here works offline. Nothing in the app needs an account or a network connection.
+This manual describes what the app does today, edition 2.6.0. Everything here works offline. Nothing in the app needs an account or a network connection.
 
 ## 1. Getting around
 
@@ -199,7 +199,7 @@ Export a backup before you uninstall the app, clear its storage, or change phone
 
 ## 15. Installing and updating the APK
 
-* **App identity.** Package id **framework.victorious.networking.v2**, launcher name **Victorious Networking**, version 2.5.0 (version code 7), for Android 7.0 (API 24) and newer.
+* **App identity.** Package id **framework.victorious.networking.v2**, launcher name **Victorious Networking**, version 2.6.0 (version code 8), for Android 7.0 (API 24) and newer.
 * **Installs beside v1.** The version 1.0.0 app used a different package id and its signing key is no longer available, so Android cannot update it. This app has its own package id and installs **next to** v1. Your v1 progress is not shared automatically: export a backup in v1, then import it here (section 13).
 * **Where the APK comes from.** The project's GitHub Actions workflow builds the APK and uploads it as an artifact named **apk-debug-signed**. As the name says, that APK is signed with the **debug** key. It is fine for your own phone and testing, and it is not a Play Store release. You may need to allow installs from the app you use to open the file (Android asks).
 * **Updating.** Android only updates an app when the new APK is signed with the same key as the installed one. The debug key is created on the build machine, so APKs from different CI runs may be signed with different keys [Likely]. If Android refuses the update, **export a backup first**, uninstall the app, install the new APK, then import the backup.
