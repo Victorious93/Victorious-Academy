@@ -790,5 +790,293 @@
   "S201": {
     "title": "ISC: ISC DHCP end of maintenance (Kea replaces it)",
     "url": "https://www.isc.org/dhcp/"
+  },
+  "S202": {
+    "title": "RFC 1035: Domain Names - Implementation and Specification",
+    "url": "https://www.rfc-editor.org/rfc/rfc1035.html"
+  },
+  "S203": {
+    "title": "RFC 2308: Negative Caching of DNS Queries",
+    "url": "https://www.rfc-editor.org/rfc/rfc2308.html"
+  },
+  "S204": {
+    "title": "RFC 6891: Extension Mechanisms for DNS (EDNS(0))",
+    "url": "https://www.rfc-editor.org/rfc/rfc6891.html"
+  },
+  "S205": {
+    "title": "RFC 9210: DNS Transport over TCP - Operational Requirements (BCP 235)",
+    "url": "https://www.rfc-editor.org/rfc/rfc9210.html"
+  },
+  "S206": {
+    "title": "RFC 7858: DNS over Transport Layer Security (TLS)",
+    "url": "https://www.rfc-editor.org/rfc/rfc7858.html"
+  },
+  "S207": {
+    "title": "RFC 8484: DNS Queries over HTTPS (DoH)",
+    "url": "https://www.rfc-editor.org/rfc/rfc8484.html"
+  },
+  "S208": {
+    "title": "RFC 9250: DNS over Dedicated QUIC Connections",
+    "url": "https://www.rfc-editor.org/rfc/rfc9250.html"
+  },
+  "S209": {
+    "title": "RFC 9156: DNS Query Name Minimisation to Improve Privacy (obsoletes RFC 7816)",
+    "url": "https://www.rfc-editor.org/rfc/rfc9156.html"
+  },
+  "S210": {
+    "title": "RFC 8767: Serving Stale Data to Improve DNS Resiliency",
+    "url": "https://www.rfc-editor.org/rfc/rfc8767.html"
+  },
+  "S211": {
+    "title": "RFC 9499: DNS Terminology (BCP 219; obsoletes RFC 8499)",
+    "url": "https://www.rfc-editor.org/rfc/rfc9499.html"
+  },
+  "S212": {
+    "title": "RFC 6761: Special-Use Domain Names",
+    "url": "https://www.rfc-editor.org/rfc/rfc6761.html"
+  },
+  "S213": {
+    "title": "RFC 9460: Service Binding and Parameter Specification via the DNS (SVCB and HTTPS RRs)",
+    "url": "https://www.rfc-editor.org/rfc/rfc9460.html"
+  },
+  "S214": {
+    "title": "Wireshark display filter reference: DNS",
+    "url": "https://www.wireshark.org/docs/dfref/d/dns.html"
+  },
+  "S215": {
+    "title": "Android API reference: LinkProperties",
+    "url": "https://developer.android.com/reference/android/net/LinkProperties"
+  },
+  "S216": {
+    "title": "systemd: resolvectl(1)",
+    "url": "https://www.freedesktop.org/software/systemd/man/latest/resolvectl.html"
+  },
+  "S217": {
+    "title": "ss(8) manual page",
+    "url": "https://man7.org/linux/man-pages/man8/ss.8.html"
+  },
+  "S218": {
+    "title": "RFC 7323: TCP Extensions for High Performance",
+    "url": "https://www.rfc-editor.org/rfc/rfc7323.html"
+  },
+  "S219": {
+    "title": "RFC 5681: TCP Congestion Control",
+    "url": "https://www.rfc-editor.org/rfc/rfc5681.html"
+  },
+  "S220": {
+    "title": "RFC 6298: Computing TCP's Retransmission Timer",
+    "url": "https://www.rfc-editor.org/rfc/rfc6298.html"
+  },
+  "S221": {
+    "title": "RFC 8085: UDP Usage Guidelines (BCP 145)",
+    "url": "https://www.rfc-editor.org/rfc/rfc8085.html"
+  },
+  "S222": {
+    "title": "RFC 9001: Using TLS to Secure QUIC",
+    "url": "https://www.rfc-editor.org/rfc/rfc9001.html"
+  },
+  "S223": {
+    "title": "RFC 9002: QUIC Loss Detection and Congestion Control",
+    "url": "https://www.rfc-editor.org/rfc/rfc9002.html"
+  },
+  "S224": {
+    "title": "RFC 7838: HTTP Alternative Services",
+    "url": "https://www.rfc-editor.org/rfc/rfc7838.html"
+  },
+  "S225": {
+    "title": "RFC 7301: TLS Application-Layer Protocol Negotiation Extension",
+    "url": "https://www.rfc-editor.org/rfc/rfc7301.html"
+  },
+  "S226": {
+    "title": "IANA: Service Name and Transport Protocol Port Number Registry",
+    "url": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+  },
+  "S227": {
+    "title": "RFC 8305: Happy Eyeballs Version 2: Better Connectivity Using Concurrency",
+    "url": "https://www.rfc-editor.org/rfc/rfc8305.html"
+  },
+  "S228": {
+    "title": "RFC 4987: TCP SYN Flooding Attacks and Common Mitigations",
+    "url": "https://www.rfc-editor.org/rfc/rfc4987.html"
+  },
+  "S229": {
+    "title": "RFC 8996: Deprecating TLS 1.0 and TLS 1.1",
+    "url": "https://www.rfc-editor.org/rfc/rfc8996.html"
+  },
+  "S230": {
+    "title": "RFC 9325: Recommendations for Secure Use of TLS and DTLS (BCP 195)",
+    "url": "https://www.rfc-editor.org/rfc/rfc9325.html"
+  },
+  "S231": {
+    "title": "RFC 9111: HTTP Caching",
+    "url": "https://www.rfc-editor.org/rfc/rfc9111.html"
+  },
+  "S232": {
+    "title": "RFC 9112: HTTP/1.1",
+    "url": "https://www.rfc-editor.org/rfc/rfc9112.html"
+  },
+  "S233": {
+    "title": "RFC 9113: HTTP/2",
+    "url": "https://www.rfc-editor.org/rfc/rfc9113.html"
+  },
+  "S234": {
+    "title": "RFC 6066: TLS Extensions: Extension Definitions (Server Name Indication)",
+    "url": "https://www.rfc-editor.org/rfc/rfc6066.html"
+  },
+  "S235": {
+    "title": "RFC 9849: TLS Encrypted Client Hello",
+    "url": "https://www.rfc-editor.org/rfc/rfc9849.html"
+  },
+  "S236": {
+    "title": "RFC 6797: HTTP Strict Transport Security (HSTS)",
+    "url": "https://www.rfc-editor.org/rfc/rfc6797.html"
+  },
+  "S237": {
+    "title": "RFC 9525: Service Identity in TLS (obsoletes RFC 6125)",
+    "url": "https://www.rfc-editor.org/rfc/rfc9525.html"
+  },
+  "S238": {
+    "title": "RFC 5280: Internet X.509 Public Key Infrastructure Certificate and CRL Profile",
+    "url": "https://www.rfc-editor.org/rfc/rfc5280.html"
+  },
+  "S239": {
+    "title": "RFC 8555: Automatic Certificate Management Environment (ACME)",
+    "url": "https://www.rfc-editor.org/rfc/rfc8555.html"
+  },
+  "S240": {
+    "title": "CA/Browser Forum Ballot SC-081v3: schedule of reducing validity and data reuse periods",
+    "url": "https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/"
+  },
+  "S241": {
+    "title": "curl manual page",
+    "url": "https://curl.se/docs/manpage.html"
+  },
+  "S242": {
+    "title": "OpenSSL: s_client command",
+    "url": "https://docs.openssl.org/3.0/man1/openssl-s_client/"
+  },
+  "S243": {
+    "title": "Android: Network security configuration",
+    "url": "https://developer.android.com/privacy-and-security/security-config"
+  },
+  "S244": {
+    "title": "RFC 2663: IP Network Address Translator (NAT) Terminology and Considerations",
+    "url": "https://www.rfc-editor.org/rfc/rfc2663.html"
+  },
+  "S245": {
+    "title": "RFC 5382: NAT Behavioral Requirements for TCP",
+    "url": "https://www.rfc-editor.org/rfc/rfc5382.html"
+  },
+  "S246": {
+    "title": "RFC 5508: NAT Behavioral Requirements for ICMP",
+    "url": "https://www.rfc-editor.org/rfc/rfc5508.html"
+  },
+  "S247": {
+    "title": "RFC 7857: Updates to Network Address Translation (NAT) Behavioral Requirements",
+    "url": "https://www.rfc-editor.org/rfc/rfc7857.html"
+  },
+  "S248": {
+    "title": "RFC 6888: Common Requirements for Carrier-Grade NATs (CGNs)",
+    "url": "https://www.rfc-editor.org/rfc/rfc6888.html"
+  },
+  "S249": {
+    "title": "RFC 3027: Protocol Complications with the IP Network Address Translator",
+    "url": "https://www.rfc-editor.org/rfc/rfc3027.html"
+  },
+  "S250": {
+    "title": "RFC 6146: Stateful NAT64",
+    "url": "https://www.rfc-editor.org/rfc/rfc6146.html"
+  },
+  "S251": {
+    "title": "RFC 6877: 464XLAT: Combination of Stateful and Stateless Translation",
+    "url": "https://www.rfc-editor.org/rfc/rfc6877.html"
+  },
+  "S252": {
+    "title": "RFC 6887: Port Control Protocol (PCP)",
+    "url": "https://www.rfc-editor.org/rfc/rfc6887.html"
+  },
+  "S253": {
+    "title": "RFC 8489: Session Traversal Utilities for NAT (STUN)",
+    "url": "https://www.rfc-editor.org/rfc/rfc8489.html"
+  },
+  "S254": {
+    "title": "RFC 8445: Interactive Connectivity Establishment (ICE)",
+    "url": "https://www.rfc-editor.org/rfc/rfc8445.html"
+  },
+  "S255": {
+    "title": "Linux kernel documentation: Netfilter conntrack sysfs variables",
+    "url": "https://docs.kernel.org/networking/nf_conntrack-sysctl.html"
+  },
+  "S256": {
+    "title": "tcpdump(1) manual page",
+    "url": "https://www.tcpdump.org/manpages/tcpdump.1.html"
+  },
+  "S257": {
+    "title": "pcap-filter(7) manual page",
+    "url": "https://man7.org/linux/man-pages/man7/pcap-filter.7.html"
+  },
+  "S258": {
+    "title": "Wireshark: tshark(1) manual page",
+    "url": "https://www.wireshark.org/docs/man-pages/tshark.html"
+  },
+  "S259": {
+    "title": "Wireshark: dumpcap(1) manual page",
+    "url": "https://www.wireshark.org/docs/man-pages/dumpcap.html"
+  },
+  "S260": {
+    "title": "IETF Internet-Draft draft-ietf-opsawg-pcapng: the pcapng capture file format (a draft, not an RFC)",
+    "url": "https://www.ietf.org/archive/id/draft-ietf-opsawg-pcapng-05.html"
+  },
+  "S261": {
+    "title": "Wireshark wiki: TLS (decryption with a key log file)",
+    "url": "https://wiki.wireshark.org/TLS"
+  },
+  "S262": {
+    "title": "RFC 9850: The SSLKEYLOGFILE Format for TLS",
+    "url": "https://www.rfc-editor.org/rfc/rfc9850.html"
+  },
+  "S263": {
+    "title": "PCAPdroid (GitHub, GPL-3.0)",
+    "url": "https://github.com/emanuele-f/PCAPdroid"
+  },
+  "S264": {
+    "title": "Android Studio: Network Inspector",
+    "url": "https://developer.android.com/studio/debug/network-profiler"
+  },
+  "S265": {
+    "title": "Android Debug Bridge (adb)",
+    "url": "https://developer.android.com/tools/adb"
+  },
+  "S266": {
+    "title": "RFC 792: Internet Control Message Protocol",
+    "url": "https://www.rfc-editor.org/rfc/rfc792.html"
+  },
+  "S267": {
+    "title": "RFC 6633: Deprecation of ICMP Source Quench Messages",
+    "url": "https://www.rfc-editor.org/rfc/rfc6633.html"
+  },
+  "S268": {
+    "title": "RFC 4821: Packetization Layer Path MTU Discovery",
+    "url": "https://www.rfc-editor.org/rfc/rfc4821.html"
+  },
+  "S269": {
+    "title": "RFC 8899: Packetization Layer Path MTU Discovery for Datagram Transports",
+    "url": "https://www.rfc-editor.org/rfc/rfc8899.html"
+  },
+  "S270": {
+    "title": "ping(8) manual page",
+    "url": "https://man7.org/linux/man-pages/man8/ping.8.html"
+  },
+  "S271": {
+    "title": "traceroute(8) manual page",
+    "url": "https://man7.org/linux/man-pages/man8/traceroute.8.html"
+  },
+  "S272": {
+    "title": "mtr (GitHub, GPL-2.0)",
+    "url": "https://github.com/traviscross/mtr"
+  },
+  "S273": {
+    "title": "RFC 9438: CUBIC for Fast and Long-Distance Networks",
+    "url": "https://www.rfc-editor.org/rfc/rfc9438.html"
   }
 }

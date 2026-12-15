@@ -1,6 +1,6 @@
 # How to use Victorious Networking Academy
 
-This manual describes what the app does today, edition 2.5.0. Everything here works offline. Nothing in the app needs an account or a network connection.
+This manual describes what the app does today, edition 2.6.0. Everything here works offline. Nothing in the app needs an account or a network connection.
 
 ## 1. Getting around
 
@@ -40,7 +40,7 @@ Each lesson page has:
 
 Reading progress, quiz results and lab records are kept separately. Marking a lesson as read does not record a quiz score. A checked lesson quiz with at least 80% correct marks that lesson as read for you; a lower score never unmarks it.
 
-Lessons 1 to 18 (levels 1 to 3) were expanded in edition 2.x. Lessons 13 to 18 also have **On Android** sections where an official Android page backs them, and a lab you can run in network namespaces on a Linux VM (lesson 14's VLAN lab was not run for the course, and says so). Lessons 19 to 72 are still the version 1.0.0 text. Keep credentials and private data out of your notes.
+Lessons 1 to 24 (levels 1 to 4) were expanded in edition 2.x. Lessons 13 to 24 also have labs you can run on your own Linux VM, mostly in network namespaces, and **On Android** sections only where an official Android page backs them. Each lab says whether it was run for the course; lesson 14's VLAN lab and the Wi-Fi labs in lessons 16 and 17 were not. Lesson 22's lab uses the lab kit's new `nat` scenario. Lessons 25 to 72 are still the version 1.0.0 text. Keep credentials and private data out of your notes.
 
 ## 3. Practice labs
 
@@ -57,7 +57,7 @@ The runnable lab files are in the lab kit on **Study guide and downloads**, whic
 * **Check answers** grades the whole quiz once every question is answered. You see your score and, for every question, the correct answer and an explanation. Your latest attempt for each lesson is saved on this device. A score of at least 80% is shown as passed and marks the lesson as read.
 * **Retry missed questions** appears when you missed any. It hides the questions you got right (their answers are kept), clears the ones you missed, and lets you answer just those again before pressing **Check answers**.
 * Explanations come from the course content. The app does not add separate reasons for each wrong option.
-* **Question types.** The quiz engine supports four kinds of question: single choice (pick one), **multi-select** (tick every correct option; all must be right), **ordering** (choose the item for each position, first to last), and **typed answer** (type a number or short text; capitals and extra spaces are ignored, and numbers may include commas). **Check**, **Retry missed questions** and the 80% pass rule work the same for all of them. Lessons 13 to 18 use all four types; every other lesson, the final assessment and the Academy tracks are single choice. Each multi-select, ordering or typed question still has one explanation from the course content, shown after you check it. In review, a multi-select, ordering or typed question appears as a card you answer in your head, then **Show answer** and rate yourself.
+* **Question types.** The quiz engine supports four kinds of question: single choice (pick one), **multi-select** (tick every correct option; all must be right), **ordering** (choose the item for each position, first to last), and **typed answer** (type a number or short text; capitals and extra spaces are ignored, and numbers may include commas). **Check**, **Retry missed questions** and the 80% pass rule work the same for all of them. Lessons 13 to 24 use all four types; every other lesson, the final assessment and the Academy tracks are single choice. Each multi-select, ordering or typed question still has one explanation from the course content, shown after you check it. In review, a multi-select, ordering or typed question appears as a card you answer in your head, then **Show answer** and rate yourself.
 * The **final assessment** has **30 questions** across the course. The recommended pass is at least 24 correct. Open it from [My progress](#progress) (**Take final assessment**), from the last lesson, or directly at [the final assessment](#final). Practical gates and capstone work are separate from this score. The final assessment, and each track's final assessment, has no per-question **Check** button and no retry shortcut, so it stays a real assessment; its options are shuffled the same way.
 * **My progress** shows lessons marked read, the average on attempted lesson questions, practice activities recorded, and your latest final assessment score.
 
@@ -126,7 +126,7 @@ Type in the box at the top of every page and press Enter or **Search**. Search c
 
 ## 11. Study guide and downloads
 
-The **Study guide and downloads** page holds the 36-week study plan and practical gates, plus the PDF, EPUB and lab kit. **These three files are the version 1.0.0 edition.** They were not regenerated and they do not include the edition 2.x expansion of lessons 1 to 18 or the 2.x learning tools. The lessons inside the app are the current course.
+The **Study guide and downloads** page holds the 36-week study plan and practical gates, plus the PDF, EPUB and lab kit. **These three files are the version 1.0.0 edition.** They were not regenerated and they do not include the edition 2.x expansion of lessons 1 to 24 or the 2.x learning tools. The lessons inside the app are the current course.
 
 * **Save PDF**, **Download EPUB**, **Download lab kit**, video **Transcript** and **Download MP4** open Android's file picker so you choose where to save the file.
 * **Read v1.0.0 ebook offline** opens the PDF in a PDF reader app. If none is installed the app says so, and you can use **Save PDF** instead.
@@ -199,7 +199,7 @@ Export a backup before you uninstall the app, clear its storage, or change phone
 
 ## 15. Installing and updating the APK
 
-* **App identity.** Package id **framework.victorious.networking.v2**, launcher name **Victorious Networking**, version 2.5.0 (version code 7), for Android 7.0 (API 24) and newer.
+* **App identity.** Package id **framework.victorious.networking.v2**, launcher name **Victorious Networking**, version 2.6.0 (version code 8), for Android 7.0 (API 24) and newer.
 * **Installs beside v1.** The version 1.0.0 app used a different package id and its signing key is no longer available, so Android cannot update it. This app has its own package id and installs **next to** v1. Your v1 progress is not shared automatically: export a backup in v1, then import it here (section 13).
 * **Where the APK comes from.** The project's GitHub Actions workflow builds the APK and uploads it as an artifact named **apk-debug-signed**. As the name says, that APK is signed with the **debug** key. It is fine for your own phone and testing, and it is not a Play Store release. You may need to allow installs from the app you use to open the file (Android asks).
 * **Updating.** Android only updates an app when the new APK is signed with the same key as the installed one. The debug key is created on the build machine, so APKs from different CI runs may be signed with different keys [Likely]. If Android refuses the update, **export a backup first**, uninstall the app, install the new APK, then import the backup.
