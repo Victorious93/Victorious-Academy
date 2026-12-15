@@ -48,7 +48,10 @@ test('netlab.py describes every scenario without root, and the routed plan is un
   assert.deepEqual(Object.values(sw.hosts).map(h => h.mac), ['02:00:00:00:09:01', '02:00:00:00:09:02', '02:00:00:00:09:03']);
   assert.deepEqual(plan('vlan').vlans, { 10: ['pa', 'pb'], 20: ['pc'] });
   assert.equal(plan('stp').stp_state, 1);
-  for (const s of ['switch', 'vlan', 'stp']) assert.equal(plan(s).host_route_changes, false);
+  const nat = plan('nat');
+  assert.deepEqual(nat.inside, { 'vn-c1': '10.30.0.11/24', 'vn-c2': '10.30.0.12/24' });
+  assert.equal(nat.outside['vn-out'], '198.51.100.20/24');
+  for (const s of ['switch', 'vlan', 'stp', 'nat']) assert.equal(plan(s).host_route_changes, false);
   const up = py(['labs/netlab.py', 'up', '--scenario', 'switch']);
   if (process.getuid?.() !== 0) assert.match(up.stderr, /Run this operation as root/);
 });

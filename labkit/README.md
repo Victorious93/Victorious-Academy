@@ -50,7 +50,7 @@ It uses `/run/victorious-academy-netlab` as a root-owned record. A restricted
 container may lack namespace privileges even for root. Use a full Linux VM rather
 than weakening the host's security to run this teaching lab.
 
-## Switching scenarios (lessons 13 to 15)
+## Lab scenarios (lessons 13 to 15 and 22)
 
 `netlab.py` can build one scenario at a time instead of the routed lab. Each uses only network
 namespaces and veth pairs and records ownership the same way, so `down` removes it.
@@ -69,6 +69,8 @@ sudo python3 labs/netlab.py down
   has not been run successfully by the course yet, because the build environment lacked that support.
 * `stp`: three bridges in a triangle with spanning tree on, and hosts 10.9.1.1 and 10.9.1.3. Ports need
   about 30 seconds (two 15-second forward delays) before they forward; `status` shows each port's state.
+
+* `nat` (lesson 22, needs nftables and kernel connection tracking): inside clients 10.30.0.11 and 10.30.0.12 behind router `vn-nat`, which masquerades on `wan0` (198.51.100.1) with a forward policy of drop, and an outside host `vn-out` at 198.51.100.20 (documentation addresses). `test` connects both clients from the same source port to a web server on the outside host and prints each translated tuple from the router's connection-tracking table; `status` prints the nftables ruleset and the table.
 
 Never attach these bridges to a physical or Wi-Fi interface. Only one scenario can exist at a time.
 
