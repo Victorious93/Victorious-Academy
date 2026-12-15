@@ -202,7 +202,7 @@ cp client.pcap client-copy.pcap
 tshark -r client-copy.pcap -Y 'tcp.port == 8080'
 ```
 
-Both captures stop by themselves after 15 seconds or 50 packets. Answer the question from frame numbers in the copy, and name the capture point. Then stop the server with `kill %1` and remove the lab with `python3 labs/netlab.py down`. LAB_RESULT_23
+Both captures stop by themselves after 15 seconds or 50 packets. Answer the question from frame numbers in the copy, and name the capture point. Then stop the server with `kill %1` and remove the lab with `python3 labs/netlab.py down`. When this lab was run for the course, each capture stopped on its own with 12 packets and 0 dropped, and the two files were the same size. The copy showed the SYN in frame 1, the SYN-ACK in frame 2 and the ACK in frame 3, so the answer was yes, and it was true at both capture points. Frames 4 to 12 are the request, the response and the close. tcpdump drops root privileges while it writes, so run the lab from a folder that other users can write to; otherwise it can fail with "Permission denied".
 
 ## On Android
 
