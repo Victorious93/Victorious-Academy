@@ -188,16 +188,17 @@ Run this on your own Linux VM from the lab kit folder. It uses only the kit's lo
 
 ```sh
 python3 labs/dns_fixture.py &
-dig @127.0.0.1 -p 1053 course.test A
-dig @127.0.0.1 -p 1053 course.test AAAA
-dig @127.0.0.1 -p 1053 missing.test A
-dig @127.0.0.1 -p 1053 +tcp +tries=1 course.test A
+sleep 1
+dig +noedns @127.0.0.1 -p 1053 course.test A
+dig +noedns @127.0.0.1 -p 1053 course.test AAAA
+dig +noedns @127.0.0.1 -p 1053 missing.test A
+dig +noedns @127.0.0.1 -p 1053 +tcp +tries=1 course.test A
 kill %1
-dig @127.0.0.1 -p 1053 +tries=1 +timeout=2 course.test A
+dig +noedns @127.0.0.1 -p 1053 +tries=1 +timeout=2 course.test A
 getent hosts course.test
 ```
 
-Write down the status and flags for each line. You should see an answer, an empty answer with NOERROR (NODATA), NXDOMAIN, a TCP failure (this teaching responder only speaks UDP), and no answer at all once it is stopped. Then compare with `getent`, which asks the system resolver and never port 1053. If your system has systemd-resolved, `resolvectl query` and `resolvectl status` show which server and cache answered (reference S216). LAB_RESULT_19
+Write down the status and flags for each line. You should see an answer, an empty answer with NOERROR (NODATA), NXDOMAIN, a TCP failure (this teaching responder only speaks UDP), and an error once it is stopped. The `+noedns` option is needed because the teaching responder rejects the extra EDNS record that current `dig` versions add to every query; without it `dig` just times out. Then compare with `getent`, which asks the system resolver and never port 1053. If your system has systemd-resolved, `resolvectl query` and `resolvectl status` show which server and cache answered (reference S216). When this lab was run for the course (dig 9.20 on a Linux VM), the first query returned `course.test. 60 IN A 10.20.0.10` with status NOERROR and the `aa` flag, the AAAA query returned NOERROR with zero answers, `missing.test` returned NXDOMAIN, the `+tcp` query failed with "connection refused", and after the responder was stopped the last query failed at once with "connection refused" (on loopback the closed UDP port answers immediately instead of timing out). `getent hosts course.test` returned 198.18.128.51 there, an address from the build machine's own resolver, not the lab's 10.20.0.10: that difference is the point of the comparison. `resolvectl` was not run (systemd-resolved was not installed).
 
 ## On Android
 

@@ -196,18 +196,21 @@ Run this as root in a disposable Linux VM, from the lab kit folder, with the rou
 ```sh
 python3 labs/netlab.py up
 ip netns exec vn-server python3 -m http.server 8080 --bind 10.20.0.10 &
+sleep 1
 ip netns exec vn-server ss -lnt
 ip netns exec vn-client curl -sS -o /dev/null -w '%{http_code}\n' http://10.20.0.10:8080/
 ip netns exec vn-client curl -sS -m 5 http://10.20.0.10:8081/
 ip netns exec vn-router nft add table ip vnlab20
-ip netns exec vn-router nft 'add chain ip vnlab20 fwd { type filter hook forward priority filter; }'
-ip netns exec vn-router nft add rule ip vnlab20 fwd tcp dport 8081 drop
+ip netns exec vn-router nft 'add chain ip vnlab20 guard { type filter hook forward priority filter; }'
+ip netns exec vn-router nft add rule ip vnlab20 guard tcp dport 8081 drop
 ip netns exec vn-client curl -sS -m 5 http://10.20.0.10:8081/
 kill %1
 python3 labs/netlab.py down
 ```
 
-The first curl gets a status code from the listener. The second reaches a port with no listener and fails at once with "connection refused": the server's TCP answered with a reset. After the router drops that port, the same request waits until curl gives up after five seconds: silence. A refusal proves the host is reachable; silence proves nothing about the host. LAB_RESULT_20
+The first curl gets a status code from the listener. The second reaches a port with no listener and fails at once with "connection refused": the server's TCP answered with a reset. After the router drops that port, the same request waits until curl gives up after five seconds: silence. A refusal proves the host is reachable; silence proves nothing about the host. When this lab was run for the course, `ss -lnt` showed `LISTEN` on `10.20.0.10:8080`, the first curl printed 200, the request to port 8081 failed immediately with "Failed to connect ... Could not connect to server" (a refusal), and after the drop rule the same request timed out after 5,003 ms. Note that the web server lists the folder you started it from; run the lab from the lab kit folder only.
+
+`guard` is just a chain name. Some obvious names, such as `fwd`, are nft keywords and give a syntax error.
 
 ## Common mistake
 
