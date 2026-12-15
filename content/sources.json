@@ -96,24 +96,24 @@
     "url": "https://www.rfc-editor.org/rfc/rfc4443.html"
   },
   "S25": {
-    "title": "Wireshark: capture filtering",
-    "url": "https://www.wireshark.org/docs/wsug_html_chunked/ChCapCaptureFilterSection.html"
+    "title": "Wireshark wiki: Ethernet capture setup (what a capture sees on a switched network)",
+    "url": "https://wiki.wireshark.org/CaptureSetup/Ethernet"
   },
   "S26": {
-    "title": "Linux kernel: DSA switch configuration",
-    "url": "https://docs.kernel.org/networking/dsa/configuration.html"
+    "title": "IEEE 802.1 working group: 802.1Q Virtual LANs",
+    "url": "https://www.ieee802.org/1/pages/802.1Q.html"
   },
   "S27": {
     "title": "Linux kernel: bonding",
     "url": "https://docs.kernel.org/networking/bonding.html"
   },
   "S28": {
-    "title": "NIST IR 8235: mobile and wearable device security, Wi-Fi discussion",
-    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8235.pdf"
+    "title": "NIST SP 800-153: Guidelines for Securing Wireless Local Area Networks (WLANs)",
+    "url": "https://csrc.nist.gov/pubs/sp/800/153/final"
   },
   "S29": {
-    "title": "Kali: Aircrack-ng tool documentation",
-    "url": "https://www.kali.org/tools/aircrack-ng/"
+    "title": "IEEE 802.11 working group: standards approvals, IEEE Std 802.11-2024 and 802.11be-2024 (Wi-Fi 7)",
+    "url": "https://www.ieee802.org/11/email/stds-802-11/msg08473.html"
   },
   "S30": {
     "title": "RFC 9190: EAP-TLS 1.3",
@@ -160,8 +160,8 @@
     "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
   },
   "S41": {
-    "title": "RFC 8446: TLS 1.3",
-    "url": "https://www.rfc-editor.org/rfc/rfc8446.html"
+    "title": "RFC 9846: TLS 1.3 (obsoletes RFC 8446)",
+    "url": "https://www.rfc-editor.org/rfc/rfc9846.html"
   },
   "S42": {
     "title": "OpenSSL: x509 command",
@@ -280,8 +280,8 @@
     "url": "https://www.rfc-editor.org/rfc/rfc4594.html"
   },
   "S71": {
-    "title": "RFC 3376: IGMP Version 3",
-    "url": "https://www.rfc-editor.org/rfc/rfc3376.html"
+    "title": "RFC 9776: IGMP Version 3 (obsoletes RFC 3376)",
+    "url": "https://www.rfc-editor.org/rfc/rfc9776.html"
   },
   "S72": {
     "title": "RFC 3810: MLDv2 for IPv6",
@@ -690,5 +690,105 @@
   "S176": {
     "title": "MDN Cache-Control",
     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control"
+  },
+  "S177": {
+    "title": "bridge(8) manual page (iproute2)",
+    "url": "https://man7.org/linux/man-pages/man8/bridge.8.html"
+  },
+  "S178": {
+    "title": "ip-link(8) manual page (iproute2)",
+    "url": "https://man7.org/linux/man-pages/man8/ip-link.8.html"
+  },
+  "S179": {
+    "title": "IANA: IEEE 802 Numbers (EtherTypes)",
+    "url": "https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml"
+  },
+  "S180": {
+    "title": "RFC 9542: IETF usage of IEEE 802 parameters, including the Group and Local address bits (obsoletes RFC 7042)",
+    "url": "https://www.rfc-editor.org/rfc/rfc9542.html"
+  },
+  "S181": {
+    "title": "RFC 4541: IGMP and MLD snooping switches considerations",
+    "url": "https://www.rfc-editor.org/rfc/rfc4541.html"
+  },
+  "S182": {
+    "title": "RFC 9777: MLD Version 2 (obsoletes RFC 3810)",
+    "url": "https://www.rfc-editor.org/rfc/rfc9777.html"
+  },
+  "S183": {
+    "title": "Android Open Source Project: Implement MAC randomization",
+    "url": "https://source.android.com/docs/core/connect/wifi-mac-randomization"
+  },
+  "S184": {
+    "title": "Android API reference: WifiInfo",
+    "url": "https://developer.android.com/reference/android/net/wifi/WifiInfo"
+  },
+  "S185": {
+    "title": "IEEE 802.1 working group: 802.1D-2003 project (published as 802.1D-2004)",
+    "url": "https://www.ieee802.org/1/pages/802.1D-2003.html"
+  },
+  "S186": {
+    "title": "Wi-Fi Alliance: Wi-Fi security (WPA3, Wi-Fi Enhanced Open)",
+    "url": "https://www.wi-fi.org/discover-wi-fi/security"
+  },
+  "S187": {
+    "title": "Android developers: Wi-Fi scanning overview",
+    "url": "https://developer.android.com/develop/connectivity/wifi/wifi-scan"
+  },
+  "S188": {
+    "title": "Android developers: Wi-Fi location, ranging with RTT",
+    "url": "https://developer.android.com/develop/connectivity/wifi/wifi-rtt"
+  },
+  "S189": {
+    "title": "RFC 8110: Opportunistic Wireless Encryption",
+    "url": "https://www.rfc-editor.org/rfc/rfc8110.html"
+  },
+  "S190": {
+    "title": "RFC 3748: Extensible Authentication Protocol (EAP)",
+    "url": "https://www.rfc-editor.org/rfc/rfc3748.html"
+  },
+  "S191": {
+    "title": "RFC 5216: The EAP-TLS Authentication Protocol",
+    "url": "https://www.rfc-editor.org/rfc/rfc5216.html"
+  },
+  "S192": {
+    "title": "RFC 2865: Remote Authentication Dial In User Service (RADIUS)",
+    "url": "https://www.rfc-editor.org/rfc/rfc2865.html"
+  },
+  "S193": {
+    "title": "Android API reference: WifiEnterpriseConfig",
+    "url": "https://developer.android.com/reference/android/net/wifi/WifiEnterpriseConfig"
+  },
+  "S194": {
+    "title": "RFC 3046: DHCP Relay Agent Information Option",
+    "url": "https://www.rfc-editor.org/rfc/rfc3046.html"
+  },
+  "S195": {
+    "title": "RFC 3442: Classless Static Route Option for DHCPv4",
+    "url": "https://www.rfc-editor.org/rfc/rfc3442.html"
+  },
+  "S196": {
+    "title": "RFC 5227: IPv4 Address Conflict Detection",
+    "url": "https://www.rfc-editor.org/rfc/rfc5227.html"
+  },
+  "S197": {
+    "title": "RFC 7844: Anonymity Profiles for DHCP Clients",
+    "url": "https://www.rfc-editor.org/rfc/rfc7844.html"
+  },
+  "S198": {
+    "title": "RFC 8910: Captive-Portal Identification in DHCP and Router Advertisements",
+    "url": "https://www.rfc-editor.org/rfc/rfc8910.html"
+  },
+  "S199": {
+    "title": "RFC 9915: DHCPv6 (obsoletes RFC 8415)",
+    "url": "https://www.rfc-editor.org/rfc/rfc9915.html"
+  },
+  "S200": {
+    "title": "Android API reference: NetworkCapabilities",
+    "url": "https://developer.android.com/reference/android/net/NetworkCapabilities"
+  },
+  "S201": {
+    "title": "ISC: ISC DHCP end of maintenance (Kea replaces it)",
+    "url": "https://www.isc.org/dhcp/"
   }
 }

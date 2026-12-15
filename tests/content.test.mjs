@@ -14,7 +14,18 @@ const legacy = JSON.parse(readFileSync(join(here, '..', 'legacy', 'course.v1.jso
 const noColgroup = html => html.replace(/<colgroup>[\s\S]*?<\/colgroup>\n?/g, '');
 
 // Lessons deliberately expanded since v1.0.0. Everything else must still match the shipped text exactly.
-const EXPANDED = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+const EXPANDED = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]);
+
+// v1.0.0 source entries corrected in place (Level 3 deepening pass). The id stays, so every lesson that cites it
+// keeps its exact v1 text; only the registry entry changes. Each value records the old entry and why it changed.
+const REVISED_SOURCES = {
+  S25: 'was "Wireshark: capture filtering", a duplicate of S46; now the Wireshark Ethernet capture-setup page (lesson 13)',
+  S26: 'was the Linux DSA switch-driver page, which is not a VLAN source; now the IEEE 802.1Q working-group page (lesson 14)',
+  S28: 'was NIST IR 8235, mistitled as a Wi-Fi source (it covers first-responder mobile devices); now NIST SP 800-153 (lessons 16, 17)',
+  S29: 'was the Kali Aircrack-ng tool page used as Wi-Fi fundamentals; now the IEEE 802.11 working-group approval notice (lesson 16)',
+  S41: 'was RFC 8446, obsoleted by RFC 9846 (lessons 21, 46)',
+  S71: 'was RFC 3376, obsoleted by RFC 9776 (lessons 13, 34)',
+};
 
 test('sources build without validation problems', () => {
   const { problems } = buildCourse(content);
@@ -44,7 +55,16 @@ test('untouched v1.0.0 lessons and labs are reproduced exactly', () => {
   }
   for (const k of ['levels', 'atlas', 'catalog', 'glossary', 'finalExam']) assert.deepEqual(course[k], legacy[k], k);
   // Sources may only grow: every v1 entry must be unchanged (ids are cited from lessons).
-  for (const [id, entry] of Object.entries(legacy.sources)) assert.deepEqual(course.sources[id], entry, `source ${id}`);
+  // Corrected entries are listed in REVISED_SOURCES.
+  for (const [id, entry] of Object.entries(legacy.sources)) {
+    if (id in REVISED_SOURCES) {
+      assert.notDeepEqual(course.sources[id], entry, `source ${id} is listed as revised but still equals v1`);
+      assert.match(course.sources[id].url, /^https:\/\//, `source ${id}`);
+      continue;
+    }
+    assert.deepEqual(course.sources[id], entry, `source ${id}`);
+  }
+  assert.notEqual(course.sources.S25.url, course.sources.S46.url, 'S25 and S46 used to be the same page');
 });
 
 test('expanded lessons keep their original questions first and grow in substance', () => {
