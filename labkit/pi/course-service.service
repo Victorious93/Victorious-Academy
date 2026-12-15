@@ -1,0 +1,19 @@
+[Unit]
+Description=Victorious read-only practice HTTP service
+After=network.target
+
+[Service]
+Type=simple
+User=vncourse
+Group=vncourse
+WorkingDirectory=/opt/vn-course
+ExecStart=/usr/bin/python3 /opt/vn-course/local_service.py --host 127.0.0.1 --port 8765
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

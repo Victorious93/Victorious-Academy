@@ -2,6 +2,7 @@
 // lesson quizzes, final assessment and Academy track quizzes. These are practice exams from course content: they
 // are not official exams and are not mapped to any certification's objectives.
 import { mulberry32 } from './srs.mjs';
+import { typeOf } from './qtypes.mjs';
 
 export const LENGTHS = [10, 20, 30, 50];
 export const MINUTES = [0, 10, 20, 30, 45, 60]; // 0 = untimed
@@ -13,8 +14,13 @@ export function sources(course) {
   return [{ id: 'core', title: 'Networking course (all 12 levels)' }, ...(course.tracks ?? []).map(t => ({ id: 'track:' + t.id, title: t.title + ' (Academy track)' }))];
 }
 
-/** Every question in a source, tagged with the area it came from. */
+/** Every single-choice question in a source, tagged with the area it came from. The exam page renders one radio
+ *  group per question, so multi-select, ordering and typed questions stay in their lesson quizzes and review. */
 export function pool(course, source) {
+  return allItems(course, source).filter(x => typeOf(x.q) === 'single');
+}
+
+function allItems(course, source) {
   if (source === 'core') {
     const items = course.lessons.flatMap(l => l.quiz.map((q, i) => ({ q, area: 'Level ' + l.level + ': ' + course.levels[l.level - 1].title, href: '#lesson/' + l.id, ref: 'q' + l.id + '.' + i })));
     return [...items, ...course.finalExam.map((q, i) => ({ q, area: 'Final assessment', href: '#final', ref: 'f.' + i }))];

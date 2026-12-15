@@ -1,0 +1,45 @@
+{
+  "synthetic": true,
+  "note": "Constructed DHCPv4 lease, not recorded traffic. Documentation IP addresses (RFC 5737) and locally administered MAC addresses. Regenerate with python3 labs/make_synthetic_dhcp.py.",
+  "lease_seconds": 86400,
+  "t1_seconds": 43200,
+  "t2_seconds": 75600,
+  "frames": [
+    {
+      "frame": 1,
+      "seconds_after_start": 0.0,
+      "direction": "client to all",
+      "message": "DHCPDISCOVER"
+    },
+    {
+      "frame": 2,
+      "seconds_after_start": 0.002,
+      "direction": "server to all",
+      "message": "DHCPOFFER"
+    },
+    {
+      "frame": 3,
+      "seconds_after_start": 0.004,
+      "direction": "client to all",
+      "message": "DHCPREQUEST"
+    },
+    {
+      "frame": 4,
+      "seconds_after_start": 0.006,
+      "direction": "server to all",
+      "message": "DHCPACK"
+    },
+    {
+      "frame": 5,
+      "seconds_after_start": 43200.0,
+      "direction": "client to server",
+      "message": "DHCPREQUEST"
+    },
+    {
+      "frame": 6,
+      "seconds_after_start": 43200.002,
+      "direction": "server to client",
+      "message": "DHCPACK"
+    }
+  ]
+}

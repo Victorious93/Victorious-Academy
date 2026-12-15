@@ -1,0 +1,12 @@
+# Load ONLY with: ip netns exec vn-router nft -f labs/forward-policy.nft
+# This deliberately limits forwarded TCP to the teaching service.
+# Existing course lab has no earlier nftables table with this name.
+table inet vn_course {
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+    ct state established,related counter accept
+    meta l4proto { icmp, ipv6-icmp } counter accept
+    ip saddr 10.10.0.10 ip daddr 10.20.0.10 tcp dport 8080 counter accept
+    counter drop
+  }
+}
