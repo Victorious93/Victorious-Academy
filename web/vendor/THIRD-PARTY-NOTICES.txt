@@ -1,0 +1,19 @@
+Victorious Networking Academy: third-party software notices
+
+The app bundles these open-source libraries. They are copied into the app and load only from it;
+nothing is fetched from a network or a CDN. Each library's full license text is in its folder.
+
+1. Anime.js 5.0.1
+   Use: animated lesson diagrams and neon effects (web/diagrams.mjs)
+   File: vendor/anime/anime.esm.min.js (the published "ESM minified bundle" from the animejs npm package)
+   SHA-256: 442251fb30d4836ff2370d8548d3feb5ac72a44ef449eeddc0e39b026ed55cb3
+   Source: https://github.com/juliangarnier/anime
+   License: MIT, Copyright (c) 2025 Julian Garnier. Full text: vendor/anime/LICENSE.txt
+
+2. Konva 10.14.0
+   Use: interactive drag-and-drop lab diagrams
+   File: vendor/konva/konva.min.js (the published minified build from the konva npm package)
+   SHA-256: e5d23c1d944b30795d309ef557691f7f6d35391946610154193c1ab994f6f49b
+   Source: https://github.com/konvajs/konva
+   License: MIT, Original work Copyright (C) 2011 - 2013 by Eric Rowell (KineticJS),
+            Modified work Copyright (C) 2014 - present by Anton Lavrenov (Konva). Full text: vendor/konva/LICENSE.txt

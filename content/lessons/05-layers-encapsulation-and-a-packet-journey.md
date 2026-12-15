@@ -94,6 +94,16 @@ An Ethernet frame starts with a 14-byte header: a 6-byte destination MAC address
 
 When the pieces are added up, one web request on Ethernet carries 14 bytes of Ethernet header, 20 of IPv4 and 20 of TCP before the first byte of application data. Capture tools show each layer separately, and learning to read them top to bottom is a core skill.
 
+::: {.vdiagram data-kind="stack"}
+**Diagram: one web request on Ethernet, built from the inside out.** Each layer carries the one before it.
+
+1. Application data: an HTTP message
+2. TLS: may protect the HTTP message
+3. TCP header: at least 20 bytes, with the source and destination ports
+4. IPv4 header: at least 20 bytes, with the source and destination addresses, the time-to-live and the protocol number
+5. Ethernet header: 14 bytes (destination MAC, source MAC and type), with a 4-byte check sequence after the payload
+:::
+
 ## Finding the next hop
 
 Before a host can send a frame it needs the MAC address of the next hop. For IPv4 on Ethernet it uses the Address Resolution Protocol: it broadcasts a request asking who owns the next-hop IP address and the owner replies with its MAC address. IPv6 does the same job with Neighbor Discovery. The host keeps the answer in a neighbor cache for a short time. Whether the destination is on the local subnet or far away, the host asks for the MAC address of the next hop, which is the destination itself when it is local and the default gateway when it is not.
