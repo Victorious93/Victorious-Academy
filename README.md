@@ -25,8 +25,8 @@ Victorious Networking Academy, packed into an Android app. The whole course runs
 ## Features
 
 **The course**
-- **72 networking lessons, 24 labs, 280+ quiz questions,** a glossary, a hardware guide and videos, all shipped inside the app.
-- **27 Academy tracks, 165 lessons,** including Python, Java, TypeScript, Kotlin, Git and GitHub, SQL, Android app development and iPhone development with Swift. Each track has a capstone lab and a final assessment.
+- **72 networking lessons, 24 labs, 643 quiz questions** (613 in the lesson quizzes plus the 30-question final assessment), a glossary, a hardware guide and videos, all shipped inside the app.
+- **27 Academy tracks, 169 lessons,** with 1,185 lesson quiz questions and 446 questions in the track final assessments, including Python, Java, TypeScript, Kotlin, Git and GitHub, SQL, Android app development and iPhone development with Swift. Each track has a capstone lab and a final assessment.
 - **Security tools:** hands-on WireGuard setup, Nmap inventory and Burp Suite HTTP analysis, with defensive case studies for Metasploit, BeEF and the Social-Engineer Toolkit. These teach on systems the learner owns or is allowed to test.
 - **Nmap inventory comparison:** compare two saved XML reports offline.
 - **Companion videos:** six offline lessons with narration, captions, transcripts and chapter links. The app remembers playback speed and position.
@@ -38,6 +38,9 @@ Victorious Networking Academy, packed into an Android app. The whole course runs
 - **Notes hub and mistakes notebook,** with a "review my mistakes" session.
 - **Practice terminal:** a simulated shell and broken-network scenarios, an offline model over documentation addresses with fixed grading.
 - **Timed practice exams,** a weak-area report and a progress certificate. These are practice only, built from the course's own questions, with no official exam objective mapping.
+- **Home screen "Build something that works":** start or resume networking, browse the tracks, or pick something to build: the LED lab, the ESP32 track or the Raspberry Pi track.
+- **Interactive status LED lab** (Practice labs): a Konva circuit diagram where you change the series resistor and open or close the return path, with a text result.
+- **Animated lesson diagrams** in lessons 5, 10 and 18 (bundled Anime.js), and an **interactive Konva NAT lab diagram** in lesson 22 where you place the devices and watch the router translate addresses and ports.
 - Spaced-repetition review and flashcards (core questions, glossary and every track question), randomized subnetting drills, a packet-journey simulator, ranked search and video scene markers.
 
 **Comfort and privacy**
@@ -48,7 +51,7 @@ Victorious Networking Academy, packed into an Android app. The whole course runs
 ## Status
 
 - [Certain] CI assembles the web app, runs the unit and end-to-end tests, and builds and lints the Android shell and uploads a signed debug build as the `apk-debug-signed` artifact.
-- [Certain] The Android shell has **not been run on a device** yet, per the project guide.
+- [Certain] Two CI emulator QA branches (dot/qa-academy-2-14-0-apk and dot/qa-academy-ui-update-apk, not merged) installed the exact CI APK on an Android 35 emulator with the network off, and it launched and ran the status LED lab. The APK has still **not been tested on a real physical phone** or with TalkBack.
 - [Certain] **No GitHub release is published.** Release APKs are signed locally with a key that is not in the repo.
 - Planned: deeper core and track lessons, and updated ebook and lab files (the current ebook and lab kit match edition 1.0.0).
 
