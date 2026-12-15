@@ -995,6 +995,63 @@ await check('lesson diagrams: animated, keyboard usable, text fallback, reduced 
   await noLib.context().close();
 });
 
+await check('lesson 22 NAT lab: drag and menus place devices, flows show the recorded translation, offline only', async () => {
+  const page = await newPage();
+  const remote = [];
+  page.on('request', r => { if (!r.url().startsWith(base) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) remote.push(r.url()); });
+  await go(page, '#lesson/22');
+  await page.waitForSelector('.vnatlab[data-enhanced="true"] canvas');
+  assert.equal(await page.getAttribute('.vnat-stage', 'aria-hidden'), 'true');
+  assert.ok(await page.locator('.vnatlab table').first().isVisible(), 'the text tables stay visible');
+  const sends = page.locator('.vnat-actions button', { hasText: 'Send from' });
+  assert.equal(await sends.first().isDisabled(), true, 'sending waits until every device is placed');
+  // Drag Client 1 with the mouse onto the first inside position.
+  const [from, to] = await page.evaluate(() => {
+    const st = globalThis.Konva.stages[0], box = st.container().getBoundingClientRect();
+    const n = st.findOne('.device-c1').getAbsolutePosition();
+    const s = st.findOne('.slot-in1').getAbsolutePosition();
+    return [[box.left + n.x + 20, box.top + n.y + 20], [box.left + s.x + 20, box.top + s.y + 20]];
+  });
+  await page.mouse.move(...from); await page.mouse.down(); await page.mouse.move(to[0], to[1], { steps: 8 }); await page.mouse.up();
+  await page.waitForTimeout(400);
+  assert.match(await page.textContent('.vnat-status'), /Client 1 placed on the inside network/);
+  // A wrong placement from the keyboard menu is refused with a reason.
+  const menus = page.locator('.vnat-menu select');
+  await menus.nth(1).selectOption('rt');
+  assert.match(await page.textContent('.vnat-status'), /Client 2 does not go there/);
+  await menus.nth(1).selectOption('in2');
+  await menus.nth(2).selectOption('rt');
+  await menus.nth(3).selectOption('wan');
+  assert.match(await page.textContent('.vnat-status'), /Everything is in place/);
+  assert.equal(await sends.first().isDisabled(), false);
+  await page.click('.vnat-actions button:has-text("Send from Client 2")');
+  await page.waitForFunction(() => /^1\. Client 2 sends/.test(document.querySelector('.vnat-status').textContent), null, { timeout: 12000 });
+  const said = await page.textContent('.vnat-status');
+  assert.match(said, /10\.30\.0\.12:45539 → 198\.51\.100\.20:8080[\s\S]*198\.51\.100\.1:35877[\s\S]*198\.51\.100\.20:8080 → 10\.30\.0\.12:45539/);
+  await page.screenshot({ path: join(shots, 'natlab-lesson-22.png') });
+  assert.deepEqual(remote, [], 'no request leaves the app');
+  assert.deepEqual(page.problems, [], page.problems.join(' | '));
+  await page.context().close();
+
+  const still = await newPage({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await go(still, '#lesson/22');
+  await still.waitForSelector('.vnatlab[data-enhanced="true"] canvas');
+  const m = still.locator('.vnat-menu select');
+  for (const [i, v] of [[0, 'in1'], [1, 'in2'], [2, 'rt'], [3, 'wan']]) await m.nth(i).selectOption(v);
+  await still.click('.vnat-actions button:has-text("unsolicited")');
+  await still.waitForFunction(() => /^1\. The outside host tries/.test(document.querySelector('.vnat-status').textContent), null, { timeout: 4000 });
+  assert.match(await still.textContent('.vnat-status'), /refuses the connection itself/);
+  assert.deepEqual(still.problems, [], still.problems.join(' | '));
+  await still.context().close();
+
+  const noLib = await newPage();
+  await noLib.route('**/vendor/konva/konva.min.js', r => r.abort());
+  await go(noLib, '#lesson/22');
+  await noLib.waitForSelector('.vnatlab[data-enhanced="no-canvas"]');
+  assert.ok(await noLib.locator('.vnatlab table').first().isVisible(), 'without Konva the text tables remain');
+  await noLib.context().close();
+});
+
 await browser.close(); server.close();
 console.log(results.join('\n'));
 console.log(`\n${results.length - failures}/${results.length} passed; screenshots in ${shots}`);

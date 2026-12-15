@@ -48,7 +48,11 @@ export const reducedMotion = () => Boolean(globalThis.matchMedia?.('(prefers-red
 
 const live = [];
 /** Stop animations that belong to a page that is being replaced. */
-export function stopDiagrams() { while (live.length) { try { live.pop().pause(); } catch { /* already finished */ } } }
+export function stopDiagrams() {
+  while (live.length) { try { live.pop().pause(); } catch { /* already finished */ } }
+  natlab?.stopNatLabs();
+}
+let natlab = null; // web/natlab.mjs, loaded only on a page with a .vnatlab block (lesson 22)
 
 function el(tag, cls, text) {
   const n = document.createElement(tag);
@@ -89,13 +93,16 @@ function drawExchange(stage, model) {
   });
 }
 
-/** Turn every .vdiagram inside root into an animated diagram. Safe to call on any page. */
+/** Turn every .vdiagram inside root into an animated diagram, and a .vnatlab block into the Konva NAT lab. Safe to call on any page. */
 export async function enhanceDiagrams(root) {
+  let n = 0;
+  if (root.querySelector('.vnatlab:not([data-enhanced])')) {
+    try { natlab ??= await import('./natlab.mjs'); n += await natlab.enhanceNatLabs(root); } catch { /* the lesson's text tables remain */ }
+  }
   const blocks = [...root.querySelectorAll('.vdiagram:not([data-enhanced])')];
-  if (!blocks.length) return 0;
+  if (!blocks.length) return n;
   let anime = null;
   try { anime = await import(ANIME_URL); } catch { anime = null; } // static diagrams still work without the library
-  let n = 0;
   for (const block of blocks) {
     const list = block.querySelector('ol, ul');
     if (!list) continue;
