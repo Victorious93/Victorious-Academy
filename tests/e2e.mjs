@@ -918,8 +918,9 @@ await check('lesson diagrams: animated, keyboard usable, text fallback, reduced 
   assert.equal(await page.getAttribute('.vd-stage', 'aria-hidden'), 'true');
   assert.equal(await page.locator('.vd-stage .vd-layer').count(), 5);
   assert.ok(await page.locator('.vdiagram ol.vd-text li').first().isVisible(), 'the text version stays visible');
-  const layerBg = await page.evaluate(() => getComputedStyle(document.querySelector('.vd-stage')).backgroundColor);
-  assert.equal(layerBg, 'rgb(11, 15, 26)');
+  const [stageBg, pageBg] = await page.evaluate(() => [getComputedStyle(document.querySelector('.vd-stage')).backgroundColor, getComputedStyle(document.body).backgroundColor]);
+  assert.equal(stageBg, pageBg, 'the diagram uses the theme background (#0B0F1A in dark, the dim variant in dim)');
+  assert.notEqual(stageBg, 'rgb(255, 255, 255)');
   await page.focus('.vd-controls button:nth-child(2)');
   await page.keyboard.press('Enter');
   assert.match(await page.textContent('.vd-status'), /^Step 1 of 5: Application data: an HTTP message$/);
