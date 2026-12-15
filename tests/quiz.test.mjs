@@ -56,11 +56,18 @@ test('feedback shows only the content explanation and escapes text', () => {
 test('course questions carry no per-option rationale, so none is shown', () => {
   const c = JSON.parse(readFileSync(new URL('../build/content/course.json', import.meta.url), 'utf8'));
   const all = [...c.lessons.flatMap(l => l.quiz), ...c.finalExam, ...c.tracks.flatMap(t => [...t.lessons.flatMap(l => l.quiz), ...t.finalExam])];
-  for (const x of all) assert.deepEqual(Object.keys(x).sort(), ['answer', 'explanation', 'options', 'question']);
+  // Only the fields the question types define (web/qtypes.mjs); nothing that explains individual options.
+  const allowed = new Set(['answer', 'explanation', 'options', 'question', 'type', 'items', 'numeric', 'tolerance']);
+  for (const x of all) for (const k of Object.keys(x)) assert.ok(allowed.has(k), 'unexpected question field ' + k);
 });
 
 test('intro states the real quiz counts and that gates are not enforced', () => {
   const intro = readFileSync(new URL('../content/intro.md', import.meta.url), 'utf8');
   assert.doesNotMatch(intro, /three quiz questions per lesson/);
-  assert.match(intro, /Lessons 1 to 12 have six quiz questions each and lessons 13 to 72 have three/);
+  assert.match(intro, /Lessons 1 to 12 have six quiz questions each, lessons 13 to 18 have eight or nine, and lessons 19 to 72 have three/);
+  const c = JSON.parse(readFileSync(new URL('../build/content/course.json', import.meta.url), 'utf8'));
+  const counts = id => c.lessons[id - 1].quiz.length;
+  for (let id = 1; id <= 12; id++) assert.equal(counts(id), 6, 'lesson ' + id);
+  for (let id = 13; id <= 18; id++) assert.ok([8, 9].includes(counts(id)), 'lesson ' + id);
+  for (let id = 19; id <= 72; id++) assert.equal(counts(id), 3, 'lesson ' + id);
 });

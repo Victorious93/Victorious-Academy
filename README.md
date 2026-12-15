@@ -10,7 +10,7 @@ Works on its own; fleet integration (droidcommand-AI) is optional
 
 <p>
   <a href="https://github.com/Victorious93/Victorious-Academy/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Victorious93/Victorious-Academy/ci.yml?branch=main&style=flat-square&label=CI&labelColor=0B0F1A&color=00E5FF" alt="CI" /></a>
-  <img src="https://img.shields.io/badge/Version-2.4.0-00E5FF?style=flat-square&labelColor=0B0F1A" alt="Version: 2.4.0" />
+  <img src="https://img.shields.io/badge/Version-2.5.0-00E5FF?style=flat-square&labelColor=0B0F1A" alt="Version: 2.5.0" />
   <img src="https://img.shields.io/badge/Platform-Android-00E5FF?style=flat-square&labelColor=0B0F1A" alt="Platform: Android" />
   <img src="https://img.shields.io/badge/Internet-No%20permission-00E5FF?style=flat-square&labelColor=0B0F1A" alt="Internet: No permission" />
   <a href="https://victorious-framework.pages.dev"><img src="https://img.shields.io/badge/Fleet-Victorious_Framework-FF2BD6?style=flat-square&labelColor=0B0F1A" alt="Victorious Framework fleet" /></a>
@@ -20,7 +20,7 @@ Works on its own; fleet integration (droidcommand-AI) is optional
 
 ## What it is
 
-Victorious Networking Academy, packed into an Android app. The whole course runs inside the app in a locked-down WebView. It asks for **no permissions at all**, and it declares no `INTERNET` permission. Package id: `framework.victorious.networking.v2` (installs beside v1.0.0). Version **2.4.0** (build 6), minSdk 24, targetSdk 36.
+Victorious Networking Academy, packed into an Android app. The whole course runs inside the app in a locked-down WebView. It asks for **no permissions at all**, and it declares no `INTERNET` permission. Package id: `framework.victorious.networking.v2` (installs beside v1.0.0). Version **2.5.0** (build 7), minSdk 24, targetSdk 36.
 
 ## Features
 
