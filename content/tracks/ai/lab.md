@@ -54,3 +54,17 @@ for name, m in [("baseline", base), ("model", model)]:
 ## Clean up
 
 Deactivate and delete the virtual environment if you do not need it. Keep `lab.py` and the model card.
+
+## Extension: design an offline AI capability gateway
+
+Use only fictional devices and services or equipment you own. No network, accounts, paid APIs, real credentials or installations are needed for this extension. Keep the classifier lab above intact.
+
+1. Write three capability cards: a read-only CLI status check, an MCP health tool and an HTTP report endpoint. Include an identifier, schema, scope, timeout and example result. Sketch how an OpenAPI description could produce candidate tool cards for review.
+2. Draw an MQTT broker, a worker and a coordinator. Simulate a healthy heartbeat, a stale heartbeat and duplicate delivery of a task identifier. Record the expected worker state and deduplication decision.
+3. Design a custom adapter that maps a fictional health response to a common result. Reject missing fields. Draw the harness, policy boundary, registry, adapter and worker as separate boxes.
+4. Construct a three-step workflow: retrieve authorised context, collect health evidence and write a local report. Mark the dependency edges. Simulate a denial and timeout; do not invent a success. Write a correlation identifier and an audit record for each event, with no secrets.
+5. Explain how your design limits permissions, cancels work, resumes after interruption and treats retrieved instructions as untrusted data.
+
+### Check your extension
+
+Your diagram distinguishes MCP from MQTT; every capability has a defined contract; duplicate delivery does not repeat a write; stale status is not treated as current; denied or failed calls are visible; and the final report names missing evidence. Keep the paper design and mock records as your portfolio artifact.
