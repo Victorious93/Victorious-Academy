@@ -12,7 +12,7 @@
         "A prompt alone"
       ],
       "answer": 1,
-      "explanation": "Software surrounding a model that manages context and execution is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "explanation": "The harness supplies context, tools and execution controls around the model."
     },
     {
       "question": "What does an edge in a task DAG represent?",
@@ -21,8 +21,8 @@
         "A secret credential",
         "An audio channel"
       ],
-      "answer": 1,
-      "explanation": "A secret credential is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "answer": 0,
+      "explanation": "A directed edge expresses that one task depends on another."
     },
     {
       "question": "What does RAG do?",
@@ -31,8 +31,8 @@
         "Automatically grants permissions",
         "Retrieves relevant context for generation"
       ],
-      "answer": 1,
-      "explanation": "Automatically grants permissions is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "answer": 2,
+      "explanation": "Retrieval-augmented generation supplies relevant context without retraining or granting permissions."
     },
     {
       "question": "What should a timeout produce?",
@@ -42,7 +42,7 @@
         "An automatic privilege increase"
       ],
       "answer": 0,
-      "explanation": "A recorded failure or unknown result is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "explanation": "A timeout means completion is unknown or failed, not a reason to fabricate success or elevate access."
     },
     {
       "question": "Where should an approval be enforced?",
@@ -51,8 +51,8 @@
         "Only in the model's final report",
         "Only in natural language"
       ],
-      "answer": 2,
-      "explanation": "Only in natural language is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "answer": 0,
+      "explanation": "Trusted code binds approval to the exact request and checks it at execution."
     },
     {
       "question": "What should link audit events for a request?",
@@ -61,8 +61,8 @@
         "An API password",
         "A correlation identifier"
       ],
-      "answer": 1,
-      "explanation": "An API password is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "answer": 2,
+      "explanation": "A correlation identifier joins audit events without exposing passwords."
     },
     {
       "question": "What is a safe way to run untrusted adapters?",
@@ -72,7 +72,7 @@
         "Trust their descriptions"
       ],
       "answer": 0,
-      "explanation": "Restrict them with operating-system isolation and resource limits is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "explanation": "Operating-system isolation and resource limits bound what an untrusted adapter can do."
     }
   ]
 }

@@ -12,7 +12,7 @@
         "A tag in a manifest"
       ],
       "answer": 1,
-      "explanation": "A process or execution adapter is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "explanation": "A process or execution adapter runs the command; the model only proposes it."
     },
     {
       "question": "What does a plugin manifest describe?",
@@ -21,8 +21,8 @@
         "A user's private password",
         "A GPU's clock"
       ],
-      "answer": 2,
-      "explanation": "A GPU's clock is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "answer": 0,
+      "explanation": "A manifest declares metadata and requirements, not credentials or authority."
     },
     {
       "question": "What does a capability registry provide?",
@@ -31,8 +31,8 @@
         "A model training dataset",
         "Discoverable operation definitions"
       ],
-      "answer": 0,
-      "explanation": "Unlimited authority is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "answer": 2,
+      "explanation": "A registry makes validated operation definitions discoverable; permissions are separate."
     },
     {
       "question": "Which execution design avoids shell interpolation?",
@@ -42,7 +42,7 @@
         "Pass an executable and validated argument vector"
       ],
       "answer": 2,
-      "explanation": "Pass an executable and validated argument vector is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "explanation": "Passing a validated argument vector avoids generating shell syntax from untrusted strings."
     },
     {
       "question": "Why check plugin health?",
@@ -51,8 +51,8 @@
         "To increase context length",
         "To bypass permission checks"
       ],
-      "answer": 1,
-      "explanation": "To increase context length is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "answer": 0,
+      "explanation": "A capability can be documented yet unavailable because its executable or dependency is missing."
     },
     {
       "question": "What does a checksum establish against a known value?",
@@ -61,8 +61,8 @@
         "That every author is trustworthy",
         "Integrity of the checked bytes"
       ],
-      "answer": 1,
-      "explanation": "That every author is trustworthy is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "answer": 2,
+      "explanation": "A match to an independently trusted checksum checks bytes, not the author's trustworthiness or approval."
     },
     {
       "question": "Where must permission be enforced?",
@@ -72,7 +72,7 @@
         "Only during training"
       ],
       "answer": 1,
-      "explanation": "At execution, independently of model output is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "explanation": "Trusted execution code must enforce permission before the operation runs."
     }
   ]
 }
