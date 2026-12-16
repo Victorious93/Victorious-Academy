@@ -11,8 +11,8 @@
         "HTTP interface contracts",
         "MQTT broker queues"
       ],
-      "answer": 0,
-      "explanation": "Model weights is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "answer": 1,
+      "explanation": "OpenAPI describes HTTP operations and their expected inputs, outputs, and security requirements."
     },
     {
       "question": "Which component performs a proposed model tool call?",
@@ -21,8 +21,8 @@
         "Trusted application execution code",
         "A model token alone"
       ],
-      "answer": 2,
-      "explanation": "A model token alone is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "answer": 1,
+      "explanation": "The model proposes arguments; trusted application code validates and executes the call."
     },
     {
       "question": "What may an MCP server expose?",
@@ -32,7 +32,7 @@
         "Tools, resources and prompts"
       ],
       "answer": 2,
-      "explanation": "Tools, resources and prompts is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "explanation": "An MCP server can advertise tools, resources, and prompts, depending on its supported capabilities."
     },
     {
       "question": "Which transport is common for local MCP processes?",
@@ -41,8 +41,8 @@
         "A spreadsheet",
         "Bluetooth audio"
       ],
-      "answer": 2,
-      "explanation": "Bluetooth audio is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "answer": 0,
+      "explanation": "A local MCP host can exchange protocol messages over the process's standard input and output."
     },
     {
       "question": "What should happen if a health response is missing required data?",
@@ -51,8 +51,8 @@
         "Invent a timestamp",
         "Report invalid or unknown"
       ],
-      "answer": 0,
-      "explanation": "Report healthy anyway is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "answer": 2,
+      "explanation": "Missing required data is not evidence that a service is healthy."
     },
     {
       "question": "What should gate a write retry?",
@@ -62,7 +62,7 @@
         "A larger context window"
       ],
       "answer": 0,
-      "explanation": "Safe repeatability or an idempotency mechanism is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "explanation": "Retry a write only when repetition is safe or an idempotency key prevents duplicate effects."
     },
     {
       "question": "Where should API secrets reside?",
@@ -71,8 +71,8 @@
         "In public logs",
         "In every prompt"
       ],
-      "answer": 2,
-      "explanation": "In every prompt is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "answer": 0,
+      "explanation": "Keep API secrets in protected credential storage and pass them only through trusted code."
     }
   ]
 }

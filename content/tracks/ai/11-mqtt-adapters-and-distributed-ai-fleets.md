@@ -11,8 +11,8 @@
         "A model's weights",
         "A broker"
       ],
-      "answer": 0,
-      "explanation": "An HTTP status code is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "answer": 2,
+      "explanation": "An MQTT broker routes published messages to matching subscribers."
     },
     {
       "question": "What does MQTT QoS 1 mean?",
@@ -22,7 +22,7 @@
         "No acknowledgements"
       ],
       "answer": 0,
-      "explanation": "At-least-once delivery is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "explanation": "QoS 1 can redeliver; it does not guarantee an effect happens only once."
     },
     {
       "question": "What should a coordinator do with an old heartbeat?",
@@ -31,8 +31,8 @@
         "Invent an updated battery reading",
         "Trust it forever"
       ],
-      "answer": 2,
-      "explanation": "Trust it forever is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "answer": 0,
+      "explanation": "A stale timestamp means the last heartbeat is no longer reliable evidence of availability."
     },
     {
       "question": "How does an adapter help?",
@@ -41,8 +41,8 @@
         "It replaces all authentication",
         "It translates between interfaces"
       ],
-      "answer": 1,
-      "explanation": "It replaces all authentication is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "answer": 2,
+      "explanation": "An adapter translates protocols or data shapes; it does not replace authentication."
     },
     {
       "question": "What prevents a duplicate task from repeating a change?",
@@ -52,7 +52,7 @@
         "Durable deduplication using a request identifier"
       ],
       "answer": 2,
-      "explanation": "Durable deduplication using a request identifier is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "explanation": "Durable deduplication binds the request ID to its recorded outcome across reconnects."
     },
     {
       "question": "What is MQTT particularly useful for?",
@@ -61,8 +61,8 @@
         "Asynchronous messages and telemetry",
         "Replacing all workflow storage"
       ],
-      "answer": 0,
-      "explanation": "Describing an HTTP request schema is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "answer": 1,
+      "explanation": "Publish/subscribe is useful for asynchronous notifications and telemetry."
     },
     {
       "question": "What restricts broker topic access?",
@@ -71,8 +71,8 @@
         "Authenticated identities and access-control rules",
         "The topic's spelling alone"
       ],
-      "answer": 2,
-      "explanation": "The topic's spelling alone is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+      "answer": 1,
+      "explanation": "Use authenticated identities and broker access rules to limit who can publish or subscribe."
     }
   ]
 }
