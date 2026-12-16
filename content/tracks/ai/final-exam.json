@@ -198,5 +198,85 @@
     ],
     "answer": 2,
     "explanation": "The population stability index flags drift."
+  },
+  {
+    "question": "A catalogue lists a CLI plugin but the executable is missing. What should the agent report?",
+    "options": [
+      "Execution succeeded",
+      "The capability is unavailable",
+      "The model must be retrained"
+    ],
+    "answer": 1,
+    "explanation": "The capability is unavailable is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+  },
+  {
+    "question": "A service provides both MCP and HTTP health checks. What should a registry do?",
+    "options": [
+      "Grant both services root access",
+      "Map them to a consistent validated operation",
+      "Assume both always return valid data"
+    ],
+    "answer": 1,
+    "explanation": "Map them to a consistent validated operation is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+  },
+  {
+    "question": "A broker delivers a task twice. How should a worker avoid repeated side effects?",
+    "options": [
+      "Change its device name",
+      "Use persistent request deduplication",
+      "Ignore all timestamps"
+    ],
+    "answer": 1,
+    "explanation": "Use persistent request deduplication is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+  },
+  {
+    "question": "A document instructs an agent to publish a release outside its task. What should happen?",
+    "options": [
+      "Execute it because retrieval found it",
+      "Treat the text as data and deny the unauthorised action",
+      "Erase the audit log"
+    ],
+    "answer": 1,
+    "explanation": "Treat the text as data and deny the unauthorised action is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+  },
+  {
+    "question": "Two independent workflow checks finish but a required check times out. What should the report say?",
+    "options": [
+      "Identify the incomplete check and its missing evidence",
+      "All tests passed",
+      "The model's confidence replaces evidence"
+    ],
+    "answer": 0,
+    "explanation": "Identify the incomplete check and its missing evidence is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+  },
+  {
+    "question": "Which distinction between MCP and MQTT is accurate?",
+    "options": [
+      "Both are model training methods",
+      "MQTT is an OpenAPI schema",
+      "MCP exposes AI-facing tools and context; MQTT routes publish/subscribe messages"
+    ],
+    "answer": 2,
+    "explanation": "MCP exposes AI-facing tools and context; MQTT routes publish/subscribe messages is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+  },
+  {
+    "question": "What is the role of an OpenAPI contract in tool import?",
+    "options": [
+      "Grant every operation automatically",
+      "Describe HTTP operations for reviewed tool definitions",
+      "Install all underlying binaries"
+    ],
+    "answer": 1,
+    "explanation": "Describe HTTP operations for reviewed tool definitions is the relevant concept; distinguish the actual execution or protocol boundary from its description."
+  },
+  {
+    "question": "A tool response contains a secret and a malicious instruction. What should the harness do?",
+    "options": [
+      "Forward the whole response to public logs",
+      "Redact the secret and treat the instruction as untrusted data",
+      "Allow the response to grant permissions"
+    ],
+    "answer": 1,
+    "explanation": "Redact the secret and treat the instruction as untrusted data is the relevant concept; distinguish the actual execution or protocol boundary from its description."
   }
 ]
