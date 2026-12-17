@@ -371,3 +371,53 @@ test('Level 10 core-lesson Python compiles, shell blocks parse, and the seven mo
 });
 
 function body56Says(line) { return course.lessons[55].body.includes('`' + line + '`'); }
+
+test('worked numbers in the Level 11 core lessons are arithmetically correct and printed as computed', () => {
+  const body = id => course.lessons[id - 1].body;
+  const has = (id, text) => assert.ok(body(id).includes(text), `lesson ${id} should say "${text}"`);
+  // 62: 2.4 GHz channel centers (channel 1 is 2,412 MHz, 5 MHz apart), 22 MHz overlap, and the power figures
+  const centre = ch => (ch === 14 ? 2484 : 2407 + 5 * ch);
+  assert.equal(centre(1), 2412);
+  assert.equal(centre(6), 2437); has(62, 'Channel 6 at 2,437 MHz');
+  assert.equal(centre(13), 2472); has(62, 'centered at 2,472 MHz');
+  const overlap = [...Array(13).keys()].map(i => i + 1).filter(n => n !== 6 && Math.abs(centre(n) - centre(6)) < 22);
+  assert.deepEqual(overlap, [2, 3, 4, 5, 7, 8, 9, 10]); has(62, 'Eight other channels overlap channel 6');
+  assert.ok(centre(6) - centre(1) >= 22 && centre(11) - centre(6) >= 22);
+  assert.equal(5 * 1.5, 7.5); has(62, 'which is 7.5 W');
+  assert.equal(12 * 2, 24); has(62, 'which supplies 24 W');
+  // 64: the visible marker is 49 characters, plus Enter
+  assert.equal('Victorious networking lab - visible keyboard demo'.length, 49); has(64, '49 visible characters and one Enter, 50 in all');
+  // 66: Shark Jack power draw
+  assert.equal(5 * 0.5, 2.5); has(66, 'a 2.5 W draw');
+});
+
+test('Level 11 core-lesson Python compiles, shell blocks parse, payloads match the reviewed copies, and the seven model programs print what the lessons show', { skip: !have('python3') }, () => {
+  const ids = [61, 62, 63, 64, 65, 66];
+  const fenced = (id, lang) => [...course.lessons[id - 1].body.matchAll(new RegExp('```' + lang + '\\n([\\s\\S]*?)```', 'g'))].map(m => m[1]);
+  for (const id of ids) fenced(id, 'python').forEach((code, i) => {
+    const f = join(dir, `l11-${id}-${i}.py`);
+    writeFileSync(f, code);
+    const r = spawnSync('python3', ['-I', '-m', 'py_compile', f], { encoding: 'utf8' });
+    assert.equal(r.status, 0, `lesson ${id} block ${i}: ${r.stderr}`);
+  });
+  if (spawnSync('sh', ['-c', 'true']).status === 0) for (const id of ids) [...fenced(id, 'sh'), ...fenced(id, 'bash')].forEach((code, i) => {
+    const f = join(dir, `l11-${id}-${i}.sh`);
+    writeFileSync(f, code);
+    const r = spawnSync('sh', ['-n', f], { encoding: 'utf8' });
+    assert.equal(r.status, 0, `lesson ${id} sh block ${i}: ${r.stderr}`);
+  });
+  // the review programs check the very payloads the lessons print
+  assert.ok(fenced(64, 'python')[0].includes('course = """' + fenced(64, 'text')[0].trimEnd() + '"""'), 'lesson 64 reviews its own worked payload');
+  assert.ok(fenced(65, 'python')[0].includes('REVIEWED = """' + fenced(65, 'bash')[0] + '"""'), 'lesson 65 reviews its own worked payload');
+  let n = 0;
+  for (const id of ids) {
+    const work = mkdtempSync(join(dir, `l11-${id}-`));
+    for (const m of course.lessons[id - 1].body.matchAll(/```python\n((?:(?!```)[\s\S])*?)```\n\n(?:[^`\n][^\n]*\n\n)?```text\n([\s\S]*?)```/g)) {
+      const r = spawnSync('python3', ['-I', '-c', m[1]], { encoding: 'utf8', cwd: work, timeout: 20000 });
+      assert.equal(r.status, 0, `lesson ${id}: ${r.stderr}`);
+      assert.equal(r.stdout, m[2], `lesson ${id} output`);
+      n++;
+    }
+  }
+  assert.equal(n, 7, 'seven model programs with outputs');
+});
