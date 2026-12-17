@@ -1442,5 +1442,133 @@
   "S364": {
     "title": "Hak5 documentation: USB Rubber Ducky",
     "url": "https://documentation.hak5.org/hak5-usb-rubber-ducky/"
+  },
+  "S365": {
+    "title": "Hak5 documentation: Packet Squirrel Mark II, Networking and modes",
+    "url": "https://documentation.hak5.org/packet-squirrel-mark-ii/getting-started/networking-and-modes.md"
+  },
+  "S366": {
+    "title": "Hak5 documentation: Packet Squirrel Mark II, Packet Squirrel Basics",
+    "url": "https://documentation.hak5.org/packet-squirrel-mark-ii/getting-started/packet-squirrel-basics.md"
+  },
+  "S367": {
+    "title": "Hak5 documentation: Packet Squirrel Mark II, Packet capture",
+    "url": "https://documentation.hak5.org/packet-squirrel-mark-ii/networking-tutorial/packet-capture.md"
+  },
+  "S368": {
+    "title": "Hak5 documentation: Packet Squirrel Mark II, Changes and new features",
+    "url": "https://documentation.hak5.org/packet-squirrel-mark-ii/getting-started/changes-and-new-features.md"
+  },
+  "S369": {
+    "title": "Hak5 documentation: Plunder Bug, Tapping an Ethernet link",
+    "url": "https://documentation.hak5.org/plunder-bug/getting-started/master.md"
+  },
+  "S370": {
+    "title": "Hak5 documentation: Plunder Bug, About Mode Switching",
+    "url": "https://documentation.hak5.org/plunder-bug/active-and-passive-modes/about-mode-switching.md"
+  },
+  "S371": {
+    "title": "Hak5 documentation: Plunder Bug, Using as a Simple Switch",
+    "url": "https://documentation.hak5.org/plunder-bug/advanced-usage/using-as-a-simple-switch.md"
+  },
+  "S372": {
+    "title": "Hak5 documentation: LAN Turtle, Default Settings",
+    "url": "https://documentation.hak5.org/lan-turtle/getting-started/default-settings.md"
+  },
+  "S373": {
+    "title": "Hak5 documentation: LAN Turtle, Specifications",
+    "url": "https://documentation.hak5.org/lan-turtle/faq-troubleshooting/specifications.md"
+  },
+  "S374": {
+    "title": "Hak5 documentation: LAN Turtle, Power Considerations",
+    "url": "https://documentation.hak5.org/lan-turtle/faq-troubleshooting/power-considerations.md"
+  },
+  "S375": {
+    "title": "Hak5 documentation: LAN Turtle, The Module System",
+    "url": "https://documentation.hak5.org/lan-turtle/getting-started/the-module-system.md"
+  },
+  "S376": {
+    "title": "Hak5 documentation: LAN Turtle, Connecting for the First Time",
+    "url": "https://documentation.hak5.org/lan-turtle/setup-guides/connecting-for-the-first-time.md"
+  },
+  "S377": {
+    "title": "Hak5 documentation: LAN Turtle, Factory Reset",
+    "url": "https://documentation.hak5.org/lan-turtle/faq-troubleshooting/factory-reset.md"
+  },
+  "S378": {
+    "title": "Hak5 documentation: LAN Turtle Hub",
+    "url": "https://documentation.hak5.org/lan-turtle-hub"
+  },
+  "S379": {
+    "title": "Hak5 documentation: Key Croc Basics",
+    "url": "https://documentation.hak5.org/key-croc/basics.md"
+  },
+  "S380": {
+    "title": "Hak5 documentation: Key Croc, Understanding the File System",
+    "url": "https://documentation.hak5.org/key-croc/files-and-directory-structure/understanding-the-file-system.md"
+  },
+  "S381": {
+    "title": "Hak5 documentation: Key Croc, The MATCH Command",
+    "url": "https://documentation.hak5.org/key-croc/writing-payloads/the-match-command.md"
+  },
+  "S382": {
+    "title": "Hak5 documentation: Key Croc, Understanding Languages",
+    "url": "https://documentation.hak5.org/key-croc/configuration/understanding-languages.md"
+  },
+  "S383": {
+    "title": "Hak5 documentation: Screen Crab Basics",
+    "url": "https://documentation.hak5.org/screen-crab/getting-started/screen-crab-basics.md"
+  },
+  "S384": {
+    "title": "Hak5 documentation: Screen Crab Specifications",
+    "url": "https://documentation.hak5.org/screen-crab/product-information/specifications.md"
+  },
+  "S385": {
+    "title": "Hak5 documentation: Configuring the Screen Crab",
+    "url": "https://documentation.hak5.org/screen-crab/getting-started/configuring-the-screen-crab.md"
+  },
+  "S386": {
+    "title": "Hak5 documentation: Screen Crab Troubleshooting",
+    "url": "https://documentation.hak5.org/screen-crab/troubleshooting/troubleshooting.md"
+  },
+  "S387": {
+    "title": "O.MG setup: O.MG Cable",
+    "url": "https://o.mg.lol/setup/OMGCable/"
+  },
+  "S388": {
+    "title": "O.MG setup: O.MG Plug",
+    "url": "https://o.mg.lol/setup/OMGPlug/"
+  },
+  "S389": {
+    "title": "O.MG firmware wiki",
+    "url": "https://github.com/O-MG/O.MG-Firmware/wiki"
+  },
+  "S390": {
+    "title": "Hak5 documentation: OMG Cable by Mischief Gadgets",
+    "url": "https://documentation.hak5.org/omg-cable"
+  },
+  "S391": {
+    "title": "Hak5 documentation: Cloud C2 Basics",
+    "url": "https://documentation.hak5.org/cloud-c2/getting-started/cloud-c-basics.md"
+  },
+  "S392": {
+    "title": "Hak5 documentation: Cloud C2 Installation and Setup",
+    "url": "https://documentation.hak5.org/cloud-c2/getting-started/installation-and-setup.md"
+  },
+  "S393": {
+    "title": "Hak5 documentation: Cloud C2, Adding Devices",
+    "url": "https://documentation.hak5.org/cloud-c2/getting-started/adding-devices.md"
+  },
+  "S394": {
+    "title": "Hak5 documentation: Cloud C2, Licensing and Downloads",
+    "url": "https://documentation.hak5.org/cloud-c2/getting-started/licensing-and-downloads.md"
+  },
+  "S395": {
+    "title": "Hak5 documentation: Cloud C2, Managing Devices",
+    "url": "https://documentation.hak5.org/cloud-c2/getting-started/managing-devices.md"
+  },
+  "S396": {
+    "title": "Hak5 documentation: LAN Turtle Basics",
+    "url": "https://documentation.hak5.org/lan-turtle/getting-started/lan-turtle-basics.md"
   }
 }
