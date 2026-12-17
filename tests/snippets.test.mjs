@@ -112,3 +112,49 @@ test('worked numbers in the Level 5 core lessons are arithmetically correct and 
   near(3 + (256 - 100) / 256, 3.609375); near(3 + (256 - 200) / 256, 3.21875); has(29, 'about 3.61 s'); has(29, 'about 3.22 s');
   near(17 - 2, 15); has(29, 'up to 15 hours');
 });
+
+test('worked numbers in the Level 6 core lessons are arithmetically correct and printed as computed', () => {
+  const near = (x, y, eps = 1e-6) => assert.ok(Math.abs(x - y) < eps, `${x} vs ${y}`);
+  const body = id => course.lessons[id - 1].body;
+  const has = (id, text) => assert.ok(body(id).includes(text), `lesson ${id} should say "${text}"`);
+  // 31: shortest paths in the five-router example, cost with a raised reference bandwidth, BFD detection time
+  near(10 + 10 + 10, 30); near(30 + 5, 35); near(30 + 10 + 5, 45);
+  has(31, '10 + 10 + 10 = 30'); has(31, 'for a total of 35'); has(31, 'R5 at 45');
+  near(100000 / 1000, 100); near(100000 / 10000, 10); has(31, 'a 1 Gb/s link cost 100 and a 10 Gb/s link cost 10');
+  near(3 * 300, 900); has(31, 'detects a failure in 900 ms');
+  // 32: full-mesh iBGP sessions
+  const mesh = n => n * (n - 1) / 2;
+  near(mesh(10), 45); near(mesh(100), 4950); has(32, '45 for 10 routers and 4,950 for 100');
+  // 33: VXLAN overhead over IPv4, IPv6 and IPv6 with an inner tag, and the largest DF ping the lab sent
+  near(14 + 8 + 8 + 20, 50); near(1500 - 50, 1450); has(33, '14 + 8 + 8 + 20 = 50'); has(33, 'an MTU of 1,450');
+  near(1500 - (14 + 8 + 8 + 40), 1430); has(33, 'inner MTU 1,430');
+  near(14 + 4 + 8 + 8 + 40, 74); near(1500 - 74, 1426); has(33, '14 + 4 + 8 + 8 + 40 = 74'); has(33, '1,426 bytes');
+  near(1422 + 28, 1450); has(33, '1,422 + 28 = 1,450');
+  // 34: EF in the ToS byte, serialization delay, a G.711 call, groups per multicast MAC
+  near(46 * 4, 0xb8); has(34, '46 × 4 = 184, or 0xB8');
+  near(1500 * 8 / 20e6 * 1000, 0.6); near(1500 * 8 / 1e6 * 1000, 12); has(34, '1,500 × 8 / 20,000,000 = 0.6 ms'); has(34, '12 ms at 1 Mb/s');
+  near(160 + 12 + 8 + 20, 200); near(200 * 8 * 50, 80000); has(34, '200 bytes, 50 times a second, or 80 kb/s');
+  near(2 ** 28 / 2 ** 23, 32); has(34, '2^28 / 2^23 = 32');
+  const mac = g => { const o = g.split('.').map(Number); return ['01', '00', '5e', (o[1] & 0x7f), o[2], o[3]].map(x => typeof x === 'number' ? x.toString(16).padStart(2, '0') : x).join(':'); };
+  assert.equal(mac('239.1.2.3'), '01:00:5e:01:02:03'); assert.equal(mac('239.129.2.3'), '01:00:5e:01:02:03');
+  has(34, '239.1.2.3 and 239.129.2.3 both map to 01:00:5e:01:02:03');
+  // 35: AWS subnet reservations
+  near(256 - 5, 251); near(16 - 5, 11); has(35, '256 − 5 = 251'); has(35, '16 − 5 = 11');
+});
+
+test('Level 6 core-lesson Python compiles, and the two model programs print what the lessons show', { skip: !have('python3') }, () => {
+  const py = id => [...course.lessons[id - 1].body.matchAll(/```python\n([\s\S]*?)```/g)].map(m => m[1]);
+  for (const id of [31, 32, 33, 34, 35, 36]) py(id).forEach((code, i) => {
+    const f = join(dir, `l${id}-${i}.py`);
+    writeFileSync(f, code);
+    const r = spawnSync('python3', ['-I', '-m', 'py_compile', f], { encoding: 'utf8' });
+    assert.equal(r.status, 0, `lesson ${id} block ${i}: ${r.stderr}`);
+  });
+  // each model program is followed directly by a text block holding its recorded output
+  for (const id of [31, 32]) for (const m of course.lessons[id - 1].body.matchAll(/```python\n([\s\S]*?)```\n\n(?:[^`\n][^\n]*\n\n)?```text\n([\s\S]*?)```/g)) {
+    const r = spawnSync('python3', ['-I', '-c', m[1]], { encoding: 'utf8', timeout: 20000 });
+    assert.equal(r.status, 0, `lesson ${id}: ${r.stderr}`);
+    assert.equal(r.stdout, m[2], `lesson ${id} output`);
+  }
+  assert.equal([...course.lessons[30].body.matchAll(/```python\n[\s\S]*?```\n\n(?:[^`\n][^\n]*\n\n)?```text/g)].length + [...course.lessons[31].body.matchAll(/```python\n[\s\S]*?```\n\n(?:[^`\n][^\n]*\n\n)?```text/g)].length, 3, 'three model programs with outputs');
+});
