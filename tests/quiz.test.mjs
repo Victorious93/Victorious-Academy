@@ -64,12 +64,12 @@ test('course questions carry no per-option rationale, so none is shown', () => {
 test('intro states the real quiz counts and that gates are not enforced', () => {
   const intro = readFileSync(new URL('../content/intro.md', import.meta.url), 'utf8');
   assert.doesNotMatch(intro, /three quiz questions per lesson/);
-  assert.match(intro, /Lessons 1 to 12 have six quiz questions each, lessons 13 to 18 have eight or nine, lessons 19 to 24 have nine or ten, lessons 25 to 36 have nine, and lessons 37 to 72 have three/);
+  assert.match(intro, /Lessons 1 to 12 have six quiz questions each, lessons 13 to 18 have eight or nine, lessons 19 to 24 have nine or ten, lessons 25 to 42 have nine, and lessons 43 to 72 have three/);
   const c = JSON.parse(readFileSync(new URL('../build/content/course.json', import.meta.url), 'utf8'));
   const counts = id => c.lessons[id - 1].quiz.length;
   for (let id = 1; id <= 12; id++) assert.equal(counts(id), 6, 'lesson ' + id);
   for (let id = 13; id <= 18; id++) assert.ok([8, 9].includes(counts(id)), 'lesson ' + id);
   for (let id = 19; id <= 24; id++) assert.ok([9, 10].includes(counts(id)), 'lesson ' + id);
-  for (let id = 25; id <= 36; id++) assert.equal(counts(id), 9, 'lesson ' + id);
-  for (let id = 37; id <= 72; id++) assert.equal(counts(id), 3, 'lesson ' + id);
+  for (let id = 25; id <= 42; id++) assert.equal(counts(id), 9, 'lesson ' + id);
+  for (let id = 43; id <= 72; id++) assert.equal(counts(id), 3, 'lesson ' + id);
 });
