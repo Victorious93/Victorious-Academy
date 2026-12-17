@@ -1242,5 +1242,53 @@
   "S314": {
     "title": "Docker: port publishing and mapping",
     "url": "https://docs.docker.com/engine/network/port-publishing/"
+  },
+  "S315": {
+    "title": "RFC 2119: Key words for use in RFCs to Indicate Requirement Levels",
+    "url": "https://www.rfc-editor.org/rfc/rfc2119.html"
+  },
+  "S316": {
+    "title": "RFC 8174: Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words",
+    "url": "https://www.rfc-editor.org/rfc/rfc8174.html"
+  },
+  "S317": {
+    "title": "OWASP Threat Modeling Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html"
+  },
+  "S318": {
+    "title": "Google SRE book: Managing Incidents",
+    "url": "https://sre.google/sre-book/managing-incidents/"
+  },
+  "S319": {
+    "title": "Google SRE book: Postmortem Culture: Learning from Failure",
+    "url": "https://sre.google/sre-book/postmortem-culture/"
+  },
+  "S320": {
+    "title": "RFC 2026: The Internet Standards Process, Revision 3",
+    "url": "https://www.rfc-editor.org/rfc/rfc2026.html"
+  },
+  "S321": {
+    "title": "RFC 6410: Reducing the Standards Track to Two Maturity Levels",
+    "url": "https://www.rfc-editor.org/rfc/rfc6410.html"
+  },
+  "S322": {
+    "title": "RFC 7841: RFC Streams, Headers, and Boilerplates",
+    "url": "https://www.rfc-editor.org/rfc/rfc7841.html"
+  },
+  "S323": {
+    "title": "RFC 6763: DNS-Based Service Discovery",
+    "url": "https://www.rfc-editor.org/rfc/rfc6763.html"
+  },
+  "S324": {
+    "title": "Marc Brooker: Timeouts, retries, and backoff with jitter",
+    "url": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter"
+  },
+  "S325": {
+    "title": "Python documentation: hashlib, secure hashes and message digests",
+    "url": "https://docs.python.org/3/library/hashlib.html"
+  },
+  "S326": {
+    "title": "Michael Nygard: Documenting Architecture Decisions",
+    "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions"
   }
 }

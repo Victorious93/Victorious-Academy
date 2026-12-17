@@ -158,3 +158,50 @@ test('Level 6 core-lesson Python compiles, and the two model programs print what
   }
   assert.equal([...course.lessons[30].body.matchAll(/```python\n[\s\S]*?```\n\n(?:[^`\n][^\n]*\n\n)?```text/g)].length + [...course.lessons[31].body.matchAll(/```python\n[\s\S]*?```\n\n(?:[^`\n][^\n]*\n\n)?```text/g)].length, 3, 'three model programs with outputs');
 });
+
+test('worked numbers in the Level 7 core lessons are arithmetically correct and printed as computed', () => {
+  const near = (x, y, eps = 1e-6) => assert.ok(Math.abs(x - y) < eps, `${x} vs ${y}`);
+  const body = id => course.lessons[id - 1].body;
+  const has = (id, text) => assert.ok(body(id).includes(text), `lesson ${id} should say "${text}"`);
+  // 37: usable hosts per prefix (checked against the app's subnet calculator) and the weighted decision
+  near(subnet('10.30.0.0/26').usable, 62); near(subnet('10.20.0.0/28').usable, 14); near(subnet('10.99.0.0/29').usable, 6);
+  has(37, 'A /26 holds 64 addresses, 62 of them usable'); has(37, 'a /28 holds 14 usable and a /29 holds 6');
+  near(0.25 * 2 + 0.25 * 5 + 0.3 * 5 + 0.2 * 5, 4.25); near(0.25 * 5 + 0.25 * 4 + 0.3 * 3 + 0.2 * 4, 3.95);
+  has(37, '0.5 + 1.25 + 1.5 + 1.0 = 4.25'); has(37, '1.25 + 1.0 + 0.9 + 0.8 = 3.95');
+  // 39: a 90-second clock offset
+  const t = hms => hms.split(':').reduce((a, b) => a * 60 + Number(b), 0);
+  near(t('14:03:30') - 90, t('14:02:00')); near(t('14:05:30') - 90, t('14:04:00'));
+  has(39, 'measured 90 seconds ahead');
+  // 40: the parallel-stream experiment's figures
+  has(40, 'one stream received 3.79 Mbit/s and four streams received 3.58 Mbit/s');
+  // 41: retry amplification and SHA-256 digest size
+  near(3 ** 5, 243); has(41, '3^5 = 243'); near(32 * 2, 64); has(41, 'SHA-256 produces a 32-byte digest, written as 64 hexadecimal characters');
+  // 42: the rubric adds to 100, and the worked score
+  near(15 + 20 + 20 + 15 + 20 + 10, 100); near(13 + 18 + 16 + 14 + 17 + 9, 87); has(42, '13 + 18 + 16 + 14 + 17 + 9 = 87');
+});
+
+test('Level 7 core-lesson Python compiles, shell blocks parse, and the three model programs print what the lessons show', { skip: !have('python3') }, () => {
+  const ids = [37, 38, 39, 40, 41, 42];
+  const fenced = (id, lang) => [...course.lessons[id - 1].body.matchAll(new RegExp('```' + lang + '\\n([\\s\\S]*?)```', 'g'))].map(m => m[1]);
+  for (const id of ids) fenced(id, 'python').forEach((code, i) => {
+    const f = join(dir, `l7-${id}-${i}.py`);
+    writeFileSync(f, code);
+    const r = spawnSync('python3', ['-I', '-m', 'py_compile', f], { encoding: 'utf8' });
+    assert.equal(r.status, 0, `lesson ${id} block ${i}: ${r.stderr}`);
+  });
+  if (spawnSync('sh', ['-c', 'true']).status === 0) for (const id of ids) fenced(id, 'sh').forEach((code, i) => {
+    const f = join(dir, `l7-${id}-${i}.sh`);
+    writeFileSync(f, code);
+    const r = spawnSync('sh', ['-n', f], { encoding: 'utf8' });
+    assert.equal(r.status, 0, `lesson ${id} sh block ${i}: ${r.stderr}`);
+  });
+  // each model program is followed directly by a text block holding its recorded output
+  let n = 0;
+  for (const id of [37, 39]) for (const m of course.lessons[id - 1].body.matchAll(/```python\n([\s\S]*?)```\n\n(?:[^`\n][^\n]*\n\n)?```text\n([\s\S]*?)```/g)) {
+    const r = spawnSync('python3', ['-I', '-c', m[1]], { encoding: 'utf8', timeout: 20000 });
+    assert.equal(r.status, 0, `lesson ${id}: ${r.stderr}`);
+    assert.equal(r.stdout, m[2], `lesson ${id} output`);
+    n++;
+  }
+  assert.equal(n, 3, 'three model programs with outputs');
+});
