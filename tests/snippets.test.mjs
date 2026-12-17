@@ -87,3 +87,28 @@ test('worked numbers in track lessons are arithmetically correct', () => {
   const best = (c, a) => { const d = [0, ...Array(a).fill(Infinity)]; for (let i = 1; i <= a; i++) for (const x of c) if (x <= i) d[i] = Math.min(d[i], d[i - x] + 1); return d[a]; };
   assert.deepEqual([greedy([1, 3, 4], 6), best([1, 3, 4], 6)], [3, 2]);
 });
+
+test('worked numbers in the Level 5 core lessons are arithmetically correct and printed as computed', () => {
+  const near = (x, y, eps = 1e-6) => assert.ok(Math.abs(x - y) < eps, `${x} vs ${y}`);
+  const body = id => course.lessons[id - 1].body;
+  const has = (id, text) => assert.ok(body(id).includes(text), `lesson ${id} should say "${text}"`);
+  // 25: a blocked connection attempt and its two retries, each a 60-byte SYN, as the lab counters showed
+  near(3 * 60, 180); has(25, '3 packets of 60 bytes');
+  // 26: WireGuard overhead (16-byte header + 16-byte tag + 8 UDP + 20 IPv4 or 40 IPv6) and a 32-byte key in base64
+  near(1500 - (20 + 8 + 16 + 16), 1440); near(1500 - (40 + 8 + 16 + 16), 1420); has(26, '1,440 bytes over IPv4 and 1,420 over IPv6');
+  assert.equal(Math.ceil(32 / 3) * 4, 44); has(26, '44 base64 characters');
+  // 27: counter rate, syslog priority and error-budget burn
+  near((1500 - 1200) / 300, 1); has(27, '300 / 300 = 1 error per second');
+  near(20 * 8 + 5, 165); has(27, 'priority 165');
+  near(14.4 / 720, 0.02); has(27, '14.4 / 720 = 2%');
+  // 28: bandwidth-delay products, the window-limited rate and full-buffer delay
+  near(20e6 * 0.05 / 8, 125000); near(100e6 * 0.08 / 8, 1e6); has(28, '8,000,000 bits, or 1,000,000 bytes');
+  near(65535 * 8 / 0.1, 5242800); has(28, '65,535 × 8 / 0.1 = 5,242,800');
+  near(250000 * 8 / 10e6, 0.2); has(28, '250,000 × 8 / 10,000,000 = 0.2 s');
+  // 29: downtime per year, series and parallel availability, VRRP down interval and the RPO example
+  near(365 * 24 * 60 * 0.0001, 52.56); has(29, '52.56 minutes');
+  near(365 * 24 * 0.001, 8.76); has(29, 'about 8.8 hours');
+  near(0.999 * 0.999, 0.998001); near(1 - 0.001 * 0.001, 0.999999); has(29, '0.998001'); has(29, '99.9999%');
+  near(3 + (256 - 100) / 256, 3.609375); near(3 + (256 - 200) / 256, 3.21875); has(29, 'about 3.61 s'); has(29, 'about 3.22 s');
+  near(17 - 2, 15); has(29, 'up to 15 hours');
+});

@@ -1078,5 +1078,117 @@
   "S273": {
     "title": "RFC 9438: CUBIC for Fast and Long-Distance Networks",
     "url": "https://www.rfc-editor.org/rfc/rfc9438.html"
+  },
+  "S274": {
+    "title": "RFC 4890: Recommendations for filtering ICMPv6 messages in firewalls",
+    "url": "https://www.rfc-editor.org/rfc/rfc4890.html"
+  },
+  "S275": {
+    "title": "nftables wiki: Netfilter hooks",
+    "url": "https://wiki.nftables.org/wiki-nftables/index.php/Netfilter_hooks"
+  },
+  "S276": {
+    "title": "nftables wiki: Logging traffic",
+    "url": "https://wiki.nftables.org/wiki-nftables/index.php/Logging_traffic"
+  },
+  "S277": {
+    "title": "nftables wiki: Sets",
+    "url": "https://wiki.nftables.org/wiki-nftables/index.php/Sets"
+  },
+  "S278": {
+    "title": "NIST SP 800-41 Rev 1: Guidelines on firewalls and firewall policy",
+    "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+  },
+  "S279": {
+    "title": "nft(8) manual page",
+    "url": "https://www.netfilter.org/projects/nftables/manpage.html"
+  },
+  "S280": {
+    "title": "WireGuard: Next Generation Kernel Network Tunnel (whitepaper)",
+    "url": "https://www.wireguard.com/papers/wireguard.pdf"
+  },
+  "S281": {
+    "title": "WireGuard wg(8) manual",
+    "url": "https://git.zx2c4.com/wireguard-tools/about/src/man/wg.8"
+  },
+  "S282": {
+    "title": "NIST SP 800-77 Rev 1: Guide to IPsec VPNs",
+    "url": "https://csrc.nist.gov/pubs/sp/800/77/r1/final"
+  },
+  "S283": {
+    "title": "RFC 4301: Security Architecture for the Internet Protocol",
+    "url": "https://www.rfc-editor.org/rfc/rfc4301.html"
+  },
+  "S284": {
+    "title": "RFC 7296: Internet Key Exchange Protocol Version 2 (IKEv2)",
+    "url": "https://www.rfc-editor.org/rfc/rfc7296.html"
+  },
+  "S285": {
+    "title": "OpenSSH ssh_config(5) manual",
+    "url": "https://man.openbsd.org/ssh_config"
+  },
+  "S286": {
+    "title": "Android developers: VPN",
+    "url": "https://developer.android.com/develop/connectivity/vpn"
+  },
+  "S287": {
+    "title": "RFC 5424: The Syslog Protocol",
+    "url": "https://www.rfc-editor.org/rfc/rfc5424.html"
+  },
+  "S288": {
+    "title": "RFC 3339: Date and Time on the Internet: Timestamps",
+    "url": "https://www.rfc-editor.org/rfc/rfc3339.html"
+  },
+  "S289": {
+    "title": "Prometheus: metric types",
+    "url": "https://prometheus.io/docs/concepts/metric_types/"
+  },
+  "S290": {
+    "title": "Prometheus: alerting rules",
+    "url": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/"
+  },
+  "S291": {
+    "title": "Google SRE workbook: alerting on SLOs",
+    "url": "https://sre.google/workbook/alerting-on-slos/"
+  },
+  "S292": {
+    "title": "RFC 8290: The Flow Queue CoDel packet scheduler and AQM algorithm",
+    "url": "https://www.rfc-editor.org/rfc/rfc8290.html"
+  },
+  "S293": {
+    "title": "RFC 7567: IETF recommendations regarding active queue management",
+    "url": "https://www.rfc-editor.org/rfc/rfc7567.html"
+  },
+  "S294": {
+    "title": "tc-netem(8) manual page",
+    "url": "https://man7.org/linux/man-pages/man8/tc-netem.8.html"
+  },
+  "S295": {
+    "title": "RFC 791: Internet Protocol",
+    "url": "https://www.rfc-editor.org/rfc/rfc791.html"
+  },
+  "S296": {
+    "title": "RFC 9568: Virtual Router Redundancy Protocol (VRRP) Version 3",
+    "url": "https://www.rfc-editor.org/rfc/rfc9568.html"
+  },
+  "S297": {
+    "title": "Google SRE book: embracing risk",
+    "url": "https://sre.google/sre-book/embracing-risk/"
+  },
+  "S298": {
+    "title": "Android developers: back up user data with Auto Backup",
+    "url": "https://developer.android.com/identity/data/autobackup"
+  },
+  "S299": {
+    "title": "systemd.network(5) manual",
+    "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html"
+  },
+  "S300": {
+    "title": "sysctl.d(5) manual",
+    "url": "https://www.freedesktop.org/software/systemd/man/latest/sysctl.d.html"
+  },
+  "S301": {
+    "title": "Netplan: YAML configuration",
+    "url": "https://netplan.readthedocs.io/en/stable/netplan-yaml/"
   }
 }
