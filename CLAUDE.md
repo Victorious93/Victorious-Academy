@@ -7,7 +7,7 @@ Notes for AI coding agents working in this repository. The living project guide 
 ## What this repo is
 
 An offline networking course (plus 27 Academy tracks) shipped as an Android app: a web app in a locked-down
-WebView. Package id `framework.victorious.networking.v2`, version 2.9.0. The repo is **public** (it was made public on Dec 13, 2026). The Android shell
+WebView. Package id `framework.victorious.networking.v2`, version 2.10.0. The repo is **public** (it was made public on Dec 13, 2026). The Android shell
 builds, lints, tests and signs in CI but has **not been run on a device**.
 
 ## Hard rules
