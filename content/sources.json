@@ -404,8 +404,8 @@
     "url": "https://man.openbsd.org/ssh"
   },
   "S102": {
-    "title": "Espressif ESP32 product and chip documentation",
-    "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html"
+    "title": "Espressif ESP32 Series Datasheet",
+    "url": "https://documentation.espressif.com/esp32_datasheet_en.pdf"
   },
   "S103": {
     "title": "Espressif Arduino-ESP32 installation",
@@ -1318,5 +1318,29 @@
   "S333": {
     "title": "Metasploit documentation: Running modules",
     "url": "https://docs.metasploit.com/docs/using-metasploit/basics/using-metasploit.html"
+  },
+  "S334": {
+    "title": "Eclipse Mosquitto: mqtt(7), MQTT topics, wildcards, QoS and retained messages",
+    "url": "https://mosquitto.org/man/mqtt-7.html"
+  },
+  "S335": {
+    "title": "Eclipse Mosquitto: mosquitto_pub(1)",
+    "url": "https://mosquitto.org/man/mosquitto_pub-1.html"
+  },
+  "S336": {
+    "title": "Espressif ESP32 Hardware Design Guidelines: Schematic checklist",
+    "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html"
+  },
+  "S337": {
+    "title": "OpenBSD manual: ssh-keyscan(1)",
+    "url": "https://man.openbsd.org/ssh-keyscan.1"
+  },
+  "S338": {
+    "title": "OpenBSD manual: ssh-keygen(1)",
+    "url": "https://man.openbsd.org/man1/ssh-keygen.1"
+  },
+  "S339": {
+    "title": "systemd manual: systemd-analyze",
+    "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd-analyze.html"
   }
 }
