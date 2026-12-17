@@ -1366,5 +1366,81 @@
   "S345": {
     "title": "ITU-R Recommendation P.525-5: Calculation of free-space attenuation",
     "url": "https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.525-5-202411-I!!PDF-E.pdf"
+  },
+  "S346": {
+    "title": "Hak5 documentation: USB Rubber Ducky, Keystroke Injection",
+    "url": "https://documentation.hak5.org/hak5-usb-rubber-ducky/ducky-script-basics/keystroke-injection.md"
+  },
+  "S347": {
+    "title": "Hak5 documentation: USB Rubber Ducky, Delays",
+    "url": "https://documentation.hak5.org/hak5-usb-rubber-ducky/ducky-script-basics/delay.md"
+  },
+  "S348": {
+    "title": "Hak5 documentation: USB Rubber Ducky, Comments",
+    "url": "https://documentation.hak5.org/hak5-usb-rubber-ducky/ducky-script-basics/rem.md"
+  },
+  "S349": {
+    "title": "Hak5 documentation: USB Rubber Ducky, Common issues",
+    "url": "https://documentation.hak5.org/hak5-usb-rubber-ducky/tips-and-troubleshooting/common-issues.md"
+  },
+  "S350": {
+    "title": "Hak5 documentation: Bash Bunny, Switch Positions",
+    "url": "https://documentation.hak5.org/bash-bunny/getting-started/switch-positions.md"
+  },
+  "S351": {
+    "title": "Hak5 documentation: Bash Bunny, Mass Storage Structure",
+    "url": "https://documentation.hak5.org/bash-bunny/getting-started/mass-storage-structure.md"
+  },
+  "S352": {
+    "title": "Hak5 documentation: Bash Bunny, ATTACKMODE",
+    "url": "https://documentation.hak5.org/bash-bunny/writing-payloads/attackmode.md"
+  },
+  "S353": {
+    "title": "Hak5 documentation: Bash Bunny, QUACK",
+    "url": "https://documentation.hak5.org/bash-bunny/writing-payloads/quack.md"
+  },
+  "S354": {
+    "title": "Hak5 documentation: Bash Bunny, Considerations for Mark II",
+    "url": "https://documentation.hak5.org/bash-bunny/getting-started/considerations-for-mark-ii.md"
+  },
+  "S355": {
+    "title": "Hak5 documentation: Shark Jack Basics",
+    "url": "https://documentation.hak5.org/shark-jack/getting-started/shark-jack-basics.md"
+  },
+  "S356": {
+    "title": "Hak5 documentation: Shark Jack Default Settings",
+    "url": "https://documentation.hak5.org/shark-jack/getting-started/default-settings.md"
+  },
+  "S357": {
+    "title": "Hak5 documentation: Shark Jack, The NETMODE Command",
+    "url": "https://documentation.hak5.org/shark-jack/writing-payloads/the-netmode-command.md"
+  },
+  "S358": {
+    "title": "Hak5 documentation: Shark Jack Specifications",
+    "url": "https://documentation.hak5.org/shark-jack/product-information/specifications.md"
+  },
+  "S359": {
+    "title": "Hak5 documentation: WiFi Pineapple NANO/TETRA, Specifications and Power Considerations",
+    "url": "https://documentation.hak5.org/wifi-pineapple-6th-gen-nano-tetra/development/specifications-and-power-considerations.md"
+  },
+  "S360": {
+    "title": "Hak5 documentation: WiFi Pineapple NANO/TETRA, Setup Basics",
+    "url": "https://documentation.hak5.org/wifi-pineapple-6th-gen-nano-tetra/setup/setup-basics.md"
+  },
+  "S361": {
+    "title": "Hak5 documentation: WiFi Pineapple NANO/TETRA, Firmware Recovery",
+    "url": "https://documentation.hak5.org/wifi-pineapple-6th-gen-nano-tetra/faq-troubleshooting/firmware-recovery.md"
+  },
+  "S362": {
+    "title": "Hak5 documentation: WiFi Pineapple NANO/TETRA, Channels and Regions",
+    "url": "https://documentation.hak5.org/wifi-pineapple-6th-gen-nano-tetra/basics-of-wifi-operation/channels-and-regions.md"
+  },
+  "S363": {
+    "title": "Hak5 documentation index (current and legacy gear)",
+    "url": "https://documentation.hak5.org/hak5-docs"
+  },
+  "S364": {
+    "title": "Hak5 documentation: USB Rubber Ducky",
+    "url": "https://documentation.hak5.org/hak5-usb-rubber-ducky/"
   }
 }
