@@ -436,8 +436,8 @@
     "url": "https://hackrf.readthedocs.io/en/stable/hackrf_tools.html"
   },
   "S110": {
-    "title": "GNU Radio sample-rate tutorial",
-    "url": "https://wiki.gnuradio.org/index.php?title=Sample_Rate_Tutorial"
+    "title": "GNU Radio wiki: Sample Rate Tutorial",
+    "url": "https://wiki.gnuradio.org/index.php/TimingTutorial"
   },
   "S111": {
     "title": "HackRF transfer source and option definitions",
@@ -1342,5 +1342,29 @@
   "S339": {
     "title": "systemd manual: systemd-analyze",
     "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd-analyze.html"
+  },
+  "S340": {
+    "title": "PySDR: IQ Sampling",
+    "url": "https://pysdr.org/content/sampling.html"
+  },
+  "S341": {
+    "title": "GNU Radio wiki: IQ Complex Tutorial",
+    "url": "https://wiki.gnuradio.org/index.php/IQ_Complex_Tutorial"
+  },
+  "S342": {
+    "title": "HackRF documentation: Sampling Rate and Baseband Filters",
+    "url": "https://hackrf.readthedocs.io/en/latest/sampling_rate.html"
+  },
+  "S343": {
+    "title": "HackRF documentation: Troubleshooting",
+    "url": "https://hackrf.readthedocs.io/en/latest/troubleshooting.html"
+  },
+  "S344": {
+    "title": "HackRF documentation: Setting Gain Controls for RX",
+    "url": "https://hackrf.readthedocs.io/en/stable/setting_gain.html"
+  },
+  "S345": {
+    "title": "ITU-R Recommendation P.525-5: Calculation of free-space attenuation",
+    "url": "https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.525-5-202411-I!!PDF-E.pdf"
   }
 }
