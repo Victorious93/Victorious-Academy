@@ -1190,5 +1190,57 @@
   "S301": {
     "title": "Netplan: YAML configuration",
     "url": "https://netplan.readthedocs.io/en/stable/netplan-yaml/"
+  },
+  "S302": {
+    "title": "RFC 5340: OSPF for IPv6",
+    "url": "https://www.rfc-editor.org/rfc/rfc5340.html"
+  },
+  "S303": {
+    "title": "RFC 5880: Bidirectional Forwarding Detection (BFD)",
+    "url": "https://www.rfc-editor.org/rfc/rfc5880.html"
+  },
+  "S304": {
+    "title": "RFC 4456: BGP Route Reflection",
+    "url": "https://www.rfc-editor.org/rfc/rfc4456.html"
+  },
+  "S305": {
+    "title": "RFC 6811: BGP Prefix Origin Validation",
+    "url": "https://www.rfc-editor.org/rfc/rfc6811.html"
+  },
+  "S306": {
+    "title": "RFC 8212: Default External BGP (EBGP) Route Propagation Behavior without Policies",
+    "url": "https://www.rfc-editor.org/rfc/rfc8212.html"
+  },
+  "S307": {
+    "title": "RFC 3032: MPLS Label Stack Encoding",
+    "url": "https://www.rfc-editor.org/rfc/rfc3032.html"
+  },
+  "S308": {
+    "title": "Linux kernel documentation: Virtual eXtensible Local Area Networking (VXLAN)",
+    "url": "https://docs.kernel.org/networking/vxlan.html"
+  },
+  "S309": {
+    "title": "RFC 2365: Administratively Scoped IP Multicast",
+    "url": "https://www.rfc-editor.org/rfc/rfc2365.html"
+  },
+  "S310": {
+    "title": "RFC 1112: Host Extensions for IP Multicasting",
+    "url": "https://www.rfc-editor.org/rfc/rfc1112.html"
+  },
+  "S311": {
+    "title": "tc-htb(8) manual page",
+    "url": "https://man7.org/linux/man-pages/man8/tc-htb.8.html"
+  },
+  "S312": {
+    "title": "Amazon VPC: security group rules",
+    "url": "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html"
+  },
+  "S313": {
+    "title": "Amazon VPC: subnet CIDR blocks",
+    "url": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"
+  },
+  "S314": {
+    "title": "Docker: port publishing and mapping",
+    "url": "https://docs.docker.com/engine/network/port-publishing/"
   }
 }
