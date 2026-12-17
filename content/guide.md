@@ -92,7 +92,7 @@ Use the 216 lesson questions as retrieval practice. The 30-question final assess
 
 ## Android app guide {#learning-app-guide}
 
-All 72 lessons, 24 labs, 18 diagrams and six narrated videos are bundled in this APK, along with the v1.0.0 PDF, EPUB and lab kit (these older files do not include the 2.x expansions of Levels 1 to 11 and have not been regenerated). Start reading offline immediately. The app does not execute Kali or hardware tools; lab practice uses the equipment and environments described in each exercise.
+All 72 lessons, 24 labs, 18 diagrams and six narrated videos are bundled in this APK, along with the v1.0.0 PDF, EPUB and lab kit (these older files do not include the 2.x expansions of Levels 1 to 12 and have not been regenerated). Start reading offline immediately. The app does not execute Kali or hardware tools; lab practice uses the equipment and environments described in each exercise.
 
 Reading marks, quiz attempts, bookmarks and notes are saved on this device. Export a progress JSON backup from My progress and keep it outside the app. Import validates its fields and recomputes quiz scores before replacing saved progress with your confirmation. Uninstalling or clearing app data removes saved progress.
 

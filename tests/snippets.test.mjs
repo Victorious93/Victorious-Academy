@@ -421,3 +421,51 @@ test('Level 11 core-lesson Python compiles, shell blocks parse, payloads match t
   }
   assert.equal(n, 7, 'seven model programs with outputs');
 });
+
+test('worked numbers in the Level 12 core lessons are arithmetically correct and printed as computed', () => {
+  const body = id => course.lessons[id - 1].body;
+  const has = (id, text) => assert.ok(body(id).includes(text), `lesson ${id} should say "${text}"`);
+  // 67: a 10/100 observer caps a faster path
+  assert.equal(Math.min(1000, 100), 100); has(67, 'path 1000 Mb/s through a 100 Mb/s observer -> at most 100 Mb/s');
+  // 68: LAN Turtle 5 V at about 200 mA
+  assert.equal(5 * 0.2, 1); has(68, 'which is about 1 W');
+  // 69: HID usage IDs, Screen Crab images and LOW video size
+  assert.deepEqual([...'lab'].map(c => 0x04 + c.charCodeAt(0) - 97), [0x0f, 0x04, 0x05]); has(69, 'lab -> 0x0f 0x04 0x05');
+  assert.equal(60 * 60 / 5, 720); has(69, 'The 720 images in one hour');
+  assert.equal(2e6 * 60 / 8 / 1e6, 15); has(69, '15 MB for each minute of LOW video');
+  // 70: the same visible marker as lesson 64
+  assert.equal('Victorious networking lab - visible keyboard demo'.length, 49); has(70, '(49 characters)');
+  // 72: the rubric adds to 100 and the sample points to 83
+  assert.equal(20 + 20 + 25 + 20 + 15, 100);
+  assert.equal(18 + 17 + 20 + 16 + 12, 83); has(72, 'All three score 83');
+});
+
+test('Level 12 core-lesson Python compiles, shell blocks parse, and the six model programs print what the lessons show', { skip: !have('python3') }, () => {
+  const ids = [67, 68, 69, 70, 71, 72];
+  const fenced = (id, lang) => [...course.lessons[id - 1].body.matchAll(new RegExp('```' + lang + '\\n([\\s\\S]*?)```', 'g'))].map(m => m[1]);
+  for (const id of ids) fenced(id, 'python').forEach((code, i) => {
+    const f = join(dir, `l12-${id}-${i}.py`);
+    writeFileSync(f, code);
+    const r = spawnSync('python3', ['-I', '-m', 'py_compile', f], { encoding: 'utf8' });
+    assert.equal(r.status, 0, `lesson ${id} block ${i}: ${r.stderr}`);
+  });
+  if (spawnSync('sh', ['-c', 'true']).status === 0) for (const id of ids) [...fenced(id, 'sh'), ...fenced(id, 'bash')].forEach((code, i) => {
+    const f = join(dir, `l12-${id}-${i}.sh`);
+    writeFileSync(f, code);
+    const r = spawnSync('sh', ['-n', f], { encoding: 'utf8' });
+    assert.equal(r.status, 0, `lesson ${id} sh block ${i}: ${r.stderr}`);
+  });
+  // lesson 70's reviewer checks the lesson 64 marker and nothing else
+  assert.ok(fenced(70, 'python')[0].includes('STRING Victorious networking lab - visible keyboard demo\nENTER"""'), 'lesson 70 reviews the visible marker');
+  let n = 0;
+  for (const id of ids) {
+    const work = mkdtempSync(join(dir, `l12-${id}-`));
+    for (const m of course.lessons[id - 1].body.matchAll(/```python\n((?:(?!```)[\s\S])*?)```\n\n(?:[^`\n][^\n]*\n\n)?```text\n([\s\S]*?)```/g)) {
+      const r = spawnSync('python3', ['-I', '-c', m[1]], { encoding: 'utf8', cwd: work, timeout: 20000 });
+      assert.equal(r.status, 0, `lesson ${id}: ${r.stderr}`);
+      assert.equal(r.stdout, m[2], `lesson ${id} output`);
+      n++;
+    }
+  }
+  assert.equal(n, 6, 'six model programs with outputs');
+});
