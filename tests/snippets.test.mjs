@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -204,4 +204,56 @@ test('Level 7 core-lesson Python compiles, shell blocks parse, and the three mod
     n++;
   }
   assert.equal(n, 3, 'three model programs with outputs');
+});
+
+test('worked numbers in the Level 8 core lessons are arithmetically correct and printed as computed', () => {
+  const body = id => course.lessons[id - 1].body;
+  const has = (id, text) => assert.ok(body(id).includes(text), `lesson ${id} should say "${text}"`);
+  // 45: frame and file sizes, the record timestamp and the IPv4 header checksum of the model packet
+  assert.equal(14 + 20 + 8 + 14, 56); assert.equal(24 + 16 + 56, 96);
+  has(45, '14 + 20 + 8 + 14 = 56 bytes'); has(45, '24 + 16 = 40 bytes of headers, for 96 bytes');
+  assert.ok(new Date(1700000000 * 1000).toISOString().includes('T22:13:20')); has(45, '22:13:20.000000');
+  const words = [0x4500, 42, 1, 0, 0x4001, 0, 0x0a0a, 0x000a, 0x0a14, 0x000a];
+  let sum = words.reduce((a, b) => a + b, 0); while (sum >> 16) sum = (sum & 0xffff) + (sum >> 16);
+  assert.equal(~sum & 0xffff, 0x66a1); has(45, 'the correct one is 0x66a1');
+  // 47: scrypt memory and the OWASP figures
+  assert.equal(2 ** 17, 131072); assert.equal(128 * 131072 * 8, 134217728); assert.equal(134217728 / 2 ** 20, 128);
+  has(47, '128 × 131,072 × 8 = 134,217,728 bytes, or 128 MiB'); has(47, '**PBKDF2-HMAC-SHA256:** 600,000 iterations');
+});
+
+test('Level 8 core-lesson Python compiles, shell blocks parse, and the two model programs print what the lessons show', { skip: !have('python3') }, () => {
+  const ids = [43, 44, 45, 46, 47, 48];
+  const fenced = (id, lang) => [...course.lessons[id - 1].body.matchAll(new RegExp('```' + lang + '\\n([\\s\\S]*?)```', 'g'))].map(m => m[1]);
+  for (const id of ids) fenced(id, 'python').forEach((code, i) => {
+    const f = join(dir, `l8-${id}-${i}.py`);
+    writeFileSync(f, code);
+    const r = spawnSync('python3', ['-I', '-m', 'py_compile', f], { encoding: 'utf8' });
+    assert.equal(r.status, 0, `lesson ${id} block ${i}: ${r.stderr}`);
+  });
+  if (spawnSync('sh', ['-c', 'true']).status === 0) for (const id of ids) fenced(id, 'sh').forEach((code, i) => {
+    const f = join(dir, `l8-${id}-${i}.sh`);
+    writeFileSync(f, code);
+    const r = spawnSync('sh', ['-n', f], { encoding: 'utf8' });
+    assert.equal(r.status, 0, `lesson ${id} sh block ${i}: ${r.stderr}`);
+  });
+  // a model program is followed directly by a text block holding its recorded output; the timing program
+  // in lesson 47 measures this machine, so its output is not compared
+  let n = 0;
+  for (const id of [45, 47]) for (const m of course.lessons[id - 1].body.matchAll(/```python\n((?:(?!```)[\s\S])*?)```\n\n(?:[^`\n][^\n]*\n\n)?```text\n([\s\S]*?)```/g)) {
+    if (m[1].includes('perf_counter')) continue;
+    const r = spawnSync('python3', ['-I', '-c', m[1], 'model.pcap'], { encoding: 'utf8', cwd: dir, timeout: 20000 });
+    assert.equal(r.status, 0, `lesson ${id}: ${r.stderr}`);
+    assert.equal(r.stdout, m[2], `lesson ${id} output`);
+    n++;
+  }
+  assert.equal(n, 2, 'two model programs with outputs');
+  // the pcap the lesson 45 program wrote has the header the lesson describes
+  const pcap = readFileSync(join(dir, 'model.pcap'));
+  assert.equal(pcap.length, 96);
+  assert.equal(pcap.subarray(0, 4).toString('hex'), 'd4c3b2a1');
+  assert.deepEqual([pcap.readUInt16LE(4), pcap.readUInt16LE(6), pcap.readUInt32LE(20)], [2, 4, 1]);
+  if (have('tcpdump')) {
+    const r = spawnSync('tcpdump', ['-r', 'model.pcap', '-nn', '-v'], { encoding: 'utf8', cwd: dir, env: { ...process.env, TZ: 'UTC' } });
+    if (r.status === 0) assert.ok(course.lessons[44].body.includes('```text\n' + r.stdout + '```'), `tcpdump read the model as:\n${r.stdout}`);
+  }
 });

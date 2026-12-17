@@ -1290,5 +1290,33 @@
   "S326": {
     "title": "Michael Nygard: Documenting Architecture Decisions",
     "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions"
+  },
+  "S327": {
+    "title": "Kali: Downloading Kali Linux (image verification)",
+    "url": "https://www.kali.org/docs/introduction/download-official-kali-linux-images/"
+  },
+  "S328": {
+    "title": "NIST SP 800-115: Technical Guide to Information Security Testing and Assessment",
+    "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+  },
+  "S329": {
+    "title": "IETF Internet-Draft draft-ietf-opsawg-pcap: PCAP Capture File Format (a draft, not an RFC)",
+    "url": "https://www.ietf.org/archive/id/draft-ietf-opsawg-pcap-04.html"
+  },
+  "S330": {
+    "title": "tcpdump: Link-layer header types",
+    "url": "https://www.tcpdump.org/linktypes.html"
+  },
+  "S331": {
+    "title": "OpenSSL: s_server command",
+    "url": "https://docs.openssl.org/3.0/man1/openssl-s_server/"
+  },
+  "S332": {
+    "title": "OpenSSL: req command",
+    "url": "https://docs.openssl.org/3.0/man1/openssl-req/"
+  },
+  "S333": {
+    "title": "Metasploit documentation: Running modules",
+    "url": "https://docs.metasploit.com/docs/using-metasploit/basics/using-metasploit.html"
   }
 }
