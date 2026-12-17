@@ -257,3 +257,50 @@ test('Level 8 core-lesson Python compiles, shell blocks parse, and the two model
     if (r.status === 0) assert.ok(course.lessons[44].body.includes('```text\n' + r.stdout + '```'), `tcpdump read the model as:\n${r.stdout}`);
   }
 });
+
+test('worked numbers in the Level 9 core lessons are arithmetically correct and printed as computed', () => {
+  const body = id => course.lessons[id - 1].body;
+  const has = (id, text) => assert.ok(body(id).includes(text), `lesson ${id} should say "${text}"`);
+  // 51: the original ESP32's programmable GPIO numbers
+  const gpios = [...Array(20).keys(), 21, 22, 23, 25, 26, 27, 32, 33, 34, 35, 36, 37, 38, 39];
+  assert.equal(gpios.length, 34); has(51, 'there are 34 programmable GPIOs');
+  // 52: a 32-bit millisecond counter wraps after about 49.7 days, and the model's starting value
+  assert.equal(2 ** 32 - 1, 4294967295); has(52, 'goes back to zero after 4,294,967,295');
+  assert.equal((2 ** 32 / 86400000).toFixed(1), '49.7'); has(52, 'about 49.7 days');
+  assert.equal(2 ** 32 - 1 - 4999, 4294962296); has(52, 'from 4,294,962,296 through zero to 5,000');
+  assert.equal(5000 - (2 ** 32 - 1 - 4999), -4294957296);
+  // 53: Variable Byte Integer ranges
+  assert.equal(2 ** 7 - 1, 127); assert.equal(2 ** 14 - 1, 16383); assert.equal(2 ** 21 - 1, 2097151); assert.equal(2 ** 28 - 1, 268435455);
+  assert.equal(127 + 127 * 128, 16383); has(53, '16,383 is 127 + 127 × 128');
+  has(53, 'two bytes 128 to 16,383, three bytes 16,384 to 2,097,151 and four bytes 2,097,152 to 268,435,455');
+  // 50 and 54: figures read from the recorded lab output
+  has(50, 'fell from 8.3 to 4.5'); has(50, '8.3 EXPOSED'); has(50, '4.5 OK');
+  const rec = body(54).match(/```text\n(service answered[\s\S]*?)```/)[1];
+  assert.equal((rec.match(/ FAIL /g) || []).length, 6); assert.equal((rec.match(/ ok   200/g) || []).length, 6);
+  has(54, 'Three checks succeeded, six failed');
+});
+
+test('Level 9 core-lesson Python compiles, shell blocks parse, and the five model programs print what the lessons show', { skip: !have('python3') }, () => {
+  const ids = [49, 50, 51, 52, 53, 54];
+  const fenced = (id, lang) => [...course.lessons[id - 1].body.matchAll(new RegExp('```' + lang + '\\n([\\s\\S]*?)```', 'g'))].map(m => m[1]);
+  for (const id of ids) fenced(id, 'python').forEach((code, i) => {
+    const f = join(dir, `l9-${id}-${i}.py`);
+    writeFileSync(f, code);
+    const r = spawnSync('python3', ['-I', '-m', 'py_compile', f], { encoding: 'utf8' });
+    assert.equal(r.status, 0, `lesson ${id} block ${i}: ${r.stderr}`);
+  });
+  if (spawnSync('sh', ['-c', 'true']).status === 0) for (const id of ids) fenced(id, 'sh').forEach((code, i) => {
+    const f = join(dir, `l9-${id}-${i}.sh`);
+    writeFileSync(f, code);
+    const r = spawnSync('sh', ['-n', f], { encoding: 'utf8' });
+    assert.equal(r.status, 0, `lesson ${id} sh block ${i}: ${r.stderr}`);
+  });
+  let n = 0;
+  for (const id of [51, 52, 53]) for (const m of course.lessons[id - 1].body.matchAll(/```python\n((?:(?!```)[\s\S])*?)```\n\n(?:[^`\n][^\n]*\n\n)?```text\n([\s\S]*?)```/g)) {
+    const r = spawnSync('python3', ['-I', '-c', m[1]], { encoding: 'utf8', cwd: dir, timeout: 20000 });
+    assert.equal(r.status, 0, `lesson ${id}: ${r.stderr}`);
+    assert.equal(r.stdout, m[2], `lesson ${id} output`);
+    n++;
+  }
+  assert.equal(n, 5, 'five model programs with outputs');
+});
