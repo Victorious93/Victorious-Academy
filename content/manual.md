@@ -1,6 +1,6 @@
 # How to use Victorious Networking Academy
 
-This manual describes what the app does today, edition 2.8.0. Everything here works offline. Nothing in the app needs an account or a network connection.
+This manual describes what the app does today, edition 2.9.0. Everything here works offline. Nothing in the app needs an account or a network connection.
 
 ## 1. Getting around
 
@@ -40,7 +40,7 @@ Each lesson page has:
 
 Reading progress, quiz results and lab records are kept separately. Marking a lesson as read does not record a quiz score. A checked lesson quiz with at least 80% correct marks that lesson as read for you; a lower score never unmarks it.
 
-Lessons 1 to 36 (levels 1 to 6) were expanded in edition 2.x. Lessons 13 to 36 also have labs you can run on your own Linux VM, mostly in network namespaces, and **On Android** sections only where an official Android page backs them. Each lab says whether it was run for the course; lesson 14's VLAN lab and the Wi-Fi labs in lessons 16 and 17 were not. Lesson 22's lab uses the lab kit's new `nat` scenario. The level 5 labs (lessons 25 to 30) were run in an IPv4-only copy of the lab topology, because the build machine's kernel had no IPv6; lesson 28's optional netem step was not run. The level 6 labs (lessons 31 to 36) were run the same way; they model OSPF and BGP decisions in Python and run VXLAN, HTB shaping, multicast and stateless filtering in namespaces, but FRR, Kubernetes, Docker and a cloud account were not used. Lessons 37 to 72 are still the version 1.0.0 text. Keep credentials and private data out of your notes.
+Lessons 1 to 42 (levels 1 to 7) were expanded in edition 2.x. Lessons 13 to 42 also have labs you can run on your own Linux VM, mostly in network namespaces, and **On Android** sections only where an official Android page backs them. Each lab says whether it was run for the course; lesson 14's VLAN lab and the Wi-Fi labs in lessons 16 and 17 were not. Lesson 22's lab uses the lab kit's new `nat` scenario. The level 5 labs (lessons 25 to 30) were run in an IPv4-only copy of the lab topology, because the build machine's kernel had no IPv6; lesson 28's optional netem step was not run. The level 6 labs (lessons 31 to 36) were run the same way; they model OSPF and BGP decisions in Python and run VXLAN, HTB shaping, multicast and stateless filtering in namespaces, but FRR, Kubernetes, Docker and a cloud account were not used. The level 7 labs (lessons 37 to 42) were run the same way; they check an addressing plan and a design decision in Python, test per-device authorization, revert one firewall rule by its handle, measure parallel streams through a shaped link, run an idempotent job queue and run the capstone checks. Lessons 43 to 72 are still the version 1.0.0 text. Keep credentials and private data out of your notes.
 
 ### Animated diagrams
 
@@ -135,7 +135,7 @@ Type in the box at the top of every page and press Enter or **Search**. Search c
 
 ## 11. Study guide and downloads
 
-The **Study guide and downloads** page holds the 36-week study plan and practical gates, plus the PDF, EPUB and lab kit. **These three files are the version 1.0.0 edition.** They were not regenerated and they do not include the edition 2.x expansion of lessons 1 to 36 or the 2.x learning tools. The lessons inside the app are the current course.
+The **Study guide and downloads** page holds the 36-week study plan and practical gates, plus the PDF, EPUB and lab kit. **These three files are the version 1.0.0 edition.** They were not regenerated and they do not include the edition 2.x expansion of lessons 1 to 42 or the 2.x learning tools. The lessons inside the app are the current course.
 
 * **Save PDF**, **Download EPUB**, **Download lab kit**, video **Transcript** and **Download MP4** open Android's file picker so you choose where to save the file.
 * **Read v1.0.0 ebook offline** opens the PDF in a PDF reader app. If none is installed the app says so, and you can use **Save PDF** instead.
@@ -216,7 +216,7 @@ The app includes two open-source libraries, both under the MIT License. Their fu
 
 ## 15. Installing and updating the APK
 
-* **App identity.** Package id **framework.victorious.networking.v2**, launcher name **Victorious Networking**, version 2.8.0 (version code 10), for Android 7.0 (API 24) and newer.
+* **App identity.** Package id **framework.victorious.networking.v2**, launcher name **Victorious Networking**, version 2.9.0 (version code 11), for Android 7.0 (API 24) and newer.
 * **Installs beside v1.** The version 1.0.0 app used a different package id and its signing key is no longer available, so Android cannot update it. This app has its own package id and installs **next to** v1. Your v1 progress is not shared automatically: export a backup in v1, then import it here (section 13).
 * **Where the APK comes from.** The project's GitHub Actions workflow builds the APK and uploads it as an artifact named **apk-debug-signed**. As the name says, that APK is signed with the **debug** key. It is fine for your own phone and testing, and it is not a Play Store release. You may need to allow installs from the app you use to open the file (Android asks).
 * **Updating.** Android only updates an app when the new APK is signed with the same key as the installed one. The debug key is created on the build machine, so APKs from different CI runs may be signed with different keys [Likely]. If Android refuses the update, **export a backup first**, uninstall the app, install the new APK, then import the backup.
