@@ -12,6 +12,7 @@ import { buildCourse } from '../scripts/lib/content.mjs';
 import { subnet } from '../web/core.mjs';
 
 const content = join(dirname(fileURLToPath(import.meta.url)), '..', 'content');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { course } = buildCourse(content);
 
 const bodies = course.tracks.flatMap(t => [
@@ -304,3 +305,69 @@ test('Level 9 core-lesson Python compiles, shell blocks parse, and the five mode
   }
   assert.equal(n, 5, 'five model programs with outputs');
 });
+
+test('worked numbers in the Level 10 core lessons are arithmetically correct and printed as computed', () => {
+  const body = id => course.lessons[id - 1].body;
+  const has = (id, text) => assert.ok(body(id).includes(text), `lesson ${id} should say "${text}"`);
+  const dbm = mw => 10 * Math.log10(mw);
+  // 55: -5 dBm in milliwatts, the worked chain and its margin, wavelengths
+  assert.equal((10 ** (-5 / 10)).toFixed(3), '0.316'); has(55, 'about 0.316 mW');
+  assert.equal(10 - 40 - 1, -31); assert.equal(-5 - (10 - 40 - 1), 26); has(55, '26 dB below the -5 dBm maximum');
+  assert.equal(15 - 10 - 1, 4); has(55, '4 dBm at the input, 9 dB over the limit');
+  assert.equal((299792458 / 915e6).toFixed(3), '0.328'); assert.equal((299792458 / 915e6 / 4 * 100).toFixed(0), '8');
+  // 56: storage, bin spacing, aliasing and the fixture's bin positions
+  assert.equal(20e6 * 2 * 60 / 1e9, 2.4); has(56, 'a one-minute capture needs 2.4 GB');
+  assert.equal(600000 - 1000000, -400000); has(56, '600,000 - 1,000,000 = -400,000');
+  assert.equal((100000 * 1024 / 1e6).toFixed(1), '102.4'); assert.equal((180000 * 1024 / 1e6).toFixed(1), '184.3'); has(56, 'at 102.4 and 184.3 bins');
+  assert.equal((20 * Math.log10(0.55 * 120 / 128)).toFixed(1), '-5.8'); assert.equal((20 * Math.log10(0.25 * 120 / 128)).toFixed(1), '-12.6');
+  // 57: samples to bytes
+  assert.equal(8000000 * 2, 16000000); has(57, '8,000,000 samples make a 16,000,000-byte file');
+  // 58: samples per symbol
+  assert.equal(1000000 / 10000, 100); has(58, 'each symbol lasts 100 samples'); assert.equal(32 - 18, 14);
+  // 59: worst case, margin, attenuator input power and free-space loss (ITU-R P.525 equation 6)
+  assert.equal(10 - 40 - 1 + 1 + 0.5, -29.5); assert.equal(-5 - -29.5, 24.5); has(59, '24.5 dB below the limit');
+  assert.equal((10 ** 1.5).toFixed(1), '31.6'); has(59, 'puts 31.6 mW into the attenuator');
+  const fspl = (f, d) => 32.4 + 20 * Math.log10(f) + 20 * Math.log10(d);
+  assert.equal(fspl(915, 0.01).toFixed(1), '51.6'); assert.equal(fspl(915, 0.001).toFixed(1), '31.6'); has(59, 'the loss is only 31.6 dB');
+  assert.equal((20 * Math.log10(2)).toFixed(0), '6');
+  assert.equal(dbm(1), 0);
+  // 60: the clipping product is about 66 dB above its level at normal gain
+  has(60, '1,400 of the 2,000 values are clipped'); assert.equal((-11.5 - -77.3).toFixed(0), '66'); has(60, 'about 66 dB stronger');
+});
+
+test('Level 10 core-lesson Python compiles, shell blocks parse, and the seven model programs print what the lessons show', { skip: !have('python3') }, () => {
+  const ids = [55, 56, 57, 58, 59, 60];
+  const fenced = (id, lang) => [...course.lessons[id - 1].body.matchAll(new RegExp('```' + lang + '\\n([\\s\\S]*?)```', 'g'))].map(m => m[1]);
+  for (const id of ids) fenced(id, 'python').forEach((code, i) => {
+    const f = join(dir, `l10-${id}-${i}.py`);
+    writeFileSync(f, code);
+    const r = spawnSync('python3', ['-I', '-m', 'py_compile', f], { encoding: 'utf8' });
+    assert.equal(r.status, 0, `lesson ${id} block ${i}: ${r.stderr}`);
+  });
+  if (spawnSync('sh', ['-c', 'true']).status === 0) for (const id of ids) [...fenced(id, 'sh'), ...fenced(id, 'bash')].forEach((code, i) => {
+    const f = join(dir, `l10-${id}-${i}.sh`);
+    writeFileSync(f, code);
+    const r = spawnSync('sh', ['-n', f], { encoding: 'utf8' });
+    assert.equal(r.status, 0, `lesson ${id} sh block ${i}: ${r.stderr}`);
+  });
+  let n = 0;
+  for (const id of ids) {
+    // each lesson's programs run in a fresh folder; lesson 56 reads the fixture that the lab kit's generator writes there
+    const work = mkdtempSync(join(dir, `l10-${id}-`));
+    if (id === 56) {
+      const g = spawnSync('python3', ['-I', join(root, 'labkit', 'tools', 'rf_synthetic.py')], { encoding: 'utf8', cwd: work, timeout: 60000 });
+      assert.equal(g.status, 0, g.stderr);
+      assert.equal(g.stdout, 'Created three explicitly synthetic files; expected tone offsets +100 and -180 kHz.\n');
+      assert.ok(body56Says(g.stdout.trim()));
+    }
+    for (const m of course.lessons[id - 1].body.matchAll(/```python\n((?:(?!```)[\s\S])*?)```\n\n(?:[^`\n][^\n]*\n\n)?```text\n([\s\S]*?)```/g)) {
+      const r = spawnSync('python3', ['-I', '-c', m[1]], { encoding: 'utf8', cwd: work, timeout: 20000 });
+      assert.equal(r.status, 0, `lesson ${id}: ${r.stderr}`);
+      assert.equal(r.stdout, m[2], `lesson ${id} output`);
+      n++;
+    }
+  }
+  assert.equal(n, 7, 'seven model programs with outputs');
+});
+
+function body56Says(line) { return course.lessons[55].body.includes('`' + line + '`'); }
