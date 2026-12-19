@@ -79,6 +79,26 @@ await check('home loads with no console errors, CSP violations or failed request
   await page.context().close();
 });
 
+await check('home gives phone learners three clear paths without hiding the primary action', async () => {
+  const page = await newPage({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
+  assert.equal(await page.locator('.hero h1').innerText(), 'Build something that works.');
+  const lesson = page.locator('.academy-hero-actions a').first();
+  assert.equal(await lesson.innerText(), 'Start networking');
+  const box = await lesson.boundingBox();
+  assert.ok(box && box.height >= 44 && box.y + box.height <= 740, 'first lesson action is visible and touch-sized');
+  assert.equal(await lesson.getAttribute('href'), '#lesson/1');
+  await page.getByRole('link', { name: 'Browse tracks', exact: true }).click();
+  await page.waitForURL('**/#tracks');
+  assert.match(await page.locator('.page-head h1').innerText(), /Choose what you want to build/);
+  assert.match(await page.locator('.track-card-cta').first().innerText(), /Start track/);
+  await go(page, 'home');
+  await page.getByRole('link', { name: /Try the LED lab/ }).click();
+  await page.waitForSelector('#led-resistor');
+  assert.equal(await page.evaluate(() => location.hash), '#labs/status-led');
+  assert.deepEqual(page.problems, []);
+  await page.context().close();
+});
+
 await check('status LED lab predicts current and detects an open return', async () => {
   const page = await newPage({ viewport: { width: 360, height: 740 }, hasTouch: true });
   await go(page, 'labs');
