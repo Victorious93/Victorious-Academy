@@ -23,6 +23,8 @@ Every shipped module should have an offline lesson, a lab, a short troubleshooti
 
 ## First lab: predict and diagnose a status LED (no hardware needed)
 
+**In the app:** Practice Labs → Diagnose a status LED. Use the resistor selector and disconnect the return path to check your predictions. The diagram uses the bundled Konva library and the controls work offline.
+
 **Goal:** Draw a complete circuit, predict the current, and explain an open circuit. Use paper or any circuit sketching tool. Treat the source as an ideal 3.3 V supply and the red LED forward drop as 2.0 V for the exercise; real LEDs vary. This is a supply circuit, not an instruction to wire it to a board's GPIO.
 
 1. Draw the 3.3 V source, a 330 Ω resistor, a red LED and ground in one series loop. Point the LED anode toward the positive supply and its cathode toward ground.
