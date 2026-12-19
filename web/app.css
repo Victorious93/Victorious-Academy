@@ -165,3 +165,22 @@ select.field{appearance:auto}
 @media(prefers-reduced-motion:reduce){.vd-packet{display:none}}
 @media print{.vd-figure,.vd-textnote{display:none}.vdiagram{background:none;border-color:#000}}
 
+
+/* Academy entry points: keep the decision and the next action visible on a phone. */
+.hero.academy-hero{min-height:0;align-items:center;grid-template-columns:minmax(0,1.55fr) minmax(0,.75fr);gap:clamp(20px,4vw,52px);padding:clamp(22px,4.2vw,54px);background:radial-gradient(ellipse at 92% 20%,var(--hero-b),transparent 64%),linear-gradient(125deg,var(--hero-a),var(--hero-c) 85%)}
+.academy-hero h1{font-size:clamp(2.2rem,5vw,4.25rem);line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+.academy-hero .academy-hero-copy p{max-width:48ch;font-size:clamp(1rem,1.6vw,1.125rem);line-height:1.55;color:var(--text-body)}
+.academy-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:19px}
+.academy-hero .academy-hero-actions .button{width:auto;min-height:44px;margin:0;font-size:.875rem}
+.academy-launchpad{margin:24px 0 28px}
+.academy-launchpad .section-head{margin-top:0}
+.academy-start-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.academy-start{display:grid;grid-template-rows:auto auto 1fr;gap:4px;padding:16px;border:1px solid var(--border);border-radius:15px;background:var(--panel);min-height:44px;text-align:left;overflow-wrap:anywhere}
+.academy-start:hover,.academy-start:focus-visible{border-color:var(--accent);background:var(--panel2)}
+.academy-start strong{font-size:1.02rem;line-height:1.25;color:var(--text-strong)}
+.academy-start > span:last-child{font-size:.875rem;line-height:1.4;color:var(--muted)}
+.academy-track-card .track-meta,.academy-track-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px}
+.academy-track-footer{align-items:baseline;padding-top:8px;font-size:.8125rem;color:var(--muted)}
+.track-card-cta{color:var(--accent);font-weight:700}
+@media(max-width:700px){.hero.academy-hero{display:block}.academy-hero .hero-art{display:none}.academy-hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.academy-hero .academy-hero-actions .button{text-align:center;padding-inline:8px}.academy-start-grid{grid-template-columns:1fr;gap:8px}.academy-start{padding:12px 14px}}
+@media(max-width:360px){.academy-hero .academy-hero-actions .button{font-size:.8125rem}}
