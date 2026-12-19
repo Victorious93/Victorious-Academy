@@ -1,0 +1,42 @@
+name: Academy APK runtime smoke
+on:
+  push:
+    branches: [dot/qa-academy-ui-update-apk]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Download exact main CI artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: apk-debug-signed
+          run-id: 50445015174
+          github-token: ${{ github.token }}
+          path: /tmp/va-smoke
+      - name: Confirm APK bytes
+        run: printf '%s  %s\n' 'eef0ad552e31c3693e3852dc70b4f465204c2b62e6280e9b4ecaf77072f4a858' /tmp/va-smoke/app-release.apk | sha256sum -c -
+      - name: Verify signature and APK identity
+        run: |
+          tools="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          "$tools/apksigner" verify --verbose --print-certs /tmp/va-smoke/app-release.apk
+          "$tools/aapt" dump badging /tmp/va-smoke/app-release.apk | grep -E '^(package|sdkVersion|targetSdkVersion):'
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install and test offline on Android 35
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          disable-animations: true
+          script: bash .github/qa/academy-apk-smoke.sh
