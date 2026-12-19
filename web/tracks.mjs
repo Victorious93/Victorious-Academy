@@ -73,7 +73,7 @@ export function createTracks({ getCourse, persistState, toast, onActivity = () =
 
   function trackCard(t) {
     const done = doneCount(t), tiers = [...new Set(t.lessons.map(l => l.tier))];
-    return `<a class="card track" href="#track/${e(t.id)}"><span class="tag">${e(t.pathway.toUpperCase())}</span><h3>${e(t.title)}</h3><p>${e(t.summary)}</p><div class="track-meta"><span>${t.lessons.length} lessons</span><span>${e(tiers[0])} to ${e(tiers.at(-1))}</span><span>${done} of ${t.lessons.length} read</span></div><progress value="${done}" max="${t.lessons.length}" aria-label="${e(t.title)} reading progress"></progress></a>`;
+    return `<a class="card track academy-track-card" href="#track/${e(t.id)}"><span class="tag">${e(t.pathway.toUpperCase())}</span><h3>${e(t.title)}</h3><p>${e(t.summary)}</p><div class="track-meta"><span>${t.lessons.length} lessons</span><span>${e(tiers.length > 1 ? `${tiers[0]} to ${tiers.at(-1)}` : tiers[0])}</span></div><progress value="${done}" max="${t.lessons.length}" aria-label="${e(t.title)} reading progress"></progress><div class="academy-track-footer"><span>${done} of ${t.lessons.length} read</span><span class="track-card-cta">${done ? 'Open track' : 'Start track'} <span aria-hidden="true">→</span></span></div></a>`;
   }
 
   function index() {
@@ -82,7 +82,7 @@ export function createTracks({ getCourse, persistState, toast, onActivity = () =
     const groups = PATHWAY_ORDER.map(p => [p, list.filter(t => t.pathway === p)]).filter(([, g]) => g.length);
     const roadmaps = ROADMAPS.map(r => ({ name: r.name, steps: r.steps.map(find).filter(Boolean) })).filter(r => r.steps.length);
     const resume = state.last && find(state.last.track);
-    return head('ACADEMY TRACKS', 'Beginner to pro, in every direction.', `Each track includes lessons, a lab, and a final assessment.`)
+    return head('ACADEMY TRACKS', 'Choose what you want to build.', 'Work through a subject, build a project, and check what you learned.')
       + `<div class="stats"><div class="stat"><strong>${list.length}</strong><span>tracks</span></div><div class="stat"><strong>${total}</strong><span>lessons</span></div><div class="stat"><strong>${done}</strong><span>read so far</span></div><div class="stat"><strong>4</strong><span>levels: Beginner, Intermediate, Advanced, Pro</span></div></div>`
       + (resume ? `<div class="flow-band"><div><h3>Pick up where you left off</h3><p>${e(resume.title)}, lesson ${state.last.n}.</p></div><a class="button secondary" href="#track/${e(resume.id)}/${state.last.n}">Continue</a></div>` : '')
       + `<div class="section-head"><h2>Suggested roadmaps</h2></div><div class="grid two">${roadmaps.map(r => `<section class="card roadmap"><h3>${e(r.name)}</h3><ol class="roadmap-steps">${r.steps.map(t => `<li><a href="#track/${e(t.id)}">${e(t.title)}</a></li>`).join('')}</ol></section>`).join('')}</div>`
@@ -154,7 +154,7 @@ export function createTracks({ getCourse, persistState, toast, onActivity = () =
   function homeBand() {
     const list = tracks();
     if (!list.length) return '';
-    return `<div class="section-head"><h2>Beyond networking</h2><a class="text-link" href="#tracks">All ${list.length} tracks</a></div><div class="grid">${list.map(trackCard).join('')}</div>`;
+    return `<div class="section-head"><h2>Build a skill beyond networking</h2><a class="text-link" href="#tracks">All ${list.length} tracks</a></div><div class="grid">${list.map(trackCard).join('')}</div>`;
   }
 
   function onClick(ev) {
