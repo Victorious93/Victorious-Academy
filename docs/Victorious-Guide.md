@@ -6,6 +6,8 @@ Confidence labels: **[Certain]** verified by running or inspecting it in this bu
 
 See the [hands-on curriculum roadmap and first lab](Curriculum-Build-Lab.md) for the staged electronics, homelab, AI, PC, and CCNA expansion.
 
+The [interactive status LED lab](Curriculum-Build-Lab.md#first-lab-predict-and-diagnose-a-status-led-no-hardware-needed) is available under Practice Labs. It uses the offline Konva bundle and keeps an accessible text result. Its fixed assumptions are for simulation.
+
 ## 1. Status
 
 | Area | State | Notes |
