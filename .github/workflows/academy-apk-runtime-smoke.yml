@@ -1,0 +1,37 @@
+name: Academy APK runtime smoke
+on:
+  push:
+    branches: [dot/qa-academy-2-14-0-apk]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Download exact main CI artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: apk-debug-signed
+          run-id: 50426194724
+          github-token: ${{ github.token }}
+          path: /tmp/va-smoke
+      - name: Confirm APK bytes
+        run: printf '%s  %s\n' '5b1bd28cfc004674807ee8bfb068b0e9f9922a648e266e764812f333fdfd1e96' /tmp/va-smoke/app-release.apk | sha256sum -c -
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install and test offline on Android 35
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          disable-animations: true
+          script: bash .github/qa/academy-apk-smoke.sh
