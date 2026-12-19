@@ -4,6 +4,8 @@ Living project guide. Update it whenever the project changes. Last updated: 2026
 
 Confidence labels: **[Certain]** verified by running or inspecting it in this build session; **[Likely]** strong inference, not directly verified; **[Guessing]** assumption.
 
+See the [hands-on curriculum roadmap and first lab](Curriculum-Build-Lab.md) for the staged electronics, homelab, AI, PC, and CCNA expansion.
+
 ## 1. Status
 
 | Area | State | Notes |
