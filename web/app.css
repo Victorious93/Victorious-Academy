@@ -193,3 +193,6 @@ select.field{appearance:auto}
 .vnat-menu select{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:8px;min-height:44px}
 .vnat-status{min-height:1.5em}
 @media print{.vnat-figure{display:none}}
+.led-embed{margin:16px 0;padding:16px;border:1px solid var(--border);border-radius:15px;background:var(--panel)}
+.led-embed .led-diagram{max-width:100%;overflow:hidden}
+

@@ -1,0 +1,122 @@
+[
+  {
+    "question": "In the 3.3 V status LED lab with a 2.0 V red LED and a 330 Ω resistor, what is the voltage across the resistor?",
+    "options": [
+      "3.3 V",
+      "2.0 V",
+      "1.3 V"
+    ],
+    "answer": 2,
+    "explanation": "Subtract the 2.0 V LED forward drop from the 3.3 V supply: 3.3 − 2.0 = 1.3 V across the resistor."
+  },
+  {
+    "question": "With 1.3 V across a 330 Ω resistor in a closed loop, about how much current flows?",
+    "options": [
+      "3.9 mA",
+      "1.3 mA",
+      "9.1 mA"
+    ],
+    "answer": 0,
+    "explanation": "By Ohm's law, I = 1.3 V / 330 Ω ≈ 0.00394 A, or 3.9 mA."
+  },
+  {
+    "question": "Changing the series resistor in the 3.3 V lab from 330 Ω to 1 kΩ changes the current from 3.9 mA to what?",
+    "options": [
+      "0.0 mA",
+      "1.3 mA",
+      "11.7 mA"
+    ],
+    "answer": 1,
+    "explanation": "1.3 V / 1000 Ω = 0.0013 A = 1.3 mA, roughly one-third as much current."
+  },
+  {
+    "question": "Why must a standard indicator LED have a series resistor on a 3.3 V or 5 V rail?",
+    "options": [
+      "Without a resistor, a conducting LED has very low resistance and draws excessive current until it burns out",
+      "A resistor is needed to reverse the LED's polarity",
+      "LEDs cannot emit light unless the resistor drops at least 10 V"
+    ],
+    "answer": 0,
+    "explanation": "Once the supply exceeds the LED's forward voltage, current rises rapidly unless a series resistor limits it."
+  },
+  {
+    "question": "On a 5.0 V rail with a 2.0 V red LED and a 330 Ω resistor, about how much current flows?",
+    "options": [
+      "3.0 mA",
+      "3.9 mA",
+      "9.1 mA"
+    ],
+    "answer": 2,
+    "explanation": "V_R = 5.0 − 2.0 = 3.0 V, so I = 3.0 V / 330 Ω ≈ 0.00909 A (9.1 mA)."
+  },
+  {
+    "question": "On a 5.0 V rail with a 2.0 V red LED and a 1 kΩ resistor, how much current flows?",
+    "options": [
+      "3.0 mA",
+      "5.0 mA",
+      "1.3 mA"
+    ],
+    "answer": 0,
+    "explanation": "V_R = 3.0 V and R = 1000 Ω, so I = 3.0 / 1000 = 0.003 A (3.0 mA)."
+  },
+  {
+    "question": "Your Ohm's law calculation calls for 260 Ω, and you have 220 Ω and 330 Ω resistors on hand. Which keeps current at or below your target?",
+    "options": [
+      "220 Ω",
+      "330 Ω",
+      "Both give the exact same current"
+    ],
+    "answer": 1,
+    "explanation": "Rounding up to a higher standard resistance (330 Ω) keeps current slightly below your target."
+  },
+  {
+    "question": "In the 3.3 V lab at 330 Ω, about how much power does the resistor dissipate?",
+    "options": [
+      "About 5.1 mW, well below a standard 250 mW resistor",
+      "About 5.1 W, requiring a heat sink",
+      "Zero watts because resistors do not dissipate power"
+    ],
+    "answer": 0,
+    "explanation": "P = V_R × I = 1.3 V × 0.00394 A ≈ 0.0051 W (5.1 mW), tiny compared to a 1/4 W (250 mW) resistor."
+  },
+  {
+    "question": "The 3.3 V supply is on, the resistor is 330 Ω, and the return switch is open. What is the current in the loop?",
+    "options": [
+      "3.9 mA through the resistor and 0.0 mA after the switch",
+      "1.3 mA",
+      "0.0 mA everywhere in the loop"
+    ],
+    "answer": 2,
+    "explanation": "A series circuit has only one path; an open break anywhere drops current to 0.0 mA everywhere."
+  },
+  {
+    "question": "Which way should a standard LED be oriented in a DC circuit?",
+    "options": [
+      "Either way—LEDs work identically in both directions",
+      "Anode (+, longer leg) toward the positive supply/resistor and cathode (−, flat edge/shorter leg) toward return",
+      "Cathode (−) toward positive supply and anode (+) toward ground"
+    ],
+    "answer": 1,
+    "explanation": "An LED is a diode and conducts forward current from anode (+) to cathode (−)."
+  },
+  {
+    "question": "A 3.3 V LED circuit has a closed loop and correct LED polarity, yet the LED looks completely dark. You inspect the resistor and find 100 kΩ instead of 330 Ω. Why did it look dead?",
+    "options": [
+      "100 kΩ limits current to 0.013 mA, far too small to visibly light the LED",
+      "100 kΩ reverses the supply voltage",
+      "100 kΩ causes a dead short across the power supply"
+    ],
+    "answer": 0,
+    "explanation": "1.3 V / 100,000 Ω = 0.000013 A (0.013 mA), which is effectively invisible on a standard indicator LED."
+  },
+  {
+    "question": "You measure 3.3 V across an open return switch in a dead 3.3 V LED circuit. What does that reading tell you?",
+    "options": [
+      "The power supply is dead",
+      "The LED is shorted out",
+      "The supply is live and the open break is right across that switch"
+    ],
+    "answer": 2,
+    "explanation": "In a broken series loop with zero current, the full supply voltage appears across the open break."
+  }
+]

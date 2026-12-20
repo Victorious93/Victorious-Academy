@@ -14,7 +14,7 @@ const ROADMAPS = [
   { name: 'Brand new to computers', steps: ['pc-building', 'a-plus', 'linux', 'network-plus'] },
   { name: 'Aspiring security professional', steps: ['linux', 'network-plus', 'security-plus', 'kali', 'blackarch'] },
   { name: 'Builder and tinkerer', steps: ['pc-building', 'linux', 'arch', 'hak5'] },
-  { name: 'Embedded and IoT maker', steps: ['raspberry-pi', 'esp32', 'linux', 'security-plus'] },
+  { name: 'Embedded and IoT maker', steps: ['electronics', 'raspberry-pi', 'esp32', 'linux', 'security-plus'] },
   { name: 'Network security tools', steps: ['nmap', 'wireguard', 'burp-suite', 'metasploit', 'beef', 'set'] },
   { name: 'Software and AI', steps: ['computer-science', 'python', 'linux', 'ai'] },
   { name: 'Mobile app developer', steps: ['python', 'kotlin', 'android', 'ios'] },
