@@ -201,6 +201,25 @@ python3 labs/netlab.py down
 
 The first request is sent straight to the inside address, as if a neighbour on the outside link had routed to it. The forward policy drops it, so it times out. After the two rules, the request to the router's outside address is translated and answered. The direct request still fails, because the policy only accepts translated connections. Once the translation is flushed, the outside address refuses the connection again. When this lab was run for the course, both clients connected from source port 45539. The router's table showed 10.30.0.11:45539 leaving as 198.51.100.1:45539 and 10.30.0.12:45539 leaving as 198.51.100.1:35877. The direct request to 10.30.0.11 timed out after about five seconds, the request to 198.51.100.1:8080 returned 200 after the two rules, the direct request still timed out, and after the flush the outside address answered "Could not connect" at once. That last refusal and the refusal printed by `test` come from the router itself, which has no service on port 8080; the forward policy is what silently drops the direct request. The kit's `nat` scenario needs nftables (`nft`) and kernel connection tracking; both were present on the build machine.
 
+::: {.vnatlab}
+**Interactive diagram: the lab's NAT, step by step.** Drag each device to its place, or use the menus under the diagram, then send a connection and watch the router rewrite it. The addresses are the kit's `nat` scenario and the ports are the ones from the run described above.
+
+| Device | Namespace | Address |
+|---|---|---|
+| Client 1 | vn-c1 | 10.30.0.11/24 |
+| Client 2 | vn-c2 | 10.30.0.12/24 |
+| Router | vn-nat | inside 10.30.0.1/24 on br-lan, outside 198.51.100.1/24 on wan0 |
+| Outside host | vn-out | 198.51.100.20/24, web server on port 8080 |
+
+| Connection | Before the router | After the router |
+|---|---|---|
+| Client 1 to the web server | 10.30.0.11:45539 → 198.51.100.20:8080 | 198.51.100.1:45539 → 198.51.100.20:8080 |
+| Client 2 to the web server | 10.30.0.12:45539 → 198.51.100.20:8080 | 198.51.100.1:35877 → 198.51.100.20:8080 |
+| Reply to Client 1 | 198.51.100.20:8080 → 198.51.100.1:45539 | 198.51.100.20:8080 → 10.30.0.11:45539 |
+| Reply to Client 2 | 198.51.100.20:8080 → 198.51.100.1:35877 | 198.51.100.20:8080 → 10.30.0.12:45539 |
+| Unsolicited, from the outside host | 198.51.100.20 → 198.51.100.1:8080 | Refused by the router itself: no mapping, no port forward and no service on port 8080 |
+:::
+
 ## On Android
 
 LinkProperties has `getNat64Prefix()`, which returns the NAT64 prefix in use on a link, if any (reference S215). On an IPv6-only mobile network, that prefix is the address range through which IPv4 destinations are reached (references S250, S251).
