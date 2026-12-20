@@ -4,12 +4,8 @@ export function currentMilliAmps(resistance, closed) {
   return closed ? (3.3 - 2.0) * 1000 / resistance : 0;
 }
 
-export function ledLabView() {
-  return `<article class="reader">
-    <a class="text-link" href="#labs">Practice lab library</a>
-    <div class="page-head"><h1>Diagnose a status LED</h1></div>
-    <div class="reader-body">
-      <p>Predict the current, change the resistor, then open the return path. The model assumes an ideal 3.3 V supply and a red LED with a 2.0 V forward drop while conducting.</p>
+export function ledLabWidget() {
+  return `<p>Predict the current, change the resistor, then open the return path. The model assumes an ideal 3.3 V supply and a red LED with a 2.0 V forward drop while conducting.</p>
       <p>Series loop: positive supply → resistor → LED anode → LED cathode → switch → supply return.</p>
       <div class="field-row">
         <label>Series resistor <select class="field" id="led-resistor"><option value="330">330 Ω</option><option value="1000">1 kΩ</option></select></label>
@@ -20,7 +16,16 @@ export function ledLabView() {
       <details><summary>Explain the result</summary>
         <p>With the switch closed, the resistor drops 1.3 V. Divide that voltage by the resistance to find the current. A larger resistance reduces current. An open switch breaks the loop, so the current falls to zero even though the supply is still on.</p>
         <p>This exercise uses a simplified LED model. Actual current and brightness depend on the part and operating conditions.</p>
-      </details>
+      </details>`;
+}
+
+export function ledLabView() {
+  return `<article class="reader">
+    <a class="text-link" href="#labs">Practice lab library</a>
+    <div class="page-head"><h1>Diagnose a status LED</h1></div>
+    <div class="reader-body">
+      ${ledLabWidget()}
+      <p><a class="text-link" href="#track/electronics">Continue in the Electronics Starter track →</a></p>
     </div>
   </article>`;
 }

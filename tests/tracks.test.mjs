@@ -17,29 +17,48 @@ test('tracks build without validation problems', () => assert.deepEqual(problems
 
 test('every requested subject area has a track', () => {
   const ids = tracks.map(t => t.id);
-  for (const id of ['computer-science', 'ai', 'linux', 'kali', 'arch', 'blackarch', 'a-plus', 'network-plus', 'security-plus', 'pc-building', 'hak5', 'raspberry-pi', 'esp32', 'python', 'kotlin', 'android', 'ios', 'java', 'typescript', 'git', 'sql',
+  for (const id of ['computer-science', 'ai', 'linux', 'kali', 'arch', 'blackarch', 'a-plus', 'network-plus', 'security-plus', 'pc-building', 'hak5', 'electronics', 'raspberry-pi', 'esp32', 'python', 'kotlin', 'android', 'ios', 'java', 'typescript', 'git', 'sql',
     'wireguard', 'nmap', 'burp-suite', 'metasploit', 'beef', 'set']) assert.ok(ids.includes(id), id);
 });
 
+const HANDS_ON_TRACKS = new Set(['electronics']);
+
 test('every track climbs from an early tier to a later one with real depth', () => {
   for (const t of tracks) {
-    assert.ok(t.lessons.length >= 4, `${t.id}: lesson count`);
+    const handsOn = HANDS_ON_TRACKS.has(t.id);
+    assert.ok(t.lessons.length >= (handsOn ? 3 : 4), `${t.id}: lesson count`);
     assert.ok(t.outcomes.length >= 3, `${t.id}: outcomes`);
     const idx = t.lessons.map(l => TIERS.indexOf(l.tier));
     assert.ok(idx.every(i => i >= 0), `${t.id}: tiers`);
     assert.deepEqual([...idx].sort((a, b) => a - b), idx, `${t.id}: tiers non-decreasing`);
     assert.ok(idx.at(-1) > idx[0], `${t.id}: must span more than one tier`);
+    const headings = handsOn
+      ? ['## In plain words', '## Try it first', '## Break it & fix it', '## Going deeper']
+      : ['## Learn', '## Practice', '## Common mistake'];
     for (const l of t.lessons) {
       assert.ok(l.words >= 280, `${t.id}/${l.n}: ${l.words} words`);
+      if (handsOn) assert.ok(l.words <= 550, `${t.id}/${l.n}: keep hands-on lessons concise (${l.words} words)`);
       assert.ok(l.quiz.length >= 5, `${t.id}/${l.n}: quiz size`);
-      for (const h of ['## Learn', '## Practice', '## Common mistake']) assert.ok(l.body.includes(h), `${t.id}/${l.n}: ${h}`);
+      for (const h of headings) assert.ok(l.body.includes(h), `${t.id}/${l.n}: ${h}`);
     }
   }
 });
 
+test('hands-on electronics starter track embeds the interactive LED lab and uses mixed question types', () => {
+  const elec = tracks.find(t => t.id === 'electronics');
+  assert.ok(elec, 'electronics track exists');
+  assert.equal(elec.lessons.length, 3);
+  const seenTypes = new Set();
+  for (const l of elec.lessons) {
+    assert.ok(l.html.includes('data-embed="status-led"'), `electronics/${l.n} embeds status LED lab`);
+    for (const q of l.quiz) seenTypes.add(q.type ?? 'single');
+  }
+  for (const t of ['single', 'multi', 'order', 'typed']) assert.ok(seenTypes.has(t), `missing question type: ${t}`);
+});
+
 test('answer positions are balanced so the right answer is never predictable', () => {
   const counts = [0, 0, 0, 0];
-  for (const t of tracks) for (const l of t.lessons) for (const q of l.quiz) counts[q.answer]++;
+  for (const t of tracks) for (const l of t.lessons) for (const q of l.quiz) if ((q.type ?? 'single') === 'single') counts[q.answer]++;
   const total = counts.reduce((a, b) => a + b, 0);
   assert.ok(Math.max(...counts) / total < 0.45, JSON.stringify(counts));
   assert.ok(counts[0] > 0 && counts[1] > 0 && counts[2] > 0);
@@ -84,7 +103,7 @@ test('track progress sanitiser drops hostile or stale state', () => {
 });
 
 test('the eleven older tracks keep their deeper content (500+ words, 7+ questions)', () => {
-  for (const id of tracks.map(t => t.id).filter(id => !['raspberry-pi', 'esp32', 'python', 'kotlin', 'android', 'ios', 'java', 'typescript', 'git', 'sql'].includes(id))) {
+  for (const id of tracks.map(t => t.id).filter(id => !HANDS_ON_TRACKS.has(id) && !['raspberry-pi', 'esp32', 'python', 'kotlin', 'android', 'ios', 'java', 'typescript', 'git', 'sql'].includes(id))) {
     const t = tracks.find(x => x.id === id);
     for (const l of t.lessons) {
       assert.ok(l.words >= 500, `${id}/${l.n}: ${l.words} words`);

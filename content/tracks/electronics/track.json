@@ -1,0 +1,22 @@
+{
+  "id": "electronics",
+  "order": 55,
+  "title": "Electronics Starter: Circuits That Work",
+  "pathway": "Hardware",
+  "summary": "Learn voltage, current, Ohm's law, and circuit troubleshooting by testing and breaking a live LED circuit—no parts kit required.",
+  "outcomes": [
+    "Explain what voltage, current, and resistance do in a series LED circuit",
+    "Size a series resistor using Ohm's law for 3.3 V and 5 V supplies without burning out an LED",
+    "Diagnose a dead LED circuit by checking return paths, polarity, and resistor values in order"
+  ],
+  "prerequisites": [
+    "None—start right in the built-in interactive LED lab, with no parts kit required."
+  ],
+  "exam": null,
+  "core": [
+    {
+      "lesson": 51,
+      "why": "Apply 3.3 V GPIO limits when wiring LEDs and sensors to an ESP32."
+    }
+  ]
+}

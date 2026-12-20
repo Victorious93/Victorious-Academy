@@ -13,7 +13,7 @@ import {dayNumber} from './srs.mjs';
 import {quizHtml,feedbackHtml,gradeForm,resetRetry,onQuizClick,passed} from './quiz.mjs';
 import {bindInventory,inventoryView,receiveInventoryReport} from './nmap-inventory.mjs';
 import {bindVideoPlayback,formatVideoTime,PLAYBACK_RATES,videoResumeTime} from './video-playback.mjs';
-import {bindLedLab,ledLabView} from './led-lab.mjs';
+import {bindLedLab,ledLabView,ledLabWidget} from './led-lab.mjs';
 import {enhanceDiagrams,stopDiagrams} from './diagrams.mjs';
 
 const NATIVE=typeof window.AndroidCourse==='object';
@@ -153,7 +153,7 @@ if(route==='home')body=home();else if(route==='tracks')body=tracksApi.index();el
 leaveLedLab?.();
 leaveLedLab=undefined;
 stopDiagrams();main.innerHTML=body;
-if(route==='labs'&&value==='status-led')leaveLedLab=bindLedLab(main);
+if(route==='labs'&&value==='status-led')leaveLedLab=bindLedLab(main);else{const ledEmbed=main.querySelector('[data-embed="status-led"]');if(ledEmbed){ledEmbed.innerHTML=ledLabWidget();leaveLedLab=bindLedLab(ledEmbed);}}
 enhanceDiagrams(main).catch(()=>{});document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.dataset.section===(route==='lesson'||route==='placement'?'course':route==='final'?'progress':route==='track'?'tracks':route==='inventory'?'toolkit':route==='certificate'?'exam':route)));
   setMenu(false);
   window.scrollTo(0,0);
