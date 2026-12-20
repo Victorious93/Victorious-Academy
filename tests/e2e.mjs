@@ -99,6 +99,29 @@ await check('home gives phone learners three clear paths without hiding the prim
   await page.context().close();
 });
 
+await check('hands-on electronics lesson embeds interactive LED lab and grades mixed quiz types', async () => {
+  const page = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await go(page, 'track/electronics/1');
+  await page.waitForSelector('.led-embed .led-diagram canvas');
+  const status = page.locator('.led-embed #led-result');
+  assert.match(await status.textContent(), /3\.9 mA/);
+  await page.selectOption('.led-embed #led-resistor', '1000');
+  assert.match(await status.textContent(), /1\.3 mA/);
+  await page.uncheck('.led-embed #led-closed');
+  assert.match(await status.textContent(), /Open return.*0\.0 mA.*LED off/);
+  // Answer the 5 mixed questions (typed, single, single, multi, single) and submit
+  await page.fill('form[data-tquiz="electronics/1"] input[name="q0"]', '3.9');
+  await page.check('form[data-tquiz="electronics/1"] input[name="q1"][value="0"]');
+  await page.check('form[data-tquiz="electronics/1"] input[name="q2"][value="1"]');
+  await page.check('form[data-tquiz="electronics/1"] input[name="q3"][value="0"]');
+  await page.check('form[data-tquiz="electronics/1"] input[name="q3"][value="1"]');
+  await page.check('form[data-tquiz="electronics/1"] input[name="q4"][value="2"]');
+  await page.click('form[data-tquiz="electronics/1"] button[type="submit"]');
+  assert.match(await page.textContent('form[data-tquiz="electronics/1"] .quiz-result'), /5 of 5/);
+  assert.deepEqual(page.problems, []);
+  await page.context().close();
+});
+
 await check('status LED lab predicts current and detects an open return', async () => {
   const page = await newPage({ viewport: { width: 360, height: 740 }, hasTouch: true });
   await go(page, 'labs');
@@ -117,7 +140,7 @@ await check('status LED lab predicts current and detects an open return', async 
 });
 
 await check('every route renders and nothing overflows horizontally (desktop + phone, dim + dark)', async () => {
-  const routes = ['home', 'course', 'lesson/1', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/72', 'tracks', 'track/linux', 'track/linux/1', 'track/kali/3', 'track/a-plus/5', 'track/network-plus/3', 'track/ai/4', 'track/hak5/5', 'track/raspberry-pi/3', 'track/esp32/4', 'track/linux/lab', 'track/linux/exam', 'track/ai/lab', 'track/esp32/exam', 'track/computer-science/7', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'inventory', 'glossary', 'progress', 'guide', 'manual', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
+  const routes = ['home', 'course', 'lesson/1', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/72', 'tracks', 'track/linux', 'track/linux/1', 'track/kali/3', 'track/a-plus/5', 'track/network-plus/3', 'track/ai/4', 'track/hak5/5', 'track/raspberry-pi/3', 'track/electronics', 'track/electronics/1', 'track/electronics/2', 'track/electronics/3', 'track/esp32/4', 'track/linux/lab', 'track/linux/exam', 'track/ai/lab', 'track/esp32/exam', 'track/computer-science/7', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'inventory', 'glossary', 'progress', 'guide', 'manual', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
   for (const [label, opts] of [['desktop', {}], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
     for (const theme of ['dark', 'dim']) {
       const page = await newPage(opts);
