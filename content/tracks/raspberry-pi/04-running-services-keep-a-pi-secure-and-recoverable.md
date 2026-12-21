@@ -3,6 +3,18 @@
   "id": 4,
   "title": "Running services: keep a Pi secure and recoverable",
   "tier": "Intermediate",
+  "format": "cards",
+  "hook": "Run services under systemd with unprivileged users, readable logs, and tested backups.",
+  "references": [
+    "S98",
+    "S100",
+    "S101",
+    "S217",
+    "S416",
+    "S417",
+    "S418",
+    "S422"
+  ],
   "quiz": [
     {
       "question": "Why does a microSD card wear out in a busy Pi?",
@@ -68,32 +80,105 @@
 }
 ---
 
-## In plain words
+## Give every service a clean lifecycle
 
-A service on a Pi is a small shop opening in your house. You give it its own staff badge, leave only the doors it needs unlocked, and keep a spare set of keys somewhere else.
+A headless Pi earns its keep running small services: a dashboard, broker, or DNS filter. Manage every service with **systemd** under its own **unprivileged user**, expose only needed ports, and check listening sockets with `ss -tulpn`.
 
-## Learn
+**You'll learn** how to read `systemctl status` and `journalctl -u` output, harden SSH, and protect SD storage. Evidence: **simulated / desk-checked** command output; no physical Pi required.
 
-A Pi earns its keep running services: a file share, a DNS filter, a dashboard, a backup target. Each one follows the same lifecycle, and the habits come from the Linux track. Install from the package manager, run the service under its own **unprivileged user**, manage it with **systemd** (`systemctl enable --now name`, `journalctl -u name`), and expose only the ports you need through a firewall. Check what is listening with `ss -tulpn` before and after installing anything.
+## Try it first: read systemd status and logs
 
-**SSH hardening** is the first job: use key authentication, disable password login once the key works (`PasswordAuthentication no` in `/etc/ssh/sshd_config`, tested with a second session open), and consider changing nothing else dramatic. Keep the Pi updated, or enable unattended security updates.
+Inspect this **simulated** output from a small dashboard service after a crash and automatic restart.
 
-**Storage reality.** A microSD card has limited write endurance, and constant logging, swap and databases wear it out. Reduce wear: send logs to memory or a remote collector for chatty services, avoid heavy swap, choose a high-endurance card, or **boot from an SSD** on models that support it. **Back up** the configuration and data (not just the image): copy `/etc` customisations and service data to another machine with `rsync`, and periodically make a complete image of the card from another computer so you can restore in minutes. A backup you have never restored is a hope, so test one.
+::: {.vblock data-type="steps" data-id="pi4-c2s"}
+1. `systemctl status room-dash.service` shows `active (running)` with `User=dash`.
+2. `journalctl -u room-dash -n 20 --no-pager` shows the last 20 log lines.
+3. `systemctl --failed` returns 0 loaded units listed.
+4. `ss -tulpn` confirms only SSH (22) and the dashboard (8080) are listening.
 
-## Worked example
+```json
+{"steps": [
+  {"title": "1. Unit state", "detail": "systemctl status shows whether the unit is active, enabled at boot, and its main PID.", "check": "Restart=on-failure brings the service back if the process exits with an error."},
+  {"title": "2. Service logs", "detail": "journalctl -u room-dash filters the systemd journal to that one unit.", "check": "Add -p warning -b to review warnings since the last boot."},
+  {"title": "3. Failed units", "detail": "systemctl --failed catches any service that silently died after an update.", "check": "Run this after every package upgrade or reboot."},
+  {"title": "4. Listening ports", "detail": "ss -tulpn lists open TCP and UDP sockets and the owning process.", "check": "Every open port should have a reason you can name."}
+]}
+```
+:::
 
-Add a small web dashboard. Install it, create a dedicated user, write a systemd unit with `User=dash` and `Restart=on-failure`, enable it, open only its port with `ufw`, and verify from another machine. Then `rsync` its data directory to your laptop on a schedule and write the restore steps in your notes.
+::: {.vblock data-type="predict" data-id="pi4-c2p"}
+You ran `systemctl start room-dash`, and it works now. After you reboot the Pi, the dashboard does not start. Why?
 
-## Going deeper: monitoring and logs
+- The unit was started once, but never enabled with `systemctl enable`
+- `ss -tulpn` closed port 8080
+- systemd deleted the unit file on reboot
 
-An unattended Pi needs a minimal health routine. Check temperature and throttling with `vcgencmd measure_temp` and `vcgencmd get_throttled`, disk space with `df -h`, memory with `free -h`, and service state with `systemctl --failed`. Put those four checks in a small script that runs from a timer and writes one line to a log. Review `journalctl -p warning -b` weekly: new warnings after an update are early signs of trouble. Rotate and limit logs so they cannot fill the card, since a full filesystem is one of the most common reasons a small server silently stops working.
+```json
+{"answer": 0, "why": "systemctl start launches a unit right now; systemctl enable --now starts it and links it to boot automatically."}
+```
+:::
 
-## Practice
+## Harden SSH without locking yourself out
 
-1. List what is listening on your Pi and justify every entry.
-2. Create a service unit for a small script and kill the script to watch it restart.
-3. Make a full backup image of your card and restore it onto a spare card to prove it works.
+Test key-based login first. Keep one working SSH session open while you set `PasswordAuthentication no` in `/etc/ssh/sshd_config`, reload `ssh`, and verify a **second** key-based login before closing the first session.
+
+::: {.vblock data-type="microcheck" data-id="pi4-c3q"}
+Why keep your first SSH session open when disabling password login?
+
+- So you can undo a mistake if your new key-based login fails
+- Because SSH requires two active sessions to reload config
+- To keep port 22 open through the firewall
+
+```json
+{"answer": 0, "why": "If a typo breaks sshd_config or your key is rejected, the already-open session lets you fix it immediately."}
+```
+:::
+
+## Check what is listening before and after changes
+
+Every open network socket is a door into your Pi. Run `ss -tulpn` before installing a service and again right afterward. Confirm that your new service listens only on the port you expect, under its dedicated unprivileged user (`User=dash`), rather than running as `root`.
+
+**Takeaway:** If you cannot explain why a port is open, close or disable the service behind it.
+
+## Protect SD cards and verify backups
+
+MicroSD cards have limited write endurance. Chatty logs, swap and busy databases wear them down, and a full disk silently breaks services. Check `df -h`, `free -h`, and `vcgencmd get_throttled` routinely. Back up `/etc` changes and service data to another computer with `rsync`, and test a restore.
+
+::: {.vblock data-type="fault-finder" data-id="pi4-c4f"}
+Symptom: A dashboard service fails to start after running fine for months; `journalctl -u room-dash` reports "No space left on device".
+
+```json
+{
+  "symptom": "Service fails with 'No space left on device'.",
+  "faults": [
+    "Unbounded logs or data filled the microSD root filesystem",
+    "The Pi's Ethernet cable is unplugged",
+    "SSH password login is disabled"
+  ],
+  "answer": 0,
+  "fix": "Check df -h and du -sh /var/log/*, vacuum or cap journald size, rotate chatty logs, and restart the unit."
+}
+```
+:::
+
+::: {.vblock data-type="microcheck" data-id="pi4-c4q"}
+What makes a backup trustworthy?
+
+- Proving you can restore it onto a clean card or fresh system
+- Copying it onto the same microSD card in another folder
+- Running rsync once and never checking the files
+
+```json
+{"answer": 0, "why": "A copy on the same card dies with the card, and an untested backup can hide missing configs or broken permissions."}
+```
+:::
+
+## Hardware (optional) and safety
+
+**Offline path (no hardware):** Read the simulated `systemctl` and `journalctl` steps and practice the fault checks right here.
+
+**If you want real hardware (optional):** A Raspberry Pi 5 or Pi Zero 2 W with its **official power supply** and a microSD card (or SSD where supported). Shut down cleanly before cutting power, keep GPIO at **3.3 V** only, and keep services on your **local network only**.
 
 ## Common mistake
 
-Treating the SD card as permanent. Cards fail, often without warning. Assume yours will, and keep a current backup.
+Treating a microSD card as permanent storage. Cards wear out and fail without warning. Limit unnecessary writes, watch disk space, and keep a tested off-board backup.

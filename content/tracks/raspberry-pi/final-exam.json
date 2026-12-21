@@ -178,5 +178,71 @@
     ],
     "answer": 2,
     "explanation": "A clean shutdown prevents filesystem corruption."
+  },
+  {
+    "question": "Which command shows human-readable free disk space on a Raspberry Pi's mounted filesystems?",
+    "options": [
+      "df -h",
+      "ssh -v",
+      "mosquitto_sub -v",
+      "ufw status"
+    ],
+    "answer": 0,
+    "explanation": "df -h prints filesystem usage and free space in human-readable units."
+  },
+  {
+    "question": "What does `SystemMaxUse=100M` in `/etc/systemd/journald.conf` accomplish on a microSD-backed Pi?",
+    "options": [
+      "It caps persistent systemd journal logs at 100 MB so logs cannot fill the card",
+      "It limits SSH sessions to 100 minutes",
+      "It sets the MQTT payload limit to 100 MB",
+      "It disables clean shutdowns"
+    ],
+    "answer": 0,
+    "explanation": "Capping journald size prevents runaway logs from wearing out or filling the microSD card."
+  },
+  {
+    "question": "On a LAN Mosquitto 2.x broker, which pair of settings requires clients like the ESP32 to authenticate?",
+    "options": [
+      "allow_anonymous false and a password_file created with mosquitto_passwd",
+      "allow_anonymous true and port 80",
+      "listener 22 and PasswordAuthentication yes",
+      "noatime and Restart=on-failure"
+    ],
+    "answer": 0,
+    "explanation": "Disabling anonymous access and configuring password_file forces clients to authenticate."
+  },
+  {
+    "question": "Using the room-sensor project rule (60 s interval, stale after > 3 missed intervals), when does a reading become STALE on the Pi dashboard?",
+    "options": [
+      "When it is more than 180 seconds old",
+      "When it is more than 10 seconds old",
+      "Only after 24 hours",
+      "Never, as long as the last number is displayed"
+    ],
+    "answer": 0,
+    "explanation": "3 x 60 seconds = 180 seconds; older readings must be flagged STALE."
+  },
+  {
+    "question": "After restoring a custom unit file into `/etc/systemd/system/` on a fresh Pi, what must you run before starting the unit?",
+    "options": [
+      "sudo systemctl daemon-reload",
+      "sudo ufw disable",
+      "vcgencmd get_throttled",
+      "mosquitto_pub -t room/sensor"
+    ],
+    "answer": 0,
+    "explanation": "systemctl daemon-reload tells systemd to scan and load newly restored unit files."
+  },
+  {
+    "question": "Why should the Pi's MQTT broker (1883) and dashboard (8080) be restricted to your LAN subnet in UFW with no router port forwarding?",
+    "options": [
+      "To keep unencrypted local lab services off the public internet and avoid automated attacks",
+      "Because UFW blocks localhost connections by default",
+      "Because Raspberry Pi OS cannot route IPv4 packets",
+      "So the ESP32 can connect without Wi-Fi"
+    ],
+    "answer": 0,
+    "explanation": "LAN-only firewall rules and zero router port forwards keep private lab services off the public internet."
   }
 ]
