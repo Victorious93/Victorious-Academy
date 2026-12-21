@@ -257,10 +257,11 @@ export function validateVBlocks(html, where = 'lesson') {
   return problems;
 }
 
-/** Count reading words in a lesson markdown body, excluding fenced code blocks, vblocks, and vdiagrams. */
+/** Count reading words in a lesson markdown body, excluding fenced code blocks, vblocks, vdiagrams, and the lesson 22 NAT lab diagram (.vnatlab, tables included). */
 export function countReadingWords(body) {
   const cleaned = body
     .replace(/::: *\{\.(?:vblock|vdiagram)[\s\S]*?:::/g, ' ')
+    .replace(/::: *\{\.vnatlab[\s\S]*?\n:::/g, ' ')
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/<!--([\s\S]*?)-->/g, ' ')
     .replace(/^#{1,6}\s+/gm, ' ');
