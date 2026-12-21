@@ -1044,6 +1044,8 @@ await check('lesson 22 NAT lab: drag and menus place devices, flows show the rec
   const remote = [];
   page.on('request', r => { if (!r.url().startsWith(base) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) remote.push(r.url()); });
   await go(page, '#lesson/22');
+  // Lesson 22 is card format now; a remembered card view hides the NAT lab's card, so switch to Show all.
+  if ((await page.textContent('[data-card-toggle]')).trim() === 'Show all') await page.click('[data-card-toggle]');
   await page.waitForSelector('.vnatlab[data-enhanced="true"] canvas');
   assert.equal(await page.getAttribute('.vnat-stage', 'aria-hidden'), 'true');
   assert.ok(await page.locator('.vnatlab table').first().isVisible(), 'the text tables stay visible');
@@ -1080,6 +1082,8 @@ await check('lesson 22 NAT lab: drag and menus place devices, flows show the rec
 
   const still = await newPage({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await go(still, '#lesson/22');
+  // Lesson 22 is card format now; a remembered card view hides the NAT lab's card, so switch to Show all.
+  if ((await still.textContent('[data-card-toggle]')).trim() === 'Show all') await still.click('[data-card-toggle]');
   await still.waitForSelector('.vnatlab[data-enhanced="true"] canvas');
   const m = still.locator('.vnat-menu select');
   for (const [i, v] of [[0, 'in1'], [1, 'in2'], [2, 'rt'], [3, 'wan']]) await m.nth(i).selectOption(v);
@@ -1092,6 +1096,8 @@ await check('lesson 22 NAT lab: drag and menus place devices, flows show the rec
   const noLib = await newPage();
   await noLib.route('**/vendor/konva/konva.min.js', r => r.abort());
   await go(noLib, '#lesson/22');
+  // Lesson 22 is card format now; a remembered card view hides the NAT lab's card, so switch to Show all.
+  if ((await noLib.textContent('[data-card-toggle]')).trim() === 'Show all') await noLib.click('[data-card-toggle]');
   await noLib.waitForSelector('.vnatlab[data-enhanced="no-canvas"]');
   assert.ok(await noLib.locator('.vnatlab table').first().isVisible(), 'without Konva the text tables remain');
   await noLib.context().close();
@@ -1372,6 +1378,60 @@ await check('Phase 1 Part 2 Raspberry Pi dashboard: card lessons, widgets, micro
   } finally {
     await page.context().close();
   }
+});
+
+await check('rewrite wave 1 batch 4 (core lessons 19-24, Level 4): card view, widgets, lesson 22 NAT lab diagram, level 4 gate, and intact end quizzes', async () => {
+  const page = await newPage({ viewport: { width: 390, height: 844 } });
+  const remote = [];
+  page.on('request', r => { if (!r.url().startsWith(base) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) remote.push(r.url()); });
+  const showAll = async () => { if ((await page.textContent('[data-card-toggle]')).trim() === 'Show all') await page.click('[data-card-toggle]'); };
+  const quizCounts = { 19: 10, 20: 10, 21: 10, 22: 9, 23: 10, 24: 10 };
+  for (const id of [19, 20, 21, 22, 23, 24]) {
+    await go(page, 'lesson/' + id);
+    await page.waitForSelector('.card-bar');
+    assert.equal(await page.locator(`form[data-quiz="${id}"] fieldset.question`).count(), quizCounts[id], `lesson ${id} keeps its ${quizCounts[id]}-question end quiz`);
+  }
+
+  // Lesson 19: predict grades, ordered lookup microcheck
+  await go(page, 'lesson/19');
+  await showAll();
+  await page.click('[data-id="l19-c2"] .vb-choice[data-opt="1"]');
+  assert.match(await page.textContent('[data-id="l19-c2"] .vb-feedback'), /explicit negative answer/);
+
+  // Lesson 20: fault-finder separates a refusal from silence
+  await go(page, 'lesson/20');
+  await showAll();
+  await page.click('[data-id="l20-c7"] .vb-choice[data-opt="1"]');
+  assert.match(await page.textContent('[data-id="l20-c7"] .vb-feedback'), /Found it\./);
+
+  // Lesson 22: CGNAT microcheck, and the Konva NAT lab still renders with its text tables
+  await go(page, 'lesson/22');
+  await showAll();
+  await page.click('[data-id="l22-c5q"] .vb-radio input[value="0"]');
+  await page.click('[data-id="l22-c5q"] .vb-check-btn');
+  assert.match(await page.textContent('[data-id="l22-c5q"] .vb-feedback'), /Correct\./);
+  await page.waitForSelector('.vnatlab[data-enhanced="true"] canvas');
+  assert.equal(await page.locator('.vnatlab table').count(), 2, 'lesson 22 keeps both NAT lab text tables');
+
+  // Lesson 23: display-filter microcheck
+  await go(page, 'lesson/23');
+  await showAll();
+  await page.click('[data-id="l23-c3q"] .vb-radio input[value="2"]');
+  await page.click('[data-id="l23-c3q"] .vb-check-btn');
+  assert.match(await page.textContent('[data-id="l23-c3q"] .vb-feedback'), /Correct\./);
+
+  // Lesson 24: typed 1,472 microcheck, decision-tree steps, and the Level 4 gate stays
+  await go(page, 'lesson/24');
+  await showAll();
+  await page.fill('[data-id="l24-c5q"] .vb-input', '1472');
+  await page.click('[data-id="l24-c5q"] .vb-check-btn');
+  assert.match(await page.textContent('[data-id="l24-c5q"] .vb-feedback'), /Correct\./);
+  assert.equal(await page.locator('[data-id="l24-c3"] .vb-step-pill').count(), 8, 'lesson 24 decision tree has 8 steps');
+  assert.equal(await page.getByRole('heading', { name: 'Level 4 gate' }).count(), 1, 'lesson 24 keeps the Level 4 gate');
+
+  assert.deepEqual(remote, [], 'no network request leaves the app');
+  assert.deepEqual(page.problems, [], page.problems.join(' | '));
+  await page.context().close();
 });
 
 await browser.close(); server.close();
