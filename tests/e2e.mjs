@@ -155,7 +155,7 @@ await check('status LED lab predicts current and detects an open return', async 
 });
 
 await check('every route renders and nothing overflows horizontally (desktop + phone, dim + dark)', async () => {
-const routes = ['home', 'course', 'lesson/1', 'lesson/2', 'lesson/3', 'lesson/4', 'lesson/5', 'lesson/6', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/21', 'lesson/72', 'tracks', 'track/linux', 'track/linux/1', 'track/kali/3', 'track/a-plus/5', 'track/network-plus/3', 'track/ai/4', 'track/hak5/5', 'track/raspberry-pi/3', 'track/electronics', 'track/electronics/1', 'track/electronics/2', 'track/electronics/3', 'track/electronics/12', 'track/electronics/15', 'track/esp32/1', 'track/esp32/4', 'track/linux/lab', 'track/linux/exam', 'track/ai/lab', 'track/esp32/exam', 'track/computer-science/7', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'inventory', 'glossary', 'progress', 'guide', 'manual', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
+const routes = ['home', 'course', 'lesson/1', 'lesson/2', 'lesson/3', 'lesson/4', 'lesson/5', 'lesson/6', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/21', 'lesson/72', 'tracks', 'track/linux', 'track/linux/1', 'track/kali/3', 'track/a-plus/5', 'track/network-plus/3', 'track/ai/4', 'track/hak5/5', 'track/raspberry-pi/3', 'track/electronics', 'track/electronics/1', 'track/electronics/2', 'track/electronics/3', 'track/electronics/12', 'track/electronics/15', 'track/esp32/1', 'track/esp32/2', 'track/esp32/4', 'track/esp32/8', 'track/esp32/12', 'track/esp32/lab', 'track/linux/lab', 'track/linux/exam', 'track/ai/lab', 'track/esp32/exam', 'track/computer-science/7', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'inventory', 'glossary', 'progress', 'guide', 'manual', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
   for (const [label, opts] of [['desktop', {}], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
     for (const theme of ['dark', 'dim']) {
       const page = await newPage(opts);
@@ -1163,6 +1163,28 @@ await check('phase 0 style pilot: card view, Show all toggle, topology/predict/s
 
   assert.deepEqual(remote, [], 'no network request leaves the app');
   assert.deepEqual(page.problems, [], page.problems.join(' | '));
+  await page.context().close();
+});
+
+await check('phase 1 ESP32 room sensor: card lessons render widgets, kept quizzes stay 6 questions, new lesson quiz grades', async () => {
+  const page = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const remote = [];
+  page.on('request', r => { if (!r.url().startsWith(base) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) remote.push(r.url()); });
+  await go(page, 'track/esp32/2');
+  await page.waitForSelector('.card-bar');
+  await page.click('[data-card-toggle]');
+  await page.waitForSelector('.vblock[data-id="esp2-c2s"] .vb-steps-head');
+  assert.equal(await page.locator('form[data-tquiz="esp32/2"] fieldset[data-q]').count(), 6, 'lesson 2 keeps its 6-question quiz');
+  await go(page, 'track/esp32/12');
+  await page.waitForSelector('.card-bar');
+  if (!(await page.locator('[data-id="esp12-c4f"]').isVisible())) await page.click('[data-card-toggle]');
+  const ff = page.locator('[data-id="esp12-c4f"]');
+  await ff.locator('.vb-choice[data-opt="1"]').click();
+  assert.match(await ff.locator('.vb-feedback').textContent(), /Found it\./);
+  await go(page, 'track/esp32/lab');
+  assert.match(await page.locator('main').innerText(), /not verified on physical ESP32 hardware/i);
+  assert.deepEqual(remote, [], 'no request leaves the app');
+  assert.deepEqual(page.problems, []);
   await page.context().close();
 });
 

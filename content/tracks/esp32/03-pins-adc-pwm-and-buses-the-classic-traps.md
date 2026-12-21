@@ -3,6 +3,9 @@
   "id": 3,
   "title": "Pins, ADC, PWM and buses: the classic traps",
   "tier": "Intermediate",
+  "format": "cards",
+  "hook": "Pick safe pins, debounce a button, and avoid the ADC2 and Wi-Fi trap.",
+  "evidence": "simulated",
   "quiz": [
     {
       "question": "Which GPIO numbers are input-only on the original ESP32?",
@@ -68,32 +71,123 @@
 }
 ---
 
-## In plain words
+## Every pin has a job, and a few have rules
 
-Each pin is a different kind of socket, and a few are wired for a special job at start-up. Check the label before you plug anything in, the way you check a plug before using a foreign socket.
+Each ESP32 pin is a different kind of socket. A few are wired for a special job at start-up, so check the label before you plug anything in.
 
-## Learn
+**You'll learn** which pins are safe, why buttons bounce, and how the ADC and the buses behave.
 
-An ESP32 pin can be digital input or output, but many pins have **extra jobs** and **restrictions** that surprise beginners. On the original ESP32: GPIO **34 to 39 are input-only** (no output, no internal pull-ups); some pins are **strapping pins** that the chip reads at boot to decide how to start (GPIO0, GPIO2, GPIO12 and GPIO15 are the notorious ones), so a circuit that pulls them to the wrong level can stop the board from booting; and **ADC2** analog inputs **cannot be used while Wi-Fi is active** on the original chip, so put analog sensors on ADC1 pins. The details vary by variant, so always check the pinout of your chip and board.
+## Try it first: predict what one button press counts
 
-Capabilities to learn: **ADC** reads analog voltages (12-bit, and not perfectly linear, so calibrate if accuracy matters); **PWM** (the LEDC peripheral) dims LEDs and drives servos; **touch** sensing on some pins; and the buses **I2C** (two wires, many sensors, addresses), **SPI** (faster, a chip-select per device) and **UART** (serial). I2C needs pull-up resistors, which many breakout boards include.
+A button's metal contacts flutter for a few milliseconds when pressed. That flutter is called **bounce**.
 
-Reading a button properly means avoiding **bounce**: contacts flutter for a few milliseconds, so debounce in software (ignore changes for around 20 to 50 ms) or in hardware. For loads like motors and relays, use a driver and a separate supply with a shared ground.
+::: {.vblock data-type="predict" data-id="esp3-c2p"}
+Your code adds 1 to a counter every time the button pin changes to "pressed", with no debounce. You press the button once. What does the counter most likely do?
 
-## Worked example
+- Always add exactly 1
+- Often add several counts from one press
+- Reset to zero
 
-Read a temperature sensor over I2C: find its address with an I2C scanner sketch, install the library for the sensor, read the value, and print it. If the scanner finds nothing, check wiring (SDA/SCL swapped is common), the pull-ups, power voltage and that the chosen pins are valid I2C pins for your sketch.
+```json
+{"answer": 1, "why": "Bounce makes the signal flutter between pressed and released, so the code can see several presses."}
+```
+:::
 
-## Going deeper: power and noise on the pins
+## Debounce: ignore the flutter
 
-Many strange sensor readings are electrical, not software. The ESP32's radio draws brief **current spikes** when it transmits, which can sag a weak supply and corrupt analog readings or reset the chip. Add a **bulk capacitor** (for example 100 microfarads) near the module's power input and keep USB cables short and thick. Read analog values several times and **average** them, since single ADC samples are noisy. Keep wires to sensors short, route analog lines away from the radio, and share one common ground between boards. When a reading drifts only when Wi-Fi is active, suspect the power supply first.
+Debounce in **software** by ignoring changes for around 20 to 50 ms, or debounce in **hardware**.
 
-## Practice
+**Takeaway:** One press should count once; debounce makes that true.
 
-1. Make a table of safe pins on your board and mark any strapping or input-only pins.
-2. Dim an LED with PWM at three brightness levels.
+::: {.vblock data-type="microcheck" data-id="esp3-c3q"}
+What is switch bounce?
+
+- Brief flutter of contact signals when a button is pressed
+- A Wi-Fi fault
+- A memory leak
+
+```json
+{"answer": 0, "explanation": "Debouncing prevents one press being read many times."}
+```
+:::
+
+## Pins with special rules
+
+On the **original ESP32**:
+
+| Pins | Rule |
+|---|---|
+| GPIO 34 to 39 | **Input-only**: no output, no internal pull-ups |
+| GPIO 0, 2, 12, 15 | **Strapping pins**: their level at boot affects how the chip starts |
+| ADC2 pins | Cannot be read **while Wi-Fi is active** |
+
+Details vary by variant, so check the pinout of your chip and board.
+
+::: {.vblock data-type="fault-finder" data-id="esp3-c4f"}
+An analog light sensor on an original ESP32 reads fine until Wi-Fi connects. Then readings fail. The sensor is wired to an ADC2 pin.
+
+- The sensor overheated
+- The sensor is on an ADC2 pin, which cannot be used while Wi-Fi is active
+- The USB cable is charge-only
+
+```json
+{"symptom": "Analog readings fail only while Wi-Fi is on.", "faults": ["The sensor overheated", "The sensor is on an ADC2 pin, which cannot be used while Wi-Fi is active", "The USB cable is charge-only"], "answer": 1, "fix": "Move the analog sensor to an ADC1 pin, which works alongside Wi-Fi."}
+```
+:::
+
+## ADC, PWM and the buses
+
+- **ADC** reads analog voltages. It is 12-bit and not perfectly linear, so calibrate if accuracy matters. Average several samples, because single samples are noisy.
+- **PWM** (the LEDC peripheral) dims LEDs and drives servos by switching quickly. The **duty cycle** sets the average power.
+- Buses: **I2C** (two wires, many sensors, each with an address), **SPI** (faster, one chip-select per device) and **UART** (serial).
+- I2C needs **pull-up resistors**; many breakout boards include them.
+
+For motors and relays, use a driver and a separate supply with a shared ground.
+
+::: {.vblock data-type="microcheck" data-id="esp3-c5q"}
+Why check an I2C scanner result?
+
+- It speeds up Wi-Fi
+- It tests the USB cable only
+- It shows whether the device answers at an address
+
+```json
+{"answer": 2, "explanation": "No response usually means wiring, power or address problems."}
+```
+:::
+
+## Power and noise on the pins
+
+Many strange readings are electrical, not software. The radio draws brief **current spikes** when it transmits. A weak supply can sag, corrupting analog readings or resetting the chip.
+
+- Add a **bulk capacitor** (for example 100 µF) near the module's power input.
+- Keep USB cables short and thick.
+- Keep sensor wires short and share one common ground.
+
+If a reading drifts only when Wi-Fi is active, suspect the power supply first.
+
+## Lab: map your safe pins (offline path included)
+
+**No hardware needed:** use your board's pinout diagram, or the rules table above.
+
+1. List the pins you plan to use and mark input-only and strapping pins.
+2. Mark which analog pins are ADC1.
 3. Explain why an analog sensor might stop working when Wi-Fi turns on.
 
-## Common mistake
+**If you want real parts (optional):** an ESP32 DevKit, a push button and an LED. Keep every signal at **3.3 V**, never 5 V, on a GPIO pin.
 
-Choosing pins by convenience of wiring instead of by the pin's function. Look up the pinout first, then design the wiring.
+## Common mistake → Quick fix
+
+**Mistake:** Choosing pins because they are easy to wire, not because of what the pin can do.
+
+**Quick fix:** Look up the pinout first, then design the wiring.
+
+## Cheat sheet
+
+::: {.vblock data-type="cheatsheet" data-id="esp3-c8"}
+- GPIO **34–39**: input-only on the original ESP32.
+- **Strapping pins** (0, 2, 12, 15): levels at boot matter.
+- **ADC2** + Wi-Fi: use ADC1 for analog sensors.
+- **Debounce**: ignore changes for about 20–50 ms.
+- **PWM** duty cycle sets average power; **I2C** devices answer at addresses.
+:::
