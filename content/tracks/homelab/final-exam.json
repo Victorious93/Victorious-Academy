@@ -1,0 +1,209 @@
+[
+  {
+    "question": "Why do most beginners get better results starting a homelab on a Raspberry Pi, mini PC, or local VM instead of a noisy used rack server?",
+    "options": [
+      "Low idle power draw and quiet operation mean the host actually stays powered on 24/7",
+      "Rack servers cannot run Linux",
+      "Dashboards refuse to run on x86 processors"
+    ],
+    "answer": 0,
+    "explanation": "Quiet, low-wattage hosts stay on 24/7 without high power bills or fan noise."
+  },
+  {
+    "question": "Which two safety rules apply to every homelab service in this track?",
+    "type": "multi",
+    "options": [
+      "Keep all services off the public internet (LAN-only or behind a trusted VPN)",
+      "Use strong unique passwords and synthetic data for practice",
+      "Forward Grafana and SSH directly on your router's WAN",
+      "Share one admin password across every container"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "LAN-only binding, strong unique passwords, and synthetic drill data keep your homelab safe."
+  },
+  {
+    "question": "What is the core architectural difference between a virtual machine and a Linux container?",
+    "options": [
+      "A container boots its own BIOS and guest OS kernel",
+      "A VM boots its own guest OS kernel over virtual hardware; a container shares the host Linux kernel",
+      "VMs cannot use Ethernet"
+    ],
+    "answer": 1,
+    "explanation": "VMs virtualize hardware with a separate guest kernel; containers isolate processes on the shared host Linux kernel."
+  },
+  {
+    "question": "Which Linux kernel feature isolates a container's view of PIDs, mounts, and network interfaces?",
+    "type": "typed",
+    "answer": [
+      "namespaces",
+      "namespace",
+      "linux namespaces"
+    ],
+    "explanation": "Linux namespaces isolate visibility, while cgroups limit resource usage (CPU and RAM)."
+  },
+  {
+    "question": "In `docker run -d --name lab-web -p 127.0.0.1:8080:80 nginx:1.27-alpine`, what happens if you omit `127.0.0.1:`?",
+    "options": [
+      "Docker refuses to start the container",
+      "Docker binds only to IPv6 loopback",
+      "Docker publishes port 8080 on all host interfaces (0.0.0.0) by default"
+    ],
+    "answer": 2,
+    "explanation": "Without an explicit IP prefix, Docker binds to 0.0.0.0 on every interface."
+  },
+  {
+    "question": "A newly started container disappears from `docker ps`. Which command shows exited containers so you can find its name and exit code?",
+    "type": "typed",
+    "answer": [
+      "docker ps -a"
+    ],
+    "explanation": "`docker ps -a` lists both running and exited containers; follow with `docker logs <name>`."
+  },
+  {
+    "question": "In Docker Compose, what does `restart: unless-stopped` guarantee after a power-outage reboot?",
+    "options": [
+      "Services restart automatically once Docker starts, unless you manually stopped them earlier",
+      "All named volumes are deleted on boot",
+      "Compose automatically forwards ports on your home router"
+    ],
+    "answer": 0,
+    "explanation": "`unless-stopped` recovers services automatically after crashes or reboots while honoring manual stops."
+  },
+  {
+    "question": "What is the dangerous difference between `docker compose down` and `docker compose down -v`?",
+    "options": [
+      "Plain `down` deletes YAML files",
+      "`down -v` also deletes your named volumes, wiping persistent database and dashboard data",
+      "There is no difference"
+    ],
+    "answer": 1,
+    "explanation": "Never pass `-v` unless you explicitly intend to destroy the stack's named volumes."
+  },
+  {
+    "question": "Which reserved domain suffix is recommended for private home LAN DNS records so they avoid both public collisions and mDNS conflicts?",
+    "type": "typed",
+    "answer": [
+      "home.arpa",
+      ".home.arpa"
+    ],
+    "explanation": "`home.arpa` is reserved by the IETF for residential networks; `.local` is reserved for mDNS."
+  },
+  {
+    "question": "`dig @192.168.50.2 dashboard.home.arpa` returns `192.168.50.10`, yet a browser on the same LAN fails with NXDOMAIN. What is the most likely reason?",
+    "options": [
+      "The router deleted IPv4",
+      "Pi-hole cannot answer A records",
+      "The browser or OS is using DNS-over-HTTPS (DoH) / Private DNS to a public resolver, bypassing Pi-hole"
+    ],
+    "answer": 2,
+    "explanation": "Public DoH skips your LAN resolver and therefore cannot see private `home.arpa` records."
+  },
+  {
+    "question": "In Prometheus monitoring, what does `up == 0` mean for `backup.home.arpa`?",
+    "options": [
+      "Prometheus failed its last scrape of that target, so the host or exporter is unreachable",
+      "The target's CPU is 0% busy",
+      "The target has 0 errors"
+    ],
+    "answer": 0,
+    "explanation": "Prometheus sets `up = 1` on a successful scrape and `up = 0` when the scrape fails."
+  },
+  {
+    "question": "Which Prometheus metric type models values that can both increase and decrease, such as disk usage % or room temperature?",
+    "type": "typed",
+    "answer": [
+      "gauge",
+      "a gauge"
+    ],
+    "explanation": "Gauges go up and down; counters only increase until process restart."
+  },
+  {
+    "question": "Why add a `for: 5m` clause to a Prometheus alerting rule?",
+    "options": [
+      "To delete old metrics every five minutes",
+      "To filter out brief blips and container restarts so alerts only fire on sustained problems",
+      "To make Grafana load faster"
+    ],
+    "answer": 1,
+    "explanation": "A short hold window prevents alert fatigue from brief restarts."
+  },
+  {
+    "question": "Place the steps of a verified `restic` backup-and-restore test in order.",
+    "type": "order",
+    "items": [
+      "Export or snapshot persistent volume data cleanly alongside compose.yaml",
+      "Run restic backup to a physically separate backup target",
+      "Run restic check to confirm repository integrity",
+      "Restore into a clean temporary directory and inspect the files"
+    ],
+    "explanation": "A backup is only proven once you verify integrity and test a real restore."
+  },
+  {
+    "question": "Which two items are essential to store *outside* the homelab host so you can actually rebuild after a dead SSD?",
+    "type": "multi",
+    "options": [
+      "Your restic encryption passphrase and .env secret credentials (in an offline password manager)",
+      "At least one backup copy on separate storage media",
+      "Temporary files from /tmp",
+      "Unencrypted public Wi-Fi logs"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Separate backup media and an externally stored passphrase are required to survive a host disk failure."
+  },
+  {
+    "question": "How should you reach your private homelab dashboard from your phone while away from home?",
+    "options": [
+      "Forward TCP port 3000 directly on your home router's WAN",
+      "Enable UPnP so every container opens its own WAN port",
+      "Connect through an authenticated encrypted WireGuard or Tailscale VPN tunnel"
+    ],
+    "answer": 2,
+    "explanation": "WireGuard and Tailscale keep your dashboard invisible to public scanners while giving your phone full encrypted access."
+  },
+  {
+    "question": "In the ESP32 → Raspberry Pi → Homelab chain, why must the dashboard display a visible STALE badge when timestamps stop advancing?",
+    "options": [
+      "So a silent sensor or broker outage is obvious instead of looking like a steady live temperature",
+      "Because MQTT deletes payloads after 10 seconds",
+      "Because Grafana cannot draw flat lines"
+    ],
+    "answer": 0,
+    "explanation": "Timestamp freshness checks catch silent outages immediately."
+  },
+  {
+    "question": "Which MQTT single-level wildcard matches both `home/lab/esp32-01/temperature` and `home/lab/esp32-01/humidity`?",
+    "type": "typed",
+    "answer": [
+      "+",
+      "home/lab/esp32-01/+"
+    ],
+    "explanation": "In MQTT (`mqtt(7)`), `+` matches a single topic level."
+  },
+  {
+    "question": "After restoring `grafana_data` onto a fresh Instance B, Grafana exits with `permission denied` on `/var/lib/grafana`. What is the usual fix?",
+    "options": [
+      "Forward port 3000 on the router",
+      "Set directory ownership on the restored volume to Grafana's non-root container UID/GID (472:472) and restart",
+      "Delete compose.yaml"
+    ],
+    "answer": 1,
+    "explanation": "Files restored as root often need ownership adjusted to match the container's non-root UID."
+  },
+  {
+    "question": "Place the four Homelab capstone recovery stages in order.",
+    "type": "order",
+    "items": [
+      "Verify services survive a simulated host reboot via restart: unless-stopped",
+      "Create and verify a restic snapshot of compose.yaml and named volumes",
+      "Restore config, recreate .env secrets, and start the stack on a fresh second instance",
+      "Confirm synthetic ESP32 readings load intact and Prometheus reports UP = 1"
+    ],
+    "explanation": "Prove restart survival, back up and verify, restore to a fresh instance, and confirm live health and data."
+  }
+]

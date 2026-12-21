@@ -1434,6 +1434,40 @@ await check('rewrite wave 1 batch 4 (core lessons 19-24, Level 4): card view, wi
   await page.context().close();
 });
 
+await check('Phase 1 Homelab & Self-Hosting: lessons 1, 10 and capstone lab render offline on phone viewport', async () => {
+  const page = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const remote = [];
+  page.on('request', r => { if (!r.url().startsWith(base) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) remote.push(r.url()); });
+  try {
+    const showAll = async () => { if ((await page.textContent('[data-card-toggle]')).trim() === 'Show all') await page.click('[data-card-toggle]'); };
+
+    await go(page, 'track/homelab/1');
+    await page.waitForSelector('.card-bar');
+    await showAll();
+    assert.equal(await page.locator('form[data-tquiz] fieldset.question').count(), 5);
+    await page.click('[data-id="hl1-c2"] .vb-choice[data-opt="1"]');
+    assert.match(await page.textContent('[data-id="hl1-c2"] .vb-feedback'), /Idle power draw/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no horizontal overflow on lesson 1');
+
+    await go(page, 'track/homelab/10');
+    await page.waitForSelector('.card-bar');
+    await showAll();
+    assert.equal(await page.locator('form[data-tquiz] fieldset.question').count(), 5);
+    await page.click('[data-id="hl10-c4"] .vb-choice[data-opt="1"]');
+    assert.match(await page.textContent('[data-id="hl10-c4"] .vb-feedback'), /Found it\./);
+
+    await go(page, 'track/homelab/lab');
+    await page.waitForSelector('[data-taction="lab-done"]');
+    assert.match(await page.textContent('.reader-body'), /desk-checked \/ simulated,\s+not verified on physical homelab hardware/);
+    assert.match(await page.textContent('.reader-body'), /Answer key/);
+
+    assert.deepEqual(remote, [], 'no network request leaves the app');
+    assert.deepEqual(page.problems, [], page.problems.join(' | '));
+  } finally {
+    await page.context().close();
+  }
+});
+
 await browser.close(); server.close();
 console.log(results.join('\n'));
 console.log(`\n${results.length - failures}/${results.length} passed; screenshots in ${shots}`);
