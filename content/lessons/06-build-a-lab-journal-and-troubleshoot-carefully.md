@@ -3,7 +3,9 @@
   "id": 6,
   "title": "Build a lab journal and troubleshoot carefully",
   "level": 1,
-  "visual": null,
+  "format": "cards",
+  "hook": "Separate observations from guesses, run read-only baselines, and make every change reversible.",
+  "evidence": "desk-checked",
   "references": [
     "S09",
     "S10"
@@ -73,68 +75,135 @@
 }
 ---
 
-## Learn
+## Stop guessing: work like an investigator
 
-Separate an observation from an explanation. Use repeatable tests. Plan a reversible change with a success condition.
+**You'll learn** to separate observations from cause claims, pick a troubleshooting strategy, and plan changes with real rollbacks.
 
-## Work like an investigator
+## Try it: observation or guess?
 
-Begin with the user-visible symptom and its scope. "Networking is broken" is not a useful test case. "The practice client times out when fetching the practice web page, while a local console request succeeds" names an action, location and comparison. Ask when it last worked, what changed and which users or paths are affected.
+::: {.vblock data-type="predict" data-id="l6-c2"}
+**Predict:** A practice client cannot load a web page. Which line belongs in the **Observation** section of your journal?
 
-Record a baseline before changing anything. Useful baseline items include interface state, addresses, routes, resolver configuration, a local service test and a remote service test. Keep time, command and viewpoint. If a tool needs privileges, record that too. Different privileges can change what a tool sees.
+- DNS is definitely broken
+- curl returned HTTP 000 (timed out after 5 s) while ping to 10.10.0.1 succeeded
+- Someone misconfigured the firewall
 
-Use the smallest test that distinguishes plausible causes. If a numeric IP request works but a named request fails, investigate name resolution, certificate naming and name-based virtual hosting; do not immediately conclude that the entire network is healthy. If the service works locally but not remotely, check bind address, forwarding, policy and the return path.
-
-Change one variable, repeat the same test and compare the result. A change record should contain purpose, pre-check, action, expected result, failure signal and rollback. A rollback is a specific operation that restores known state, not a vague promise to "undo it." Keep a console or other recovery route when changing management access.
-
-## Choose a strategy
-
-Three strategies cover most faults. Working bottom up starts at the physical link and moves toward the application: link state, address, route, name resolution, service. It is thorough and works well when you know little about the fault. Working top down starts at the application and moves down when a test fails, which is quick when the application is the likely suspect. Divide and conquer starts in the middle, for example by testing the gateway, and moves up or down depending on the result. Pick one on purpose rather than jumping between them, and write down which one you chose.
-
-## Read-only tests to start with
-
-These commands change nothing and are safe on a practice host. `ip -br addr` lists interfaces with their state and addresses. `ip route` shows the routing table, including the default route. `resolvectl status` shows the resolver settings on systems that use systemd-resolved. `getent hosts` followed by a name tests name resolution the way most programs perform it. `ping -c 3` followed by an address sends three echo requests. `curl -sS --max-time 5 -o /dev/null -w "%{http_code}\n"` followed by a URL prints only the HTTP status code and gives up after five seconds. Record the version of each tool with its `--version` flag, because behavior differs between versions.
-
-## Monitor symptoms, then find causes
-
-The Google Site Reliability Engineering book recommends watching four signals for any service: latency, traffic, errors and saturation. Latency is how long requests take, traffic is how much demand there is, errors are the requests that fail and saturation is how full the most constrained resource is. The same book distinguishes the symptom, which is what the user sees, from the cause, which is why it happened. Start from the symptom and measure it, then narrow toward a cause with tests that can fail.
-
-## Write a hypothesis you can falsify
-
-A useful hypothesis has the form: if this is the cause, then this specific test will show this specific result. "The gateway is unreachable" becomes "if the gateway is unreachable, a ping to the gateway will fail while a ping to the loopback address succeeds." If the prediction fails, the hypothesis is wrong, which is progress. A test that every hypothesis would pass teaches you nothing.
-
-## Safe changes and rollback
-
-Before changing configuration on a remote or production system, make sure you have a way back in. Netplan, the network configuration tool on many Ubuntu systems, provides `netplan try`: it applies the new configuration and restores the previous one automatically after a timeout unless you confirm it. That is a built-in rollback and exactly the kind of mechanism to prefer. A change record then needs only a few lines: why, what you will change, what you expect, how you will know it failed and how you will undo it.
-
-## Worked example
-
-Hypothesis: the practice router is not forwarding. Prediction: the client can reach its local gateway, but the server sees no forwarded request. Observation: those exact tests match. Change: enable forwarding inside the router namespace. Success condition: a client HTTP request returns the known marker. Alternative explanations still include filtering or a missing route; inspect those if the change does not produce the predicted result.
-
-## Practice
-
-Create journal headings: goal, topology, versions, prediction, command, observation, inference, change, rollback and conclusion. Complete Lab 01, which needs no privileged network access. Write one observation that is true even if your favored explanation is wrong.
-
-Use this template for your journal, and copy it for every lab:
-
-```text
-Goal:
-Topology and versions:
-Baseline (commands and results):
-Hypothesis and prediction:
-Test (exact command):
-Observation:
-Inference:
-Change and rollback:
-Result and conclusion:
+```json
+{"answer":1,"why":"An observation records what a specific command actually showed, without jumping to a cause claim."}
 ```
+:::
 
-Fill it in for a harmless problem, such as a practice client that cannot resolve a name. Show it to someone else and ask whether they could repeat your steps exactly.
+## Symptoms, signals, and strategies
 
-## Common mistake
+Begin with the user-visible **symptom** and scope—action, location, and comparison—not "networking is broken." Record a baseline (time, command, viewpoint, and privileges) before changing anything.
 
-Copying a screenshot without context does not make the experiment reproducible. Include the exact practice target and the steps that led to the screenshot, while removing secrets.
+The Google SRE book monitors four signals—**latency, traffic, errors, and saturation**—and separates symptoms (what users see) from causes (why it happened). Pick one strategy on purpose instead of jumping around.
 
-## Level 1 gate
+::: {.vblock data-type="compare" data-id="l6-c3"}
+- **Bottom-up:** physical link → address → route → DNS → app.
+- **Top-down:** application → transport → network → link.
+- **Divide and conquer:** test the middle (such as the gateway) and branch up or down.
 
-Explain a local-only conversation, calculate a byte-to-bit conversion, identify a gateway's roles and describe a reversible diagnostic test. Keep the diagram and journal as your first portfolio evidence. Reading: S09, S10.
+```json
+{"items":[{"name":"Bottom-up","summary":"Start at link state and climb through addressing, routing, DNS, and the service.","specs":{"Strength":"Thorough and methodical","Risk":"Slower if the app itself crashed"},"bestFor":"Unfamiliar faults with few clues"},{"name":"Top-down","summary":"Test the application first and move down only when a layer fails.","specs":{"Strength":"Fast when the service is suspect","Risk":"Misses quiet lower-layer errors at first"},"bestFor":"App or config changes that just broke"},{"name":"Divide & conquer","summary":"Test a midpoint—like the default gateway—then cut the search space in half.","specs":{"Strength":"Quickly isolates LAN vs upstream","Risk":"Needs a clear midpoint test"},"bestFor":"Multi-hop paths and routed labs"}]}
+```
+:::
+
+::: {.vblock data-type="microcheck" data-id="l6-c3q"}
+Select the four signals that the Google SRE book recommends monitoring.
+
+- Latency
+- Traffic
+- Errors
+- Saturation
+- Cable color
+
+```json
+{"type":"multi","answer":[0,1,2,3],"explanation":"The four golden signals are latency, traffic, errors, and saturation."}
+```
+:::
+
+## Narrow the cause with small tests
+
+Use the smallest read-only test that separates plausible causes. If a numeric IP request works while a named request fails, investigate DNS, certificate naming, and virtual hosting—do not assume the whole network is healthy.
+
+If a service answers locally on the server but fails remotely, check its bind address, forwarding, firewall policy, and return route.
+
+**Takeaway:** A test that every hypothesis would pass teaches you nothing.
+
+## Six safe read-only baseline commands
+
+Step through these read-only checks on a practice host and record `--version` for tools you rely on, since behavior varies across versions.
+
+::: {.vblock data-type="steps" data-id="l6-c4"}
+1. `ip -br addr` — interface states and addresses.
+2. `ip route` — routing table and default route.
+3. `resolvectl status` — systemd-resolved DNS settings.
+4. `getent hosts <name>` — system name lookup.
+5. `ping -c 3 <addr>` — three ICMP echo probes.
+6. `curl -sS --max-time 5 -o /dev/null -w "%{http_code}\n" <url>` — HTTP status only.
+
+```json
+{"steps":[{"title":"1. Interfaces & IPs","detail":"List every interface's state and assigned addresses without changing anything.","check":"ip -br addr"},{"title":"2. Routes","detail":"Verify the local subnet route and default gateway.","check":"ip route"},{"title":"3. Resolver config","detail":"Check which DNS servers systemd-resolved is using.","check":"resolvectl status"},{"title":"4. Name lookup","detail":"Test hostname resolution the same way ordinary programs do.","check":"getent hosts example.test"},{"title":"5. Reachability","detail":"Send three echo probes to the gateway or target IP.","check":"ping -c 3 10.10.0.1"},{"title":"6. HTTP status","detail":"Print just the HTTP status code with a 5-second timeout.","check":"curl -sS --max-time 5 -o /dev/null -w '%{http_code}' http://10.20.0.10/"}]}
+```
+:::
+
+## Falsifiable hypotheses and safe rollbacks
+
+Write a **falsifiable hypothesis**: *"If X is the cause, test Y will show Z."* Change **one variable at a time**, repeat the exact same test, and keep a recovery console when changing remote access.
+
+A **rollback** is a specific operation that restores known state—not a vague promise to undo it. On Ubuntu, `netplan try` applies a new config and **automatically restores** the previous one after a timeout unless you confirm it.
+
+::: {.vblock data-type="microcheck" data-id="l6-c5q"}
+What does `netplan try` do if you do not confirm the new configuration before the timer expires?
+
+- Keeps the new configuration permanently
+- Automatically restores the previous configuration
+- Reboots the server into recovery mode
+
+```json
+{"answer":1,"explanation":"netplan try provides a built-in rollback: if you lose access and cannot confirm, it restores the previous configuration automatically."}
+```
+:::
+
+## Lab: test a hypothesis & start your journal
+
+**No hardware needed.** Complete **Lab 01** (needs no privileged access), write one observation that stays true even if your favored cause is wrong, and check off every heading in your lab journal.
+
+::: {.vblock data-type="fault-finder" data-id="l6-c6"}
+Hypothesis: the practice router is not forwarding. Client pings its gateway (10.10.0.1) fine, but the server (10.20.0.10) sees zero forwarded requests.
+
+- The client's local cable is unplugged
+- Forwarding (or a route/filter) on the router blocks traffic between subnets
+- The client's loopback interface is down
+
+```json
+{"symptom":"Client reaches local gateway 10.10.0.1, but server 10.20.0.10 receives no forwarded packets.","faults":["The client's local cable is unplugged","Forwarding (or a route/filter) on the router blocks traffic between subnets","The client's loopback interface is down"],"answer":1,"fix":"Enable forwarding inside the router namespace, re-run the exact HTTP check, and inspect routes or filters if it still fails."}
+```
+:::
+
+::: {.vblock data-type="checklist" data-id="l6-c6b"}
+- Goal, topology, and tool versions recorded
+- Read-only baseline commands and exact outputs saved
+- Falsifiable hypothesis and prediction written before changing anything
+- One-variable change, success condition, and concrete rollback logged
+- Level 1 gate ready: local-only path, byte-to-bit math, gateway roles, reversible test
+:::
+
+## Common mistake → Quick fix
+
+**Mistake:** Pasting a cropped screenshot without the command, target, or steps that produced it.
+
+**Quick fix:** Log the exact practice target, command, output, and viewpoint so someone else can repeat your test—and strip any secrets first.
+
+## Level 1 gate & cheat sheet
+
+Before moving to Level 2, explain a local-only conversation, calculate a byte-to-bit conversion, identify a gateway's roles, and describe a reversible diagnostic test. Keep your diagram and journal as portfolio evidence.
+
+::: {.vblock data-type="cheatsheet" data-id="l6-c8"}
+- **Observation ≠ cause:** record what the command returned first.
+- **Four SRE signals:** latency, traffic, errors, saturation.
+- **One variable at a time** + **falsifiable prediction** ("If X, then test Y shows Z").
+- **Rollback:** a specific restore step (e.g., `netplan try` auto-reverts if unconfirmed).
+- **Level 1 gate:** local-only path, byte-to-bit math, gateway roles, reversible test.
+:::
