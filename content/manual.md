@@ -248,7 +248,7 @@ The app includes two open-source libraries, both under the MIT License. Their fu
 
 ## 12. Interactive lesson cards and quick checks (Phase 0 pilot)
 
-Pilot lessons — Core Lesson 1 (*What a network does*), Core Lesson 21 (*HTTP TLS certificates and application paths*), and ESP32 Track Lesson 1 (*What an ESP32 is and which one to choose*) — use a short card-by-card layout with interactive blocks (topology links, predictions, step-by-step ladders, chip comparisons, fault finders, and inline quick checks).
+Core Lessons 1 to 12 (all of Level 1 and Level 2), Core Lesson 21 (*HTTP TLS certificates and application paths*), and ESP32 Track Lesson 1 (*What an ESP32 is and which one to choose*) use a short card-by-card layout with interactive blocks (topology links, predictions, step-by-step ladders, chip comparisons, fault finders, and inline quick checks).
 
 * **Card view vs. Show all.** Use **Next card** and **Previous card** to move one screen at a time, or tap **Show all** to read or print the full lesson on one page.
 * **Separate storage.** Your card position, view preference, and inline quick-check answers are saved locally under a separate key (`victorious-academy-cards-v1`). They never overwrite or reset your end-of-lesson quiz scores.

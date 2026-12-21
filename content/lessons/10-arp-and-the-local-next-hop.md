@@ -4,6 +4,9 @@
   "title": "ARP and the local next hop",
   "level": 2,
   "visual": "05-routing-journey",
+  "format": "cards",
+  "hook": "Predict which neighbor entry a remote IPv4 destination needs, and recognize stale or missing neighbor information.",
+  "evidence": "desk-checked",
   "references": [
     "S18",
     "S19"
@@ -73,55 +76,33 @@
 }
 ---
 
-## Learn
+## You ping a remote server. Whose MAC address does your computer ask for?
 
-Explain ARP's scope. Predict the neighbor entry needed for a remote IPv4 destination. Recognize stale or missing neighbor information.
+**You'll learn** to predict which neighbor a remote destination needs, and to spot missing neighbor information.
 
-## Resolve an address on a link
+## Try it: local or gateway?
 
-ARP maps an IPv4 next-hop address to a link-layer address on a local Ethernet broadcast domain. A host first makes its routing decision. If the destination is directly connected, it resolves that destination. If the route uses a gateway, it resolves the gateway instead. Routers do not forward ordinary ARP broadcasts across routed boundaries.
+::: {.vblock data-type="predict" data-id="l10-c2"}
+**Predict:** In the course lab, the client sends to 10.20.0.10 through 10.10.0.1. Which address does the client resolve with ARP?
 
-An ARP request asks which device has a particular IPv4 address. A reply provides a MAC address. The operating system retains neighbor information so it does not repeat the exchange for every packet. Entries have state and can expire or be refreshed. Linux displays the IPv4 and IPv6 neighbor tables with `ip neigh`.
+- 10.20.0.10, the remote server
+- 10.10.0.1, its gateway
+- Both addresses at once
 
-ARP is not authentication. Address conflicts, accidental misconfiguration and malicious replies can misdirect traffic. Managed networks may use controls such as DHCP snooping and dynamic ARP inspection, but those depend on correct platform configuration. A static neighbor entry can help a bounded test; it is not a general replacement for address management and monitoring.
-
-Different VLANs are different ARP domains when configured correctly. A bridge can extend the domain. Wireless isolation or switch policy can prevent two devices from communicating even when their configured prefixes look compatible. Keep the actual link topology separate from the host's addressing assumptions.
-
-## What is inside an ARP message
-
-For IPv4 on Ethernet an ARP message is 28 bytes: an 8-byte header that names the hardware and protocol types, the address sizes and the operation, followed by the sender's MAC and IPv4 address and the target's MAC and IPv4 address. Operation 1 is a request and operation 2 is a reply. The Ethernet frame that carries it uses the type value 0x0806. A request is sent to the broadcast MAC address ff:ff:ff:ff:ff:ff so that every device on the link sees it, with the target MAC field left empty. The reply is sent directly to the requester. Only the device that owns the requested address answers.
-
-## Announcements and conflicts
-
-A host can send an ARP message about its own address without being asked. This is called a gratuitous ARP. Hosts use it after an address change or a failover so that neighbors replace an old entry, and some use it to check that nobody else already holds the address. When two devices claim the same IPv4 address, neighbors keep updating the entry to whichever reply arrived last. The symptom is intermittent connectivity that follows no pattern, with a neighbor entry whose MAC address keeps changing. A router that performs proxy ARP answers on behalf of addresses that are not on the link, which can hide a wrong subnet mask because everything seems to work.
-
-## The states of a neighbor entry
-
-The Linux `ip neigh` command (reference S19) shows each entry with a state.
-
-| State | Meaning |
-|---|---|
-| INCOMPLETE | A request has been sent and no answer has arrived yet. |
-| REACHABLE | The neighbor was confirmed reachable recently. |
-| STALE | The entry is kept, but its reachability has not been confirmed lately. It is used when needed and re-verified. |
-| DELAY and PROBE | The system is checking whether a stale entry still works. |
-| FAILED | Resolution did not succeed. |
-| PERMANENT | The entry was configured by an administrator and does not expire. |
-
-Entries move between these states as time passes and traffic flows, so a STALE entry is normal and not a fault. A typical table looks like this, using a locally administered MAC address:
-
-```text
-10.10.0.1 dev eth0 lladdr 02:00:00:00:01:01 REACHABLE
-10.10.0.77 dev eth0  FAILED
+```json
+{"answer":1,"why":"A host first makes its routing decision. The destination is remote and the route uses a gateway, so the client resolves the gateway instead. Its neighbor table should contain an entry for 10.10.0.1 on eth0, not necessarily one for the remote server."}
 ```
+:::
 
-## Reading the symptoms
+## What ARP does
 
-If a destination on your own subnet does not answer and its entry is FAILED or INCOMPLETE, nobody answered the request: check the interface state, the VLAN or wireless isolation, and whether the target really holds that address. If an entry exists but the traffic still fails, the problem is beyond ARP. If an entry contains an unexpected MAC address, suspect a duplicate address or a proxy. Remember also that a remote destination should not appear in your neighbor table at all, only its gateway should.
+ARP maps an IPv4 next-hop address to a link-layer address on a local Ethernet broadcast domain. If the destination is directly connected, the host resolves it.
 
-## Worked example
+A request asks which device has an IPv4 address; a reply gives a MAC address. The system caches the answer in its neighbor table.
 
-In the course lab, the client sends to 10.20.0.10 through 10.10.0.1. Its neighbor table should contain an entry for 10.10.0.1 on `eth0`, not necessarily an entry for the remote server. On the router's server-facing interface, the router resolves 10.20.0.10. This produces two separate local resolution events.
+Routers do not forward ordinary ARP broadcasts. Different VLANs are different ARP domains when configured correctly; a bridge can extend one.
+
+**Takeaway:** ARP only works inside one local link.
 
 ::: {.vdiagram data-kind="exchange"}
 **Diagram: the client resolves its gateway, not the remote server.**
@@ -132,16 +113,89 @@ In the course lab, the client sends to 10.20.0.10 through 10.10.0.1. Its neighbo
 4. Client: keeps the answer in its neighbor table, shown as 10.10.0.1 dev eth0 lladdr 02:00:00:00:01:01 REACHABLE
 :::
 
-## Practice
+## Inside an ARP message
 
-After creating the isolated lab, inspect the client neighbor table before and after pinging its gateway. Capture on that namespace's `eth0` using the provided instructions. Explain a `FAILED` or `INCOMPLETE` entry as evidence that resolution has not completed at that point, then investigate interface state, VLAN and target ownership. Do not publish real MAC inventories from other people's networks.
+For IPv4 on Ethernet, an ARP message is **28 bytes**: an 8-byte header plus sender and target MAC and IPv4 addresses.
 
-In the isolated lab, run `ip neigh show` in the client namespace before and after one ping to the gateway and write down what changed. Then use `ip neigh flush dev eth0` inside that namespace only, ping again and observe how the entry reappears. Do not run flush on a machine whose connectivity you depend on without a way back in.
+- **Operation 1** is a request; **operation 2** is a reply.
+- The Ethernet frame uses type **0x0806**.
+- A request goes to the broadcast MAC **ff:ff:ff:ff:ff:ff**, with the target MAC left empty.
+- The reply goes directly to the requester. Only the owner of the requested address answers.
 
-## Common mistake
+**Takeaway:** Requests are broadcast; replies are unicast.
 
-A router's destination MAC address is not the same thing as the final destination IP. They identify different parts of the delivery process.
+## Neighbor states
 
-## Evidence to keep
+Linux `ip neigh` shows each entry with a state.
 
-A two-link ARP explanation and a timestamped lab neighbor table. Reading: S18, S19.
+| State | Meaning |
+|---|---|
+| INCOMPLETE | Request sent, no answer yet |
+| REACHABLE | Confirmed reachable recently |
+| STALE | Kept, not confirmed lately; re-verified when needed |
+| DELAY and PROBE | Checking whether a stale entry still works |
+| FAILED | Resolution did not succeed |
+| PERMANENT | Set by an administrator; does not expire |
+
+```text
+10.10.0.1 dev eth0 lladdr 02:00:00:00:01:01 REACHABLE
+10.10.0.77 dev eth0  FAILED
+```
+
+A STALE entry is normal, not a fault.
+
+::: {.vblock data-type="microcheck" data-id="l10-c5q"}
+A neighbor entry shows STALE. What does that mean?
+
+- The entry is broken and must be deleted
+- The entry is kept but not confirmed lately; it is used when needed and re-verified
+- The entry was configured by an administrator
+
+```json
+{"answer":1,"explanation":"STALE means the entry is kept, but its reachability has not been confirmed lately. It is used when needed and re-verified, so it is normal."}
+```
+:::
+
+## Announcements, conflicts and proxies
+
+A **gratuitous ARP** is an unasked ARP message about a host's own address, sent after an address change or failover so neighbors replace an old entry.
+
+When two devices claim one IPv4 address, neighbors keep the reply that arrived last. Expect intermittent connectivity and a neighbor MAC that keeps changing.
+
+A router doing **proxy ARP** answers for addresses not on the link, which can hide a wrong subnet mask.
+
+ARP is not authentication; managed networks may add DHCP snooping and dynamic ARP inspection.
+
+## Lab: read the symptoms
+
+**Isolated lab only.** Run `ip neigh show` in the client namespace before and after one ping to the gateway. Then `ip neigh flush dev eth0` inside that namespace only, never on a machine you depend on.
+
+::: {.vblock data-type="fault-finder" data-id="l10-c7"}
+A destination on your own subnet does not answer, and its neighbor entry is FAILED.
+
+- Nobody answered the ARP request: check the interface state, VLAN or wireless isolation, and whether the target holds that address
+- The remote server's route is missing
+- The entry is STALE, which is a fault
+
+```json
+{"symptom":"A local destination does not answer and its neighbor entry shows FAILED or INCOMPLETE.","faults":["Nobody answered the ARP request: check the interface state, VLAN or wireless isolation, and whether the target holds that address","The remote server's route is missing","The entry is STALE, which is a fault"],"answer":0,"fix":"FAILED or INCOMPLETE means resolution has not completed. Check the interface, VLAN or wireless isolation, and target ownership. If an entry exists but traffic still fails, the problem is beyond ARP."}
+```
+:::
+
+Only the gateway, not the remote destination, belongs in your neighbor table. The router then resolves 10.20.0.10 on its own server-facing link.
+
+## Common mistake → Quick fix
+
+**Mistake:** Treating a router's destination MAC address as the final destination IP.
+
+**Quick fix:** They identify different parts of delivery: the MAC is the next hop on this link, the IP is the end destination.
+
+## Cheat sheet
+
+::: {.vblock data-type="cheatsheet" data-id="l10-c9"}
+- **ARP:** maps an IPv4 next hop to a MAC on the local link only.
+- **Remote destination:** resolve the gateway, not the server.
+- **Request:** operation 1, broadcast ff:ff:ff:ff:ff:ff; **reply:** operation 2, unicast.
+- **States:** INCOMPLETE, REACHABLE, STALE, DELAY, PROBE, FAILED, PERMANENT.
+- **Duplicate address:** intermittent connectivity, neighbor MAC keeps changing.
+:::

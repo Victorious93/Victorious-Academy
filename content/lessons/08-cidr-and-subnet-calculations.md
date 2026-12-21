@@ -4,6 +4,9 @@
   "title": "CIDR and subnet calculations",
   "level": 2,
   "visual": "03-subnetting",
+  "format": "cards",
+  "hook": "Turn a prefix into a subnet size, find the network, broadcast and usable range, and explain the /31 and /32 exceptions.",
+  "evidence": "desk-checked",
   "references": [
     "S15",
     "S16",
@@ -74,53 +77,85 @@
 }
 ---
 
-## Learn
+## Which subnet does 192.168.50.77/26 belong to?
 
-Convert a prefix into a subnet size. Find a network, broadcast and usable range. Explain the /31 and /32 exceptions.
+**You'll learn** to turn a prefix into a subnet size, find the network, broadcast and usable range, and explain the /31 and /32 exceptions.
+
+## Try it: find the block
+
+::: {.vblock data-type="predict" data-id="l8-c2"}
+**Predict:** 192.168.50.77/26. What is the network address?
+
+- 192.168.50.0
+- 192.168.50.64
+- 192.168.50.77
+
+```json
+{"answer":1,"why":"A /26 has a block size of 64 in the final octet, and the boundaries are 0, 64, 128 and 192. Values 64 through 127 belong to the second /26, so the network is 192.168.50.64/26."}
+```
+:::
 
 ## Count the variable bits
 
-CIDR writes a network as address/prefix-length. For IPv4, a prefix /p leaves 32 minus p host bits, so a block contains 2^(32-p) addresses. Conventional multi-access subnets reserve the first address as the subnet identifier and the last as the directed broadcast address. Their usual usable count is total minus two. Do not apply that subtraction to every prefix.
+CIDR writes a network as address/prefix-length. A prefix /p leaves **32 − p** host bits, so a block holds **2^(32−p)** addresses.
 
-A /31 can use both addresses on a supported point-to-point link, where the usual network and broadcast distinction is not needed. A /32 represents a single address, often a host route or loopback. Historic classful labels such as "Class C" are poor substitutes for an actual prefix. Modern routing uses explicit prefix lengths.
+On conventional multi-access subnets, the first address is the subnet identifier and the last is the directed broadcast, so usable is usually **total minus two**.
 
-For a /26, 6 bits vary: 64 total addresses, typically 62 usable. The dotted mask is 255.255.255.192. Boundaries in the final octet are 0, 64, 128 and 192. Any final-octet value from 64 through 127 belongs to the second /26 when the earlier octets match.
+- A **/31** can use both addresses on a supported point-to-point link (RFC 3021).
+- A **/32** is a single address, often a host route or loopback.
 
-To calculate without memorized tables, convert the address to an integer and clear its host bits. The included Python calculator uses the standard `ipaddress` module for this operation. Practice manually first so the calculator becomes a verification aid rather than an unexplained answer machine.
+**Takeaway:** Do not subtract two from every prefix.
 
 ## Masks and block sizes
 
-A mask writes the prefix as four octets: the network bits are ones and the host bits are zeros. Only the octet where the boundary falls is neither 255 nor 0, and that octet decides the block size. Block size equals 256 minus the mask value in that octet.
+In a mask, the octet that is neither 255 nor 0 decides the block size: **256 minus its mask value**.
 
-| Prefix | Mask | Block size (final octet) | Total | Conventional usable |
-|---|---|---|---|---|
+| Prefix | Mask | Block | Usable |
+|---|---|---|---|
 | /24 | 255.255.255.0 | 256 | 254 |
-| /25 | 255.255.255.128 | 128 | 126 |
 | /26 | 255.255.255.192 | 64 | 62 |
 | /27 | 255.255.255.224 | 32 | 30 |
 | /28 | 255.255.255.240 | 16 | 14 |
-| /29 | 255.255.255.248 | 8 | 6 |
 | /30 | 255.255.255.252 | 4 | 2 |
 
-For prefixes shorter than /24 the same idea applies one octet to the left. A /21 mask is 255.255.248.0, so the interesting octet is the third and the block size is 256 - 248 = 8 in that octet.
+For prefixes shorter than /24, look one octet left: a /21 mask is 255.255.248.0, so the block size is 256 − 248 = **8**.
 
 ## Three steps without a calculator
 
-First, find the interesting octet, which is the first one whose mask value is not 255. Second, compute the block size, which is 256 minus that mask value. Third, find the largest multiple of the block size that does not exceed the address's value in that octet. That multiple is the network's value in that octet, every later octet of the network address is 0, and the broadcast address is the network plus the block size minus one in that octet, with every later octet 255.
+::: {.vblock data-type="steps" data-id="l8-c4"}
+1. Find the interesting octet: the first whose mask value is not 255.
+2. Compute the block size: 256 minus that mask value.
+3. Find the largest multiple of the block size that does not exceed the address's value there.
 
-For 172.16.45.200/21 the interesting octet is the third, the block size is 8 and the multiples of 8 near 45 are 40 and 48. So the network is 172.16.40.0/21, the mask is 255.255.248.0, the broadcast address is 172.16.47.255 and the usable range is 172.16.40.1 through 172.16.47.254, which is 2,046 conventional usable addresses.
+```json
+{"steps":[{"title":"1. Interesting octet","detail":"For 172.16.45.200/21 the mask is 255.255.248.0, so the interesting octet is the third, which holds 45."},{"title":"2. Block size","detail":"256 − 248 = 8 in that octet."},{"title":"3. Network multiple","detail":"The multiples of 8 near 45 are 40 and 48, so the network is 172.16.40.0/21. Later octets of the network are 0."},{"title":"Result","detail":"Broadcast 172.16.47.255; usable range 172.16.40.1 through 172.16.47.254, which is 2,046 conventional usable addresses."}]}
+```
+:::
+
+**Takeaway:** Network = largest multiple of the block size at or below the address.
+
+::: {.vblock data-type="microcheck" data-id="l8-c4q"}
+What is the network address of 10.4.8.200/27?
+
+```json
+{"type":"typed","answer":["10.4.8.192"],"explanation":"A /27 has block size 32. The multiples near 200 are 192 and 224, so the network is 10.4.8.192, the broadcast is .223 and the usable range is .193 through .222."}
+```
+:::
 
 ## Same subnet or not?
 
-To decide whether two addresses share a subnet, compute the network of one and test the other. With the prefix /22 on 10.1.5.200 the third octet block size is 4, so the network is 10.1.4.0/22 and it spans 10.1.4.0 to 10.1.7.255. The address 10.1.7.3 lies inside that range, so a host configured as 10.1.5.200/22 treats 10.1.7.3 as local and resolves it by ARP. The address 10.1.8.3 lies outside, so the same host sends it to its default gateway. Two hosts that disagree about the prefix length can therefore disagree about what is local, which is a classic cause of one-way connectivity.
+Compute the network of one address and test the other. With 10.1.5.200/22 the third-octet block size is 4, so the network is 10.1.4.0/22, spanning 10.1.4.0 to 10.1.7.255.
 
-## Choosing a prefix for a number of hosts
+- 10.1.7.3 is inside, so the host treats it as local and resolves it by ARP.
+- 10.1.8.3 is outside, so the host sends it to its default gateway.
 
-Find the smallest h for which 2^h - 2 is at least the number of addresses you need, and use the prefix 32 - h. For 500 hosts h is 9 (510 usable), so the prefix is /23. For 1,000 hosts h is 10 (1,022 usable), so the prefix is /22. Count the gateway, printers, infrastructure and growth, not only people.
+**Takeaway:** Two hosts that disagree about the prefix length can disagree about what is local, a classic cause of one-way connectivity.
 
-## Check your work with code
+## Choosing a prefix and checking with code
 
-The Python standard library does this arithmetic, and it is documented in reference S17:
+Find the smallest h where 2^h − 2 is at least the addresses you need; the prefix is 32 − h.
+
+For 500 hosts h is 9 (510 usable), so /23. For 1,000 hosts h is 10 (1,022 usable), so /22. Count the gateway, printers, infrastructure and growth.
 
 ```python
 import ipaddress
@@ -128,22 +163,43 @@ net = ipaddress.ip_interface("192.168.50.77/26").network
 print(net, net.netmask, net.broadcast_address, net.num_addresses)
 ```
 
-This prints 192.168.50.64/26 255.255.255.192 192.168.50.127 64. In current Python, `hosts()` returns both addresses for a /31 and the single address for a /32, which matches the point-to-point convention in RFC 3021. Do the arithmetic by hand first and use the code to confirm it. The app's subnet drills generate endless practice questions of exactly this kind, and its calculator gives the same answers.
+Output: 192.168.50.64/26 255.255.255.192 192.168.50.127 64. Calculate by hand first, then confirm.
 
-## Worked example
+The gateway can be any usable address; it need not be the first one. Document your convention.
 
-For 192.168.50.77/26, the network is 192.168.50.64, broadcast is 192.168.50.127 and conventional usable range is .65 through .126. The gateway can be any appropriate usable address; it is not required to be .1 or the first usable address. Document your convention and ensure the chosen address is configured on the actual router.
+## Lab: spot the fault
 
-## Practice
+::: {.vblock data-type="fault-finder" data-id="l8-c7"}
+Two groups, each on its own subnet, can still hear each other's broadcasts. Does splitting the addressing separate them?
 
-Calculate 10.4.8.200/27. Answer: network 10.4.8.192, broadcast .223, usable .193 through .222, 32 total and 30 conventional usable. Next calculate 192.0.2.8/31 and explain why a point-to-point use can address .8 and .9. State the interface support assumption.
+- Yes, different subnets are always physically separate
+- No, a subnet mask does not create physical separation or enforce security
+- Yes, the mask blocks broadcasts between groups
 
-Work these by hand, then check them: 172.31.200.9/20, 10.0.99.130/25, 192.168.7.5/30 and 100.64.255.1/18. Open the subnet drills in the app and complete twenty questions in the "network address" and "broadcast address" types. Aim for a rhythm in which you find the interesting octet before reading the rest of the question.
+```json
+{"symptom":"Two groups with different addressing still share the same broadcast domain and cabling.","faults":["Yes, different subnets are always physically separate","No, a subnet mask does not create physical separation or enforce security","Yes, the mask blocks broadcasts between groups"],"answer":1,"fix":"Addressing alone does not separate traffic. Separation needs the actual topology, such as separate VLANs or links, and policy."}
+```
+:::
 
-## Common mistake
+::: {.vblock data-type="reveal" data-id="l8-c7a"}
+**Practice check:** 192.0.2.8/31 can use both .8 and .9 on a supported point-to-point link, where the usual network and broadcast distinction is not needed. Keep five hand calculations showing your method, and complete Lab 02.
+```json
+{"label":"Show practice note","hideLabel":"Hide practice note"}
+```
+:::
 
-A subnet mask does not create physical separation or enforce security. Two groups with different addressing can still share the same broadcast domain and cabling.
+## Common mistake → Quick fix
 
-## Evidence to keep
+**Mistake:** Treating a subnet mask as physical separation or security.
 
-Five calculations showing your method. Complete Lab 02. Reading: S15, S16, S17.
+**Quick fix:** Check the cabling, VLANs and policy; the mask only decides which addresses a host treats as local.
+
+## Cheat sheet
+
+::: {.vblock data-type="cheatsheet" data-id="l8-c9"}
+- **Block size** = 2^(32−p) = 256 − mask value in the interesting octet.
+- **Network** = largest multiple of the block size ≤ the address's value.
+- **Broadcast** = network + block size − 1; usable is usually total − 2.
+- **/31:** both addresses on a supported point-to-point link. **/32:** one address.
+- **Hosts needed:** smallest h with 2^h − 2 ≥ need; prefix = 32 − h.
+:::

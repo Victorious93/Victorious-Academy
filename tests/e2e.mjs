@@ -1009,6 +1009,7 @@ await check('lesson diagrams: animated, keyboard usable, text fallback, reduced 
   assert.equal(await page.locator('.vd-step.vd-message').count(), 6);
   assert.deepEqual(await page.locator('.vd-party').allTextContents(), ['Client', 'Server 192.0.2.1']);
   await go(page, '#lesson/10');
+  if ((await page.textContent('[data-card-toggle]')).trim() === 'Show all') await page.click('[data-card-toggle]');
   await page.waitForSelector('.vdiagram[data-enhanced="true"] .vd-step');
   assert.equal(await page.locator('.vd-step.vd-note').count(), 2);
   assert.ok(await page.evaluate(() => [...document.scripts].some(s => s.src.endsWith('app.js'))));
@@ -1221,6 +1222,43 @@ await check('rewrite wave 1 batch 1 (core lessons 2-6): card view, widgets, and 
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   const sum = bg.match(/\d+/g).slice(0, 3).reduce((a, b) => a + Number(b), 0);
   assert.ok(sum < 240, 'dim theme body stays dark: ' + bg);
+
+  assert.deepEqual(remote, [], 'no network request leaves the app');
+  assert.deepEqual(page.problems, [], page.problems.join(' | '));
+  await page.context().close();
+});
+
+await check('rewrite wave 1 batch 2 (core lessons 7-12): card view, widgets, lesson 10 ARP diagram, and intact 6-question quizzes', async () => {
+  const page = await newPage({ viewport: { width: 390, height: 844 } });
+  const remote = [];
+  page.on('request', r => { if (!r.url().startsWith(base) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) remote.push(r.url()); });
+  for (const id of [7, 8, 9, 10, 11, 12]) {
+    await go(page, 'lesson/' + id);
+    await page.waitForSelector('.card-bar');
+    assert.equal(await page.locator(`form[data-quiz="${id}"] fieldset.question`).count(), 6, `lesson ${id} keeps its 6-question end quiz`);
+  }
+
+  // Lesson 8: typed network address microcheck
+  await go(page, 'lesson/8');
+  if ((await page.textContent('[data-card-toggle]')).trim() === 'Show all') await page.click('[data-card-toggle]');
+  await page.fill('[data-id="l8-c4q"] .vb-input', '10.4.8.192');
+  await page.click('[data-id="l8-c4q"] .vb-check-btn');
+  assert.match(await page.textContent('[data-id="l8-c4q"] .vb-feedback'), /Correct\./);
+
+  // Lesson 10: keeps its animated ARP exchange diagram, and the STALE microcheck grades
+  await go(page, 'lesson/10');
+  if ((await page.textContent('[data-card-toggle]')).trim() === 'Show all') await page.click('[data-card-toggle]');
+  assert.ok((await page.locator('.vdiagram[data-kind="exchange"]').count()) >= 1, 'lesson 10 keeps animated ARP exchange diagram');
+  await page.click('[data-id="l10-c5q"] .vb-radio input[value="1"]');
+  await page.click('[data-id="l10-c5q"] .vb-check-btn');
+  assert.match(await page.textContent('[data-id="l10-c5q"] .vb-feedback'), /Correct\./);
+
+  // Lesson 12: typed solicited-node multicast microcheck
+  await go(page, 'lesson/12');
+  if ((await page.textContent('[data-card-toggle]')).trim() === 'Show all') await page.click('[data-card-toggle]');
+  await page.fill('[data-id="l12-c6q"] .vb-input', 'ff02::1:ff00:20');
+  await page.click('[data-id="l12-c6q"] .vb-check-btn');
+  assert.match(await page.textContent('[data-id="l12-c6q"] .vb-feedback'), /Correct\./);
 
   assert.deepEqual(remote, [], 'no network request leaves the app');
   assert.deepEqual(page.problems, [], page.problems.join(' | '));
