@@ -3,12 +3,12 @@
   "order": 120,
   "title": "Raspberry Pi: Beginner to Pro",
   "pathway": "Hardware",
-  "summary": "Set up a Raspberry Pi headless, wire it safely, run real services, build a home lab and sensor, and make it reliable enough to leave running for years.",
+  "summary": "Set up a headless Raspberry Pi, manage systemd services, protect SD storage, receive ESP32 room-sensor readings on a local Mosquitto broker and dashboard, rehearse backup/restore, and isolate the Pi on your LAN.",
   "outcomes": [
-    "Choose a model and set up a Pi without a monitor",
-    "Wire GPIO safely and control it from Python",
-    "Run, secure and back up services on a Pi",
-    "Design a Pi deployment that survives power loss, bad SD cards and neglect"
+    "Choose the right Pi model and power supply, and set up a board headless with SSH keys",
+    "Wire safe 3.3 V GPIO circuits and run services cleanly under systemd with journalctl logging",
+    "Protect microSD health, run a local Mosquitto MQTT broker, and build a live-vs-stale room-sensor dashboard from bundled or live readings",
+    "Back up and restore configs and data onto a clean target, isolate the Pi on your LAN with UFW, and hand off to Homelab"
   ],
   "prerequisites": [
     "Linux: Beginner to Pro, lessons 1 to 3 recommended"

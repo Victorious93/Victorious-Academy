@@ -137,10 +137,10 @@ test('the eleven older tracks keep their deeper content (500+ words, 7+ question
 test('Raspberry Pi and ESP32 tracks are complete and linked to the core embedded lessons', () => {
   for (const id of ['raspberry-pi', 'esp32']) {
     const t = tracks.find(x => x.id === id);
-    assert.equal(t.lessons.length, id === 'esp32' ? 12 : 7, id);
+    assert.equal(t.lessons.length, 12, id);
     assert.ok(t.core.some(c => c.lesson >= 49 && c.lesson <= 54), `${id}: links core embedded lessons`);
     for (const l of t.lessons) {
-      assert.ok(l.quiz.length >= (id === 'esp32' && l.n >= 8 ? 5 : 6), `${id}/${l.n}: questions`);
+      assert.ok(l.quiz.length >= (l.n >= 8 ? 5 : 6), `${id}/${l.n}: questions`);
       if (l.format === 'cards') {
         assert.ok(l.readingWords >= 300 && l.readingWords <= 500, `${id}/${l.n}: card readingWords ${l.readingWords} must be 300-500`);
         assert.ok(l.body.includes('data-type="microcheck"'), `${id}/${l.n}: inline microcheck`);
@@ -290,4 +290,33 @@ test('Phase 1 ESP32 Room Sensor: lessons 2-3 and 8-12 use card view, new lessons
   assert.equal(esp.finalExam.length, 24);
   assert.match(esp.lab.body, /desk-checked \/ simulated, not verified on physical ESP32 hardware/);
   assert.match(esp.lab.body, /Answer key/);
+});
+
+test('Phase 1 Raspberry Pi track has 12 lessons, card-format headless/systemd/dashboard lessons, mixed quizzes, and 24-question exam', () => {
+  const pi = tracks.find(t => t.id === 'raspberry-pi');
+  assert.ok(pi, 'raspberry-pi track exists');
+  assert.equal(pi.lessons.length, 12);
+  assert.equal(pi.finalExam.length, 24);
+  const cardNums = [2, 4, 8, 9, 10, 11, 12];
+  const seenTypes = new Set();
+  for (const n of cardNums) {
+    const l = pi.lessons.find(x => x.n === n);
+    assert.ok(l, `raspberry-pi/${n} exists`);
+    assert.equal(l.format, 'cards', `raspberry-pi/${n} uses card format`);
+    const blocks = parseVBlocksFromHtml(l.html);
+    assert.ok(blocks.length >= 4, `raspberry-pi/${n} has >= 4 vblocks`);
+    assert.ok(blocks.filter(b => b.type === 'microcheck').length >= 2, `raspberry-pi/${n} has >= 2 microchecks`);
+    assert.ok(blocks.every(b => BLOCK_TYPES.includes(b.type)), `raspberry-pi/${n} uses known block types`);
+    for (const q of l.quiz) seenTypes.add(q.type || 'single');
+  }
+  for (const n of [8, 9, 10, 11, 12]) {
+    const l = pi.lessons.find(x => x.n === n);
+    assert.equal(l.tier, 'Pro', `raspberry-pi/${n} tier is Pro`);
+    assert.equal(l.quiz.length, 5, `raspberry-pi/${n} has 5 quiz questions`);
+  }
+  for (const qt of ['single', 'multi', 'order', 'typed']) {
+    assert.ok(seenTypes.has(qt), `raspberry-pi card lessons use quiz type ${qt}`);
+  }
+  assert.match(pi.lab.body, /Evidence label: desk-checked \/ simulated/);
+  assert.match(pi.lab.body, /Answer key/);
 });
