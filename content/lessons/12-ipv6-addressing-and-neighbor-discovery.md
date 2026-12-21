@@ -4,6 +4,9 @@
   "title": "IPv6 addressing and neighbor discovery",
   "level": 2,
   "visual": null,
+  "format": "cards",
+  "hook": "Expand and compress IPv6 addresses, and explain link-local addresses, router advertisements and neighbor discovery.",
+  "evidence": "desk-checked",
   "references": [
     "S08",
     "S22",
@@ -78,65 +81,115 @@
 }
 ---
 
-## Learn
+## IPv6 has no broadcast. So how does a host find its neighbors?
 
-Expand and compress IPv6 addresses. Explain link-local addresses, router advertisements and neighbor discovery. Avoid transferring IPv4 broadcast assumptions to IPv6.
+**You'll learn** to expand and compress IPv6 addresses, explain link-local addresses, router advertisements and neighbor discovery, and avoid carrying IPv4 broadcast habits into IPv6.
 
-## Make room for another address family
+## Try it: compress an address
 
-IPv6 addresses have 128 bits, written as hexadecimal groups separated by colons. Leading zeroes in a group can be omitted, and one run of zero groups can be compressed with `::`. Only one such compression can appear in an address. 2001:db8:10::10 is an example from the reserved documentation prefix 2001:db8::/32.
+::: {.vblock data-type="predict" data-id="l12-c2"}
+**Predict:** What is the compressed form of 2001:0db8:0000:0000:0000:0000:0000:0020?
 
-An interface can carry link-local and other IPv6 addresses simultaneously. Link-local addresses use fe80::/10 and need a scope or interface when that is ambiguous. A /64 is the normal subnet size for many SLAAC-enabled LANs; point-to-point and host-route designs can use other prefix lengths. Do not derive a universal IPv6 host-count rule from IPv4's network-and-broadcast subtraction.
+- 2001:db8::20
+- 2001:db8:0:0::0:20
+- 2001:db8::2::20
 
-IPv6 has no broadcast. Neighbor Discovery uses ICMPv6 and multicast for functions such as discovering routers and link-layer neighbors. Router Advertisements communicate router and prefix information. SLAAC allows hosts to form addresses from advertised information and perform Duplicate Address Detection. DHCPv6 is another configuration mechanism, but default-router discovery ordinarily comes from Router Advertisements rather than DHCPv6.
+```json
+{"answer":0,"why":"Drop leading zeros in each group and replace the one run of all-zero groups with ::. An address can use :: only once, so 2001:db8::2::20 is not valid."}
+```
+:::
 
-IPv6 routers do not fragment forwarded packets. Path MTU behavior and ICMPv6 Packet Too Big messages matter. A blanket ICMPv6 block can break normal operation. Dual stack means operating IPv4 and IPv6 together, including policy, DNS, monitoring and tests for both. Enabling an address family without observing it creates a blind spot.
+## Writing IPv6 addresses
+
+IPv6 addresses have **128 bits**, written as hexadecimal groups separated by colons. 2001:db8:10::10 is an example from the reserved documentation prefix 2001:db8::/32.
+
+2001:db8:0:1::ab expands to 2001:0db8:0000:0001:0000:0000:0000:00ab.
+
+A /64 is the normal subnet size for many SLAAC-enabled LANs, which is 18,446,744,073,709,551,616 addresses. The large subnet makes automatic addressing simple. Do not derive an IPv6 host-count rule from IPv4's network-and-broadcast subtraction.
+
+**Takeaway:** Use `::` only once in an address.
+
+::: {.vblock data-type="microcheck" data-id="l12-c3q"}
+Type the compressed form of 2001:0db8:0000:0000:0000:0000:0000:0001.
+
+```json
+{"type":"typed","answer":["2001:db8::1"],"explanation":"Dropping leading zeros and replacing the run of zero groups with :: turns 2001:0db8:0000:0000:0000:0000:0000:0001 into 2001:db8::1."}
+```
+:::
 
 ## Address types you will meet
 
-| Range | Purpose |
-|---|---|
-| ::1/128 | Loopback, the IPv6 equivalent of 127.0.0.1 |
-| ::/128 | The unspecified address, used before an interface has an address |
-| fe80::/10 | Link-local addresses, valid only on one link |
-| 2000::/3 | Global unicast: the space from which public addresses are currently allocated |
-| fc00::/7 | Unique local addresses (in practice fd00::/8), the IPv6 counterpart of private space (reference S155) |
-| ff00::/8 | Multicast |
-| 2001:db8::/32 | Documentation examples (reference S156) |
+::: {.vblock data-type="compare" data-id="l12-c4"}
+- **Loopback:** ::1/128.
+- **Link-local:** fe80::/10, valid on one link.
+- **Global unicast:** 2000::/3.
+- **Unique local:** fc00::/7, in practice fd00::/8.
+- **Multicast:** ff00::/8.
+- **Documentation:** 2001:db8::/32.
 
-The addressing architecture in RFC 4291 (reference S154) defines these. A LAN usually gets a /64, which is 18,446,744,073,709,551,616 addresses. Nothing is wasted on purpose by that: the large subnet makes automatic addressing simple.
+```json
+{"items":[{"name":"Loopback","summary":"::1/128, the IPv6 equivalent of 127.0.0.1.","specs":{"Also":"::/128 is the unspecified address, used before an interface has an address"},"bestFor":"Reaching the host itself"},{"name":"Link-local","summary":"fe80::/10, valid only on one link.","specs":{"Scope":"Needs a scope or interface when ambiguous, as in ping -6 fe80::1%eth0"},"bestFor":"The first address a host forms, and the default route's next hop"},{"name":"Global unicast","summary":"2000::/3, the space from which public addresses are currently allocated.","specs":{"Formed by":"SLAAC from an advertised /64 prefix, or other configuration"},"bestFor":"Reaching beyond the local link"},{"name":"Unique local","summary":"fc00::/7 (in practice fd00::/8), the IPv6 counterpart of private space.","specs":{"Public":"No"},"bestFor":"Private IPv6 addressing"},{"name":"Multicast and documentation","summary":"ff00::/8 is multicast; 2001:db8::/32 is for documentation examples.","specs":{"ff02::1":"All nodes on the link","ff02::2":"All routers on the link"},"bestFor":"Neighbor Discovery groups and written examples"}]}
+```
+:::
 
-## How a host forms its addresses
+An interface can carry link-local and other IPv6 addresses at the same time.
 
-With SLAAC a host combines the /64 prefix from a Router Advertisement with a 64-bit interface identifier it generates itself. Many systems produce stable random identifiers or short-lived temporary ones rather than deriving them from the MAC address, so the same device can hold several addresses at once. Before it uses an address the host performs Duplicate Address Detection by sending a Neighbor Solicitation for it. Router Advertisements also carry two flags: one tells the host to use DHCPv6 for addresses, and the other tells it to use DHCPv6 only for other settings such as resolver addresses.
+## How a host gets configured
 
-## The Neighbor Discovery messages
+::: {.vblock data-type="steps" data-id="l12-c5"}
+1. Form a link-local address and check it with Duplicate Address Detection.
+2. Send a Router Solicitation to ff02::2.
+3. Receive a Router Advertisement with the prefix.
+4. Form a global address and check it for duplicates.
+5. Add a default route via the router's link-local address.
 
-Neighbor Discovery (reference S22) uses five ICMPv6 message types: Router Solicitation (133), Router Advertisement (134), Neighbor Solicitation (135), Neighbor Advertisement (136) and Redirect (137). Where IPv4 broadcasts an ARP request to everyone, IPv6 sends a Neighbor Solicitation to a solicited-node multicast address formed from the last 24 bits of the target. For 2001:db8:10::10 that address is ff02::1:ff00:10, so only hosts whose addresses end in the same 24 bits need to process it. Two further multicast groups are worth remembering: ff02::1 reaches all nodes on the link and ff02::2 reaches all routers.
+```json
+{"steps":[{"title":"1. Link-local first","detail":"The host forms a link-local address in fe80::/10 and checks it with Duplicate Address Detection by sending a Neighbor Solicitation for it."},{"title":"2. Ask for a router","detail":"It sends a Router Solicitation to ff02::2 so it need not wait for the next periodic advertisement."},{"title":"3. Router Advertisement","detail":"A router answers with a Router Advertisement carrying the prefix, for example 2001:db8:10::/64."},{"title":"4. Global address","detail":"With SLAAC the host combines the /64 prefix with a 64-bit interface identifier it generates itself, often stable random or temporary, then checks for duplicates."},{"title":"5. Default route","detail":"The next hop is the router's link-local address, taken from the advertisement's source. That is why ip -6 route often shows default via fe80::..."}]}
+```
+:::
 
-## Writing and reading addresses
+Router Advertisements carry two flags: one says use DHCPv6 for addresses, the other says use DHCPv6 only for other settings such as resolver addresses. Default-router discovery ordinarily comes from Router Advertisements, not DHCPv6.
 
-Drop leading zeros in each group and replace one run of all-zero groups with `::`, using it only once. The address 2001:0db8:0000:0000:0000:0000:0000:0001 becomes 2001:db8::1, and 2001:db8:0:1::ab expands to 2001:0db8:0000:0001:0000:0000:0000:00ab. When an address is link-local, add the interface to say which link you mean, as in `ping -6 fe80::1%eth0`. The smallest MTU an IPv6 link must support is 1,280 bytes (reference S08), so a path that cannot carry that is not usable for IPv6.
+## Neighbor Discovery without broadcast
 
-## Testing both families
+IPv6 has no broadcast. Neighbor Discovery uses ICMPv6 and multicast, with five message types: Router Solicitation (133), Router Advertisement (134), Neighbor Solicitation (135), Neighbor Advertisement (136) and Redirect (137).
 
-A dual-stack host has two independent paths to most services. Test them separately: `ping -4` and `ping -6`, `curl -4` and `curl -6`, `ip route get` and `ip -6 route get`. A site that loads over IPv4 and hangs over IPv6, or the reverse, shows up as slow or inconsistent browsing because the client tries both. When only one family fails, the fault is in the routing, filtering or neighbor state of that family.
+Instead of broadcasting, IPv6 sends a Neighbor Solicitation to a **solicited-node multicast** address formed from the last 24 bits of the target. For 2001:db8:10::10 that is ff02::1:ff00:10.
 
-## Worked example
+IPv6 routers do not fragment forwarded packets, so Packet Too Big messages matter. The smallest MTU an IPv6 link must support is 1,280 bytes.
 
-The client has 2001:db8:10::10/64 and gateway 2001:db8:10::1 in the isolated lab. The server is on 2001:db8:20::/64. The route needs an IPv6-capable forwarding path and an IPv6 response route. A working IPv4 ping tells you nothing conclusive about this separate path.
+::: {.vblock data-type="microcheck" data-id="l12-c6q"}
+What is the solicited-node multicast address for 2001:db8:10::20?
 
-A host joins a LAN and goes through the following steps, which you can follow in a capture. It first forms a link-local address in fe80::/10 and checks it with Duplicate Address Detection. It then sends a Router Solicitation to ff02::2 so that it does not have to wait for the next periodic advertisement. A router answers with a Router Advertisement that carries the prefix, here 2001:db8:10::/64. The host forms a global address from that prefix, checks it for duplicates and adds a default route. The next hop of that default route is the router's link-local address, taken from the source of the advertisement, not a global address. This is why `ip -6 route` often shows `default via fe80::...` and why a missing link-local scope can make an otherwise correct gateway fail to resolve.
+```json
+{"type":"typed","answer":["ff02::1:ff00:20"],"explanation":"The solicited-node address is formed from the last 24 bits of the target, so 2001:db8:10::20 gives ff02::1:ff00:20."}
+```
+:::
 
-## Practice
+## Lab: test both families
 
-Expand 2001:db8:0:1::ab to eight groups: 2001:0db8:0000:0001:0000:0000:0000:00ab. Inspect `ip -6 address`, `ip -6 route` and `ip -6 neigh`. Use the namespace lab's static IPv6 configuration to avoid changing your actual LAN advertisements.
+A dual-stack host has two independent paths.
 
-Compress 2001:0db8:0000:0000:0000:0000:0000:0020 and write the solicited-node multicast address for 2001:db8:10::20. Answer: 2001:db8::20 and ff02::1:ff00:20. List the addresses on an IPv6-capable host with `ip -6 address` and identify each one as loopback, link-local, global unicast or unique local. Do not publish real global addresses from your network.
+Test them separately: `ping -4` and `ping -6`, `curl -4` and `curl -6`, `ip route get` and `ip -6 route get`. Inspect `ip -6 address`, `ip -6 route` and `ip -6 neigh` in the namespace lab. Do not publish real global addresses.
 
-## Common mistake
+In the isolated lab, the client has 2001:db8:10::10/64 and gateway 2001:db8:10::1; the server is on 2001:db8:20::/64. A working IPv4 ping tells you nothing conclusive about this separate path.
 
-Treating IPv6 as IPv4 with longer addresses. Two errors follow from it. The first is blocking all ICMPv6 because "ping is filtered": Neighbor Discovery, Router Advertisements and Packet Too Big messages are all ICMPv6, so a blanket block breaks address resolution and path MTU discovery, not just ping. The second is applying IPv4 habits to subnet size, such as subtracting a broadcast address or shrinking a LAN prefix to save space. Most LANs should simply use a /64.
+## Common mistake → Quick fix
+
+**Mistake:** Treating IPv6 as IPv4 with longer addresses, such as blocking all ICMPv6 or shrinking a LAN prefix.
+
+**Quick fix:** Neighbor Discovery, Router Advertisements and Packet Too Big are ICMPv6, so allow what they need. Most LANs should simply use a /64.
+
+## Cheat sheet
+
+::: {.vblock data-type="cheatsheet" data-id="l12-c9"}
+- **128 bits**, hex groups; `::` compresses one run of zero groups, only once.
+- **Link-local:** fe80::/10. **Loopback:** ::1/128. **Documentation:** 2001:db8::/32.
+- **No broadcast:** Neighbor Discovery uses ICMPv6 multicast (types 133–137).
+- **Solicited-node:** ff02::1:ff00: + last 24 bits of the target.
+- **Default route next hop:** the router's link-local address.
+- **Minimum IPv6 MTU:** 1,280 bytes.
+:::
 
 ## Level 2 gate
 
