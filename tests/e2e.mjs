@@ -1005,6 +1005,8 @@ await check('lesson diagrams: animated, keyboard usable, text fallback, reduced 
   assert.equal(await page.locator('.vd-stage .vd-off').count(), 0);
   await page.screenshot({ path: join(shots, 'diagram-lesson-05.png'), fullPage: false });
   await go(page, '#lesson/18');
+  // Lesson 18 is card format now; a remembered card view hides the diagram's card, so switch to Show all.
+  if ((await page.textContent('[data-card-toggle]')).trim() === 'Show all') await page.click('[data-card-toggle]');
   await page.waitForSelector('.vdiagram[data-enhanced="true"] .vd-step');
   assert.equal(await page.locator('.vd-step.vd-message').count(), 6);
   assert.deepEqual(await page.locator('.vd-party').allTextContents(), ['Client', 'Server 192.0.2.1']);
@@ -1281,6 +1283,53 @@ await check('rewrite wave 1 batch 2 (core lessons 7-12): card view, widgets, les
   await page.fill('[data-id="l12-c6q"] .vb-input', 'ff02::1:ff00:20');
   await page.click('[data-id="l12-c6q"] .vb-check-btn');
   assert.match(await page.textContent('[data-id="l12-c6q"] .vb-feedback'), /Correct\./);
+
+  assert.deepEqual(remote, [], 'no network request leaves the app');
+  assert.deepEqual(page.problems, [], page.problems.join(' | '));
+  await page.context().close();
+});
+
+await check('rewrite wave 1 batch 3 (core lessons 13-18, Level 3): card view, widgets, lesson 18 DHCP diagram, level gate, and intact end quizzes', async () => {
+  const page = await newPage({ viewport: { width: 390, height: 844 } });
+  const remote = [];
+  page.on('request', r => { if (!r.url().startsWith(base) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) remote.push(r.url()); });
+  const showAll = async () => { if ((await page.textContent('[data-card-toggle]')).trim() === 'Show all') await page.click('[data-card-toggle]'); };
+  const quizCounts = { 13: 8, 14: 8, 15: 8, 16: 8, 17: 9, 18: 9 };
+  for (const id of [13, 14, 15, 16, 17, 18]) {
+    await go(page, 'lesson/' + id);
+    await page.waitForSelector('.card-bar');
+    assert.equal(await page.locator(`form[data-quiz="${id}"] fieldset.question`).count(), quizCounts[id], `lesson ${id} keeps its ${quizCounts[id]}-question end quiz`);
+  }
+
+  // Lesson 13: predict grades, and the learn/flood/relearn steps widget renders
+  await go(page, 'lesson/13');
+  await showAll();
+  await page.click('[data-id="l13-c2"] .vb-choice[data-opt="1"]');
+  assert.match(await page.textContent('[data-id="l13-c2"] .vb-feedback'), /floods the frame/);
+  assert.ok((await page.locator('[data-id="l13-c7"] .vb-step-pill').count()) === 4, 'lesson 13 steps widget has 4 steps');
+
+  // Lesson 14: fault-finder finds the dropped VLAN 30 on the trunk
+  await go(page, 'lesson/14');
+  await showAll();
+  await page.click('[data-id="l14-c7"] .vb-choice[data-opt="0"]');
+  assert.match(await page.textContent('[data-id="l14-c7"] .vb-feedback'), /Found it\./);
+
+  // Lesson 15: single-flow bond microcheck
+  await go(page, 'lesson/15');
+  await showAll();
+  await page.click('[data-id="l15-c6q"] .vb-radio input[value="1"]');
+  await page.click('[data-id="l15-c6q"] .vb-check-btn');
+  assert.match(await page.textContent('[data-id="l15-c6q"] .vb-feedback'), /Correct\./);
+
+  // Lesson 18: typed T1 microcheck (14,400), animated DHCP diagram and the Level 3 gate stay
+  await go(page, 'lesson/18');
+  await showAll();
+  await page.fill('[data-id="l18-c4q"] .vb-input', '14400');
+  await page.click('[data-id="l18-c4q"] .vb-check-btn');
+  assert.match(await page.textContent('[data-id="l18-c4q"] .vb-feedback'), /Correct\./);
+  await page.waitForSelector('.vdiagram[data-kind="exchange"][data-enhanced="true"] .vd-step');
+  assert.equal(await page.locator('.vd-step.vd-message').count(), 6, 'lesson 18 keeps its six-frame animated DHCP diagram');
+  assert.ok(await page.getByRole('heading', { name: 'Level 3 gate' }).count() === 1, 'lesson 18 keeps the Level 3 gate');
 
   assert.deepEqual(remote, [], 'no network request leaves the app');
   assert.deepEqual(page.problems, [], page.problems.join(' | '));
