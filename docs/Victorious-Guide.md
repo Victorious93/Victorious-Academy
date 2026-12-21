@@ -12,7 +12,7 @@ The home screen (PR #42) opens with **Build something that works.**, with **Star
 
 Lesson 22 has an interactive Konva NAT lab diagram (web/natlab.mjs); see "Lesson 22 interactive NAT lab (Konva)" below.
 
-**Counts on main [Certain]** (npm run assemble: "28 tracks (189 track lessons), 72 core lessons (88,503 words), 24 labs, 643 questions, 132 glossary terms", counted from build/course/course.json): 72 core lessons; 24 labs; 643 core questions = 613 lesson quiz questions + 30 final assessment questions; 28 tracks with 189 track lessons; 1,285 track lesson quiz questions and 472 track final assessment questions (1,757 track questions in all).
+**Counts on main [Certain]** (npm run assemble: "28 tracks (189 track lessons), 72 core lessons (87,984 words), 24 labs, 643 questions, 132 glossary terms", counted from build/course/course.json): 72 core lessons; 24 labs; 643 core questions = 613 lesson quiz questions + 30 final assessment questions; 28 tracks with 189 track lessons; 1,285 track lesson quiz questions and 472 track final assessment questions (1,757 track questions in all).
 
 
 ## 1. Status
