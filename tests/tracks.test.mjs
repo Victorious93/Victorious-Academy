@@ -8,6 +8,7 @@ import { sanitizeTrackState, freshTrackState } from '../web/tracks.mjs';
 import { search } from '../web/search.mjs';
 import { buildCards, buildSession, summarize, review, mulberry32 } from '../web/srs.mjs';
 import { freshProgress, sanitizeProgress } from '../web/core.mjs';
+import { parseVBlocksFromHtml, countReadingWords, BLOCK_TYPES } from '../web/blocks.mjs';
 
 const content = join(dirname(fileURLToPath(import.meta.url)), '..', 'content');
 const { course, problems } = buildCourse(content);
@@ -37,27 +38,41 @@ test('every track climbs from an early tier to a later one with real depth', () 
       : ['## Learn', '## Practice', '## Common mistake'];
     for (const l of t.lessons) {
       assert.ok(l.words >= 280, `${t.id}/${l.n}: ${l.words} words`);
-      if (handsOn) assert.ok(l.words <= 550, `${t.id}/${l.n}: keep hands-on lessons concise (${l.words} words)`);
       assert.ok(l.quiz.length >= 5, `${t.id}/${l.n}: quiz size`);
       if (l.format === 'cards') {
+        assert.ok(l.readingWords >= 300 && l.readingWords <= 500, `${t.id}/${l.n}: readingWords ${l.readingWords} in 300-500`);
+        for (const card of l.body.split(/\n(?=## )/)) {
+          assert.ok(countReadingWords(card) <= 120, `${t.id}/${l.n} card "${card.split('\n')[0]}" exceeds 120 words`);
+        }
         assert.ok(l.body.includes('## Common mistake'), `${t.id}/${l.n}: ## Common mistake`);
         assert.ok(l.body.includes('data-type="microcheck"'), `${t.id}/${l.n}: microcheck`);
       } else {
+        if (handsOn) assert.ok(l.words <= 550, `${t.id}/${l.n}: keep hands-on lessons concise (${l.words} words)`);
         for (const h of headings) assert.ok(l.body.includes(h), `${t.id}/${l.n}: ${h}`);
       }
     }
   }
 });
 
-test('hands-on electronics starter track embeds the interactive LED lab and uses mixed question types', () => {
+test('Phase 1 Electronics & PCB track has 15 card-format lessons, circuit-lab embeds, KiCad 10.0 coverage, and mixed quizzes', () => {
   const elec = tracks.find(t => t.id === 'electronics');
   assert.ok(elec, 'electronics track exists');
-  assert.equal(elec.lessons.length, 3);
+  assert.equal(elec.lessons.length, 15);
+  assert.equal(elec.finalExam.length, 20);
   const seenTypes = new Set();
   for (const l of elec.lessons) {
-    assert.ok(l.html.includes('data-embed="status-led"'), `electronics/${l.n} embeds status LED lab`);
+    assert.equal(l.format, 'cards', `electronics/${l.n} uses card format`);
+    const blocks = parseVBlocksFromHtml(l.html);
+    assert.ok(blocks.length >= 4, `electronics/${l.n} has >= 4 vblocks`);
+    assert.ok(blocks.filter(b => b.type === 'microcheck').length >= 2, `electronics/${l.n} has >= 2 microchecks`);
+    assert.ok(blocks.every(b => BLOCK_TYPES.includes(b.type)), `electronics/${l.n} uses known block types`);
+    if (l.n <= 3) {
+      assert.ok(blocks.some(b => b.type === 'circuit-lab'), `electronics/${l.n} embeds circuit-lab vblock`);
+      assert.equal(l.quiz.length, 5, `electronics/${l.n} preserves exact 5-question quiz`);
+    }
     for (const q of l.quiz) seenTypes.add(q.type ?? 'single');
   }
+  assert.ok(elec.lessons.some(l => /KiCad 10\.0/.test(l.body)), 'electronics track targets KiCad 10.0');
   for (const t of ['single', 'multi', 'order', 'typed']) assert.ok(seenTypes.has(t), `missing question type: ${t}`);
 });
 

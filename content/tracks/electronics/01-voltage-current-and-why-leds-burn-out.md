@@ -3,6 +3,13 @@
   "id": 1,
   "title": "Voltage, Current, and Why LEDs Burn Out",
   "tier": "Beginner",
+  "format": "cards",
+  "hook": "Test a live 3.3 V LED circuit to see voltage, current, and resistance in action.",
+  "evidence": "simulated",
+  "references": [
+    "S401",
+    "S403"
+  ],
   "quiz": [
     {
       "question": "In the 3.3 V status LED lab with a 330 Ω resistor and a closed switch, about how much current flows through the LED?",
@@ -63,37 +70,87 @@
 }
 ---
 
-## In plain words
+## Why a bare LED pops in a split second
 
-**Voltage** is electrical push (volts, V). **Current** is how much charge flows through the wire (milliamps, mA). A **resistor** (ohms, Ω) is the speed limit that keeps an LED from drinking too much current and burning out.
+**Voltage** (V) is electrical push. **Current** (mA) is how much charge flows. A **resistor** (Ω) is the speed limit that stops an LED from drinking too much current.
 
-## Try it first
+**You'll learn** how all three work together in one series loop—without touching real hardware.
 
-Use the live circuit below before reading any theory. You can also [open the standalone LED lab](#labs/status-led).
+## Try it first: change the resistor and break the loop
 
-1. Leave the resistor at **330 Ω** and check the current readout.
-2. Switch the resistor to **1 kΩ** (1,000 Ω). Watch what happens to the current.
-3. Uncheck **Return path connected** and check both the current and the LED.
+Test the live 3.3 V circuit below before reading any rules. Switch from **330 Ω** to **1 kΩ**, then uncheck **Return path connected**.
 
-<div class="led-embed" data-embed="status-led"></div>
+::: {.vblock data-type="circuit-lab" data-id="el1-lab"}
+Interactive 3.3 V status LED lab: 330 Ω gives 3.9 mA, 1 kΩ gives 1.3 mA, and opening the return path drops current to 0.0 mA.
+:::
 
-## How it works
+## What just happened inside the loop
 
-This circuit is one continuous **series loop**:
+The circuit is one continuous **series loop**:
 
 `3.3 V supply → resistor → LED anode (+) → LED cathode (−) → switch → return`
 
-- **Why the LED needs a resistor:** A red LED takes about **2.0 V** to turn on. Once it conducts, it acts almost like a short wire—it will not limit its own current. Without a resistor in series, current spikes and fries the LED (or the microcontroller pin driving it).
-- **What the resistor does:** The resistor takes the leftover voltage (**3.3 V − 2.0 V = 1.3 V**) and sets the current.
-  - At **330 Ω**, current is **3.9 mA**—bright enough to see and well below a typical 20 mA LED maximum.
-  - At **1 kΩ**, resistance is roughly 3× larger, so current drops to **1.3 mA**—still on, just dimmer.
+A red LED takes about **2.0 V** to turn on. Once it conducts, it acts almost like a short wire and will not limit its own current. The resistor absorbs the leftover **1.3 V** (`3.3 − 2.0`) and caps the flow.
+
+**Takeaway:** Never connect a bare LED straight across a power rail—always put a resistor in series.
+
+::: {.vblock data-type="microcheck" data-id="el1-c3q"}
+What happens when you switch the series resistor from 330 Ω to 1 kΩ while the loop stays closed?
+
+- Current rises to 13 mA
+- Current drops from 3.9 mA to 1.3 mA and the LED dims
+- Current drops to 0.0 mA
+
+```json
+{"answer": 1, "explanation": "A larger resistance limits current further: 1.3 V / 1000 Ω = 1.3 mA."}
+```
+:::
+
+## Voltage without a closed loop
+
+When you uncheck **Return path connected**, the 3.3 V supply is still live, yet the readout drops to `0.0 mA · LED off`.
+
+Think of a garden hose with a kinked valve: water pressure is still waiting at the faucet, but zero water flows until the path opens back to the drain.
+
+**Takeaway:** Voltage can sit at a supply pin with zero current flowing if the return loop is open.
+
+::: {.vblock data-type="predict" data-id="el1-c4p"}
+You double the resistor value in a closed 3.3 V red LED circuit while keeping the supply fixed. What happens to the current?
+
+- It roughly doubles
+- It stays the same
+- It roughly halves
+
+```json
+{"answer": 2, "why": "Current equals voltage across the resistor divided by resistance (I = V_R / R), so doubling R cuts current in half."}
+```
+:::
 
 ## Break it & fix it
 
-- **Break it:** Uncheck **Return path connected**. The readout drops to `Open return · 0.0 mA · LED off`.
-- **What just happened:** The 3.3 V supply is still live, but breaking the return wire stops current everywhere in the loop at once.
-- **Fix it:** Check **Return path connected** again. Current immediately returns to **3.9 mA** (at 330 Ω) and the LED lights back up.
+In the simulator above, opening the return switch breaks the entire loop at once. Closing it restores **3.9 mA** at 330 Ω immediately.
 
-## Going deeper
+**If you want real parts (optional):** a solderless breadboard, a red 5 mm LED, 330 Ω and 1 kΩ resistors, and a 3.3 V or 5 V USB/battery supply. Keep power at **≤ 5 V DC** and never touch mains AC. Everything here works 100% offline without parts.
 
-Real LEDs vary by color and part number—a red 5 mm indicator LED typically has a forward drop (**V_f**) around 1.8–2.2 V and a max continuous current around 20 mA, while blue or white LEDs often drop 3.0–3.3 V. The interactive lab fixes the supply at 3.3 V and the red LED drop at 2.0 V so you can test the math cleanly before touching real hardware.
+::: {.vblock data-type="microcheck" data-id="el1-c5q"}
+In the 3.3 V lab with a 2.0 V red LED and a 330 Ω resistor, how many milliamps flow when the switch is closed?
+
+```json
+{"type": "typed", "answer": ["3.9"], "numeric": true, "tolerance": 0.1, "explanation": "(3.3 V − 2.0 V) / 330 Ω ≈ 0.00394 A, or 3.9 mA."}
+```
+:::
+
+## Common mistake → Quick fix
+
+**Mistake:** Testing a loose LED straight across a 3.3 V or 5 V supply "just for a second."
+
+**Quick fix:** Put a 330 Ω to 1 kΩ resistor in series every time before turning power on.
+
+## Cheat sheet
+
+::: {.vblock data-type="cheatsheet" data-id="el1-c7"}
+- **Voltage (V):** push; **Current (mA):** flow; **Resistance (Ω):** speed limit.
+- **Red LED drop:** ~2.0 V; resistor drops the rest (`3.3 − 2.0 = 1.3 V`).
+- **3.3 V lab:** 330 Ω → **3.9 mA**; 1 kΩ → **1.3 mA**; open return → **0.0 mA**.
+- **Safety:** ≤ 5 V DC only; never wire a bare LED directly across power rails.
+:::

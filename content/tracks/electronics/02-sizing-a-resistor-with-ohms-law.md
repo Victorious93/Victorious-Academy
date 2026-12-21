@@ -3,6 +3,12 @@
   "id": 2,
   "title": "Sizing a Resistor with Ohm's Law",
   "tier": "Beginner",
+  "format": "cards",
+  "hook": "Calculate the right series resistor for 3.3 V and 5 V rails before turning power on.",
+  "evidence": "simulated",
+  "references": [
+    "S401"
+  ],
   "quiz": [
     {
       "question": "A 5.0 V supply drives a red LED with a 2.0 V forward drop through a 330 Ω resistor. About how many milliamps (mA) flow?",
@@ -60,40 +66,95 @@
 }
 ---
 
-## In plain words
+## Pick the resistor before you power up
 
-To pick a safe resistor for an LED, subtract the LED's voltage drop from your supply voltage, then divide by the current you want. That single two-step move is Ohm's law doing real work.
+Guessing a resistor value wastes parts or cooks a microcontroller pin. **Ohm's law** lets you calculate the exact current in ten seconds before anything gets powered.
 
-## Try it first
+**You'll learn** the four-step formula for sizing an LED resistor on both 3.3 V and 5.0 V rails.
 
-Make a prediction before you click: in the 3.3 V lab below, **1 kΩ** is roughly **3×** larger than **330 Ω**. What should happen to the current when you switch from 330 Ω to 1 kΩ? Test your guess right now (or [open the standalone LED lab](#labs/status-led)).
+## Try it first: predict before you switch
 
-<div class="led-embed" data-embed="status-led"></div>
+Use the live lab below to confirm **3.9 mA** at 330 Ω and **1.3 mA** at 1 kΩ, then predict what changes on a 5.0 V supply.
 
-## How it works
+::: {.vblock data-type="circuit-lab" data-id="el2-lab"}
+Interactive 3.3 V status LED lab: compare 330 Ω (3.9 mA) and 1 kΩ (1.3 mA) on a 3.3 V rail.
+:::
 
-Ohm's law connects voltage (**V**), current (**I** in amps), and resistance (**R** in ohms):
+::: {.vblock data-type="predict" data-id="el2-c2p"}
+You move the same 2.0 V red LED and 330 Ω resistor from a 3.3 V supply to a 5.0 V supply. What happens to the current?
 
-`I = V_R / R` and `R = V_R / I`
+- It stays at 3.9 mA
+- It rises to about 9.1 mA
+- It drops to 1.3 mA
 
-Here is the three-step recipe for any series LED:
+```json
+{"answer": 1, "why": "At 5.0 V, the resistor must drop 5.0 − 2.0 = 3.0 V. By Ohm's law, 3.0 V / 330 Ω ≈ 9.1 mA."}
+```
+:::
 
-1. **Find the voltage across the resistor:** `V_R = V_supply − V_f`
-   - In our 3.3 V lab with a 2.0 V red LED: `V_R = 3.3 − 2.0 = 1.3 V`.
-2. **Divide by resistance to check current:**
-   - With **330 Ω**: `1.3 V / 330 Ω ≈ 0.00394 A = 3.9 mA`.
-   - With **1 kΩ**: `1.3 V / 1000 Ω = 0.0013 A = 1.3 mA`—right on your 1/3 prediction.
-3. **Try the same recipe on a 5.0 V rail** (common on USB power and many dev boards):
-   - `V_R = 5.0 − 2.0 = 3.0 V`.
-   - With **330 Ω**: `3.0 / 330 ≈ 9.1 mA` (bright and safe).
-   - With **1 kΩ**: `3.0 / 1000 = 3.0 mA` (gentle indicator glow).
+## Ohm's law in four steps
 
-## Break it & fix it
+Ohm's law links voltage, current, and resistance: **V = I × R** (or **I = V / R**, **R = V / I**). Always use the voltage **across the resistor**, not the raw supply voltage.
 
-- **Break it (too dim):** Set the lab to **1 kΩ**. At **1.3 mA**, a status LED works in a dark room, but it looks weak in daylight.
-- **Break it (too hot, on paper):** Suppose someone grabs a **10 Ω** resistor on a **5.0 V** rail by mistake. Current jumps to `3.0 V / 10 Ω = 300 mA`—fifteen times a typical 20 mA LED rating. Instant smoke.
-- **Fix it:** Calculate `R = (V_supply − V_f) / I_target`, then pick the **next standard resistor value up** (for example, **330 Ω** or **470 Ω**). Rounding up keeps current safely below your target.
+::: {.vblock data-type="steps" data-id="el2-c3s"}
+1. Find supply voltage (V_supply) and LED forward drop (V_f).
+2. Subtract: V_R = V_supply − V_f.
+3. Divide: R = V_R / I_target (use amps, so 10 mA = 0.010 A).
+4. Round up to the next standard resistor value.
 
-## Going deeper
+```json
+{"steps": [
+  {"title": "Read supply and LED drop", "detail": "Example: 5.0 V supply and a red LED with V_f = 2.0 V.", "check": "V_supply = 5.0 V, V_f = 2.0 V"},
+  {"title": "Subtract LED drop", "detail": "The resistor only sees the leftover voltage: V_R = 5.0 − 2.0 = 3.0 V.", "fail": "Forgetting to subtract V_f makes your current estimate too high."},
+  {"title": "Divide by target current (in amps)", "detail": "For a 10 mA target (0.010 A): R = 3.0 V / 0.010 A = 300 Ω.", "check": "I = V_R / R"},
+  {"title": "Round up to a standard value", "detail": "300 Ω sits between 220 Ω and 330 Ω. Pick 330 Ω so current stays safely below 10 mA (9.1 mA).", "fail": "Rounding down pushes current above your target."}
+]}
+```
+:::
 
-You can also sanity-check resistor heat with `P = V_R × I`. In the 3.3 V lab at 330 Ω, the resistor dissipates `1.3 V × 0.00394 A ≈ 0.0051 W` (**5.1 mW**)—barely warm compared to a common 1/4 W (**250 mW**) through-hole resistor.
+::: {.vblock data-type="microcheck" data-id="el2-c3q"}
+With a 5.0 V supply, a 2.0 V red LED, and a 1 kΩ (1000 Ω) resistor, how many milliamps (mA) flow?
+
+```json
+{"type": "typed", "answer": ["3", "3.0"], "numeric": true, "tolerance": 0.05, "explanation": "V_R = 5.0 − 2.0 = 3.0 V. I = 3.0 V / 1000 Ω = 0.003 A = 3.0 mA."}
+```
+:::
+
+## Why rounding up protects your parts
+
+Resistors come in standard E12 values like **220 Ω, 330 Ω, 470 Ω, 1 kΩ, 4.7 kΩ, and 10 kΩ**. If your math says 260 Ω, picking **330 Ω** lowers current slightly and gives you safety margin.
+
+**Takeaway:** Round resistance **up** for a safer, cooler LED and GPIO pin.
+
+::: {.vblock data-type="microcheck" data-id="el2-c4q"}
+Why do we subtract 2.0 V from 3.3 V before dividing by 330 Ω?
+
+- Resistors always subtract 2.0 V
+- The conducting red LED drops ~2.0 V, leaving 1.3 V across the resistor
+- Ohm's law only works under 2 V
+
+```json
+{"answer": 1, "explanation": "Ohm's law uses the voltage directly across the resistor (V_R = V_supply − V_f)."}
+```
+:::
+
+## Break it & fix it: choosing from a real drawer
+
+Suppose you only have **100 Ω**, **330 Ω**, and **10 kΩ** resistors for a 5.0 V red LED circuit. At 100 Ω, current jumps to **30 mA**—above a typical 20 mA red LED limit. At 330 Ω, current is a safe **9.1 mA**.
+
+**If you want real parts (optional):** a 1/4 W resistor assortment (220 Ω, 330 Ω, 1 kΩ, 10 kΩ) covers almost every beginner circuit. Disconnect ≤ 5 V DC power before swapping parts.
+
+## Common mistake → Quick fix
+
+**Mistake:** Dividing by milliamps instead of amps (writing `3.0 / 10 = 0.3 Ω` instead of `3.0 / 0.010 = 300 Ω`).
+
+**Quick fix:** Convert milliamps to amps by moving the decimal three places left (`10 mA = 0.010 A`).
+
+## Cheat sheet
+
+::: {.vblock data-type="cheatsheet" data-id="el2-c7"}
+- **Ohm's law:** `V = I × R`, `I = V / R`, `R = V / I`.
+- **LED resistor formula:** `R = (V_supply − V_f) / I_target` (with `I` in amps).
+- **5.0 V + 2.0 V red LED:** 330 Ω → **9.1 mA**; 1 kΩ → **3.0 mA**.
+- **Rule of thumb:** Always round up to the next standard resistor value.
+:::
