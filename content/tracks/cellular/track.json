@@ -1,0 +1,16 @@
+{
+  "id": "cellular",
+  "order": 235,
+  "title": "Android cellular networks and 5G bands",
+  "pathway": "Mobile",
+  "summary": "Read a 5G icon, decode B66 and n41, and work out why strong bars can still mean slow data. Practice with simulated Android readings.",
+  "outcomes": [
+    "Distinguish LTE, NR, NSA and SA using connection evidence",
+    "Compare low-band, mid-band and mmWave channels",
+    "Explain FDD, TDD, aggregation and dual connectivity",
+    "Interpret RSRP, RSRQ and SINR without guessing missing values"
+  ],
+  "prerequisites": [
+    "No equipment or phone permissions required."
+  ]
+}
