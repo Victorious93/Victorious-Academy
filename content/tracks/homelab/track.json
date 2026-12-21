@@ -1,0 +1,27 @@
+{
+  "id": "homelab",
+  "order": 135,
+  "title": "Homelab & Self-Hosting",
+  "pathway": "Hardware",
+  "summary": "Run a private local dashboard and small services on a spare PC, Raspberry Pi, or VM—containers, Compose, local DNS, monitoring, tested backups, VPN-only remote access, and ESP32/Pi data ingestion—100% testable offline.",
+  "outcomes": [
+    "Choose suitable low-power homelab hardware and decide cleanly between virtual machines and containers",
+    "Run and inspect containers and write multi-service Docker Compose files with restart policies and named volumes",
+    "Give local services clean internal DNS names, monitor their health, and prove backups restore into a fresh instance",
+    "Keep every service off the public internet, reach the lab through WireGuard or a trusted tunnel, and ingest ESP32 and Raspberry Pi sensor data"
+  ],
+  "prerequisites": [
+    "Basic Linux command-line comfort (or the Raspberry Pi track). Every lesson works 100% offline on a phone with no spare PC or server required."
+  ],
+  "exam": null,
+  "core": [
+    {
+      "lesson": 18,
+      "why": "Connect local DHCP and DNS fundamentals to giving homelab services clean internal names."
+    },
+    {
+      "lesson": 22,
+      "why": "Apply private-network and NAT boundaries so homelab services stay off the public internet."
+    }
+  ]
+}

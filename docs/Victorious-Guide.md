@@ -38,6 +38,8 @@ Lesson 22 has an interactive Konva NAT lab diagram (web/natlab.mjs); see "Lesson
 | In-app how-to manual | Finished | `content/manual.md`, rendered by the content pipeline and shown at `#manual` (sidebar: *How-to manual*). Covers navigation, the course, labs, quizzes, Academy tracks, review, drills, simulator, search, videos, the theme, progress backup and import (including v1 backups), privacy and offline use, installing and updating the APK, and troubleshooting. Written from the code as it behaves; the Android behaviour is **not device-tested**. |
 | Ebook (PDF/EPUB) and lab kit | **Stale** | The in-app downloads are still the v1.0.0 files and do not contain the 2.x expansions. The lab kit's source now lives in `labkit/` (extracted from the v1.0.0 zip, then extended: `netlab.py --scenario switch/vlan/stp` and `labs/make_synthetic_dhcp.py` with `labs/data/synthetic-dhcp.pcap`). The zip in `legacy/downloads/` was not rebuilt from it yet. |
 
+| Homelab & Self-Hosting track (Phase 1 Part 3) | Finished (simulated) | `content/tracks/homelab/` — 10 interactive card-format lessons (containers, Compose, local DNS, Prometheus/Grafana monitoring, tested `restic` backups, WireGuard/Tailscale VPN-only remote access, ESP32/Pi data ingestion, and recovery capstone), offline capstone `lab.md`, 20-question mixed-type `final-exam.json`, and 12 verified official sources (`S423`–`S434`). **Not verified on physical homelab hardware, phone, emulator, or TalkBack.** |
+
 ## 2. Artifacts
 
 * `build/release/Victorious-Networking-Academy-2.14.0.apk` (generated, not in git). Package id `framework.victorious.networking.v2`, versionCode 16, targetSdk 36, minSdk 24. Signed with a release key that is **not** in this repository.
