@@ -4,6 +4,9 @@
   "title": "VLANs trunks and routed boundaries",
   "level": 3,
   "visual": "06-segmentation",
+  "format": "cards",
+  "hook": "Explain VLAN membership and 802.1Q tags, and separate an access port from a trunk.",
+  "evidence": "desk-checked",
   "references": [
     "S05",
     "S26",
@@ -103,72 +106,103 @@
 }
 ---
 
-## Learn
+## Two devices on the same switch, same subnet, yet they cannot talk. Why?
 
-Explain VLAN membership and 802.1Q tags. Separate access-port behavior from a trunk. Specify the policy needed between VLANs.
+**You'll learn** to explain VLAN membership and 802.1Q tags, separate an access port from a trunk, and say which policy is needed between VLANs.
 
-## Create intentional local domains
+## Try it: which ping works?
 
-A VLAN defines a logical bridged domain. Ports can place untagged endpoint traffic into a configured VLAN, while links between network devices can carry tagged frames for several VLANs. The precise terms and defaults vary by platform. In Linux bridge configuration, the PVID assigns a VLAN to untagged ingress traffic and an untagged egress setting controls whether a tag is emitted on that port.
+::: {.vblock data-type="predict" data-id="l14-c2"}
+**Predict:** In the lesson 14 lab, A and B are access ports in VLAN 10, and C is an access port in VLAN 20. All three hosts are in 10.9.0.0/24. Which pings from A get a reply?
 
-The 802.1Q VLAN identifier field has 12 bits. Conventional configurable VLAN IDs are 1 through 4094; 0 and 4095 have special meanings. A trunk's allowed VLAN list matters. Carrying a tag on a link does not establish that both ends admit it or that the far endpoint belongs to the intended broadcast domain.
+- Both B and C, because they share one IP subnet
+- B only, because C is in a different VLAN
+- Neither, because VLAN filtering blocks all traffic
 
-VLANs separate link-layer forwarding. Communication between IP subnets commonly uses a router or a routing-capable switch. Security between those networks depends on routing policy and filtering. A network can have excellent VLAN organization and still permit every VLAN to reach every other VLAN if its routing policy allows it.
+```json
+{"answer":1,"why":"The prediction for this lab: A reaches B, which shares VLAN 10, and gets no reply from C even though C is in the same IP subnet, because A's ARP broadcast never leaves VLAN 10. VLANs separate link-layer forwarding."}
+```
+:::
 
-Keep management traffic in an intentionally controlled domain. Document VLAN ID, name, subnet, gateway, ports and allowed paths. Avoid assuming that "native VLAN" has an identical meaning or default across products. Inconsistent untagged handling creates confusing reachability and can undermine isolation.
+## VLANs make intentional local domains
 
-## The tag on the wire
+A VLAN defines a logical bridged domain. An **access port** places an endpoint's untagged traffic into one VLAN. A **trunk** carries tagged frames for several VLANs.
 
-An 802.1Q tag sits after the source MAC address. It starts with the EtherType 8100, which IANA lists as the customer VLAN tag (reference S179), followed by priority bits, a drop-eligible bit and the 12-bit VLAN identifier this lesson already introduced. The tag adds four bytes to the frame, which is why trunk MTU matters (lesson 28). That size and the exact field layout come from the IEEE 802.1Q standard text, which is not freely available, so this course has not confirmed them from a free source. The free IEEE 802.1 working-group page does confirm that 802.1Q is the VLAN and VLAN-bridge standard and that 802.1D is being merged into it as one bridging standard (reference S26).
+The 802.1Q VLAN identifier has **12 bits**; configurable IDs are **1 through 4094**.
 
-## Access ports, trunks and the Linux model
+**Takeaway:** VLANs separate link-layer forwarding, not security by themselves.
 
-Vendors use different words, such as access, trunk, hybrid, tagged and untagged, but the model underneath is the same. A Linux bridge shows it plainly. Turning on `vlan_filtering` makes the bridge honour per-port VLAN membership (reference S178). Then each port gets a list of VLANs: `bridge vlan add vid 10 dev pa pvid untagged` puts port `pa` in VLAN 10, classifies untagged frames that arrive on it into VLAN 10 (`pvid`) and removes the tag when frames leave (`untagged`) (reference S177). That is an access port. A port that carries several VLANs with their tags kept is a trunk. `bridge vlan show` lists the result per port.
+## The tag on the wire, and the Linux model
+
+An 802.1Q tag sits after the source MAC address and starts with EtherType **8100**. It adds four bytes, which is why trunk MTU matters (lesson 28). That size comes from the IEEE 802.1Q text, which is not freely available, so this course has not confirmed it from a free source.
+
+On a Linux bridge, `vlan_filtering` makes it honour per-port membership:
+
+```text
+bridge vlan add vid 10 dev pa pvid untagged
+```
+
+This makes `pa` an access port in VLAN 10: `pvid` classifies untagged arriving frames, and `untagged` removes the tag on exit. `bridge vlan show` lists the result.
 
 ## Native VLAN and PVID
 
-Every port has to decide what an untagged frame belongs to. On Linux that is the PVID; many vendors call the untagged VLAN on a trunk the native VLAN. If the two ends of a link disagree, untagged traffic lands in different VLANs on each side: it either disappears or, worse, appears in a VLAN it should never reach. The current text's warning stands: native VLAN has no universal default, so write down the setting on both ends.
+Every port must decide what an untagged frame belongs to. On Linux that is the **PVID**; many vendors call the untagged VLAN on a trunk the **native VLAN**.
+
+If the two ends disagree, untagged traffic lands in different VLANs on each side. It disappears or, worse, appears in a VLAN it should never reach.
+
+**Takeaway:** Native VLAN has no universal default, so write down the setting on both ends.
 
 ## Routing between VLANs
 
-Hosts in different VLANs are in different subnets, and each subnet's gateway is the first hop (lesson 11). There are two common designs. In router-on-a-stick, one router port is a trunk and the router has one subinterface per VLAN, each with that subnet's gateway address; traffic between VLANs goes up the trunk and comes back down it. In a layer-3 switch, the switch itself has a routed interface per VLAN and forwards between them internally. Either way, the filter that decides which VLAN may reach which service belongs at that routing point, because the VLAN ID itself grants nothing.
+Hosts in different VLANs are in different subnets, and each subnet's gateway is the first hop (lesson 11).
 
-## Keeping trunks deliberate
+- **Router-on-a-stick:** one router trunk port, with one subinterface per VLAN.
+- **Layer-3 switch:** a routed interface per VLAN, forwarding internally.
 
-Treat every trunk as configured on purpose. List the allowed VLANs explicitly rather than allowing all, keep management interfaces in their own controlled VLAN, keep untagged traffic away from user VLANs, and disable ports you are not using. Vendor defaults differ, so read the documentation for your own model before you rely on one.
+Either way, the filter deciding which VLAN may reach which service belongs at that routing point.
 
-## Worked example
+::: {.vblock data-type="microcheck" data-id="l14-c6q"}
+In a router-on-a-stick design, the router and its filter are correct, but the trunk's allowed list on one switch drops VLAN 30. Does the packet from VLAN 10 to the Pi in VLAN 30 arrive?
 
-Create a user VLAN 10 and an IoT VLAN 20. Both reach a service VLAN 30 only on required application ports. The user VLAN may manage the Pi using SSH from a designated admin address; IoT clients do not. The VLAN design defines local boundaries, while the firewall matrix defines which routed conversations cross them.
+- Yes, because the router checked the filter
+- No, the packet never arrives
+- Yes, because VLAN tags are optional
 
-Follow one packet in a router-on-a-stick design. A laptop in VLAN 10 sends to the Pi in VLAN 30. The laptop's access port tags the frame 10 on the trunk. The router receives it on its VLAN 10 subinterface, checks the filter (laptop to Pi on SSH: allowed from the admin address only), and sends it back down the trunk tagged 30. The switch removes the tag at the Pi's access port. If the trunk's allowed list on either switch drops VLAN 30, the router does everything right and the packet still never arrives.
-
-## Practice
-
-Draw a two-switch topology with one tagged link and two endpoint ports. Label the VLAN at ingress and egress of each port. Explain whether VLAN 20 traffic can cross if one end allows only VLAN 10. In Lab 06, work through a configuration review without applying it to your home switch.
-
-## Lab: two VLANs on one bridge
-
-This lab extends lesson 13's namespace bridge (build it first, as root in a disposable VM). It was **not** run for the course: the build environment's kernel does not support bridge VLAN filtering. Treat the expected results as predictions, and record what you actually see.
-
-```sh
-ip -n vn-sw link set br0 type bridge vlan_filtering 1
-for p in pa pb pc; do bridge -n vn-sw vlan del vid 1 dev $p; done
-bridge -n vn-sw vlan add vid 10 dev pa pvid untagged
-bridge -n vn-sw vlan add vid 10 dev pb pvid untagged
-bridge -n vn-sw vlan add vid 20 dev pc pvid untagged
-bridge -n vn-sw vlan show
-ip netns exec vn-ha ping -c 2 10.9.0.2
-ip netns exec vn-ha ping -c 2 10.9.0.3
+```json
+{"answer":1,"explanation":"The router receives the frame tagged 10, checks the filter and sends it back down the trunk tagged 30. If the trunk's allowed list drops VLAN 30, the packet still never arrives."}
 ```
+:::
 
-Prediction: A reaches B, which shares VLAN 10, and gets no reply from C even though C is in the same IP subnet, because A's ARP broadcast never leaves VLAN 10. Then break the design the other way: `bridge -n vn-sw vlan del vid 20 dev pc` followed by `bridge -n vn-sw vlan add vid 10 dev pc pvid untagged` puts C into VLAN 10, and the second ping should start working. Explain which single setting changed the broadcast domain. Clean up as in lesson 13. If your kernel lacks VLAN filtering, the first command fails; fall back to Lab 06's paper design.
+## Worked example and lab: two VLANs on one bridge
 
+User VLAN 10 and IoT VLAN 20 reach service VLAN 30 only on required ports. The user VLAN may SSH to the Pi from a designated admin address; IoT clients do not. The laptop's frame is tagged 10, the router checks the filter, and it returns tagged 30.
 
-## Common mistake
+**Lab (disposable VM, root):** this lab was **not** run for the course, because the build kernel lacks bridge VLAN filtering. Put `pa` and `pb` in VLAN 10 and `pc` in VLAN 20, then ping B and C from A. Move `pc` into VLAN 10 and ping again.
 
-Adding a VLAN tag to a host does not automatically create a gateway, DHCP pool, DNS service or security policy for that VLAN.
+::: {.vblock data-type="fault-finder" data-id="l14-c7"}
+The Pi in VLAN 30 cannot be reached from VLAN 10, although the router's filter allows it.
 
-## Evidence to keep
+- The trunk's allowed VLAN list on one switch drops VLAN 30
+- The laptop's VLAN tag is optional
+- The Pi is in the same broadcast domain as the laptop
 
-A VLAN-to-subnet map, a permitted-flow matrix, and the `bridge vlan show` output with your prediction and result for each ping. Reading: S05, S26, S177, S178, S179.
+```json
+{"symptom":"A laptop in VLAN 10 cannot reach the Pi in VLAN 30, although the router and its filter are correct.","faults":["The trunk's allowed VLAN list on one switch drops VLAN 30","The laptop's VLAN tag is optional","The Pi is in the same broadcast domain as the laptop"],"answer":0,"fix":"The router sends the packet back down the trunk tagged 30. If the trunk's allowed list on either switch drops VLAN 30, the router does everything right and the packet still never arrives. Check the allowed VLAN list on both ends of every trunk."}
+```
+:::
+
+## Common mistake → Quick fix
+
+**Mistake:** Assuming a VLAN tag gives a host a gateway, DHCP pool, DNS service or security policy.
+
+**Quick fix:** A VLAN tag creates none of these. Configure each one, and set the policy at the routing point.
+
+## Cheat sheet
+
+::: {.vblock data-type="cheatsheet" data-id="l14-c9"}
+- **VLAN:** a logical bridged domain.
+- **Access port:** one VLAN, untagged. **Trunk:** several VLANs, tagged.
+- **VLAN IDs:** 1 to 4094; identifier is 12 bits; tag starts with EtherType 8100.
+- **PVID / native VLAN:** decides the VLAN of untagged frames; match both ends.
+- **Between VLANs:** a router or layer-3 switch, with filtering there.
+:::

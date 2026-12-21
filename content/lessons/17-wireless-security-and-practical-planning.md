@@ -4,6 +4,9 @@
   "title": "Wireless security and practical planning",
   "level": 3,
   "visual": null,
+  "format": "cards",
+  "hook": "Compare personal and enterprise authentication, and test isolation with measurements.",
+  "evidence": "desk-checked",
   "references": [
     "S28",
     "S30",
@@ -114,66 +117,95 @@
 }
 ---
 
-## Learn
+## Your guest Wi-Fi has its own name. Can guests reach your trusted devices?
 
-Compare personal and enterprise authentication. Plan coverage and airtime. Investigate roaming and isolation with measurements.
+**You'll learn** to compare personal and enterprise authentication, plan coverage and airtime, and test roaming and isolation with measurements.
 
-## Build for the client experience
+## Try it: does the name separate them?
 
-WPA2-Personal and WPA3-Personal use different authentication mechanisms; WPA3-Personal uses SAE. Enterprise deployments commonly use 802.1X with an EAP method and an authentication service. The exact EAP method and certificate validation configuration matter. A client that ignores server certificate checks can lose an important part of the intended trust model.
+::: {.vblock data-type="predict" data-id="l17-c2"}
+**Predict:** Device 2 is on the guest network. It pings device 1 on the trusted network and gets a reply. What does that show?
 
-Protected management frames protect selected management traffic when supported and configured. They do not make a wireless network immune to interference or every denial of service. Guest isolation, separate management access and up-to-date firmware address other parts of the design. Encryption on the wireless link does not replace end-to-end application encryption.
+- Isolation is working, because the names differ
+- Isolation is not working, whatever the network names say
+- The guest network needs a hidden SSID
 
-Plan for where clients use the service, not where an AP is convenient to mount. Walls, floor materials, antenna orientation and neighboring networks affect coverage. More APs at high transmit power can increase contention rather than improve service. The client must also be able to transmit back; strong AP signal is not proof of a balanced link.
+```json
+{"answer":1,"why":"Compare the results with your design. If guest-to-trusted traffic is reached, isolation is not working, whatever the network names say. NIST recommends that devices on one WLAN cannot connect to devices on the other."}
+```
+:::
 
-Measure a representative task while moving through the space. Record location, device, band, signal, retries if available, RTT and application behavior. A simple floor-plan survey can reveal a coverage gap. A capacity problem instead requires understanding concurrent clients and airtime. Keep the two questions separate.
+## Personal, open and enterprise security
 
-## Security modes compared
+WPA2-Personal and WPA3-Personal use different authentication; **WPA3-Personal uses SAE**. The Wi-Fi Alliance says WPA3 networks require Protected Management Frames (PMF). Choose the mode from what every device that must join supports.
 
-The Wi-Fi Alliance describes WPA3-Personal as giving "increased protections from password guessing attempts", and says WPA3 networks use the latest security protocols, disallow outdated legacy protocols and require Protected Management Frames (PMF) (reference S186). WPA3-Personal is the default choice for a home or small office network whose devices support it. Choose the mode from what every device that must join actually supports, and record any device that forces you to keep an older one, so you know why it is there.
+A traditional open network has no encryption. **Enhanced Open** gives unauthenticated data encryption, built on Opportunistic Wireless Encryption (RFC 8110). Use it for guest networks, not for anything private.
 
-## Open networks and Enhanced Open
-
-A traditional open network has no encryption at all. Wi-Fi Enhanced Open gives users unauthenticated data encryption: an improvement, while keeping the convenience of an open network (reference S186). It is built on Opportunistic Wireless Encryption, which RFC 8110 describes as encryption of the wireless medium but no authentication (reference S189). Encryption without authentication protects against passive listening, but it does not prove that you joined the access point you meant to. Use it for guest networks, not as a substitute for authenticated access to anything private.
+**Takeaway:** Encryption without authentication does not prove you joined the access point you meant to.
 
 ## 802.1X in one picture
 
-Enterprise Wi-Fi has three roles. The client (supplicant) wants access, the access point (authenticator) relays the conversation, and an authentication server, usually RADIUS (reference S192), decides. The conversation uses EAP, a framework that supports many authentication methods (reference S190). EAP-TLS uses certificates on both sides for mutual authentication (reference S191), and RFC 9190 specifies EAP-TLS with TLS 1.3 (reference S30). Whatever the method, the client must check the server's certificate: that check is what stops a fake access point with its own authentication server from collecting credentials. A configuration that skips it keeps the encryption but loses the reason for using 802.1X.
+::: {.vblock data-type="compare" data-id="l17-c4"}
+- **Supplicant:** the client that wants access.
+- **Authenticator:** the access point, which relays the conversation.
+- **Authentication server:** usually RADIUS, which decides.
+
+```json
+{"items":[{"name":"Supplicant","summary":"The client that wants access.","specs":{"Must":"Check the server's certificate"},"bestFor":"Laptops and phones joining enterprise Wi-Fi"},{"name":"Authenticator","summary":"The access point relays the conversation.","specs":{"Decides":"No; the authentication server decides"},"bestFor":"Passing EAP between client and server"},{"name":"Authentication server","summary":"Usually RADIUS, which decides.","specs":{"Framework":"EAP, which supports many authentication methods"},"bestFor":"Enterprise authentication"}]}
+```
+:::
+
+The conversation uses **EAP**. EAP-TLS uses certificates on both sides, and RFC 9190 specifies EAP-TLS with TLS 1.3. The client must check the server's certificate, which stops a fake access point from collecting credentials.
 
 ## Separate networks, separate profiles
 
-NIST's WLAN guidance recommends standardized security configurations for access points and clients, logically separate WLANs where usage needs differ (for example guests and internal users), and that devices on one WLAN cannot connect to devices on the other (reference S28). It also warns about "dual connected" clients that join two networks at once, such as Wi-Fi and a wired network, because an attacker who reaches the client over the weaker network could use it to reach the stronger one. For a home lab, that means a guest or IoT network that cannot reach the trusted one, tested rather than assumed.
+NIST recommends logically separate WLANs where usage needs differ, such as guests and internal users, so devices on one cannot connect to devices on the other. It also warns about **dual connected** clients on two networks at once.
 
-## Worked example
+::: {.vblock data-type="microcheck" data-id="l17-c5q"}
+Personal phones on an 802.1X network accept the server certificate without checking it. What is the right fix?
 
-A hallway has strong signal from two APs but a phone remains attached to a distant one. Investigate client roaming behavior, AP placement and minimum-rate policy. Do not assume the controller can force every client to roam gracefully. Compare a stationary baseline with a walking test and check whether the application tolerates a brief transition.
+- A stronger cipher
+- Enrollment: give every device the same validated profile with the CA certificate and the server's domain
+- Turning off certificate checks on the laptops too
 
-A second case: a small office moves to 802.1X. Laptops managed by IT get a profile with the CA certificate and the server's domain, and they connect correctly. Personal phones are set up by hand, and several users accept the server certificate without checking it because "it asked me to". Those phones encrypt their traffic, but they would also trust a look-alike network. The fix is enrollment, not a stronger cipher: give every device the same validated profile, as the Common mistake below says.
+```json
+{"answer":1,"explanation":"Those phones encrypt their traffic, but they would also trust a look-alike network. The fix is enrollment, not a stronger cipher: give every device the same validated profile."}
+```
+:::
 
-## Practice
+## Coverage is not capacity
 
-Design a small home lab with one trusted SSID and one isolated IoT or guest SSID. List required flows, management access and the method used to verify isolation. If your AP lacks those controls, document the limitation and use an isolated router or virtual design rather than claiming the SSID name itself creates separation.
+Plan for where clients use the service. Walls, floor materials, antenna orientation and neighboring networks affect coverage. More APs at high power can increase contention, and the client must transmit back.
+
+A floor-plan survey can reveal a coverage gap; a capacity problem needs concurrent clients and airtime. A phone stuck on a distant AP calls for checking roaming behavior, placement and minimum-rate policy.
 
 ## Lab: prove isolation on your own network
 
-Use only your own access point and two devices you own. This lab was not run for the course, because the build environment has no Wi-Fi.
+Use only your own access point and two devices you own. This lab was not run for the course.
 
 1. Put device 1 on the trusted network and device 2 on the guest or IoT network.
-2. From each device, ping the other device's address and the router's admin address, and try to open the router's admin page. Record each result as reached or blocked.
-3. Compare the results with your design. If guest-to-trusted traffic is reached, isolation is not working, whatever the network names say.
-4. If your access point has no isolation feature, write that limitation down.
+2. From each, ping the other device and the router's admin address, and try the admin page.
+3. Compare with your design.
+4. If your access point has no isolation feature, write that down.
 
-Never test networks you do not own. This lab has no deauthentication or key-cracking steps; lesson 47 covers local experiments on your own lab access point.
-
+Never test networks you do not own.
 
 ## On Android
 
-Android's `WifiEnterpriseConfig` holds the settings that make 802.1X safe on a phone (reference S193). `setCaCertificate` names the CA that must have issued the server's certificate; the documentation says that if no CA certificate is set, server certificate validation is skipped, which means the connection is not secure. `setDomainSuffixMatch` restricts the server certificate to names under your domain: `example.com` matches `test.example.com` but not `test-example.com`. If neither a domain suffix match nor an alternate subject match is set, the documentation says validation is incomplete and the connection is not secure. When you set up an enterprise network on a phone by hand, fill in both the CA certificate and the domain.
+Android's `WifiEnterpriseConfig` makes 802.1X safe on a phone. If no CA certificate is set, server certificate validation is skipped. `setDomainSuffixMatch` restricts names: `example.com` matches `test.example.com` but not `test-example.com`. Fill in both the CA certificate and the domain.
 
-## Common mistake
+## Common mistake → Quick fix
 
-Copying enterprise security settings without understanding certificate distribution can create a network that users bypass or configure unsafely. Include enrollment and recovery in the design.
+**Mistake:** Copying enterprise security settings without planning how certificates reach each device.
 
-## Evidence to keep
+**Quick fix:** Include enrollment and recovery in the design, so users do not bypass or unsafely configure the network.
 
-A coverage-versus-capacity analysis, a wireless security checklist tied to actual features, and the isolation results table from the lab. Reading: S28, S30, S186, S189, S190, S191, S192, S193.
+## Cheat sheet
+
+::: {.vblock data-type="cheatsheet" data-id="l17-c9"}
+- **WPA3-Personal:** uses SAE; requires PMF.
+- **Enhanced Open:** encryption without authentication; guest networks only.
+- **802.1X:** supplicant, authenticator, authentication server; check the server certificate.
+- **Isolation:** test it; network names prove nothing.
+- **Coverage vs capacity:** separate questions.
+:::
