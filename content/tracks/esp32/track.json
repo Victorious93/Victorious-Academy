@@ -3,15 +3,17 @@
   "order": 130,
   "title": "ESP32: Beginner to Pro",
   "pathway": "Hardware",
-  "summary": "From blinking an LED to secure, battery-powered, over-the-air-updatable IoT devices: GPIO, Wi-Fi, MQTT, deep sleep, security and production habits.",
+  "summary": "From blinking an LED to secure, battery-powered, over-the-air-updatable IoT devices: GPIO, Wi-Fi, MQTT, deep sleep, security and production habits. Lessons 8 to 12 add the hands-on Room Sensor project, Part 1 of the ESP32 → Raspberry Pi → Homelab chain, with bundled sample readings for a fully offline path.",
   "outcomes": [
     "Choose an ESP32 variant and flash your first program",
     "Use pins, ADC, PWM and buses without hitting the classic traps",
     "Connect to Wi-Fi, serve data and publish over MQTT",
-    "Secure, update and power a device for real-world deployment"
+    "Secure, update and power a device for real-world deployment",
+    "Build an ESP32 room sensor: read an I²C sensor, publish over MQTT with reconnect, mark missing readings stale, and estimate battery life"
   ],
   "prerequisites": [
-    "Basic Python or C helps; the Raspberry Pi track lesson 3 on GPIO safety is recommended"
+    "Basic Python or C helps; the Raspberry Pi track lesson 3 on GPIO safety is recommended",
+    "Electronics & PCB lessons 1 to 8 are helpful before the Room Sensor project; every room-sensor lesson also works offline with no hardware"
   ],
   "exam": null,
   "core": [

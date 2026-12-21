@@ -178,5 +178,70 @@
     ],
     "answer": 2,
     "explanation": "Floating versions can change behaviour between builds."
+  },
+  {
+    "question": "A BME280 breakout has SDO tied to GND. At which 7-bit I2C address does it answer?",
+    "options": [
+      "0x76",
+      "0x77",
+      "0x50"
+    ],
+    "answer": 0,
+    "explanation": "The BME280 datasheet gives 0x76 with SDO tied to GND and 0x77 with SDO tied to VDDIO."
+  },
+  {
+    "question": "Which I2C line carries the clock?",
+    "options": [
+      "SDA",
+      "SCL",
+      "TX"
+    ],
+    "answer": 1,
+    "explanation": "SCL is the clock line; SDA carries data."
+  },
+  {
+    "question": "An MQTT subscriber wants each reading delivered at least once and can tolerate duplicates. Which QoS fits?",
+    "options": [
+      "QoS 0",
+      "QoS 2",
+      "QoS 1"
+    ],
+    "answer": 2,
+    "explanation": "QoS 1 delivers at least once, so duplicates are possible."
+  },
+  {
+    "question": "Readings arrive once a minute. Using the room-sensor rule, when is a reading marked stale?",
+    "options": [
+      "When it is more than 180 seconds old",
+      "When it is 10 seconds old",
+      "Never"
+    ],
+    "answer": 0,
+    "explanation": "Stale means older than 3 expected intervals: 3 x 60 = 180 seconds."
+  },
+  {
+    "question": "Which two results prove the room-sensor capstone?",
+    "type": "multi",
+    "options": [
+      "A new reading arrives after the sensor restarts",
+      "Missing readings are marked stale on the dashboard",
+      "The power LED is lit",
+      "The topic name is lowercase"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "The project goal is recovery after a restart and stale marking of missing data."
+  },
+  {
+    "question": "A room sensor is awake 1 s at 100 mA and asleep 59 s at 0.1 mA each minute. What is the average current in mA, to two decimals?",
+    "type": "typed",
+    "answer": [
+      "1.76"
+    ],
+    "numeric": true,
+    "tolerance": 0.01,
+    "explanation": "(1 x 100 + 59 x 0.1) / 60 = 1.765 mA, about 1.76 mA."
   }
 ]

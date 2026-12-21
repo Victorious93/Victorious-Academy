@@ -137,10 +137,10 @@ test('the eleven older tracks keep their deeper content (500+ words, 7+ question
 test('Raspberry Pi and ESP32 tracks are complete and linked to the core embedded lessons', () => {
   for (const id of ['raspberry-pi', 'esp32']) {
     const t = tracks.find(x => x.id === id);
-    assert.equal(t.lessons.length, 7, id);
+    assert.equal(t.lessons.length, id === 'esp32' ? 12 : 7, id);
     assert.ok(t.core.some(c => c.lesson >= 49 && c.lesson <= 54), `${id}: links core embedded lessons`);
     for (const l of t.lessons) {
-      assert.ok(l.quiz.length >= 6, `${id}/${l.n}: questions`);
+      assert.ok(l.quiz.length >= (id === 'esp32' && l.n >= 8 ? 5 : 6), `${id}/${l.n}: questions`);
       if (l.format === 'cards') {
         assert.ok(l.readingWords >= 300 && l.readingWords <= 500, `${id}/${l.n}: card readingWords ${l.readingWords} must be 300-500`);
         assert.ok(l.body.includes('data-type="microcheck"'), `${id}/${l.n}: inline microcheck`);
@@ -264,4 +264,30 @@ test('track cards unlock from track progress, weak cards first, and are reviewab
   p.srs[first.id] = review(undefined, 'good', 100);
   assert.equal(summarize(cards, p, 100).learning, 1);
   assert.ok(!buildSession(cards, p, 100, { newLimit: 999, max: 999 }).some(c => c.id === first.id), 'a reviewed card waits for its interval');
+});
+
+test('Phase 1 ESP32 Room Sensor: lessons 2-3 and 8-12 use card view, new lessons mix question types, and the lab labels its evidence', async () => {
+  const { parseVBlocksFromHtml, BLOCK_TYPES } = await import('../web/blocks.mjs');
+  const esp = tracks.find(t => t.id === 'esp32');
+  for (const n of [1, 2, 3, 8, 9, 10, 11, 12]) {
+    const l = esp.lessons[n - 1];
+    assert.equal(l.format, 'cards', `esp32/${n} card format`);
+    const blocks = parseVBlocksFromHtml(l.html);
+    assert.ok(blocks.length >= 4, `esp32/${n} has >= 4 vblocks (${blocks.length})`);
+    assert.ok(blocks.filter(b => b.type === 'microcheck').length >= 2, `esp32/${n} has >= 2 microchecks`);
+    assert.ok(blocks.every(b => BLOCK_TYPES.includes(b.type)), `esp32/${n} known block types`);
+  }
+  for (const n of [2, 3]) assert.equal(esp.lessons[n - 1].quiz.length, 6, `esp32/${n} quiz preserved`);
+  const types = new Set();
+  for (const l of esp.lessons.slice(7)) {
+    assert.equal(l.quiz.length, 5, `esp32/${l.n} has 5 questions`);
+    assert.ok(['simulated', 'desk-checked'].includes(l.evidence), `esp32/${l.n} evidence label`);
+    assert.match(l.body, /If you want real parts \(optional\)/, `esp32/${l.n} optional parts note`);
+    assert.match(l.body, /3\.3 V/, `esp32/${l.n} states 3.3 V safety`);
+    for (const q of l.quiz) types.add(q.type ?? 'single');
+  }
+  for (const ty of ['single', 'multi', 'order', 'typed']) assert.ok(types.has(ty), `room sensor lessons missing question type: ${ty}`);
+  assert.equal(esp.finalExam.length, 24);
+  assert.match(esp.lab.body, /desk-checked \/ simulated, not verified on physical ESP32 hardware/);
+  assert.match(esp.lab.body, /Answer key/);
 });

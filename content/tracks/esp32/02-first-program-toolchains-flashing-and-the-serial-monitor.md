@@ -3,6 +3,10 @@
   "id": 2,
   "title": "First program: toolchains, flashing and the serial monitor",
   "tier": "Beginner",
+  "format": "cards",
+  "hook": "Flash a first program and read boot and error lines in a simulated serial log.",
+  "evidence": "simulated",
+  "references": ["S103", "S104", "S409", "S410"],
   "quiz": [
     {
       "question": "What does setup() do in an Arduino-style sketch?",
@@ -68,20 +72,35 @@
 }
 ---
 
-## In plain words
+## Flash it once, then listen to what it says
 
-Flashing is putting a new set of instructions into the brain through a cable. The serial monitor is the brain talking back, so you can hear what it thinks it is doing.
+Flashing puts your program onto the chip over USB. The **serial monitor** is the chip talking back, line by line.
 
-## Learn
+**You'll learn** how to flash a first program, read a boot log, and spot the usual upload and baud-rate problems.
 
-You write code on a computer, compile it, and **flash** it to the chip over USB. There are four common ways to program an ESP32, and choosing one is a trade-off between ease and control.
+## Try it first: read a simulated boot log
 
-- **Arduino IDE** with the ESP32 board package: simplest start, huge library ecosystem, C++ with an easy structure of `setup()` (runs once) and `loop()` (runs forever).
-- **PlatformIO** (in VS Code): the same Arduino framework with professional project management, per-project dependencies and reproducible builds.
-- **ESP-IDF**: Espressif's official framework, with full access to every feature, the way to go for serious products.
-- **MicroPython**: Python on the chip, great for quick experiments and learning, with less speed and memory headroom.
+This is a **simulated** serial log at 115200 baud. Step through it and read every line before the explanation.
 
-The universal first program is **blink**. Many boards have an onboard LED, but its pin **varies by board** (GPIO2 is common), so check yours.
+::: {.vblock data-type="steps" data-id="esp2-c2s"}
+1. `rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)`
+2. `Victorious blink v1 | reset: power-on`
+3. `LED on`
+4. `LED off`
+5. `LED on`
+
+```json
+{"steps": [
+  {"title": "1. ROM boot line", "detail": "The chip's built-in boot code prints why it started. Here: power-on reset, then boot from flash.", "check": "A reset reason on every boot is normal, not an error."},
+  {"title": "2. Your boot banner", "detail": "Your program prints its name and version, so you know exactly which code is running.", "check": "If the banner shows an old version, the new upload did not stick."},
+  {"title": "3-5. Blink messages", "detail": "Each loop prints on or off, half a second apart in this sketch.", "fail": "If lines look like random symbols, the monitor's baud rate does not match Serial.begin(115200)."}
+]}
+```
+:::
+
+## What the log told you
+
+An Arduino-style sketch has two parts. `setup()` **runs once** at start and sets things up. `loop()` **runs forever** after that.
 
 ```cpp
 const int LED_PIN = 2;   // check your board's pinout
@@ -93,29 +112,117 @@ void setup() {
 
 void loop() {
   digitalWrite(LED_PIN, HIGH);
-  Serial.println("on");
+  Serial.println("LED on");
   delay(500);
   digitalWrite(LED_PIN, LOW);
+  Serial.println("LED off");
   delay(500);
 }
 ```
 
-Open the **serial monitor** at 115200 baud to read your `Serial.println` output; this is your main debugging tool. If upload fails, make sure you chose the right board and port, use a **data** USB cable (some cables only charge), and, on boards that need it, hold the **BOOT** button while flashing. The **EN/RESET** button restarts the program.
+The onboard LED pin **varies by board** (GPIO2 is common), so check your pinout.
 
-## Worked example
+**Takeaway:** Read the boot banner first; it tells you what code is really running.
 
-Change the delay to 100 ms and predict how the blink looks before uploading. Then add a counter variable, print it each loop, and watch it climb in the serial monitor. Prediction followed by observation is the habit that makes embedded debugging manageable.
+::: {.vblock data-type="microcheck" data-id="esp2-c3q"}
+Which function in an Arduino-style sketch runs once at start?
 
-## Going deeper: debugging habits that save hours
+- `loop()`
+- `setup()`
+- `Serial.println()`
 
-Use the serial monitor deliberately. Print a **boot banner** with firmware version and reset reason, so you always know what code is running and why it restarted. Add **timestamps** from `millis()` to log lines, and keep messages short and consistent. If the board resets in a loop, read the **backtrace** the chip prints on a crash and decode it with the toolchain's address decoder to find the failing line. Change one thing at a time between uploads. Keep a known-good "blink plus serial" sketch on hand: if even that fails, the problem is the cable, driver or board, not your code, and you have saved an evening of chasing the wrong cause.
+```json
+{"answer": 1, "explanation": "setup() runs once; loop() repeats forever."}
+```
+:::
 
-## Practice
+## Four ways to write ESP32 code
 
-1. Install one toolchain and flash blink.
-2. Print a message with the time since boot using `millis()`.
-3. List the first three things you check when an upload fails.
+::: {.vblock data-type="compare" data-id="esp2-c4"}
+Compare ESP32 toolchains: Arduino IDE (simplest start), PlatformIO (project management in VS Code), ESP-IDF (official Espressif framework), MicroPython (Python on the chip).
 
-## Common mistake
+```json
+{"items": [
+  {"name": "Arduino IDE", "summary": "Simplest start, with a huge library ecosystem.", "specs": {"Language": "C++", "Structure": "setup() + loop()"}, "bestFor": "First programs and quick experiments."},
+  {"name": "PlatformIO", "summary": "The Arduino framework with per-project dependencies.", "specs": {"Editor": "VS Code", "Strength": "Reproducible builds"}, "bestFor": "Bigger projects you want to rebuild exactly."},
+  {"name": "ESP-IDF", "summary": "Espressif's official framework with full access to every feature.", "specs": {"Vendor": "Espressif", "Control": "Full"}, "bestFor": "Serious products."},
+  {"name": "MicroPython", "summary": "Python running on the microcontroller.", "specs": {"Language": "Python", "Trade-off": "Less speed and memory headroom"}, "bestFor": "Quick experiments and learning."}
+]}
+```
+:::
 
-Using `delay()` everywhere. It blocks the whole program, so nothing else can happen. Later lessons use timing with `millis()` and tasks instead.
+**Takeaway:** Start simple with Arduino; move to ESP-IDF when you need full control.
+
+## When the upload fails
+
+Check these three things first:
+
+| Check | Why |
+|---|---|
+| Board and port | The wrong board or port sends the upload nowhere |
+| USB cable | Some cables only charge; flashing needs a **data** cable |
+| BOOT button | Some boards need it held while flashing |
+
+The **EN/RESET** button restarts the program.
+
+::: {.vblock data-type="predict" data-id="esp2-c5p"}
+Your upload keeps failing. The cable came from a phone charger and the board's power LED is on. What is the most likely cause?
+
+- The board has too little RAM
+- The cable only supplies power and cannot carry data
+- The LED pin is wrong
+
+```json
+{"answer": 1, "why": "A lit power LED only proves power. A charge-only cable carries no data, so the upload cannot reach the chip."}
+```
+:::
+
+## Debugging habits that save hours
+
+- Print a **boot banner** with the firmware version and reset reason.
+- Add **timestamps** from `millis()` to log lines.
+- If the board resets in a loop, read the **backtrace** printed on a crash and decode it with the toolchain's address decoder.
+- Change one thing at a time between uploads.
+- Keep a known-good "blink plus serial" sketch. If even that fails, the problem is the cable, driver or board.
+
+::: {.vblock data-type="microcheck" data-id="esp2-c6q"}
+Put these upload checks in a sensible order.
+
+```json
+{"type": "order", "explanation": "Pick the board and port, rule out a charge-only cable, use BOOT if needed, then read the boot banner at 115200 baud.", "items": ["Select the right board and serial port", "Swap in a known data USB cable", "Hold BOOT while flashing if your board needs it", "Open the serial monitor at 115200 baud and read the boot banner"]}
+```
+:::
+
+## Lab: flash and read (offline path included)
+
+**No hardware needed:** read the simulated log above, then answer the checks.
+
+**If you want real parts (optional):** an ESP32 DevKit and a USB **data** cable. Power it from USB only, and keep every signal at 3.3 V.
+
+1. Flash the blink sketch.
+2. Open the serial monitor at 115200 baud.
+3. Print the time since boot with `millis()`.
+
+::: {.vblock data-type="reveal" data-id="esp2-c7r"}
+**Check your result:** the serial monitor shows your boot banner, then on/off lines. Readable text means the baud rate matches.
+
+```json
+{"label": "Show the expected result", "hideLabel": "Hide"}
+```
+:::
+
+## Common mistake → Quick fix
+
+**Mistake:** Using `delay()` everywhere. It blocks the whole program, so nothing else can happen.
+
+**Quick fix:** Time events with `millis()` and tasks instead, as later lessons show.
+
+## Cheat sheet
+
+::: {.vblock data-type="cheatsheet" data-id="esp2-c9"}
+- `setup()` runs once; `loop()` runs forever.
+- Serial monitor: **115200 baud**, matching `Serial.begin(115200)`.
+- Upload fails? Check **board, port, data cable**, then BOOT.
+- Print a **boot banner** with version and reset reason.
+- Toolchains: Arduino IDE, PlatformIO, **ESP-IDF**, MicroPython.
+:::
