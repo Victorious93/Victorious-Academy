@@ -1642,5 +1642,37 @@
   "S414": {
     "title": "Eclipse Mosquitto documentation",
     "url": "https://mosquitto.org/documentation/"
+  },
+  "S415": {
+    "title": "Raspberry Pi official documentation repository (GitHub)",
+    "url": "https://github.com/raspberrypi/documentation"
+  },
+  "S416": {
+    "title": "systemd.unit(5) manual page",
+    "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html"
+  },
+  "S417": {
+    "title": "systemctl(1) manual page",
+    "url": "https://www.freedesktop.org/software/systemd/man/latest/systemctl.html"
+  },
+  "S418": {
+    "title": "journalctl(1) manual page",
+    "url": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+  },
+  "S419": {
+    "title": "Eclipse Mosquitto: mosquitto_sub(1) manual",
+    "url": "https://mosquitto.org/man/mosquitto_sub-1.html"
+  },
+  "S420": {
+    "title": "Eclipse Mosquitto: mosquitto.conf(5) manual",
+    "url": "https://mosquitto.org/man/mosquitto-conf-5.html"
+  },
+  "S421": {
+    "title": "Ubuntu Server documentation: Firewalls (UFW)",
+    "url": "https://documentation.ubuntu.com/server/how-to/security/firewalls/"
+  },
+  "S422": {
+    "title": "rsync(1) manual page",
+    "url": "https://download.samba.org/pub/rsync/rsync.1"
   }
 }
