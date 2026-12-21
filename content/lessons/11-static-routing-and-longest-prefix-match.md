@@ -4,6 +4,9 @@
   "title": "Static routing and longest prefix match",
   "level": 2,
   "visual": null,
+  "format": "cards",
+  "hook": "Choose among overlapping routes with longest prefix match, and check the return path.",
+  "evidence": "desk-checked",
   "references": [
     "S20",
     "S21"
@@ -73,39 +76,35 @@
 }
 ---
 
-## Learn
+## Five routes match one packet. Which one wins?
 
-Choose among overlapping destination prefixes. Distinguish route selection from administrative preference and metrics. Verify the return path.
+**You'll learn** to choose among overlapping destination prefixes, tell route selection apart from preference and metrics, and verify the return path.
 
-## Follow the most specific installed route
+## Try it: pick the route
 
-A routing table describes how to reach destination prefixes. A route may identify an outgoing interface and a next hop. A directly connected route commonly appears when an interface receives an address and prefix. A default route, 0.0.0.0/0 for IPv4 or ::/0 for IPv6, matches destinations without a more specific matching route.
+::: {.vblock data-type="predict" data-id="l11-c2"}
+**Predict:** Installed routes: 0.0.0.0/0 via C, 10.0.0.0/8 via A, 10.20.0.0/16 via B, 10.20.4.0/24 via D, 10.20.4.128/25 via E. Which next hop carries traffic to 10.20.4.130?
 
-Forwarding ordinarily uses longest prefix match among relevant installed routes. A /24 match is more specific than a /16 match, which is more specific than a default. Preferences and metrics help decide which candidate route for the same prefix gets installed or used; they do not make a broad route defeat a more specific destination match. Policy routing can select a different routing table before the lookup, and equal-cost multipath can provide several next hops.
+- B
+- D
+- E
 
-A route's next hop must itself be reachable through the appropriate link or recursive resolution. A wrong subnet mask can make a host ARP for a destination that should be sent to a router. An asymmetric path can work, but stateful devices and reverse-path checks can make asymmetry operationally significant.
-
-Use `ip route` to inspect IPv4 routes, `ip -6 route` for IPv6, and `ip route get` to ask how Linux would route a specific destination from the current context. This is a local decision query, not proof that the destination or its return path works.
-
-## Reading `ip route`
-
-On a Linux host the table might look like this:
-
-```text
-default via 10.10.0.1 dev eth0
-10.10.0.0/24 dev eth0 proto kernel scope link src 10.10.0.10
-10.20.0.0/16 via 10.10.0.1 dev eth0 metric 100
+```json
+{"answer":2,"why":"10.20.4.130 matches all five routes, and 10.20.4.128/25 is the most specific. Removing the /25 would send it via D, and removing D as well would send it via B."}
 ```
+:::
 
-The first line is the default route. The second was created by the kernel when the interface received its address, and it has no `via` because the destination is directly connected. The third is a static route that sends a more specific prefix to the same gateway. The next hop named by `via` must itself be reachable through a connected route; a gateway outside every connected prefix is a common configuration error.
+## Longest prefix match
 
-## Metrics and preference
+A routing table describes how to reach destination prefixes. A route may name an outgoing interface and a next hop. A directly connected route commonly appears when an interface gets an address and prefix.
 
-When two routes name the same prefix, Linux uses the one with the lowest metric. Software that runs several routing protocols at once needs one more rule for choosing between protocols, usually called administrative distance or preference. Neither a metric nor a preference can make a short prefix beat a longer one: the longest matching prefix wins first, and metrics only break ties among routes with the same prefix.
+A **default route**, 0.0.0.0/0 for IPv4 or ::/0 for IPv6, matches destinations with no more specific matching route.
 
-## Walking the lookup
+Forwarding uses the **longest prefix match** among installed routes. A /24 is more specific than a /16, which is more specific than a default.
 
-Take five installed routes: 0.0.0.0/0 via C, 10.0.0.0/8 via A, 10.20.0.0/16 via B, 10.20.4.0/24 via D, 10.20.4.128/25 via E. Here is the result for several destinations.
+**Takeaway:** The longest matching prefix wins first.
+
+## Walk the lookup
 
 | Destination | Most specific match | Next hop |
 |---|---|---|
@@ -115,43 +114,80 @@ Take five installed routes: 0.0.0.0/0 via C, 10.0.0.0/8 via A, 10.20.0.0/16 via 
 | 10.30.1.1 | 10.0.0.0/8 | A |
 | 198.51.100.7 | 0.0.0.0/0 | C |
 
-Notice that 10.20.4.130 matches all five routes, since the default route matches everything, and the /25 is the most specific of them. Removing the /25 would send the same packet via D, and removing D as well would send it via B.
+::: {.vblock data-type="microcheck" data-id="l11-c4q"}
+Using the table, which next hop carries traffic to 10.20.9.9?
 
-## Adding, removing and keeping routes
+- A
+- B
+- C
 
-`ip route add 10.20.0.0/16 via 10.10.0.1 dev eth0` installs a route and `ip route del` with the same prefix removes it. Routes added this way disappear at reboot. To keep one, put it in the network configuration. On systems that use Netplan (reference S09) it looks like this:
+```json
+{"answer":1,"explanation":"10.20.9.9 matches 10.20.0.0/16 via B, which is more specific than 10.0.0.0/8 and the default."}
+```
+:::
 
-```yaml
-network:
-  version: 2
-  ethernets:
-    eth0:
-      addresses: [10.10.0.10/24]
-      routes:
-        - to: 10.20.0.0/16
-          via: 10.10.0.1
+## Metrics and preference
+
+When two routes name the **same prefix**, Linux uses the one with the lowest **metric**. Software running several routing protocols needs one more rule, usually called administrative distance or preference.
+
+Neither a metric nor a preference can make a short prefix beat a longer one. Metrics only break ties among routes with the same prefix.
+
+Policy routing can select a different table before the lookup, and equal-cost multipath can provide several next hops.
+
+## Reading `ip route`
+
+```text
+default via 10.10.0.1 dev eth0
+10.10.0.0/24 dev eth0 proto kernel scope link src 10.10.0.10
+10.20.0.0/16 via 10.10.0.1 dev eth0 metric 100
 ```
 
-Apply a remote change with `netplan try` so that it reverts on its own if it cuts you off. A host forwards packets between its interfaces only when forwarding is enabled: `sysctl net.ipv4.ip_forward` shows the current value, and `sysctl -w net.ipv4.ip_forward=1` enables it until reboot. A namespace that plays the router needs this, or traffic reaches it and stops.
+The first line is the default route. The second was created by the kernel and has no `via`, because it is directly connected. The third is a static route to the same gateway.
+
+The next hop named by `via` must itself be reachable through a connected route. `ip route get` asks how Linux would route one destination; it does not prove the destination or its return path works.
+
+::: {.vblock data-type="steps" data-id="l11-c6"}
+1. Add a route with `ip route add`.
+2. Check it with `ip route` and `ip route get`.
+3. Remove it with `ip route del`.
+4. Keep it across reboots in the network configuration.
+
+```json
+{"steps":[{"title":"1. Add","detail":"ip route add 10.20.0.0/16 via 10.10.0.1 dev eth0 installs a route. Routes added this way disappear at reboot."},{"title":"2. Check","detail":"ip route shows the table; ip route get asks which route Linux would use for one destination from the current context."},{"title":"3. Remove","detail":"ip route del with the same prefix removes it. Write the exact restore command before you delete anything."},{"title":"4. Keep","detail":"To keep a route, put it in the network configuration, such as Netplan routes with to and via. Apply a remote change with netplan try so it reverts if it cuts you off."}]}
+```
+:::
 
 ## Return paths and special routes
 
-Every conversation needs a route in both directions, and the reply uses the replier's table, not yours. Some systems also check that a packet's source address would be reached through the interface it arrived on and drop it if not; this reverse-path filtering protects against spoofing and also breaks genuinely asymmetric paths. Linux supports special route types as well (reference S20). A blackhole route silently discards matching packets, while an unreachable route discards them and returns an ICMP error. Both are useful at a summary boundary, so that traffic for a part of the summary that you have not built does not loop.
+Every conversation needs a route in both directions, and the reply uses the replier's table, not yours. Reverse-path filtering drops packets whose source would not be reached through the arrival interface, which also breaks genuinely asymmetric paths.
 
-## Worked example
+A host forwards between its interfaces only when forwarding is enabled (`sysctl net.ipv4.ip_forward`). A wrong subnet mask can make a host ARP for a destination that should go to a router.
 
-Installed routes include 10.0.0.0/8 via A, 10.20.0.0/16 via B and default via C. Traffic for 10.20.4.9 uses B. Traffic for 10.30.4.9 uses A. Traffic for 198.51.100.7 uses C. If 10.20.4.0/24 appears via D, that route becomes the most specific match for the first destination.
+::: {.vblock data-type="compare" data-id="l11-c7"}
+- **Blackhole:** silently discards matching packets.
+- **Unreachable:** discards them and returns an ICMP error.
 
-## Practice
+```json
+{"items":[{"name":"Blackhole route","summary":"Silently discards matching packets.","specs":{"Reply to sender":"None"},"bestFor":"A summary boundary, so traffic for an unbuilt part of the summary does not loop"},{"name":"Unreachable route","summary":"Discards matching packets and returns an ICMP error.","specs":{"Reply to sender":"ICMP error"},"bestFor":"A summary boundary where the sender should learn the destination is unreachable"}]}
+```
+:::
 
-In the lab, run `ip netns exec vn-client ip route get 10.20.0.10`. Predict the output before reading it. Then inspect the server's route back to 10.10.0.10. In Lab 04, deliberately remove and restore the client default route inside its namespace, using the exact rollback command provided.
+## Lab: predict, then check
 
-Predict, then check with `ip route get`, which route would carry traffic to 10.20.4.130 in the five-route table above, and what changes when you delete the /25 route inside a namespace. Write the exact restore command before you delete anything. Then open the packet simulator, remove the client's default gateway and note which of the two scenarios still works.
+In the lab, predict the output of `ip netns exec vn-client ip route get 10.20.0.10`, then read it. Inspect the server's route back to 10.10.0.10. In Lab 04, remove and restore the client default route inside its namespace with the exact rollback command.
 
-## Common mistake
+## Common mistake → Quick fix
 
-An outbound route and a successful request sent onto the wire do not establish a working conversation. The receiver needs a viable response path and applicable policy.
+**Mistake:** Treating an outbound route and a request sent onto the wire as proof of a working conversation.
 
-## Evidence to keep
+**Quick fix:** Check that the receiver has a viable response path and that policy allows it.
 
-Forward and return route decisions with matching prefixes highlighted. Reading: S20, S21, S09.
+## Cheat sheet
+
+::: {.vblock data-type="cheatsheet" data-id="l11-c9"}
+- **Longest prefix match:** the most specific installed match wins.
+- **Default route:** 0.0.0.0/0 (IPv4), ::/0 (IPv6).
+- **Metrics and preference:** only break ties between routes for the same prefix.
+- **Next hop:** must be reachable through a connected route.
+- **Return path:** the reply uses the replier's table.
+:::

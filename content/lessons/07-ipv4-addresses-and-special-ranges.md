@@ -4,6 +4,9 @@
   "title": "IPv4 addresses and special ranges",
   "level": 2,
   "visual": null,
+  "format": "cards",
+  "hook": "Read an IPv4 address and prefix, and recognize private, loopback, link-local, shared and documentation ranges.",
+  "evidence": "desk-checked",
   "references": [
     "S11",
     "S12",
@@ -75,25 +78,48 @@
 }
 ---
 
-## Learn
+## Your laptop shows 169.254.37.12. What happened?
 
-Read an IPv4 address. Distinguish an address, prefix, interface and host. Recognize private, loopback, link-local and documentation ranges.
+**You'll learn** to read an IPv4 address and its prefix, and to spot private, loopback, link-local, shared and documentation ranges.
 
-## Name a network attachment
+## Try it: what does this address tell you?
 
-IPv4 addresses have 32 bits, commonly written as four decimal octets. Each octet ranges from 0 to 255. An address belongs to an interface configuration, and one device can have several interfaces and several addresses. The prefix length tells you how many leading bits describe a network prefix. Without that prefix or a route, an address alone does not tell you which destinations are local.
+::: {.vblock data-type="predict" data-id="l7-c2"}
+**Predict:** A laptop joins the office Wi-Fi and shows 169.254.37.12/16. What is the most likely explanation?
 
-The RFC 1918 private blocks are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. They can be routed within private networks, but are not globally unique internet destination assignments. Private does not mean encrypted, authenticated or inaccessible. A poorly configured service on a private address can be reachable by every device on its LAN or VPN.
+- The provider gave it a public address
+- It could not get an address by DHCP and gave itself a link-local address
+- It is using loopback
 
-The entire 127.0.0.0/8 block is reserved for loopback; 127.0.0.1 is the familiar local example. A service bound only to loopback is normally available through the host's own networking context. IPv4 link-local 169.254.0.0/16 can appear when automatic local addressing is used. The shared address block 100.64.0.0/10 serves provider shared-address use and is different from RFC 1918 space.
+```json
+{"answer":1,"why":"The 169.254.0.0/16 block is IPv4 link-local addressing (RFC 3927). A host that asks for an address by DHCP and gets no answer may give itself one. The next test is whether any DHCP server is answering, not whether the internet is reachable."}
+```
+:::
 
-Use reserved documentation ranges in written internet examples: 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24. They are not real public test services. The namespace lab uses private space because its subnets are actual isolated network configurations. Never replace an example address with a random public address for active testing.
+It can still talk to other link-local hosts on the same wireless network, and nothing else, because there is no gateway.
 
-## The binary view
+## Anatomy of an IPv4 address
 
-Each octet is eight bits with place values 128, 64, 32, 16, 8, 4, 2 and 1. The octet 77 is 64 + 8 + 4 + 1, which is 01001101. The whole address 192.168.50.77 is therefore 11000000.10101000.00110010.01001101. A prefix length simply counts bits from the left. In 192.168.50.77/26 the first 26 bits (three whole octets and the first two bits of the fourth) name the network, and the remaining 6 bits identify the host within it. The next lesson uses this view to find subnet boundaries without a calculator.
+An IPv4 address has **32 bits**, written as four decimal **octets** from 0 to 255. An address belongs to an **interface** configuration, and one device can have several interfaces and addresses.
 
-## The private blocks in numbers
+The **prefix length** counts how many leading bits name the network. In 192.168.50.77/26, the first 26 bits name the network and the remaining 6 identify the host.
+
+Each octet uses place values 128, 64, 32, 16, 8, 4, 2 and 1. So 77 is 64 + 8 + 4 + 1 = 01001101.
+
+::: {.vblock data-type="steps" data-id="l7-c3"}
+1. Split 192.168.50.77 into four octets.
+2. Write each octet in binary using the place values.
+3. Join them: 11000000.10101000.00110010.01001101.
+4. Count 26 bits from the left to find the network part of /26.
+
+```json
+{"steps":[{"title":"1. Split into octets","detail":"192 | 168 | 50 | 77. Each octet is 8 bits."},{"title":"2. Convert each octet","detail":"192 = 11000000, 168 = 10101000, 50 = 00110010, 77 = 01001101 (64 + 8 + 4 + 1)."},{"title":"3. Join the bits","detail":"192.168.50.77 = 11000000.10101000.00110010.01001101."},{"title":"4. Apply the prefix","detail":"In /26 the first 26 bits (three whole octets and the first two bits of the fourth) name the network; the last 6 bits identify the host."}]}
+```
+:::
+
+**Takeaway:** Without a prefix or a route, an address alone does not tell you which destinations are local.
+
+## The three private blocks
 
 | Block | Range | Addresses |
 |---|---|---|
@@ -101,32 +127,81 @@ Each octet is eight bits with place values 128, 64, 32, 16, 8, 4, 2 and 1. The o
 | 172.16.0.0/12 | 172.16.0.0 to 172.31.255.255 | 1,048,576 |
 | 192.168.0.0/16 | 192.168.0.0 to 192.168.255.255 | 65,536 |
 
-The middle block ends at 172.31.255.255, which is why 172.15.0.1 and 172.40.1.5 are not private. RFC 1918 lets any organization use these blocks without asking a registry, which is exactly why they are not unique: two private networks joined by a VPN or a company merger can collide. Pick ranges for a lab or a home network that are unlikely to clash with an office or a provider, and write them down.
+Private blocks can be routed inside private networks, but they are not globally unique. Anyone may use them without asking a registry, so two private networks joined by a VPN can collide.
+
+**Private does not mean** encrypted, authenticated or inaccessible.
+
+**Takeaway:** Match prefixes, not the look of an address: the 172 block ends at 172.31.255.255.
+
+::: {.vblock data-type="microcheck" data-id="l7-c4q"}
+Which of these addresses is in RFC 1918 private space?
+
+- 172.20.1.5
+- 172.40.1.5
+- 198.51.100.5
+
+```json
+{"answer":0,"explanation":"The private 172 block runs from 172.16.0.0 to 172.31.255.255, so 172.40.1.5 is outside it. 198.51.100.5 is in a documentation range."}
+```
+:::
+
+## Special ranges at a glance
+
+::: {.vblock data-type="compare" data-id="l7-c5"}
+- **Loopback:** 127.0.0.0/8, for the host itself.
+- **Link-local:** 169.254.0.0/16, automatic addressing on one link.
+- **Shared address space:** 100.64.0.0/10, for provider translation.
+- **Documentation:** 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24.
+- **Multicast and reserved:** 224.0.0.0/4 and 240.0.0.0/4.
+
+```json
+{"items":[{"name":"Loopback","summary":"The whole 127.0.0.0/8 block; 127.0.0.1 is the familiar example.","specs":{"Typical sign":"A service bound only to loopback"},"bestFor":"Reaching a service in the host's own networking context"},{"name":"Link-local","summary":"169.254.0.0/16, used when automatic local addressing is used (RFC 3927).","specs":{"Typical sign":"DHCP got no answer","Beyond the link":"No gateway, so nothing beyond the link works"},"bestFor":"Spotting a failed address-assignment step"},{"name":"Shared address space","summary":"100.64.0.0/10 (100.64.0.0 to 100.127.255.255), set aside by RFC 6598 for providers.","specs":{"Used by":"Carrier-grade NAT","Not the same as":"RFC 1918 private space"},"bestFor":"Explaining a home WAN address that cannot be reached from outside"},{"name":"Documentation","summary":"192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24.","specs":{"Real test services":"No"},"bestFor":"Written internet examples"},{"name":"Other specials","summary":"0.0.0.0, 255.255.255.255, 224.0.0.0/4 and 240.0.0.0/4.","specs":{"0.0.0.0":"No address yet as a source; the default route in a table","255.255.255.255":"Limited broadcast, never forwarded by routers (RFC 1122)"},"bestFor":"Reading routing tables and captures"}]}
+```
+:::
 
 ## Shared address space and carrier-grade NAT
 
-The block 100.64.0.0/10 (100.64.0.0 to 100.127.255.255, 4,194,304 addresses) is set aside by RFC 6598 for service providers. It exists so that a provider can translate many customers behind a shared pool, an arrangement called carrier-grade NAT. If your home gateway reports a WAN address in this range, your provider is translating addresses before your traffic reaches the internet. That address is not reachable from outside, so port forwarding on your own router cannot make a service reachable from the internet. Providers often offer a public address or public IPv6 as an alternative; ask them.
+If your home gateway reports a WAN address in 100.64.0.0/10, your provider is translating addresses before your traffic reaches the internet. That is **carrier-grade NAT**.
 
-## Addresses that appear on their own
+That address is not reachable from outside, so port forwarding on your own router cannot make a service reachable from the internet. Providers often offer a public address or public IPv6 instead.
 
-A host that asks for an address by DHCP and receives no answer may give itself an address in 169.254.0.0/16 after checking that nobody else uses it. This is IPv4 link-local addressing, defined in RFC 3927. Hosts on the same link can still reach each other this way, but there is no gateway, so nothing beyond the link works. Seeing a 169.254 address usually means that the address-assignment step failed, not that the whole network is broken. The unspecified address 0.0.0.0 means "this host, no address yet" as a source, and as a destination in a routing table it names the default route. The limited broadcast address 255.255.255.255 reaches every host on the local link and is never forwarded by routers (RFC 1122). The block 224.0.0.0/4 is multicast and 240.0.0.0/4 is reserved.
+Use the documentation ranges for written internet examples. Never swap in a random public address for active testing.
 
-## Worked example
+::: {.vblock data-type="microcheck" data-id="l7-c6q"}
+A home gateway reports the WAN address 100.72.4.9. What does this most likely mean?
 
-10.10.0.10/24 has 24 network bits and 8 remaining bits. Its network is 10.10.0.0/24. 10.10.0.20 is in that subnet; 10.20.0.10 is not. A host commonly sends the latter toward a router. The decision comes from its routing configuration, not from whether both addresses start with 10.
+- It has a normal public address
+- The provider is translating addresses (carrier-grade NAT)
+- It is an RFC 1918 private address
 
-A laptop joins the office Wi-Fi and shows 169.254.37.12/16. Three things follow. It did not receive an address from DHCP. It can still talk to other link-local hosts on the same wireless network, and nothing else. The next test is therefore whether any DHCP server is answering on that network, not whether the internet is reachable. Compare this with a laptop at 192.168.1.50/24 that cannot load a page: that one has a valid address and a different fault.
+```json
+{"answer":1,"explanation":"100.72.4.9 is inside 100.64.0.0/10, shared address space for provider-side translation. It is neither public nor RFC 1918."}
+```
+:::
 
-## Practice
+## Lab: classify addresses
 
-Classify 172.20.1.5, 172.40.1.5, 127.0.0.1, 169.254.10.2 and 198.51.100.7. Only the first lies in RFC 1918 space. The second is outside the private 172.16/12 block, but that alone is not proof that it is assigned or reachable. Explain the other three special purposes. Inspect `ip -br address` in your practice VM.
+**No hardware needed.** Inspect `ip -br address` in your practice VM.
 
-Convert 10.200.3.129 to binary. Answer: 00001010.11001000.00000011.10000001. Then take 100.80.14.2 and write down what the first octet and the second octet tell you. The block 100.64.0.0/10 runs from 100.64.0.0 to 100.127.255.255, so 100.80.14.2 is shared address space and 100.128.0.1 is not. If you have access to a home gateway, find its WAN address and decide whether it is public, private or shared. Do not post it online.
+Classify 172.20.1.5, 172.40.1.5, 127.0.0.1, 169.254.10.2 and 198.51.100.7. Only the first is RFC 1918 space. Being outside private space does not prove an address is assigned or reachable.
 
-## Common mistake
+**Practice check:** 10.200.3.129 in binary is 00001010.11001000.00000011.10000001. 100.80.14.2 is shared address space; 100.128.0.1 is not, because 100.64.0.0/10 ends at 100.127.255.255.
 
-Calling all 172.x addresses private expands the private allocation far beyond its actual boundary. Match prefixes, not the appearance of an address.
+Keep an address inventory with prefix, scope, interface and purpose.
 
-## Evidence to keep
+## Common mistake → Quick fix
 
-An address inventory with prefix, scope, interface and purpose. Reading: S11, S12, S13, S14, S01.
+**Mistake:** Calling all 172.x addresses private.
+
+**Quick fix:** Check the range 172.16.0.0 to 172.31.255.255. 172.15.0.1 and 172.40.1.5 are not private.
+
+## Cheat sheet
+
+::: {.vblock data-type="cheatsheet" data-id="l7-c9"}
+- **IPv4:** 32 bits, four octets of 0–255; the prefix counts network bits from the left.
+- **Private (RFC 1918):** 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.
+- **Loopback:** 127.0.0.0/8. **Link-local:** 169.254.0.0/16.
+- **Shared address space:** 100.64.0.0/10 (carrier-grade NAT, RFC 6598).
+- **Documentation:** 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24.
+- **Limited broadcast:** 255.255.255.255, never forwarded by routers.
+:::
