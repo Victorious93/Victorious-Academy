@@ -155,7 +155,7 @@ await check('status LED lab predicts current and detects an open return', async 
 });
 
 await check('every route renders and nothing overflows horizontally (desktop + phone, dim + dark)', async () => {
-const routes = ['home', 'course', 'lesson/1', 'lesson/2', 'lesson/3', 'lesson/4', 'lesson/5', 'lesson/6', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/21', 'lesson/72', 'tracks', 'track/linux', 'track/linux/1', 'track/kali/3', 'track/a-plus/5', 'track/network-plus/3', 'track/ai/4', 'track/hak5/5', 'track/raspberry-pi/3', 'track/electronics', 'track/electronics/1', 'track/electronics/2', 'track/electronics/3', 'track/electronics/12', 'track/electronics/15', 'track/esp32/1', 'track/esp32/2', 'track/esp32/4', 'track/esp32/8', 'track/esp32/12', 'track/esp32/lab', 'track/linux/lab', 'track/linux/exam', 'track/ai/lab', 'track/esp32/exam', 'track/computer-science/7', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'inventory', 'glossary', 'progress', 'guide', 'manual', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
+const routes = ['home', 'course', 'lesson/1', 'lesson/2', 'lesson/3', 'lesson/4', 'lesson/5', 'lesson/6', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/21', 'lesson/72', 'tracks', 'track/linux', 'track/linux/1', 'track/kali/3', 'track/a-plus/5', 'track/network-plus/3', 'track/ai/4', 'track/hak5/5', 'track/raspberry-pi/2', 'track/raspberry-pi/3', 'track/raspberry-pi/8', 'track/raspberry-pi/12', 'track/raspberry-pi/lab', 'track/electronics', 'track/electronics/1', 'track/electronics/2', 'track/electronics/3', 'track/electronics/12', 'track/electronics/15', 'track/esp32/1', 'track/esp32/2', 'track/esp32/4', 'track/esp32/8', 'track/esp32/12', 'track/esp32/lab', 'track/linux/lab', 'track/linux/exam', 'track/ai/lab', 'track/esp32/exam', 'track/computer-science/7', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'inventory', 'glossary', 'progress', 'guide', 'manual', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
   for (const [label, opts] of [['desktop', {}], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
     for (const theme of ['dark', 'dim']) {
       const page = await newPage(opts);
@@ -1334,6 +1334,44 @@ await check('rewrite wave 1 batch 3 (core lessons 13-18, Level 3): card view, wi
   assert.deepEqual(remote, [], 'no network request leaves the app');
   assert.deepEqual(page.problems, [], page.problems.join(' | '));
   await page.context().close();
+});
+
+await check('Phase 1 Part 2 Raspberry Pi dashboard: card lessons, widgets, microcheck, and capstone lab (offline only)', async () => {
+  const page = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const remote = [];
+  page.on('request', r => { if (!r.url().startsWith(base) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) remote.push(r.url()); });
+  try {
+    // Converted headless lesson 2 keeps its 6-question quiz in card view
+    await go(page, 'track/raspberry-pi/2');
+    await page.waitForSelector('.card-bar');
+    assert.equal(await page.locator('form[data-tquiz="raspberry-pi/2"] fieldset.question').count(), 6);
+
+    // New lesson 8: card view + Show all + microcheck interaction
+    await go(page, 'track/raspberry-pi/8');
+    await page.waitForSelector('.card-bar');
+    if ((await page.textContent('[data-card-toggle]')).trim() === 'Show all') await page.click('[data-card-toggle]');
+    assert.ok((await page.locator('.vblock').count()) >= 4, 'Pi lesson 8 has >= 4 vblocks');
+    await page.click('[data-id="pi8-c3q"] .vb-radio input[value="0"]');
+    await page.click('[data-id="pi8-c3q"] .vb-check-btn');
+    assert.match(await page.textContent('[data-id="pi8-c3q"] .vb-feedback'), /Correct\./);
+
+    // New lesson 12: LAN-only topology widget
+    await go(page, 'track/raspberry-pi/12');
+    await page.waitForSelector('.card-bar');
+    if ((await page.textContent('[data-card-toggle]')).trim() === 'Show all') await page.click('[data-card-toggle]');
+    await page.locator('.vblock[data-type="topology"]').waitFor();
+
+    // Capstone lab: Room sensor dashboard & backup/restore + Answer key
+    await go(page, 'track/raspberry-pi/lab');
+    const labText = await page.textContent('main');
+    assert.match(labText, /Room\s+sensor dashboard & backup\/restore\s+capstone/);
+    assert.match(labText, /Answer key/);
+
+    assert.deepEqual(remote, [], 'no network request leaves the app');
+    assert.deepEqual(page.problems, [], page.problems.join(' | '));
+  } finally {
+    await page.context().close();
+  }
 });
 
 await browser.close(); server.close();
