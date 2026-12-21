@@ -4,6 +4,9 @@
   "title": "DNS names records and caching",
   "level": 4,
   "visual": "08-dns",
+  "format": "cards",
+  "hook": "Trace a name lookup, separate recursive resolvers from authoritative servers, and tell a DNS answer apart from successful application access.",
+  "evidence": "desk-checked",
   "references": [
     "S33",
     "S34",
@@ -132,82 +135,121 @@
 }
 ---
 
-## Learn
+## A name you just changed still shows the old address. Why?
 
-Trace a name lookup. Separate recursive resolvers from authoritative servers. Interpret record types and distinguish a DNS answer from successful application access.
+**You'll learn** to trace a lookup and read DNS answers.
 
-## Resolve the name before judging the path
+## Try it: the name does not resolve
 
-DNS distributes information about names. A stub resolver on a client commonly asks a recursive resolver for an answer. The recursive resolver may use cached information or follow referrals through the hierarchy to authoritative servers. An authoritative server answers for zones it serves. A zone and a registered domain are related concepts, but their boundaries need not be identical.
+::: {.vblock data-type="predict" data-id="l19-c2"}
+**Predict:** You query a name and get NXDOMAIN. A friend's lookup times out. What do you know?
 
-An A record supplies an IPv4 address; AAAA supplies an IPv6 address. CNAME creates an alias under DNS rules. MX identifies mail exchange information. NS identifies name servers, and TXT carries textual data used by various applications. A PTR lookup uses the reverse namespace; it is not automatically created whenever an A record appears.
+- Both prove the name does not exist
+- NXDOMAIN is an explicit "no such name"; a timeout is no timely answer
+- Only the error's wording differs
 
-Caching reduces repeated queries. TTL limits how long particular data may be retained under the relevant rules; it does not promise that every client switches immediately when you edit a record. Negative answers can be cached too. A timeout differs from an explicit NXDOMAIN response. SERVFAIL describes a resolution failure rather than proving the requested name does not exist.
+```json
+{"answer": 1, "why": "NXDOMAIN is an explicit negative answer. A timeout does not establish that the name is missing."}
+```
+:::
 
-Traditional DNS uses both UDP and TCP, commonly port 53. Large responses and other behaviors make TCP important; "DNS is UDP only" is wrong. Encrypted transports protect the resolver conversation in different ways. DNSSEC provides authentication of DNS data through signatures and trust validation, not confidentiality of the query itself. mDNS serves local-link discovery and commonly uses `.local`; do not treat it as ordinary global DNS.
+## Who answers a name lookup
 
-## A full resolution walk
+- **Stub resolver:** on your device; asks once.
+- **Recursive resolver:** uses cache or follows referrals.
+- **Authoritative server:** answers for its zones.
 
-A stub resolver on the client sends one question to a recursive resolver and expects a final answer. The recursive resolver does the iterative work. It asks a root server, which refers it to the servers for the top-level domain. Those refer it to the servers for the zone, and an authoritative server for that zone answers. When a referral names servers that sit inside the zone being delegated, the parent also hands over their addresses. These are called glue, and they stop the resolver from going round in a circle. The resolver caches every answer and referral for its TTL, so the next lookup for a nearby name can skip steps. RFC 9499 defines these terms; it replaced RFC 8499 (references S211, S33).
+With an empty cache: root, then top-level domain, then the zone's servers.
 
-## Reading a dig answer
+**Takeaway:** The client asks once; the recursive resolver walks the hierarchy.
 
-`dig` prints a header line with a status, then flags, then the question, answer, authority and additional sections. The status is the response code (rcode). RFC 1035 defines 0 as no error, 2 as "Server failure" and 3 as "Name Error", which tools print as NOERROR, SERVFAIL and NXDOMAIN (reference S202). The flags come from the same header: `qr` marks a response, `aa` an authoritative answer, `tc` a truncated message, `rd` recursion desired and `ra` recursion available. A NOERROR reply with an empty answer section means the name exists but has no record of the type you asked for. RFC 2308 calls this NODATA and describes how resolvers cache it and NXDOMAIN (reference S203). In a capture, Wireshark keeps the code in the field `dns.flags.rcode`, so the display filter `dns.flags.rcode == 3` shows only NXDOMAIN answers (reference S214).
+::: {.vblock data-type="microcheck" data-id="l19-c3q"}
+Order the servers a recursive resolver with an empty cache asks for www.example.com.
 
-## More record types
+```json
+{"type": "order", "items": ["A root server", "The .com top-level domain servers", "The example.com authoritative servers"], "explanation": "The resolver starts at the root, follows the referral to the top-level domain, then to the zone's authoritative servers."}
+```
+:::
 
-An SOA record opens every zone and carries its serial number and timers (reference S202). The newer SVCB and HTTPS records, types 64 and 65, let a name advertise how to connect before the first connection is made, for example that a service supports HTTP/3 (reference S213). Lesson 20 shows how a client uses that.
+## Record types at a glance
 
-## Negative answers and stale data
+| Record | What it holds |
+|---|---|
+| A / AAAA | An IPv4 / IPv6 address |
+| CNAME / MX | An alias / mail servers |
+| NS / TXT | Name servers / text data |
+| SVCB / HTTPS | Types 64 / 65: how to connect, such as HTTP/3 |
 
-Resolvers cache "no such name" and "no such record" answers too, under the rules in RFC 2308 (reference S203). That is why a record you just created can stay invisible to a client for a while. RFC 8767 lets a resolver answer from expired cached data when it cannot reach the authoritative servers, so an outage can look like stale answers instead of failures (reference S210).
+A **PTR** lookup uses the reverse namespace; an A record does not create one automatically.
 
-## DNS over TCP and EDNS
+## Caching and negative answers
 
-Plain DNS over UDP was limited to 512-byte messages (reference S202). EDNS(0) lets a client advertise that it can take a larger UDP reply (reference S204). If a reply still does not fit, the server sets the `tc` flag and the client asks again over TCP. TCP support is required of DNS implementations (reference S34), and RFC 9210 makes allowing DNS over TCP a best current practice for operators too (reference S205).
+A **TTL** limits how long data may be kept; clients need not switch the moment you edit a record. Resolvers also cache "no such name" answers (RFC 2308), so a new record can stay invisible. Resolvers may serve expired data during an outage (RFC 8767).
 
-## Encrypted DNS
+After a move, clients can disagree because of caches or a local hosts entry. Record which resolver answered.
 
-Three standards encrypt the conversation between a client and its resolver. DNS over TLS uses TCP port 853 (reference S206). DNS over QUIC uses UDP port 853 (reference S208). DNS over HTTPS sends queries as HTTPS requests (reference S207). All three hide your questions from observers on the path, but the resolver itself still sees every name you ask for. None of them proves that the answer is true. That is DNSSEC's job: it authenticates the data and encrypts nothing (reference S36).
+**Takeaway:** Compare authoritative data, cached data and the actual connection target.
 
-## Privacy and special names
+## Read a dig answer
 
-With QNAME minimisation a resolver tells each server only as much of the name as that server needs, so a root server never sees the full name (reference S209). Some names are reserved. `.local` belongs to multicast DNS (reference S35), and `.test` is reserved for testing (reference S212). That is why the course lab uses `course.test`: it can never collide with a real domain.
+| Status (rcode) | Meaning |
+|---|---|
+| NOERROR (0) | No error |
+| SERVFAIL (2) | The lookup could not be completed |
+| NXDOMAIN (3) | The name does not exist |
 
-## Worked example
+NOERROR with an empty answer is **NODATA**: the name exists but has no record of that type. Flags include `aa` (authoritative) and `tc` (truncated). In a capture, `dns.flags.rcode == 3` shows only NXDOMAIN answers.
 
-A service moved from address A to B. One client still receives A from a cache, another receives B and a third uses a locally configured hosts entry. All can appear to disagree without an authoritative server being random. Record which resolver was queried and compare authoritative data, cached data and the actual connection target.
+::: {.vblock data-type="microcheck" data-id="l19-c5q"}
+Which statements about a SERVFAIL answer are true?
 
-## Practice
+- The resolver could not complete the lookup
+- It proves the name does not exist
+- It is a different rcode from NXDOMAIN
 
-Use Lab 08's local DNS responder and query `course.test` directly on its specified port. Then compare a named HTTP request with one forced to the lab server's address using the correct host name. Keep DNS lookup, TLS identity and HTTP virtual hosting as separate checks. External lookups are optional and require a working resolver.
+```json
+{"type": "multi", "answer": [0, 2], "explanation": "SERVFAIL (rcode 2) reports a failed lookup; only NXDOMAIN (rcode 3) says the name does not exist."}
+```
+:::
+
+## Transports, encryption and special names
+
+DNS uses UDP and TCP, commonly port 53. Large UDP replies need **EDNS(0)**, or set `tc` and retry over TCP.
+
+| Encrypted transport | Carried over |
+|---|---|
+| DNS over TLS | TCP port 853 |
+| DNS over QUIC | UDP port 853 |
+| DNS over HTTPS | HTTPS requests |
+
+The resolver still sees every name. **DNSSEC** authenticates data and encrypts nothing. `.test` is reserved for testing, hence `course.test`.
+
+**Takeaway:** Encrypted DNS hides the query; DNSSEC checks the answer.
 
 ## Lab: four ways to be wrong
 
-Run this on your own Linux VM from the lab kit folder. It uses only the kit's loopback DNS responder, which answers `course.test` with 10.20.0.10 over UDP port 1053 (references S33, S202).
+The lab kit's loopback responder answers `course.test` with 10.20.0.10 on UDP port 1053:
 
 ```sh
-python3 labs/dns_fixture.py &
-sleep 1
 dig +noedns @127.0.0.1 -p 1053 course.test A
-dig +noedns @127.0.0.1 -p 1053 course.test AAAA
 dig +noedns @127.0.0.1 -p 1053 missing.test A
-dig +noedns @127.0.0.1 -p 1053 +tcp +tries=1 course.test A
-kill %1
-dig +noedns @127.0.0.1 -p 1053 +tries=1 +timeout=2 course.test A
-getent hosts course.test
 ```
 
-Write down the status and flags for each line. You should see an answer, an empty answer with NOERROR (NODATA), NXDOMAIN, a TCP failure (this teaching responder only speaks UDP), and an error once it is stopped. The `+noedns` option is needed because the teaching responder rejects the extra EDNS record that current `dig` versions add to every query; without it `dig` just times out. Then compare with `getent`, which asks the system resolver and never port 1053. If your system has systemd-resolved, `resolvectl query` and `resolvectl status` show which server and cache answered (reference S216). When this lab was run for the course (dig 9.20 on a Linux VM), the first query returned `course.test. 60 IN A 10.20.0.10` with status NOERROR and the `aa` flag, the AAAA query returned NOERROR with zero answers, `missing.test` returned NXDOMAIN, the `+tcp` query failed with "connection refused", and after the responder was stopped the last query failed at once with "connection refused" (on loopback the closed UDP port answers immediately instead of timing out). `getent hosts course.test` returned 198.18.128.51 there, an address from the build machine's own resolver, not the lab's 10.20.0.10: that difference is the point of the comparison. `resolvectl` was not run (systemd-resolved was not installed).
+Recorded run: NOERROR with `aa`, NODATA for AAAA, NXDOMAIN for `missing.test`, and refusals over TCP and after stopping. `getent` uses the system resolver.
 
-## On Android
+**On Android:** Private DNS active with `getPrivateDnsServerName()` null means opportunistic mode.
 
-Android exposes Private DNS (its encrypted DNS setting) through LinkProperties. `isPrivateDnsActive()` says whether private DNS is in use on a network. `getPrivateDnsServerName()` returns the server name in strict mode. If it returns null while private DNS is active, the device is in opportunistic mode, and apps doing their own lookups should encrypt them to the servers from `getDnsServers()` (reference S215).
+## Common mistake → Quick fix
 
-## Common mistake
+**Mistake:** Switching to a public resolver to "fix DNS".
 
-Changing to a public resolver can break intentionally private names or violate the network's design. Identify the intended source of truth before replacing it.
+**Quick fix:** That can break private names. Find the intended source of truth first.
 
-## Evidence to keep
+## Cheat sheet
 
-A resolver flow and one interpreted positive, negative or timeout result. Reading: S33, S34, S35, S36. Further reading: S202, S203, S204, S205, S206, S207, S208, S209, S210, S211, S212, S213, S214, S215, S216.
+::: {.vblock data-type="cheatsheet" data-id="l19-c10"}
+- **Path:** stub → recursive → root → top-level domain → authoritative.
+- **A** IPv4, **AAAA** IPv6, **HTTPS** record type 65.
+- **NXDOMAIN** rcode 3; **SERVFAIL** rcode 2; **NODATA** is NOERROR with no answers.
+- **DoT:** TCP 853. **DoQ:** UDP 853. **DNSSEC:** authenticates, never encrypts.
+:::

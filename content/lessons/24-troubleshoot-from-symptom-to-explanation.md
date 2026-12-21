@@ -4,6 +4,9 @@
   "title": "Troubleshoot from symptom to explanation",
   "level": 4,
   "visual": "10-troubleshooting",
+  "format": "cards",
+  "hook": "Build a diagnostic sequence for a real service, and write a conclusion that matches the tests.",
+  "evidence": "desk-checked",
   "references": [
     "S09",
     "S20",
@@ -134,90 +137,126 @@
 }
 ---
 
-## Learn
+## "It doesn't work." Where do you start?
 
-Build a diagnostic sequence for a real service. Recognize when ping and traceroute provide incomplete evidence. Write a conclusion that matches the tests.
+**You'll learn** to build a diagnostic sequence, see when ping and traceroute give incomplete evidence, and write a conclusion that matches the tests.
 
-## Test the user's task
+## Try it: the ping that proves less than you think
 
-First reproduce the exact failing action. Record source, destination, name, protocol, port and time. Compare a working source or destination if available. Then inspect the local prerequisites: interface, address, route, resolver, service binding and policy. Work outward using the earliest stage that fails to meet its expected behavior.
+::: {.vblock data-type="predict" data-id="l24-c2"}
+**Predict:** A ping to a web server succeeds. What does that prove?
 
-Ping tests ICMP echo behavior, not general application success. A host can reject echo while serving HTTPS normally. A successful small ping can coexist with MTU problems, blocked TCP ports or an unhealthy application. A failed ping can also reflect rate limiting, filtering or a broken return path rather than a dead host.
+- The web application is healthy
+- The tested ICMP echo exchange worked
+- Every packet size will work
 
-Traceroute-style tools infer path information from hop-limited probes and responses. Some hops do not respond, and paths can be asymmetric or change between probes. Asterisks at an intermediate hop do not prove that all transit traffic stops there, especially if later hops respond. Record probe type and viewpoint.
+```json
+{"answer": 1, "why": "Ping tests a specific protocol and size. A small ping can succeed alongside MTU problems, blocked TCP ports or an unhealthy application."}
+```
+:::
 
-Use a decision tree, not a memorized command dump. If a local request fails, investigate the service before the remote network. If local service succeeds and remote TCP fails, inspect bind address and captures. If TCP works but TLS fails, inspect trust, names, time and protocol configuration. If the application responds slowly, measure phases rather than assuming capacity is the cause.
+## Test the user's task, step by step
 
-## A decision tree you can print
+Reproduce the exact failing action and record source, destination, name, protocol, port and time. Then work outward from the earliest stage that fails.
 
-1. Does the exact failing action fail for you too? If not, compare the two clients.
-2. Does a local request on the server work? If not, it is the service.
-3. What address is the service bound to? `ss -lntp` shows listening TCP sockets, their local address and the owning process (reference S217).
+::: {.vblock data-type="steps" data-id="l24-c3"}
+1. Does the exact failing action fail for you too?
+2. Does a local request on the server work?
+3. What address is the service bound to?
 4. Does the host firewall allow the port?
-5. Which route and source address will the client use? `ip route get <address>` answers that without sending anything (reference S20).
-6. Which resolver answered, and what did it say? (lesson 19, reference S216)
-7. Does TLS succeed with the right name, a trusted chain and a correct clock? (lesson 21)
-8. Does the application return the expected content?
+5. Which route will the client use?
+6. Which resolver answered?
+7. Does TLS succeed?
+8. Is the content right?
 
-## What ICMP can and cannot tell you
+```json
+{"steps": [
+  {"title": "1. Reproduce", "detail": "Does the exact failing action fail for you too?", "fail": "If not, compare the two clients."},
+  {"title": "2. Local request", "detail": "Does a local request on the server work?", "fail": "If not, it is the service."},
+  {"title": "3. Bind address", "detail": "ss -lntp shows listening TCP sockets, their local address and the owning process.", "fail": "A service bound only to 127.0.0.1 cannot be reached remotely."},
+  {"title": "4. Host firewall", "detail": "Does the host firewall allow the port?"},
+  {"title": "5. Route", "detail": "ip route get <address> shows the route and source address without sending anything."},
+  {"title": "6. Resolver", "detail": "Which resolver answered, and what did it say? (lesson 19)"},
+  {"title": "7. TLS", "detail": "Right name, trusted chain and correct clock? (lesson 21)"},
+  {"title": "8. Content", "detail": "Does the application return the expected content?"}
+]}
+```
+:::
 
-Ping uses ICMP echo request and echo reply. Destination unreachable and time exceeded are ICMP error messages from the same specification (reference S266). Routers may limit how many ICMP errors they send. RFC 1812 section 4.3.2.8 covers rate limiting for IPv4 routers (reference S07), and ICMPv6 builds rate limiting into its error messages (reference S24). So a missing reply can be a busy or policy-limited router rather than a broken one. ICMP Source Quench, which once asked senders to slow down, is deprecated by RFC 6633, so do not expect it (reference S267).
+## What ping and traceroute can tell you
 
-## MTU black holes
+A host can reject echo while serving HTTPS, and a failed ping can be rate limiting or filtering. Routers may limit ICMP errors. Source Quench is deprecated by RFC 6633.
 
-Path MTU discovery depends on routers sending "packet too big" errors back to the sender (references S55, S56). If a firewall drops those errors, small packets work and large ones vanish: pages start loading and then hang. Packetization-layer path MTU discovery lets a transport find the size by probing instead (references S268, S269). To test by hand, `ping -M do -s 1472 <host>` sends an echo with Don't Fragment set and a 1,472-byte payload (reference S270). Add 8 bytes of ICMP header and 20 bytes of IPv4 header and the packet is exactly 1,500 bytes, the usual Ethernet MTU. If that fails and a smaller size works, look for an MTU problem along the path. Lesson 28 goes deeper.
+**traceroute** lists routers that answer hop-limited probes; **mtr** repeats this with loss per hop. Asterisks at an intermediate hop do not prove traffic stops there, especially if later hops reply.
 
-## Traceroute and mtr, read carefully
+::: {.vblock data-type="microcheck" data-id="l24-c4q"}
+An intermediate traceroute hop is silent but later hops reply. What follows?
 
-traceroute sends probes with increasing hop limits and lists the routers that answer with time exceeded (reference S271). mtr repeats the same idea continuously and shows loss per hop (reference S272). A hop that does not answer is not necessarily a hop that drops traffic, especially when later hops answer. Loss at one hop that does not continue to the final hop is usually that router limiting its own replies.
+- All traffic stops there
+- That hop may be forwarding without answering probes
+- The final server is imaginary
 
-## Time every stage
+```json
+{"answer": 1, "explanation": "Probe responses and transit forwarding are separate behaviors."}
+```
+:::
 
-When something is "slow", measure where. `curl -w` prints `time_namelookup`, `time_connect`, `time_appconnect` and `time_starttransfer`, the cumulative times to the end of DNS, TCP, TLS and the first response byte (reference S241). The stage where the time jumps is the stage to investigate.
+## MTU black holes and slow stages
 
-## Writing the conclusion
+If "packet too big" errors are dropped, small packets work and large ones vanish. `ping -M do -s 1472 <host>` sends Don't Fragment with 1,472 bytes of payload: with 8 bytes of ICMP and 20 of IPv4, exactly 1,500 bytes.
 
-A good conclusion has four parts: the claim, the tests that support it, what was ruled out and what is still unknown. Then add the retest after the fix and the cleanup check. If you change a Linux host's network configuration to fix it, make the change persistent the way lesson 30 shows. Netplan's tutorial (reference S09) is the reading for that step; it is not a troubleshooting reference.
+For slowness, `curl -w` times the stages: `time_namelookup` (DNS), `time_connect` (TCP), `time_appconnect` (TLS) and `time_starttransfer` (first byte). Investigate where the time jumps.
 
-## Worked example
+::: {.vblock data-type="microcheck" data-id="l24-c5q"}
+What ICMP echo payload size, in bytes, makes exactly a 1,500-byte IPv4 packet?
 
-The practice web service works on the server at 127.0.0.1 but fails from the client. A socket listing shows it bound only to loopback. Rebinding it to the server's intended lab address makes the remote test possible, subject to routing and policy. The fix belongs to service exposure, not DNS. Record the exact listener and the successful known-content test.
-
-## Practice
-
-Complete the broken-route and stopped-service scenarios in Lab 11. For each, write a competing hypothesis and the smallest distinguishing test. End with an explanation supported by observations, a successful retest and a cleanup check.
+```json
+{"type": "typed", "numeric": true, "answer": ["1472"], "explanation": "1,500 − 20 bytes of IPv4 header − 8 bytes of ICMP header = 1,472."}
+```
+:::
 
 ## Lab: three faults, one report
 
-Run this as root in a disposable Linux VM, from the lab kit folder. Lab 11's broken-route and stopped-service faults come first; these two add a loopback-only listener and an MTU problem (references S217, S270).
-
 ```sh
-python3 labs/netlab.py up
-ip netns exec vn-server python3 labs/local_service.py --host 127.0.0.1 --port 8080 &
-sleep 1
-ip netns exec vn-client curl -sS -m 5 http://10.20.0.10:8080/health
 ip netns exec vn-server ss -lntp
-kill $!
-ip netns exec vn-server python3 labs/local_service.py --host 10.20.0.10 --port 8080 &
-sleep 1
-ip netns exec vn-client curl -sS -m 5 http://10.20.0.10:8080/health
-kill $!
 ip netns exec vn-client ping -c 1 -M do -s 1472 10.20.0.10
-ip -n vn-router link set dev lan1 mtu 1400
-ip netns exec vn-client ping -c 1 -M do -s 1472 10.20.0.10
-ip netns exec vn-client ping -c 1 -M do -s 1372 10.20.0.10
-python3 labs/netlab.py down
 ```
 
-The first request is refused because `ss` shows the service listening on 127.0.0.1 only; rebinding it to the lab address fixes it. After the router's link drops to an MTU of 1,400, the 1,472-byte probe no longer fits and the router reports it; 1,372 bytes plus 28 bytes of headers is exactly 1,400 and passes. Write one report covering all the faults: symptom, tests, competing hypothesis, the smallest test that told them apart, retest and cleanup. When this lab was run for the course, the first request failed at once with "Could not connect to server", `ss -lntp` showed `127.0.0.1:8080` owned by python3, and after rebinding the request returned the `victorious-course-ok` status. The 1,472-byte probe succeeded at first; after the MTU change it failed with "Frag needed and DF set (mtu = 1400)" from 10.10.0.1, and the 1,372-byte probe (1,400 bytes on the wire) succeeded. `kill $!` stops the most recently started background job; job numbers such as `%1` change when you start a second one.
+Recorded run: bound to 127.0.0.1, the client was refused and `ss -lntp` showed `127.0.0.1:8080`; rebinding fixed it. With the router link at MTU 1,400, the 1,472-byte probe failed with "Frag needed and DF set (mtu = 1400)" and 1,372 bytes passed.
 
-## On Android
+::: {.vblock data-type="fault-finder" data-id="l24-c7"}
+The service answers on the server, but the client is refused. ss -lntp shows 127.0.0.1:8080.
 
-Android records whether it found working internet access on a network when it last checked: NET_CAPABILITY_VALIDATED. NET_CAPABILITY_CAPTIVE_PORTAL marks a network that needs a sign-in page first (reference S200). Together they explain "connected, no internet" without a capture. adb is the supported way to run commands on your own phone from a computer (reference S265). Which network tools exist in the phone's shell varies, so check on your own device before relying on one.
+- The DNS resolver is broken
+- The listener is bound to loopback only
+- An intermediate traceroute hop is silent
 
-## Common mistake
+```json
+{"symptom": "The service works on the server at 127.0.0.1 but the remote client is refused.", "faults": ["The DNS resolver is broken", "The listener is bound to loopback only", "An intermediate traceroute hop is silent"], "answer": 1, "fix": "Rebind the service to the server's intended lab address, then retest from the client."}
+```
+:::
 
-Fixing the first thing that looks wrong. A silent traceroute hop, a failed ping or a checksum warning can all be normal. Change one thing only after a test has shown that it explains the symptom, then retest the user's exact action.
+## Writing the conclusion, and Android
+
+State the claim, the supporting tests, what was ruled out and what is still unknown, then the retest and cleanup check.
+
+On Android, `NET_CAPABILITY_VALIDATED` means working internet was found at the last check; `NET_CAPABILITY_CAPTIVE_PORTAL` marks a sign-in network.
+
+## Common mistake → Quick fix
+
+**Mistake:** Fixing the first thing that looks wrong.
+
+**Quick fix:** Change one thing only after a test shows it explains the symptom, then retest the user's exact action.
+
+## Cheat sheet
+
+::: {.vblock data-type="cheatsheet" data-id="l24-c9"}
+- **Ping** proves only the tested ICMP echo exchange.
+- **Silent traceroute hop** with later replies: it may still forward.
+- **ss -lntp:** listening address and owner. Loopback-only means no remote access.
+- **ping -M do -s 1472:** a 1,500-byte IPv4 packet without fragmentation.
+- **Conclusion:** claim, tests, ruled out, still unknown, retest, cleanup.
+:::
 
 ## Level 4 gate
 

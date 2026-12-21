@@ -4,6 +4,9 @@
   "title": "Packet capture without guesswork",
   "level": 4,
   "visual": null,
+  "format": "cards",
+  "hook": "Choose a capture point, and distinguish capture filters from display filters.",
+  "evidence": "desk-checked",
   "references": [
     "S45",
     "S46",
@@ -135,83 +138,105 @@
 }
 ---
 
-## Learn
+## The capture is empty, but the traffic flowed. Where did you look?
 
-Choose a capture point. Distinguish capture filters from display filters. Explain checksum offload and encrypted-payload limitations.
+**You'll learn** to choose a capture point, tell capture filters from display filters, and explain offload and encryption limits.
 
-## Observe the relevant boundary
+## Try it: capture filter or display filter?
 
-Packet analysis begins with a question. To investigate a missing response, capture near both sender and receiver when possible. To inspect forwarding, capture on the relevant router interfaces. A capture on the wrong interface can produce an empty file even while traffic crosses another path. A tap, mirror port and endpoint capture each have different visibility.
+::: {.vblock data-type="predict" data-id="l23-c2"}
+**Predict:** Which of these is a Wireshark display filter?
 
-A capture filter determines what is stored while capturing. A display filter selects what a viewer shows from the stored file. Their syntaxes differ. For example, tcpdump uses expressions such as `tcp port 8080`; Wireshark's display syntax uses fields such as `tcp.port == 8080`. A display filter does not remove hidden packets from the file.
+- tcp port 8080
+- ip route 8080
+- tcp.port == 8080
 
-Capture only the required interface and scope, and use bounded duration or packet counts. Packet data can contain application content, tokens and identifying information. Course exercises use synthetic or isolated test traffic. Preserve the original capture and analyze a copy when evidence integrity matters; record tool versions and a file hash.
+```json
+{"answer": 2, "why": "Wireshark display fields use a different syntax from libpcap capture filters. tcpdump uses expressions such as tcp port 8080."}
+```
+:::
 
-Host offloads can make a local capture look different from traffic on the wire. A checksum shown as unverified or incorrect near a sender can reflect offloading rather than actual corruption. Segmentation and receive coalescing can also change apparent packet sizes. Correlate the observation point before diagnosing a malformed-packet incident.
+## Start with a question and a capture point
 
-## A method card before you capture
+For a missing response, capture near both sender and receiver when possible. A capture on the wrong interface can be empty while traffic crosses another path.
 
-Write five things down before you start: the question, the capture point, the capture filter, the time limit and where the file will go. Afterwards add the file's hash, the clock source and any surprises. A capture made without a question tends to become a large file nobody reads. A capture with a question usually needs only a few frames.
+Write down first: the question, capture point, capture filter, time limit and file location. Afterwards add the file's hash.
 
-## Bounding a capture
+**Takeaway:** A capture with a question usually needs only a few frames.
 
-tcpdump can limit itself. `-w file` writes raw packets to a file instead of printing them. `-c` stops after a number of packets. `-C` starts a new file when the current one reaches a size, `-W` limits how many files are kept, and `-G` rotates files after a number of seconds (reference S256). The capture filter language itself is documented in pcap-filter(7) (reference S257). In tshark, `-f` takes a capture filter and `-Y` a display filter, the same split as in Wireshark (reference S258). Both tools use dumpcap, Wireshark's capture engine, when they capture live (reference S259).
+## Two kinds of filter
 
-## Display filters that answer a question
+A **capture filter** decides what is stored. A **display filter** selects what is shown from the stored file and never removes packets from it.
 
-A display filter should match the question. `tcp.port == 8080` keeps one service's conversation (reference S45). `dns.flags.rcode == 3` keeps only NXDOMAIN answers, because rcode 3 is "Name Error" (references S214, S202). Look up a field in the display filter reference before you trust it; a misspelt field shows an error rather than an empty result.
+| Tool | Capture filter | Display filter |
+|---|---|---|
+| tcpdump | `tcp port 8080` | not its job |
+| Wireshark | libpcap syntax | `tcp.port == 8080` |
+| tshark | `-f` | `-Y` |
 
-## File formats
+`dns.flags.rcode == 3` shows only NXDOMAIN answers.
 
-Classic pcap files hold one link type and a simple header per packet. pcapng can hold several interfaces, comments and more metadata in one file. pcapng is described in an IETF Internet-Draft, which is still a draft and not an RFC (reference S260). Keep the original file in whatever format the tool wrote, and convert copies only.
+::: {.vblock data-type="microcheck" data-id="l23-c3q"}
+In tshark, which option takes a display filter?
 
-## TLS and key logs
+- -f
+- -w
+- -Y
 
-Encrypted traffic stays encrypted in a capture. For your own test client and your own lab server, a TLS key log file lets Wireshark decrypt the session: the client writes its session secrets to the file named by the SSLKEYLOGFILE environment variable (reference S261). RFC 9850 now documents that file format (reference S262). A key log unlocks everything in those sessions, so treat it like a password and never collect one from anyone else's device.
+```json
+{"answer": 2, "explanation": "-Y is the display filter and -f the capture filter."}
+```
+:::
 
-## Visibility pitfalls
+## Bound the capture, keep the evidence
 
-Offloading can make a sender's own capture show bad checksums or oversized segments that never existed on the wire (reference S47). On a switched network you only see your own traffic, broadcasts and floods unless you capture at a mirror port or on the endpoints (reference S25, lesson 13).
+- `-w file` writes raw packets to a file; `-c` stops after a packet count.
+- `-C` and `-W` split and limit files by size; `-G` rotates by seconds.
 
-## Capture ethics
+Classic **pcap** holds one link type; **pcapng** holds more metadata and is an IETF Internet-Draft, not an RFC. Hash the original and analyse a copy.
 
-Capture only your own devices and lab networks. Laws on intercepting communications differ between countries, and this course is not legal advice. Before you share a capture, remove real addresses, names, cookies and tokens, or share a synthetic one instead.
+For your own test client, a TLS key log written through **SSLKEYLOGFILE** lets Wireshark decrypt the session (format in RFC 9850). Treat it like a password.
 
-## Worked example
+::: {.vblock data-type="microcheck" data-id="l23-c5q"}
+Order the steps of an evidence-grade capture.
 
-The client capture shows a SYN, and the server capture shows the same SYN plus a SYN-ACK leaving. The client never sees the SYN-ACK. This shifts the investigation toward the return path, policy or intermediate forwarding. It does not prove the application never received the request; the connection has not yet completed, and the evidence should say exactly that.
+```json
+{"type": "order", "items": ["Write the question and choose the capture point", "Capture with a filter and a limit", "Hash the original file", "Analyse a copy"], "explanation": "Decide what you need before capturing, bound the capture, fix the original with a hash and work on a copy."}
+```
+:::
 
-## Practice
+## Why a capture can mislead
 
-Open `labs/data/synthetic-http.pcap`. It is explicitly generated teaching data, not a recording of a real network. Identify Ethernet, IPv4, TCP and the plain HTTP marker. Compare it with a capture you make inside the namespace lab. Use Lab 09 for the exact bounded command.
+Offloads can make a local capture differ from the wire: a bad checksum near a sender can be offloading, not corruption, and apparent packet sizes can change.
+
+On a switched network you see only your own traffic, broadcasts and floods unless you use a mirror port or the endpoints (lesson 13).
+
+**Takeaway:** Correlate the observation point before diagnosing a malformed packet.
 
 ## Lab: one question, one capture
 
-The question is: "Does the server's SYN-ACK get back to the client?" Run this as root in a disposable Linux VM, from the lab kit folder (references S256, S258).
+The question: "Does the server's SYN-ACK get back to the client?" Capture on the client and the router with `tcpdump ... -c 50 -w` and `'tcp port 8080'`, then read a copy:
 
 ```sh
-python3 labs/netlab.py up
-python3 labs/netlab.py server &
-ip netns exec vn-client timeout 15 tcpdump -i eth0 -c 50 -w client.pcap 'tcp port 8080' &
-ip netns exec vn-router timeout 15 tcpdump -i lan1 -c 50 -w router.pcap 'tcp port 8080' &
-sleep 2
-ip netns exec vn-client curl -sS http://10.20.0.10:8080/health
-sleep 15
-sha256sum client.pcap router.pcap
-cp client.pcap client-copy.pcap
 tshark -r client-copy.pcap -Y 'tcp.port == 8080'
 ```
 
-Both captures stop by themselves after 15 seconds or 50 packets. Answer the question from frame numbers in the copy, and name the capture point. Then stop the server with `kill %1` and remove the lab with `python3 labs/netlab.py down`. When this lab was run for the course, each capture stopped on its own with 12 packets and 0 dropped, and the two files were the same size. The copy showed the SYN in frame 1, the SYN-ACK in frame 2 and the ACK in frame 3, so the answer was yes, and it was true at both capture points. Frames 4 to 12 are the request, the response and the close. tcpdump drops root privileges while it writes, so run the lab from a folder that other users can write to; otherwise it can fail with "Permission denied".
+Recorded run: 12 packets and 0 dropped in each file. The copy showed the SYN in frame 1, the SYN-ACK in frame 2 and the ACK in frame 3, so yes, at both capture points.
 
-## On Android
+**Ethics and Android:** capture only your own devices and labs. On your own phone, Network Inspector, adb or PCAPdroid (third-party) can show its traffic.
 
-To see your own phone's traffic, three routes stay within your own device. Android Studio's Network Inspector shows the network traffic of your own debuggable app (reference S264). adb is the supported link between your computer and your phone (reference S265). PCAPdroid is a third-party, open-source (GPL-3.0) app that records the phone's own traffic through Android's VPN service without root (reference S263). It is not part of this course app. Check its current licence and release before you install it, and use it only on your own phone.
+## Common mistake → Quick fix
 
-## Common mistake
+**Mistake:** Treating every retransmission label as ground truth.
 
-A retransmission label is an analyzer interpretation. Confirm sequence numbers, timing and capture completeness before treating every label as ground truth.
+**Quick fix:** Confirm sequence numbers, timing and capture completeness first.
 
-## Evidence to keep
+## Cheat sheet
 
-A packet story supported by numbered frames and a documented capture point. Reading: S45, S46, S47. Further reading: S256, S257, S258, S259, S214, S202, S260, S261, S262, S25, S263, S264, S265.
+::: {.vblock data-type="cheatsheet" data-id="l23-c9"}
+- **Capture filter** stores; **display filter** shows. `tcp port 8080` vs `tcp.port == 8080`.
+- **tcpdump:** `-w` write, `-c` count, `-G` rotate. **tshark:** `-f` capture, `-Y` display.
+- **Conclusion:** capture point, filter, time and supporting frames.
+- **pcapng:** an Internet-Draft, not an RFC.
+- **Bad checksum near a sender:** suspect offload.
+:::
