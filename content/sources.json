@@ -1674,5 +1674,53 @@
   "S422": {
     "title": "rsync(1) manual page",
     "url": "https://download.samba.org/pub/rsync/rsync.1"
+  },
+  "S423": {
+    "title": "Docker Docs: Docker Compose overview",
+    "url": "https://docs.docker.com/compose/"
+  },
+  "S424": {
+    "title": "Docker Docs: Docker Engine security",
+    "url": "https://docs.docker.com/engine/security/"
+  },
+  "S425": {
+    "title": "Docker Docs: Volumes",
+    "url": "https://docs.docker.com/engine/storage/volumes/"
+  },
+  "S426": {
+    "title": "Docker Docs: Networking overview",
+    "url": "https://docs.docker.com/engine/network/"
+  },
+  "S427": {
+    "title": "Proxmox VE Wiki: Main Page",
+    "url": "https://pve.proxmox.com/wiki/Main_Page"
+  },
+  "S428": {
+    "title": "Pi-hole documentation",
+    "url": "https://docs.pi-hole.net/"
+  },
+  "S429": {
+    "title": "Prometheus: Overview",
+    "url": "https://prometheus.io/docs/introduction/overview/"
+  },
+  "S430": {
+    "title": "Grafana documentation",
+    "url": "https://grafana.com/docs/grafana/latest/"
+  },
+  "S431": {
+    "title": "Tailscale documentation",
+    "url": "https://tailscale.com/docs"
+  },
+  "S432": {
+    "title": "QEMU documentation",
+    "url": "https://www.qemu.org/docs/master/"
+  },
+  "S433": {
+    "title": "Home Assistant documentation",
+    "url": "https://www.home-assistant.io/docs/"
+  },
+  "S434": {
+    "title": "restic documentation",
+    "url": "https://restic.readthedocs.io/en/stable/"
   }
 }

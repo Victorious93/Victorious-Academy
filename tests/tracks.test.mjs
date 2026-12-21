@@ -18,11 +18,11 @@ test('tracks build without validation problems', () => assert.deepEqual(problems
 
 test('every requested subject area has a track', () => {
   const ids = tracks.map(t => t.id);
-  for (const id of ['computer-science', 'ai', 'linux', 'kali', 'arch', 'blackarch', 'a-plus', 'network-plus', 'security-plus', 'pc-building', 'hak5', 'electronics', 'raspberry-pi', 'esp32', 'python', 'kotlin', 'android', 'ios', 'java', 'typescript', 'git', 'sql',
+  for (const id of ['computer-science', 'ai', 'linux', 'kali', 'arch', 'blackarch', 'a-plus', 'network-plus', 'security-plus', 'pc-building', 'hak5', 'electronics', 'raspberry-pi', 'esp32', 'homelab', 'python', 'kotlin', 'android', 'ios', 'java', 'typescript', 'git', 'sql',
     'wireguard', 'nmap', 'burp-suite', 'metasploit', 'beef', 'set']) assert.ok(ids.includes(id), id);
 });
 
-const HANDS_ON_TRACKS = new Set(['electronics']);
+const HANDS_ON_TRACKS = new Set(['electronics', 'homelab']);
 
 test('every track climbs from an early tier to a later one with real depth', () => {
   for (const t of tracks) {
@@ -319,4 +319,26 @@ test('Phase 1 Raspberry Pi track has 12 lessons, card-format headless/systemd/da
   }
   assert.match(pi.lab.body, /Evidence label: desk-checked \/ simulated/);
   assert.match(pi.lab.body, /Answer key/);
+});
+
+test('Phase 1 Homelab & Self-Hosting track: 10 card-format lessons, mixed quizzes, safety rules, 20-question exam, and labeled capstone lab', () => {
+  const hl = tracks.find(t => t.id === 'homelab');
+  assert.ok(hl, 'homelab track exists');
+  assert.equal(hl.lessons.length, 10);
+  assert.equal(hl.finalExam.length, 20);
+  const seenTypes = new Set();
+  for (const l of hl.lessons) {
+    assert.equal(l.format, 'cards', `homelab/${l.n} uses card format`);
+    assert.ok(['simulated', 'desk-checked'].includes(l.evidence), `homelab/${l.n} evidence label`);
+    const blocks = parseVBlocksFromHtml(l.html);
+    assert.ok(blocks.length >= 4, `homelab/${l.n} has >= 4 vblocks (${blocks.length})`);
+    assert.ok(blocks.filter(b => b.type === 'microcheck').length >= 2, `homelab/${l.n} has >= 2 microchecks`);
+    assert.ok(blocks.every(b => BLOCK_TYPES.includes(b.type)), `homelab/${l.n} uses known block types`);
+    assert.equal(l.quiz.length, 5, `homelab/${l.n} has 5 quiz questions`);
+    assert.match(l.body, /If you want real hardware \(optional\)/, `homelab/${l.n} optional hardware note`);
+    for (const q of l.quiz) seenTypes.add(q.type ?? 'single');
+  }
+  for (const ty of ['single', 'multi', 'order', 'typed']) assert.ok(seenTypes.has(ty), `homelab missing question type: ${ty}`);
+  assert.match(hl.lab.body, /desk-checked \/ simulated, not verified on physical homelab hardware/);
+  assert.match(hl.lab.body, /Answer key/);
 });
