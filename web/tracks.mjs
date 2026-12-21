@@ -59,7 +59,7 @@ export function createTracks({ getCourse, persistState, toast, onActivity = () =
   const tracks = () => getCourse().tracks ?? [];
   const find = id => tracks().find(t => t.id === id);
 
-  const minutes = l => Math.max(2, Math.ceil(l.words / 180));
+  const minutes = l => l.minutes || Math.max(2, Math.ceil((l.readingWords ?? l.words) / 180));
   const isDone = (id, n) => (state.done[id] ?? []).includes(n);
   const doneCount = t => (state.done[t.id] ?? []).length;
   const save = () => persistState(state);
@@ -123,7 +123,7 @@ export function createTracks({ getCourse, persistState, toast, onActivity = () =
     state.last = { track: t.id, n: l.n };
     save();
     const done = isDone(t.id, l.n);
-    return `<article class="reader"><div class="reader-top"><a class="text-link" href="#track/${e(t.id)}">${e(t.title)}</a><span class="chapter-index">Lesson ${l.n} of ${t.lessons.length}</span></div><h1>${e(l.title)}</h1><div class="button-row">${tierTag(l.tier)}<span class="muted small">${minutes(l)} min reading · practice time varies</span></div><div class="reader-body">${l.html}</div>${quizHtml(t, l)}<div class="lesson-actions"><button class="button" data-taction="done" data-track="${e(t.id)}" data-n="${l.n}" aria-pressed="${done}">${done ? 'Marked as read' : 'Mark as read'}</button><div class="button-row">${l.n > 1 ? `<a class="button secondary" href="#track/${e(t.id)}/${l.n - 1}">Previous lesson</a>` : ''}${l.n < t.lessons.length ? `<a class="button secondary" href="#track/${e(t.id)}/${l.n + 1}">Next lesson</a>` : `<a class="button secondary" href="#tracks">All tracks</a>`}</div></div><p class="muted small">Reading progress is separate from quiz results and hands-on practice. Do the Practice section on equipment you own.</p></article>`;
+    return `<article class="reader" data-lesson-key="track:${e(t.id)}:${l.n}" data-lesson-format="${e(l.format || '')}"><div class="reader-top"><a class="text-link" href="#track/${e(t.id)}">${e(t.title)}</a><span class="chapter-index">Lesson ${l.n} of ${t.lessons.length}</span></div><h1>${e(l.title)}</h1><div class="button-row">${tierTag(l.tier)}<span class="muted small">${minutes(l)} min reading · practice time varies</span></div><div class="reader-body">${l.html}</div>${quizHtml(t, l)}<div class="lesson-actions"><button class="button" data-taction="done" data-track="${e(t.id)}" data-n="${l.n}" aria-pressed="${done}">${done ? 'Marked as read' : 'Mark as read'}</button><div class="button-row">${l.n > 1 ? `<a class="button secondary" href="#track/${e(t.id)}/${l.n - 1}">Previous lesson</a>` : ''}${l.n < t.lessons.length ? `<a class="button secondary" href="#track/${e(t.id)}/${l.n + 1}">Next lesson</a>` : `<a class="button secondary" href="#tracks">All tracks</a>`}</div></div><p class="muted small">Reading progress is separate from quiz results and hands-on practice. Do the Practice section on equipment you own.</p></article>`;
   }
 
   function missing() {

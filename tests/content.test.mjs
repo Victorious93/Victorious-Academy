@@ -70,15 +70,21 @@ test('untouched v1.0.0 lessons and labs are reproduced exactly', () => {
   assert.notEqual(course.sources.S102.url, course.sources.S104.url, 'S102 and S104 used to be the same page');
 });
 
-test('expanded lessons keep their original questions first and grow in substance', () => {
+test('expanded lessons keep their original questions first and follow either the textbook or card-pilot contract', () => {
   const { course } = buildCourse(content);
   for (const id of EXPANDED) {
     const l = course.lessons[id - 1], w = legacy.lessons[id - 1];
     assert.deepEqual(l.quiz.slice(0, w.quiz.length), w.quiz, `lesson ${id}: original questions must stay first so review-card ids remain stable`);
     assert.ok(l.quiz.length >= 6, `lesson ${id}: at least 6 questions`);
+    assert.deepEqual(l.references.slice(0, w.references.length), w.references);
+    if (l.format === 'cards') {
+      assert.ok(l.readingWords >= 350 && l.readingWords <= 600, `lesson ${id}: card readingWords ${l.readingWords} must be 350-600`);
+      assert.ok(l.body.includes('## Common mistake'), `lesson ${id}: Common mistake card`);
+      assert.ok(l.body.includes('data-type="microcheck"'), `lesson ${id}: inline microcheck`);
+      continue;
+    }
     assert.ok(l.words >= 900, `lesson ${id}: ${l.words} words`);
     assert.ok(l.words > w.words * 2, `lesson ${id}: more than doubled`);
-    assert.deepEqual(l.references.slice(0, w.references.length), w.references);
     for (const heading of ['## Learn', '## Worked example', '## Practice', '## Common mistake']) assert.ok(l.body.includes(heading), `lesson ${id}: ${heading}`);
     // the opening 'Learn' paragraph is the learning objective; it must not be rewritten
     assert.equal(l.body.split('\n\n')[1], w.body.split('\n\n')[1]);

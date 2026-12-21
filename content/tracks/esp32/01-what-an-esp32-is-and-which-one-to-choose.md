@@ -3,6 +3,9 @@
   "id": 1,
   "title": "What an ESP32 is and which one to choose",
   "tier": "Beginner",
+  "format": "cards",
+  "hook": "Pick the right ESP32 variant for a project and avoid the 5 V pin trap.",
+  "evidence": "desk-checked",
   "quiz": [
     {
       "question": "What is a microcontroller?",
@@ -68,32 +71,101 @@
 }
 ---
 
-## In plain words
+## Tiny brain, built-in radio, milliwatts of power
 
-An ESP32 is a tiny brain with a radio built in. It does one thing, quickly and on almost no power, rather than running a whole computer.
+**You'll learn** what makes an ESP32 different from a Raspberry Pi, which variant fits your project, and the one voltage rule that saves your board.
 
-## Learn
+## Try it: compare the four ESP32 variants
 
-The **ESP32** is a family of low-cost **microcontrollers** from Espressif with built-in Wi-Fi and Bluetooth. A microcontroller is a tiny computer that runs one program directly, with no desktop operating system: it starts in a fraction of a second, uses milliwatts when idle, and has a few hundred kilobytes of RAM rather than gigabytes. Under the hood Espressif's SDK uses a small real-time operating system called **FreeRTOS**, but you do not need to think about that on day one.
+Tap each chip below to compare radios, cores, and best jobs before reading the rules.
 
-The family has variants, and the differences matter when you buy. The **original ESP32** has two cores, Wi-Fi, classic Bluetooth and Bluetooth Low Energy (BLE). **ESP32-S3** adds more power for USB and AI-style workloads and supports Wi-Fi and BLE. **ESP32-C3** is a smaller, cheaper RISC-V part with Wi-Fi and BLE. **ESP32-S2** has Wi-Fi but no Bluetooth. Pin counts, memory and features vary, so read the datasheet for the exact chip before you design.
+::: {.vblock data-type="compare" data-id="esp1-c2"}
+Compare ESP32 variants: Original ESP32 (dual-core, Wi-Fi + Classic Bluetooth + BLE), ESP32-S3 (Wi-Fi + BLE + USB/AI power), ESP32-C3 (low-cost RISC-V, Wi-Fi + BLE), ESP32-S2 (Wi-Fi only, no Bluetooth).
 
-For learning, buy a **development board** (often called a DevKit): the chip on a board with a USB connection, a voltage regulator and buttons, so you can program it from your computer. All ESP32 GPIO is **3.3 V logic**; do not apply 5 V to the pins. Compare with the [Raspberry Pi track](#track/raspberry-pi/1): a Pi runs Linux and many services; an ESP32 runs one job extremely efficiently.
+```json
+{"items": [
+  {"name": "Original ESP32", "summary": "Dual-core classic with both Bluetooth Classic and BLE.", "specs": {"Wi-Fi": "Yes", "Bluetooth": "Classic + BLE", "Architecture": "Xtensa dual-core"}, "bestFor": "General projects and Bluetooth Classic audio."},
+  {"name": "ESP32-S3", "summary": "Extra compute for native USB and lightweight AI/ML tasks.", "specs": {"Wi-Fi": "Yes", "Bluetooth": "BLE", "USB": "Native USB"}, "bestFor": "USB devices, displays, and edge AI projects."},
+  {"name": "ESP32-C3", "summary": "Smaller, lower-cost RISC-V microcontroller.", "specs": {"Wi-Fi": "Yes", "Bluetooth": "BLE", "Architecture": "RISC-V"}, "bestFor": "Tiny, low-cost Wi-Fi/BLE sensors."},
+  {"name": "ESP32-S2", "summary": "Wi-Fi microcontroller with native USB and no Bluetooth.", "specs": {"Wi-Fi": "Yes", "Bluetooth": "None", "USB": "Native USB"}, "bestFor": "Wi-Fi-only projects that do not need Bluetooth."}
+]}
+```
+:::
 
-## Worked example
+## Microcontroller vs. Raspberry Pi
 
-You want a battery sensor that reports a room's temperature every minute. Do you need a Pi? No: an ESP32 can wake, read a sensor, send one message over Wi-Fi and sleep, using very little power. A Pi would be like using a truck to deliver one letter.
+An ESP32 is a **microcontroller**: a small computer that runs one program directly, without a desktop operating system. It boots in a fraction of a second, idles at milliwatts, and has hundreds of kilobytes of RAM instead of gigabytes.
 
-## Going deeper: what is inside and what to read
+Under the hood, Espressif's SDK runs **FreeRTOS** for tasks and timing. Compare that with the [Raspberry Pi track](#track/raspberry-pi/1): a Pi runs full Linux for many services, while an ESP32 excels at a battery sensor that wakes, reports, and sleeps.
 
-An ESP32 module combines the **chip**, **flash memory** (stores your program, often 4 MB or more), a **crystal**, an antenna or antenna connector, and shielding. Your program lives in flash and is copied or executed from it; the chip's **RAM** holds variables and is small, so memory discipline matters more than on a Pi. Three documents are worth bookmarking: the **datasheet** (electrical limits and pins), the **technical reference manual** (how each peripheral works) and the board vendor's **pinout diagram**. When something behaves strangely, the answer is usually in one of these three, not in a forum thread.
+**Takeaway:** Pick an ESP32 for low-power single-purpose control; pick a Pi when you need Linux.
 
-## Practice
+::: {.vblock data-type="microcheck" data-id="esp1-c3q"}
+Which ESP32 variant has Wi-Fi but lacks Bluetooth?
 
-1. List which variant (ESP32, S2, S3 or C3) you would choose for: Bluetooth classic audio; a tiny cheap Wi-Fi sensor; a project needing native USB.
-2. Look up the datasheet of your board and write down its flash size and RAM.
-3. Explain in two sentences when you would pick a Pi over an ESP32.
+- ESP32-C3
+- Original ESP32
+- ESP32-S2
 
-## Common mistake
+```json
+{"answer": 2, "explanation": "ESP32-S2 provides Wi-Fi without Bluetooth; the original ESP32, S3, and C3 all include BLE."}
+```
+:::
 
-Treating all ESP32 boards as identical. Pin layouts, features and even USB chips differ, so always follow the pinout for your exact board.
+## Start with a DevKit — and keep GPIO at 3.3 V
+
+For learning, use a **development board (DevKit)**: the ESP32 module mounted on a board with USB, a voltage regulator, and reset/boot buttons so you can flash it straight from your computer.
+
+All ESP32 GPIO pins use **3.3 V logic**. Applying 5 V to a GPIO pin can damage the chip.
+
+**Takeaway:** A DevKit handles USB and power for you, but every GPIO pin is strictly 3.3 V.
+
+## Inside the module and what to bookmark
+
+An ESP32 module combines the **chip**, **flash memory** (stores your program, often 4 MB+), small **RAM** (holds variables), a **crystal**, an antenna, and shielding.
+
+Keep three documents handy for your exact board: the **datasheet** (electrical limits), the **technical reference manual** (how peripherals work), and the vendor's **pinout diagram**.
+
+**Takeaway:** Check your exact board's pinout and datasheet before wiring anything.
+
+::: {.vblock data-type="microcheck" data-id="esp1-c5q"}
+What real-time operating system sits under Espressif's ESP32 SDK?
+
+```json
+{"type": "typed", "answer": ["FreeRTOS"], "explanation": "Espressif's SDK builds on FreeRTOS to schedule tasks and timing on the microcontroller."}
+```
+:::
+
+## Lab: pick the right board (no hardware needed)
+
+Test your board-picking instinct on this simulated scenario.
+
+::: {.vblock data-type="fault-finder" data-id="esp1-c6"}
+You want a battery-powered room sensor that wakes once a minute, sends a temperature reading over Wi-Fi, and sleeps. A teammate suggests a full Linux desktop board running a 5 V sensor directly into a GPIO pin.
+
+- Both choices are fine for battery life and safety
+- Use an ESP32 DevKit for low-power sleep and keep GPIO at 3.3 V
+- Use ESP32-S2 because you must have Bluetooth Classic
+
+```json
+{"symptom": "High battery drain from a Linux board and risk of damaging 3.3 V GPIO pins with 5 V signals.", "faults": ["Both choices are fine for battery life and safety", "Use an ESP32 DevKit for low-power sleep and keep GPIO at 3.3 V", "Use ESP32-S2 because you must have Bluetooth Classic"], "answer": 1, "fix": "An ESP32 wakes, sends one Wi-Fi message, and sleeps on milliwatts. Always use 3.3 V logic (or a level shifter) on ESP32 GPIO."}
+```
+:::
+
+**If you want real parts (optional):** any ESP32-S3 or ESP32-C3 DevKit plus a USB data cable is enough for later lessons. Everything in this lesson works offline without hardware.
+
+## Common mistake → Quick fix
+
+**Mistake:** Assuming every ESP32 board shares the same pin layout and USB chip.
+
+**Quick fix:** Open the exact vendor pinout diagram for your board before connecting wires or picking pins.
+
+## Cheat sheet
+
+::: {.vblock data-type="cheatsheet" data-id="esp1-c8"}
+- **Microcontroller:** runs one program directly, no desktop OS, built on **FreeRTOS**.
+- **3.3 V GPIO only:** never feed 5 V into an ESP32 pin.
+- **DevKit:** chip + USB + regulator + buttons for easy flashing.
+- **Variants:** ESP32 (Classic BT + BLE), S3 (USB/AI + BLE), C3 (cheap RISC-V + BLE), **S2 (Wi-Fi only)**.
+- Bookmark: **datasheet**, **technical reference manual**, and **board pinout**.
+:::
