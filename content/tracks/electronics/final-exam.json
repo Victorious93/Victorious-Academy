@@ -1,122 +1,213 @@
 [
   {
-    "question": "In the 3.3 V status LED lab with a 2.0 V red LED and a 330 Ω resistor, what is the voltage across the resistor?",
-    "options": [
-      "3.3 V",
-      "2.0 V",
-      "1.3 V"
+    "question": "In the 3.3 V status LED lab with a 2.0 V red LED and a 330 Ω resistor, about how many milliamps (mA) flow when the switch is closed?",
+    "type": "typed",
+    "answer": [
+      "3.9"
     ],
-    "answer": 2,
-    "explanation": "Subtract the 2.0 V LED forward drop from the 3.3 V supply: 3.3 − 2.0 = 1.3 V across the resistor."
+    "numeric": true,
+    "tolerance": 0.1,
+    "explanation": "V_R = 3.3 − 2.0 = 1.3 V, so I = 1.3 / 330 ≈ 3.94 mA (3.9 mA)."
   },
   {
-    "question": "With 1.3 V across a 330 Ω resistor in a closed loop, about how much current flows?",
+    "question": "A 5.0 V supply drives a 2.0 V red LED through a 330 Ω resistor. About how many milliamps (mA) flow?",
+    "type": "typed",
+    "answer": [
+      "9.1"
+    ],
+    "numeric": true,
+    "tolerance": 0.1,
+    "explanation": "V_R = 5.0 − 2.0 = 3.0 V, so I = 3.0 / 330 ≈ 9.09 mA (9.1 mA)."
+  },
+  {
+    "question": "Your Ohm's law math calls for 260 Ω and your drawer has 220 Ω and 330 Ω. Which is safer to keep current at or below target?",
     "options": [
-      "3.9 mA",
-      "1.3 mA",
-      "9.1 mA"
+      "330 Ω, because rounding resistance up lowers current slightly",
+      "220 Ω, because lower resistance reduces current",
+      "Either—resistor value does not change LED current"
     ],
     "answer": 0,
-    "explanation": "By Ohm's law, I = 1.3 V / 330 Ω ≈ 0.00394 A, or 3.9 mA."
+    "explanation": "Since I = V_R / R, rounding up to 330 Ω keeps current safely below your target."
   },
   {
-    "question": "Changing the series resistor in the 3.3 V lab from 330 Ω to 1 kΩ changes the current from 3.9 mA to what?",
+    "question": "Put the troubleshooting checks for a dead series LED circuit in the most efficient order.",
+    "type": "order",
+    "items": [
+      "Confirm the power supply is on and at the expected voltage",
+      "Verify the return path and switch are closed with no loose wires",
+      "Check LED polarity (anode toward supply/resistor, cathode toward return)",
+      "Verify the resistor value is not orders of magnitude too large"
+    ],
+    "explanation": "Checking power, loop continuity, polarity, and resistor scale in order isolates faults without guessing."
+  },
+  {
+    "question": "Which two multimeter measurements MUST only be performed on an unpowered circuit?",
+    "type": "multi",
     "options": [
-      "0.0 mA",
-      "1.3 mA",
-      "11.7 mA"
+      "Resistance (Ω)",
+      "Continuity (beep mode)",
+      "DC Voltage (V DC)",
+      "Checking a powered 3.3 V rail"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Resistance and continuity modes inject their own tiny test voltage; live power corrupts readings and risks meter damage."
+  },
+  {
+    "question": "What happens if you leave the red multimeter probe in the mA/A jack and touch the probes straight across a 5 V power rail?",
+    "options": [
+      "It safely measures 5.0 V",
+      "It creates a near-short through the meter and blows its internal fuse",
+      "It enters continuity beep mode"
     ],
     "answer": 1,
-    "explanation": "1.3 V / 1000 Ω = 0.0013 A = 1.3 mA, roughly one-third as much current."
+    "explanation": "Current mode has near-zero resistance, so placing it in parallel across a supply shorts the rail through the meter fuse."
   },
   {
-    "question": "Why must a standard indicator LED have a series resistor on a 3.3 V or 5 V rail?",
+    "question": "On a standard solderless breadboard, you plug both legs of a 330 Ω resistor into holes 12B and 12D. What happens?",
     "options": [
-      "Without a resistor, a conducting LED has very low resistance and draws excessive current until it burns out",
-      "A resistor is needed to reverse the LED's polarity",
-      "LEDs cannot emit light unless the resistor drops at least 10 V"
-    ],
-    "answer": 0,
-    "explanation": "Once the supply exceeds the LED's forward voltage, current rises rapidly unless a series resistor limits it."
-  },
-  {
-    "question": "On a 5.0 V rail with a 2.0 V red LED and a 330 Ω resistor, about how much current flows?",
-    "options": [
-      "3.0 mA",
-      "3.9 mA",
-      "9.1 mA"
+      "The resistor operates normally",
+      "The resistance doubles to 660 Ω",
+      "The hidden metal strip under row 12 (A–E) shorts both legs together, bypassing the resistor"
     ],
     "answer": 2,
-    "explanation": "V_R = 5.0 − 2.0 = 3.0 V, so I = 3.0 V / 330 Ω ≈ 0.00909 A (9.1 mA)."
+    "explanation": "Holes A through E on the same numbered row share one connected metal clip underneath."
   },
   {
-    "question": "On a 5.0 V rail with a 2.0 V red LED and a 1 kΩ resistor, how much current flows?",
+    "question": "Two identical 1 kΩ (1000 Ω) resistors are wired in parallel. What is their combined resistance in ohms?",
+    "type": "typed",
+    "answer": [
+      "500"
+    ],
+    "numeric": true,
+    "tolerance": 1,
+    "explanation": "Two equal resistors in parallel halve the resistance: (1000 × 1000) / (1000 + 1000) = 500 Ω."
+  },
+  {
+    "question": "Why should two parallel LEDs each have their own series resistor instead of sharing a single resistor?",
     "options": [
-      "3.0 mA",
-      "5.0 mA",
-      "1.3 mA"
+      "Slight forward-voltage differences cause one LED to hog current and burn unevenly",
+      "Parallel branches cannot share a power rail",
+      "Sharing a resistor reverses LED polarity"
     ],
     "answer": 0,
-    "explanation": "V_R = 3.0 V and R = 1000 Ω, so I = 3.0 / 1000 = 0.003 A (3.0 mA)."
+    "explanation": "Even matched LEDs differ slightly in V_f; giving each branch its own resistor guarantees balanced, safe current."
   },
   {
-    "question": "Your Ohm's law calculation calls for 260 Ω, and you have 220 Ω and 330 Ω resistors on hand. Which keeps current at or below your target?",
+    "question": "In an active-low button circuit (3.3 V → 10 kΩ pull-up → GPIO pin → button → GND), what happens when the button is released?",
     "options": [
-      "220 Ω",
-      "330 Ω",
-      "Both give the exact same current"
+      "The pin floats randomly",
+      "The 10 kΩ pull-up holds the GPIO pin cleanly at 3.3 V (HIGH)",
+      "The rail shorts to ground"
     ],
     "answer": 1,
-    "explanation": "Rounding up to a higher standard resistance (330 Ω) keeps current slightly below your target."
+    "explanation": "The pull-up defines the idle HIGH state when open, and limits current to 0.33 mA when pressed to GND."
   },
   {
-    "question": "In the 3.3 V lab at 330 Ω, about how much power does the resistor dissipate?",
+    "question": "A 3.3 V GPIO pin drives an NPN transistor base through a 1 kΩ resistor (V_BE = 0.7 V). About how many milliamps (mA) flow into the base?",
+    "type": "typed",
+    "answer": [
+      "2.6"
+    ],
+    "numeric": true,
+    "tolerance": 0.1,
+    "explanation": "I_B = (3.3 − 0.7) / 1000 = 2.6 mA—safe for GPIO and enough to switch a larger low-side load."
+  },
+  {
+    "question": "Why must a separate 5 V battery load and a 3.3 V microcontroller share a common GND when using an NPN transistor switch?",
     "options": [
-      "About 5.1 mW, well below a standard 250 mW resistor",
-      "About 5.1 W, requiring a heat sink",
-      "Zero watts because resistors do not dissipate power"
+      "Without a shared ground reference, base control current has no return path back to the microcontroller",
+      "Common ground doubles the battery voltage to 8.3 V",
+      "It prevents the LED from needing a resistor"
     ],
     "answer": 0,
-    "explanation": "P = V_R × I = 1.3 V × 0.00394 A ≈ 0.0051 W (5.1 mW), tiny compared to a 1/4 W (250 mW) resistor."
+    "explanation": "Both the base control loop and the collector load loop return through the Emitter, requiring a shared GND."
   },
   {
-    "question": "The 3.3 V supply is on, the resistor is 330 Ω, and the return switch is open. What is the current in the loop?",
-    "options": [
-      "3.9 mA through the resistor and 0.0 mA after the switch",
-      "1.3 mA",
-      "0.0 mA everywhere in the loop"
+    "question": "A 5.0 V sensor output feeds a voltage divider with R1 = 10 kΩ (top) and R2 = 18 kΩ (bottom to GND). About what voltage (in V) reaches a 3.3 V GPIO input?",
+    "type": "typed",
+    "answer": [
+      "3.21"
     ],
-    "answer": 2,
-    "explanation": "A series circuit has only one path; an open break anywhere drops current to 0.0 mA everywhere."
+    "numeric": true,
+    "tolerance": 0.05,
+    "explanation": "V_out = 5.0 × 18 / (10 + 18) = 90 / 28 ≈ 3.21 V, safely under 3.3 V."
   },
   {
-    "question": "Which way should a standard LED be oriented in a DC circuit?",
+    "question": "Why do designers place a 0.1 µF (100 nF) ceramic decoupling capacitor right next to an IC's VCC and GND pins?",
     "options": [
-      "Either way—LEDs work identically in both directions",
-      "Anode (+, longer leg) toward the positive supply/resistor and cathode (−, flat edge/shorter leg) toward return",
-      "Cathode (−) toward positive supply and anode (+) toward ground"
+      "To supply instant local current for fast switching spikes and smooth power-rail noise",
+      "To step 5 V down to 3.3 V",
+      "To act as a fuse"
+    ],
+    "answer": 0,
+    "explanation": "Non-polarized 0.1 µF ceramic capacitors have low inductance and smooth rapid current bursts right at the chip pins."
+  },
+  {
+    "question": "How do you identify the negative (−) lead on a standard aluminum electrolytic capacitor?",
+    "options": [
+      "Electrolytic capacitors are non-polarized",
+      "The bold printed minus stripe on the case and the shorter lead",
+      "The longer lead is always negative"
     ],
     "answer": 1,
-    "explanation": "An LED is a diode and conducts forward current from anode (+) to cathode (−)."
+    "explanation": "Reversing an electrolytic capacitor damages its internal oxide layer and can overheat or vent it."
   },
   {
-    "question": "A 3.3 V LED circuit has a closed loop and correct LED polarity, yet the LED looks completely dark. You inspect the resistor and find 100 kΩ instead of 330 Ω. Why did it look dead?",
+    "question": "On a schematic, two wires cross at 90 degrees with NO solid dot at the intersection. Are they electrically connected?",
     "options": [
-      "100 kΩ limits current to 0.013 mA, far too small to visibly light the LED",
-      "100 kΩ reverses the supply voltage",
-      "100 kΩ causes a dead short across the power supply"
-    ],
-    "answer": 0,
-    "explanation": "1.3 V / 100,000 Ω = 0.000013 A (0.013 mA), which is effectively invisible on a standard indicator LED."
-  },
-  {
-    "question": "You measure 3.3 V across an open return switch in a dead 3.3 V LED circuit. What does that reading tell you?",
-    "options": [
-      "The power supply is dead",
-      "The LED is shorted out",
-      "The supply is live and the open break is right across that switch"
+      "Yes, all crossings connect",
+      "Only if they carry DC power",
+      "No—modern schematics require a solid junction dot where wires join"
     ],
     "answer": 2,
-    "explanation": "In a broken series loop with zero current, the full supply voltage appears across the open break."
+    "explanation": "Plain crossings without a junction dot are electrically isolated."
+  },
+  {
+    "question": "Why do you attach a PWR_FLAG symbol to +3V3 and GND in KiCad 10.0 when power enters through a simple pin header (J1)?",
+    "options": [
+      "Header pins are Passive, so ERC needs PWR_FLAG to know external power drives those rails",
+      "PWR_FLAG adds an extra copper layer",
+      "KiCad refuses to export drill files without PWR_FLAG on every resistor"
+    ],
+    "answer": 0,
+    "explanation": "PWR_FLAG is a virtual marker satisfying ERC's check that every Power Input pin has a power source."
+  },
+  {
+    "question": "Why must you verify a KiCad footprint against the physical part's datasheet before routing the PCB?",
+    "options": [
+      "Footprints with similar names can differ in pin numbering (like LED pin 1/2 or transistor pin order), pad pitch, or drill hole size",
+      "Datasheets automatically route copper tracks",
+      "KiCad footprints do not include copper pads"
+    ],
+    "answer": 0,
+    "explanation": "Checking pin numbers, pitch, and drill sizes against the datasheet prevents parts from failing to fit or wiring backwards."
+  },
+  {
+    "question": "Which KiCad PCB layer defines the closed mechanical outline where the factory cuts the finished board?",
+    "options": [
+      "F.SilkS",
+      "B.Mask",
+      "Edge.Cuts"
+    ],
+    "answer": 2,
+    "explanation": "Edge.Cuts must be a closed loop defining the exact board perimeter."
+  },
+  {
+    "question": "Which two file sets must you generate from KiCad 10.0 and inspect in Gerber Viewer before ordering a 2-layer PCB?",
+    "type": "multi",
+    "options": [
+      "Gerber layer files (F.Cu, B.Cu, F.Mask, B.Mask, F.SilkS, B.SilkS, Edge.Cuts)",
+      "Excellon drill files (.drl for PTH and NPTH holes)",
+      "A breadboard photograph",
+      "Only the .kicad_pro file"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Manufacturers need both the 2D Gerber layer files and Excellon drill files—and you should inspect every layer in Gerber Viewer before ordering."
   }
 ]
