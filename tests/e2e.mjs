@@ -1458,7 +1458,7 @@ await check('Phase 1 Homelab & Self-Hosting: lessons 1, 10 and capstone lab rend
 
     await go(page, 'track/homelab/lab');
     await page.waitForSelector('[data-taction="lab-done"]');
-    assert.match(await page.textContent('.reader-body'), /desk-checked \/ simulated, not verified on physical homelab hardware/);
+    assert.match(await page.textContent('.reader-body'), /desk-checked \/ simulated,\s+not verified on physical homelab hardware/);
     assert.match(await page.textContent('.reader-body'), /Answer key/);
 
     assert.deepEqual(remote, [], 'no network request leaves the app');
