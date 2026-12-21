@@ -39,7 +39,12 @@ test('every track climbs from an early tier to a later one with real depth', () 
       assert.ok(l.words >= 280, `${t.id}/${l.n}: ${l.words} words`);
       if (handsOn) assert.ok(l.words <= 550, `${t.id}/${l.n}: keep hands-on lessons concise (${l.words} words)`);
       assert.ok(l.quiz.length >= 5, `${t.id}/${l.n}: quiz size`);
-      for (const h of headings) assert.ok(l.body.includes(h), `${t.id}/${l.n}: ${h}`);
+      if (l.format === 'cards') {
+        assert.ok(l.body.includes('## Common mistake'), `${t.id}/${l.n}: ## Common mistake`);
+        assert.ok(l.body.includes('data-type="microcheck"'), `${t.id}/${l.n}: microcheck`);
+      } else {
+        for (const h of headings) assert.ok(l.body.includes(h), `${t.id}/${l.n}: ${h}`);
+      }
     }
   }
 });
@@ -120,9 +125,14 @@ test('Raspberry Pi and ESP32 tracks are complete and linked to the core embedded
     assert.equal(t.lessons.length, 7, id);
     assert.ok(t.core.some(c => c.lesson >= 49 && c.lesson <= 54), `${id}: links core embedded lessons`);
     for (const l of t.lessons) {
-      assert.ok(l.words >= 450, `${id}/${l.n}: ${l.words} words`);
       assert.ok(l.quiz.length >= 6, `${id}/${l.n}: questions`);
-      assert.ok(l.body.includes('## In plain words'), `${id}/${l.n}`);
+      if (l.format === 'cards') {
+        assert.ok(l.readingWords >= 300 && l.readingWords <= 500, `${id}/${l.n}: card readingWords ${l.readingWords} must be 300-500`);
+        assert.ok(l.body.includes('data-type="microcheck"'), `${id}/${l.n}: inline microcheck`);
+      } else {
+        assert.ok(l.words >= 450, `${id}/${l.n}: ${l.words} words`);
+        assert.ok(l.body.includes('## In plain words'), `${id}/${l.n}`);
+      }
     }
   }
   assert.ok(tracks.find(t => t.id === 'esp32').lessons.some(l => /3\.3 V/.test(l.body)), 'logic-level safety stated');

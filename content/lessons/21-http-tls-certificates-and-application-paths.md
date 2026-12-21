@@ -3,6 +3,9 @@
   "id": 21,
   "title": "HTTP TLS certificates and application paths",
   "level": 4,
+  "format": "cards",
+  "hook": "Find out why an HTTPS site can fail even after TCP connects.",
+  "evidence": "simulated",
   "visual": null,
   "references": [
     "S40",
@@ -134,83 +137,141 @@
 }
 ---
 
-## Learn
+## TCP connected. Why did HTTPS still fail?
 
-Interpret an HTTP request and response. Explain certificate name and trust checks. Diagnose a successful connection with an unsuccessful application result.
+**You'll learn** how to separate DNS, TCP, TLS certificate checks, and HTTP responses so you pinpoint the exact failing layer.
 
-## A reachable port is the beginning
+## Try it: open a site by IP address
 
-HTTP defines application interactions such as methods, fields and status codes. GET requests a representation; other methods have different semantics. A 200 response can contain an application-level failure message, while a 404 can prove that a particular HTTP server handled a request even though it did not find the requested resource. Inspect the expected content, not just an open port or any response.
+::: {.vblock data-type="predict" data-id="l21-c2"}
+**Predict:** You open `https://course.test` using its numeric IP address instead of its name. TCP connects. What happens next?
 
-TLS protects communication with cryptography and authenticates peers according to its configuration. In common HTTPS use, the client validates the server's certificate chain and intended name. Certificate validity periods depend on a sufficiently correct clock. A self-signed certificate does not become trusted merely because the connection is encrypted.
+- It works normally
+- Certificate name or virtual-host mismatch
+- The subnet mask must be wrong
 
-Several HTTPS services can share an IP address. Server Name Indication helps a server choose configuration during a TLS handshake, and HTTP authority or Host information identifies the intended service. Connecting directly to an IP can produce a certificate-name mismatch or the wrong virtual host even when routing works.
-
-TLS terminates at specific points. A reverse proxy may decrypt, inspect and create a separate encrypted connection to an application. Draw both trust boundaries and identify who can see plaintext at each endpoint. Ordinary packet capture does not automatically reveal encrypted request bodies. Do not disable verification as a normal fix for a certificate problem.
-
-## HTTP in practice
-
-Status codes come in classes: 2xx success, 3xx redirection, 4xx a problem with the request and 5xx a server-side failure (reference S40). A redirect names the new location in its Location field, and the Host field tells a shared server which site you meant. Cache-Control and the other caching rules in RFC 9111 decide whether a browser or proxy may reuse a stored response, which is why "I fixed it but I still see the old page" is often a cache question (reference S231). The meaning of HTTP is the same in every version; the wire format differs. HTTP/1.1 is text over TCP (reference S232), HTTP/2 is binary and multiplexed over TCP (reference S233), and HTTP/3 runs over QUIC (reference S39).
-
-## The certificate chain and names
-
-A server sends its own (leaf) certificate and usually one or more intermediates. The client builds a chain from the leaf up to a root it already trusts, checks each signature and checks that every certificate is inside its validity dates. The certificate format and these checks are profiled in RFC 5280 (reference S238). Then the client checks the name. RFC 9525, which replaced RFC 6125, says how a client matches the name it wanted against the identities in the certificate's subject alternative names (reference S237). A valid chain with the wrong name is still a failure.
-
-## TLS versions
-
-TLS 1.3 is now defined by RFC 9846, which obsoletes RFC 8446 (reference S41). TLS 1.0 and 1.1 are formally deprecated by RFC 8996, so they are not options to enable for compatibility (reference S229). RFC 9325 is the current best-practice guide for configuring TLS (reference S230).
-
-## SNI, ALPN and Encrypted Client Hello
-
-Server Name Indication puts the requested name in the TLS handshake so a shared server can pick the right certificate (reference S234). ALPN lets client and server agree on the application protocol, such as HTTP/2 or HTTP/3, during the same handshake (reference S225). In ordinary TLS the server name travels unencrypted, so anyone on the path can read which site you asked for. Encrypted Client Hello, published as RFC 9849, encrypts that part of the handshake (reference S235).
-
-## HSTS and redirects
-
-A redirect from http:// to https:// still sends the first request in the clear. HTTP Strict Transport Security lets a site tell the browser to use HTTPS only for a set time, so later visits skip the plain request (reference S236).
-
-## Shorter lifetimes, more automation
-
-Public certificates are getting shorter lives. CA/Browser Forum ballot SC-081v3 cuts the maximum validity from 398 days towards 47 days in steps from March 2026 to March 2029 (reference S240). Renewing by hand at that pace is error-prone, so automate it. ACME, the protocol behind automated certificate authorities, is RFC 8555 (reference S239). An expired certificate is a clock-and-process failure, not an attack, but it breaks the service just the same.
-
-## A failure ladder
-
-Test the stages in order and stop at the first that fails: the name resolves (lesson 19), TCP connects (lesson 20), TLS succeeds (the right name, a trusted chain and a correct clock), HTTP answers with the expected status, and the application returns the expected content. `curl` can time each stage with `--write-out` variables, and `--resolve` pins a name to an address without touching DNS (reference S241). `openssl s_client` shows the chain a server sends, and its `-servername` option sets the SNI value (reference S242).
-
-## Worked example
-
-A client receives a certificate for `old.example` when it requests `course.test`. DNS and TCP may both be working. Investigate the TLS virtual host, proxy and certificate deployment. If the certificate is correct but the response is 503, investigate the application or upstream service. Distinguish transport success from application health.
-
-## Practice
-
-Run the lab's plain HTTP service and fetch its known marker with `curl`. Plain HTTP is intentional only inside this isolated exercise. Use `openssl x509` to inspect the bundled local certificate exercise; compare subject alternative names and validity dates. In a real HTTPS test, use `curl --resolve` with the intended name and a properly trusted certificate rather than suppressing checks.
-
-## Lab: name, trust, time
-
-Run this in your own Linux VM from the lab kit folder (references S42, S241).
-
-```sh
-python3 labs/certificate_exercise.py
-openssl x509 -in practice-course-test.crt -noout -subject -ext subjectAltName -dates
-openssl x509 -in practice-course-test.crt -noout -checkhost course.test
-openssl x509 -in practice-course-test.crt -noout -checkhost other.test
+```json
+{"answer": 1, "why": "TCP already succeeded. TLS checks the server's certificate against the name you asked for, and shared servers rely on SNI and the HTTP Host header to pick the right site."}
 ```
+:::
 
-The exercise makes a one-day, self-signed certificate for `course.test` and deletes its private key. `-checkhost` reports whether a name matches it; `other.test` should not. Then, as root with the routed lab and its practice service running (`python3 labs/netlab.py up`, then `python3 labs/netlab.py server` in a second terminal), time each stage of a request that uses a name without any DNS:
+## What happened
 
-```sh
-ip netns exec vn-client curl -sS -o /dev/null --resolve course.test:8080:10.20.0.10 -w 'dns %{time_namelookup} connect %{time_connect} tls %{time_appconnect} first-byte %{time_starttransfer}\n' http://course.test:8080/health
+Multiple HTTPS sites often share one IP address. During the TLS handshake, **SNI** (Server Name Indication) tells the server which certificate to present, while **ALPN** negotiates HTTP/2 or HTTP/3.
+
+After TLS connects, HTTP still has to answer. Status classes tell you where the result came from: **2xx** success, **3xx** redirect (`Location`), **4xx** client/request problem, and **5xx** server error. Even a **404** proves an HTTP server handled your request.
+
+**Takeaway:** An open port or a 404 proves the server answered; inspect the TLS identity and response content, not just TCP.
+
+::: {.vblock data-type="microcheck" data-id="l21-c3q"}
+An HTTPS request to a numeric IP fails after TCP connects. Select every likely cause.
+
+- The certificate does not name that IP address
+- The server picked the wrong virtual host without SNI or Host
+- The subnet mask is /32
+
+```json
+{"type": "multi", "answer": [0, 1], "explanation": "TCP already connected, so routing worked. The failure is TLS name verification or virtual-host selection."}
 ```
+:::
 
-Plain HTTP has no TLS stage, so its `time_appconnect` stays 0. Never use `-k` to "fix" a certificate error, and test only your own lab. When this lab was run for the course (OpenSSL 3.5), the exercise printed `subject=CN=course.test` with the subject alternative name `DNS:course.test` and a one-day validity window, `-checkhost course.test` printed "Hostname course.test does match certificate", and `-checkhost other.test` printed "Hostname other.test does NOT match certificate". The timed request returned values of about `dns 0.000016 connect 0.000116 tls 0.000000 first-byte 0.000902` seconds (yours will differ); the TLS time is zero because the request is plain HTTP. The `openssl s_client` and HTTPS parts of this lesson were not run, because the kit has no TLS server.
+## The five-stage failure ladder
+
+Step through the ladder in order and stop at the first failure.
+
+::: {.vblock data-type="steps" data-id="l21-c4"}
+1. DNS lookup: turn the hostname into an IP address.
+2. TCP connect: complete the transport handshake.
+3. TLS handshake: verify the certificate chain, name, and clock.
+4. HTTP status: read 2xx/3xx/4xx/5xx and cache headers.
+5. App content: confirm the page holds the expected data.
+
+```json
+{"steps": [
+  {"title": "1. Name lookup (DNS)", "detail": "Resolve the hostname to an IP address.", "fail": "Unknown host or timeout before any packet reaches the web server.", "check": "curl --resolve course.test:443:10.20.0.10 https://course.test/"},
+  {"title": "2. Transport (TCP)", "detail": "Open the TCP connection to the server port.", "fail": "Connection refused or timed out.", "check": "curl -w 'connect %{time_connect}\n' ..."},
+  {"title": "3. TLS & certificate", "detail": "Server sends its leaf and intermediate chain; client checks trust, SAN name, and clock.", "fail": "Untrusted CA, expired date, or hostname mismatch.", "check": "openssl s_client -connect host:443 -servername course.test"},
+  {"title": "4. HTTP status & cache", "detail": "Read 2xx/3xx/4xx/5xx, Location redirects, and Cache-Control (RFC 9111).", "fail": "404 proves the HTTP server answered; stale pages may come from cache.", "check": "curl -i https://course.test/health"},
+  {"title": "5. Application content", "detail": "Verify the body matches what the app should return.", "fail": "A 200 OK can still carry an application error message.", "check": "Inspect the expected body marker, not just status 200"}
+]}
+```
+:::
+
+**Takeaway:** Use `curl --resolve` to pin a name without changing DNS, and `openssl s_client -servername` to test SNI.
+
+## Certificates and TLS versions
+
+A client validates the server's **leaf → intermediate → trusted root** chain, checks dates (RFC 5280), and matches the requested name against Subject Alternative Names (RFC 9525).
+
+| Rule | Current standard |
+|---|---|
+| TLS 1.3 | **RFC 9846** (obsoletes RFC 8446) |
+| TLS 1.0 & 1.1 | Deprecated by **RFC 8996** |
+| TLS best practices | **RFC 9325**; **HSTS** skips plain redirects |
+
+**Takeaway:** Keep TLS 1.0 and 1.1 off, and check both the trust chain and the hostname.
+
+## Shorter lifetimes and HTTP versions
+
+CA/Browser Forum ballot **SC-081v3** cuts maximum public certificate validity from 398 days to **47 days** by March 2029. Automate renewals with **ACME** (RFC 8555).
+
+HTTP/1.1 is text over TCP, HTTP/2 multiplexes binary frames over TCP, and HTTP/3 runs over QUIC. Encrypted Client Hello (RFC 9849) encrypts the SNI name.
+
+**Takeaway:** Short certificate lives make automation essential.
 
 ## On Android
 
-From Android 9 (API level 28), cleartext HTTP is disabled by default; up to Android 8.1 (API 27) it was enabled by default (reference S243). Apps that target Android 6.0 (API 23) and lower also trust user-added certificate authorities by default, so newer apps do not (reference S243). That is why a lab certificate you install on your own phone is not trusted by a modern app unless the app's network security configuration says so.
+From **Android 9 (API 28)** onward, cleartext HTTP is **disabled by default** — apps must explicitly opt in via network security config (S243).
 
-## Common mistake
+Apps targeting Android 7.0+ (above API 23) also ignore user-added CAs by default. A self-signed lab certificate installed on your phone will not be trusted by a modern app unless its config allows it.
 
-Encryption does not establish that an endpoint is healthy, authorized for your data or free from application vulnerabilities.
+**Takeaway:** On modern Android, expect HTTPS by default and system-trusted CAs only.
 
-## Evidence to keep
+::: {.vblock data-type="microcheck" data-id="l21-c6q"}
+Under CA/Browser Forum ballot SC-081v3, public TLS certificate maximum validity drops to how many days by March 2029?
 
-An application request trace with DNS, transport, TLS and response checks separated. Reading: S40, S41, S42. Further reading: S229, S230, S231, S232, S233, S234, S225, S235, S236, S237, S238, S239, S240, S241, S242, S243, S39.
+```json
+{"type": "typed", "numeric": true, "answer": ["47"], "explanation": "SC-081v3 steps maximum validity down from 398 days to 47 days between March 2026 and March 2029."}
+```
+:::
+
+## Lab: diagnose a broken HTTPS check
+
+**No hardware needed.** Pick the real fault in this simulated trace first.
+
+::: {.vblock data-type="fault-finder" data-id="l21-c7"}
+A client connects to `course.test`. TCP succeeds, TLS completes with a certificate for `old.example`, and the browser blocks the page.
+
+- DNS returned no address
+- Certificate hostname / virtual-host mismatch
+- Ethernet switch MAC table is full
+
+```json
+{"symptom": "TCP connected to 10.20.0.10:443, but the server presented a certificate for old.example instead of course.test.", "faults": ["DNS returned no address", "Certificate hostname / virtual-host mismatch", "Ethernet switch MAC table is full"], "answer": 1, "fix": "Check the server's TLS virtual host, SNI config, and deployed certificate SANs. Never fix it by permanently disabling certificate checks."}
+```
+:::
+
+**Optional Linux VM run** (from the lab kit folder; plain HTTP service only — the kit has no TLS server, so `openssl s_client` HTTPS was not run):
+
+```sh
+python3 labs/certificate_exercise.py
+openssl x509 -in practice-course-test.crt -noout -checkhost course.test
+openssl x509 -in practice-course-test.crt -noout -checkhost other.test
+ip netns exec vn-client curl -sS -o /dev/null --resolve course.test:8080:10.20.0.10 -w 'dns %{time_namelookup} connect %{time_connect} tls %{time_appconnect} first-byte %{time_starttransfer}\n' http://course.test:8080/health
+```
+
+## Common mistake → Quick fix
+
+**Mistake:** Adding `curl --insecure` (`-k`) or turning off certificate verification to "fix" an HTTPS error.
+
+**Quick fix:** Fix the trust chain, hostname/SAN, or system clock instead. Encryption without verification does not tell you who answered.
+
+## Cheat sheet
+
+::: {.vblock data-type="cheatsheet" data-id="l21-c9"}
+- Ladder: **DNS → TCP → TLS → HTTP status → App content**.
+- **404** still proves an HTTP server handled your request.
+- Pin a host without DNS: `curl --resolve`; test SNI: `openssl s_client -servername`.
+- TLS 1.3 = **RFC 9846**; TLS 1.0/1.1 deprecated = **RFC 8996**; max cert life → **47 days** (SC-081v3).
+- Android API 28+ disables cleartext HTTP by default.
+:::

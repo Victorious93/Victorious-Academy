@@ -140,7 +140,7 @@ await check('status LED lab predicts current and detects an open return', async 
 });
 
 await check('every route renders and nothing overflows horizontally (desktop + phone, dim + dark)', async () => {
-  const routes = ['home', 'course', 'lesson/1', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/72', 'tracks', 'track/linux', 'track/linux/1', 'track/kali/3', 'track/a-plus/5', 'track/network-plus/3', 'track/ai/4', 'track/hak5/5', 'track/raspberry-pi/3', 'track/electronics', 'track/electronics/1', 'track/electronics/2', 'track/electronics/3', 'track/esp32/4', 'track/linux/lab', 'track/linux/exam', 'track/ai/lab', 'track/esp32/exam', 'track/computer-science/7', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'inventory', 'glossary', 'progress', 'guide', 'manual', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
+  const routes = ['home', 'course', 'lesson/1', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/21', 'lesson/72', 'tracks', 'track/linux', 'track/linux/1', 'track/kali/3', 'track/a-plus/5', 'track/network-plus/3', 'track/ai/4', 'track/hak5/5', 'track/raspberry-pi/3', 'track/electronics', 'track/electronics/1', 'track/electronics/2', 'track/electronics/3', 'track/esp32/1', 'track/esp32/4', 'track/linux/lab', 'track/linux/exam', 'track/ai/lab', 'track/esp32/exam', 'track/computer-science/7', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'inventory', 'glossary', 'progress', 'guide', 'manual', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
   for (const [label, opts] of [['desktop', {}], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
     for (const theme of ['dark', 'dim']) {
       const page = await newPage(opts);
@@ -1074,6 +1074,77 @@ await check('lesson 22 NAT lab: drag and menus place devices, flows show the rec
   await noLib.waitForSelector('.vnatlab[data-enhanced="no-canvas"]');
   assert.ok(await noLib.locator('.vnatlab table').first().isVisible(), 'without Konva the text tables remain');
   await noLib.context().close();
+});
+
+
+await check('phase 0 style pilot: card view, Show all toggle, topology/predict/steps/compare/fault-finder widgets, isolated microcheck storage, intact end quizzes', async () => {
+  const page = await newPage();
+  const remote = [];
+  page.on('request', r => { if (!r.url().startsWith('http://127.0.0.1:') && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) remote.push(r.url()); });
+
+  // Core Lesson 1: card view, topology toggle, inline microcheck, isolated storage, intact 6-question end quiz
+  await go(page, 'lesson/1');
+  await page.waitForSelector('.card-bar');
+  assert.match(await page.textContent('.card-counter'), /Card 1 of 9/);
+  assert.equal(await page.locator('.lesson-card:visible').count(), 1);
+  assert.equal(await page.locator('form[data-quiz="1"] fieldset.question').count(), 6);
+
+  // Next card -> Try it topology
+  await page.click('[data-card-next]');
+  assert.match(await page.textContent('.card-counter'), /Card 2 of 9/);
+  await page.waitForSelector('.vb-topology');
+  await page.click('.vb-link-btn:has-text("Upstream link")');
+  const topoText = await page.textContent('.vb-topo-tests');
+  assert.match(topoText, /Phone → Printer \(local\)\s*REACHABLE/);
+  assert.match(topoText, /Phone → Website \(internet\)\s*BLOCKED/);
+
+  // Next card -> inline microcheck (single)
+  await page.click('[data-card-next]');
+  await page.check('.vb-microcheck input[type="radio"][value="0"]');
+  await page.click('.vb-microcheck .vb-check-btn');
+  assert.match(await page.textContent('.vb-microcheck .vb-feedback'), /Correct\./);
+
+  // Verify isolated storage: card/microcheck state is in victorious-academy-cards-v1, NOT in core quiz scores
+  const storageCheck = await page.evaluate(() => ({
+    cards: JSON.parse(localStorage.getItem('victorious-academy-cards-v1') || 'null'),
+    core: JSON.parse(localStorage.getItem('victorious-networking-progress-v1') || 'null'),
+  }));
+  assert.equal(storageCheck.cards.blocks['core:1']['l1-c3q'].ok, true);
+  assert.deepEqual(storageCheck.core.quizzes, {});
+
+  // Show all toggle reveals every card and persists across reload
+  await page.click('[data-card-toggle]');
+  assert.equal(await page.locator('.lesson-card:visible').count(), 9);
+  await page.reload();
+  await page.waitForSelector('.card-bar');
+  assert.equal(await page.locator('.lesson-card:visible').count(), 9);
+  await page.click('[data-card-toggle]'); // back to Card view
+
+  // Core Lesson 21: predict, steps, typed numeric microcheck (47), fault-finder, intact 10-question end quiz
+  await go(page, 'lesson/21');
+  await page.waitForSelector('.card-bar');
+  assert.equal(await page.locator('form[data-quiz="21"] fieldset.question').count(), 10);
+  await page.click('[data-card-toggle]'); // Show all to test widgets cleanly
+  await page.click('.vb-predict .vb-choice[data-opt="1"]');
+  assert.match(await page.textContent('.vb-predict .vb-feedback'), /Spot on\./);
+  await page.click('.vb-steps .vb-next');
+  assert.match(await page.textContent('.vb-steps .vb-badge'), /STEP 2 OF 5/);
+  await page.fill('[data-id="l21-c6q"] .vb-input', '47');
+  await page.click('[data-id="l21-c6q"] .vb-check-btn');
+  assert.match(await page.textContent('[data-id="l21-c6q"] .vb-feedback'), /Correct\./);
+  await page.click('[data-id="l21-c7"] .vb-choice[data-opt="1"]');
+  assert.match(await page.textContent('[data-id="l21-c7"] .vb-feedback'), /Found it\./);
+
+  // ESP32 Track Lesson 1: compare tabs, microcheck, intact 6-question end quiz
+  await go(page, 'track/esp32/1');
+  await page.waitForSelector('.card-bar');
+  assert.equal(await page.locator('form[data-tquiz] fieldset.question').count(), 6);
+  await page.click('.vb-compare [data-idx="3"]');
+  assert.match(await page.textContent('.vb-compare-card'), /ESP32-S2[\s\S]*None/);
+
+  assert.deepEqual(remote, [], 'no network request leaves the app');
+  assert.deepEqual(page.problems, [], page.problems.join(' | '));
+  await page.context().close();
 });
 
 await browser.close(); server.close();

@@ -6,6 +6,7 @@
 //   lessons/NN-slug.md   labs/NN-slug.md
 // A lesson/lab file is a JSON front-matter block between `---` lines, then a Markdown body.
 import { questionProblems } from '../../web/qtypes.mjs';
+import { validateVBlocks, countReadingWords } from '../../web/blocks.mjs';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -77,8 +78,11 @@ export function buildCourse(root) {
     if (!m.references?.length) fail(`${where}: needs at least one reference`);
     checkQuiz(m.quiz, where, 3, 12);
     for (const [, n] of body.matchAll(/\(#lesson\/(\d+)\)/g)) if (Number(n) < 1 || Number(n) > 72) fail(`${where}: link to missing lesson ${n}`);
+    if (m.format && m.format !== 'cards') fail(`${where}: unknown format ${m.format}`);
+    if (m.evidence && !['desk-checked', 'simulated', 'hardware'].includes(m.evidence)) fail(`${where}: unknown evidence ${m.evidence}`);
     const html = (atlasById[m.visual] ? figure(atlasById[m.visual]) : '') + renderMarkdown(body);
-    return { id: m.id, title: m.title, level: m.level, body, html, words: countWords(body), quiz: m.quiz, references: m.references, visual: m.visual ?? null };
+    for (const p of validateVBlocks(html, where)) fail(p);
+    return { id: m.id, title: m.title, level: m.level, body, html, words: countWords(body), readingWords: countReadingWords(body), format: m.format ?? null, hook: m.hook ?? null, minutes: m.minutes ?? null, evidence: m.evidence ?? null, quiz: m.quiz, references: m.references, visual: m.visual ?? null };
   });
   lessons.forEach((l, i) => { if (l.id !== i + 1) fail(`lessons must be numbered 1..N without gaps (found ${l.id} at position ${i + 1})`); });
   if (lessons.length !== levels.length * LESSONS_PER_LEVEL) fail(`expected ${levels.length * LESSONS_PER_LEVEL} lessons, found ${lessons.length}`);
@@ -115,7 +119,11 @@ export function buildCourse(root) {
         checkQuiz(m.quiz, where, 3, 8);
         for (const [, n] of body.matchAll(/\(#lesson\/(\d+)\)/g)) if (Number(n) < 1 || Number(n) > 72) fail(`${where}: link to missing lesson ${n}`);
         if (/\bTODO\b|lorem ipsum/i.test(body)) fail(`${where}: placeholder text`);
-        return { n: m.id, title: m.title, tier: m.tier, body, html: renderMarkdown(body), words: countWords(body), quiz: m.quiz };
+        if (m.format && m.format !== 'cards') fail(`${where}: unknown format ${m.format}`);
+        if (m.evidence && !['desk-checked', 'simulated', 'hardware'].includes(m.evidence)) fail(`${where}: unknown evidence ${m.evidence}`);
+        const html = renderMarkdown(body);
+        for (const p of validateVBlocks(html, where)) fail(p);
+        return { n: m.id, title: m.title, tier: m.tier, body, html, words: countWords(body), readingWords: countReadingWords(body), format: m.format ?? null, hook: m.hook ?? null, minutes: m.minutes ?? null, evidence: m.evidence ?? null, quiz: m.quiz };
       });
       tl.forEach((l, i) => { if (l.n !== i + 1) fail(`${tw}: lessons must be numbered 1..N without gaps (found ${l.n} at position ${i + 1})`); });
       if (tl.length < 1) fail(`${tw}: has no lessons`);

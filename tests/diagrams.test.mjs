@@ -100,5 +100,5 @@ test('every lesson diagram parses, keeps its text list, and only repeats numbers
       }
     }
   }
-  assert.deepEqual(found, [5, 10, 18], 'lessons with diagrams');
+  assert.deepEqual(found, [1, 5, 10, 18], 'lessons with diagrams');
 });
