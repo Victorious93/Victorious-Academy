@@ -1570,5 +1570,45 @@
   "S396": {
     "title": "Hak5 documentation: LAN Turtle Basics",
     "url": "https://documentation.hak5.org/lan-turtle/getting-started/lan-turtle-basics.md"
+  },
+  "S397": {
+    "title": "KiCad 10.0 Documentation: Getting Started in KiCad",
+    "url": "https://docs.kicad.org/10.0/en/getting_started_in_kicad/getting_started_in_kicad.html"
+  },
+  "S398": {
+    "title": "KiCad 10.0 Documentation: Schematic Editor",
+    "url": "https://docs.kicad.org/10.0/en/eeschema/eeschema.html"
+  },
+  "S399": {
+    "title": "KiCad 10.0 Documentation: PCB Editor",
+    "url": "https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html"
+  },
+  "S400": {
+    "title": "KiCad EDA Home (Release 10.0)",
+    "url": "https://www.kicad.org/"
+  },
+  "S401": {
+    "title": "SparkFun: Voltage, Current, Resistance, and Ohm's Law",
+    "url": "https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law"
+  },
+  "S402": {
+    "title": "SparkFun: How to Use a Multimeter",
+    "url": "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter"
+  },
+  "S403": {
+    "title": "SparkFun: What is a Circuit?",
+    "url": "https://learn.sparkfun.com/tutorials/what-is-a-circuit"
+  },
+  "S404": {
+    "title": "SparkFun: Transistors",
+    "url": "https://learn.sparkfun.com/tutorials/transistors"
+  },
+  "S405": {
+    "title": "Adafruit Guide to Excellent Soldering",
+    "url": "https://learn.adafruit.com/adafruit-guide-excellent-soldering"
+  },
+  "S406": {
+    "title": "EOS/ESD Association: Electrostatic Discharge Standards",
+    "url": "https://www.esda.org/"
   }
 }

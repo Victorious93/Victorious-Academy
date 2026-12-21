@@ -25,7 +25,7 @@ export function ledLabView() {
     <div class="page-head"><h1>Diagnose a status LED</h1></div>
     <div class="reader-body">
       ${ledLabWidget()}
-      <p><a class="text-link" href="#track/electronics">Continue in the Electronics Starter track →</a></p>
+      <p><a class="text-link" href="#track/electronics">Continue in the Electronics & PCB track →</a></p>
     </div>
   </article>`;
 }

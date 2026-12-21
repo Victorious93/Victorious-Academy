@@ -1,22 +1,23 @@
 {
   "id": "electronics",
   "order": 55,
-  "title": "Electronics Starter: Circuits That Work",
+  "title": "Electronics & PCB Design with KiCad",
   "pathway": "Hardware",
-  "summary": "Learn voltage, current, Ohm's law, and circuit troubleshooting by testing and breaking a live LED circuit—no parts kit required.",
+  "summary": "Learn voltage, current, Ohm's law, multimeters, breadboards, transistors, GPIO safety, schematics, and KiCad 10.0 PCB layout—100% testable offline with no parts kit required.",
   "outcomes": [
-    "Explain what voltage, current, and resistance do in a series LED circuit",
-    "Size a series resistor using Ohm's law for 3.3 V and 5 V supplies without burning out an LED",
-    "Diagnose a dead LED circuit by checking return paths, polarity, and resistor values in order"
+    "Calculate current and size resistors with Ohm's law for 3.3 V and 5 V circuits without burning out LEDs or GPIO pins",
+    "Use a multimeter safely, trace breadboard rows, and distinguish series, parallel, pull-up, and transistor-switch layouts",
+    "Read component polarity, decoupling capacitors, and schematic symbols accurately from datasheets",
+    "Walk through KiCad 10.0 schematic capture, footprint assignment, ERC, PCB layout, DRC, and Gerber pre-order inspection"
   ],
   "prerequisites": [
-    "None—start right in the built-in interactive LED lab, with no parts kit required."
+    "None—basic arithmetic (multiply and divide). Every lesson works 100% offline with no parts kit or desktop KiCad required."
   ],
   "exam": null,
   "core": [
     {
       "lesson": 51,
-      "why": "Apply 3.3 V GPIO limits when wiring LEDs and sensors to an ESP32."
+      "why": "Apply 3.3 V GPIO limits when wiring LEDs, buttons, and sensors to an ESP32."
     }
   ]
 }

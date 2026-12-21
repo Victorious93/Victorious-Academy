@@ -6,13 +6,13 @@ Confidence labels: **[Certain]** verified by running or inspecting it in this bu
 
 See the [hands-on curriculum roadmap and first lab](Curriculum-Build-Lab.md) for the staged electronics, homelab, AI, PC, and CCNA expansion.
 
-The [interactive status LED lab](Curriculum-Build-Lab.md#first-lab-predict-and-diagnose-a-status-led-no-hardware-needed) is available under Practice Labs (#labs/status-led, and from the home screen). It uses the offline Konva bundle (web/led-lab.mjs) and keeps an accessible text result. Its fixed assumptions are for simulation. The prototype hands-on **Electronics Starter** track (`content/tracks/electronics/`, 3 short lessons with mixed question types) embeds the same offline Konva LED lab directly inside each lesson.
+The [interactive status LED lab](Curriculum-Build-Lab.md#first-lab-predict-and-diagnose-a-status-led-no-hardware-needed) is available under Practice Labs (#labs/status-led, and from the home screen). It uses the offline Konva bundle (web/led-lab.mjs) and keeps an accessible text result. Its fixed assumptions are for simulation. The Phase 1 **Electronics & PCB Design with KiCad** track (`content/tracks/electronics/`, 15 card-format lessons targeting KiCad 10.0, mixed question types, a capstone lab, and a 20-question final exam) embeds the offline Konva LED lab in lessons 1–3 alongside reusable `.vblock` widgets across all 15 lessons.
 
 The home screen (PR #42) opens with **Build something that works.**, with **Start networking** / **Resume networking** and **Browse tracks** buttons, then a **Pick something to build** row linking the LED lab, the ESP32 track and the Raspberry Pi track, followed by the Today band, course totals, the twelve levels and the track grid.
 
 Lesson 22 has an interactive Konva NAT lab diagram (web/natlab.mjs); see "Lesson 22 interactive NAT lab (Konva)" below.
 
-**Counts on main [Certain]** (npm run assemble: "28 tracks (172 track lessons), 72 core lessons (89,356 words), 24 labs, 643 questions, 132 glossary terms", counted from build/course/course.json): 72 core lessons; 24 labs; 643 core questions = 613 lesson quiz questions + 30 final assessment questions; 28 tracks with 172 track lessons; 1,200 track lesson quiz questions and 458 track final assessment questions (1,658 track questions in all).
+**Counts on main [Certain]** (npm run assemble: "28 tracks (184 track lessons), 72 core lessons (88,803 words), 24 labs, 643 questions, 132 glossary terms", counted from build/course/course.json): 72 core lessons; 24 labs; 643 core questions = 613 lesson quiz questions + 30 final assessment questions; 28 tracks with 184 track lessons; 1,260 track lesson quiz questions and 466 track final assessment questions (1,726 track questions in all).
 
 
 ## 1. Status
