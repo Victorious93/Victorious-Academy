@@ -87,4 +87,4 @@ Status, architecture and remaining work: [docs/Victorious-Guide.md](docs/Victori
 
 ## Part of the Victorious fleet
 
-Built by Victorious (Don Victor, Team Victorious). See the [fleet roster](https://github.com/Victorious93/victorious-fleet), live status in [fleet-manifest](https://github.com/Victorious93/fleet-manifest), and the [Victorious Framework site](https://victorious-framework.pages.dev).
+Built by Victorious (Team Victorious). See the [fleet roster](https://github.com/Victorious93/victorious-fleet), live status in [fleet-manifest](https://github.com/Victorious93/fleet-manifest), and the [Victorious Framework site](https://victorious-framework.pages.dev).
