@@ -3,6 +3,9 @@
   "id": 5,
   "title": "Layers encapsulation and a packet journey",
   "level": 1,
+  "format": "cards",
+  "hook": "Follow one packet hop by hop to see which headers change at every router and which stay end to end.",
+  "evidence": "simulated",
   "visual": "02-encapsulation",
   "references": [
     "S01",
@@ -74,25 +77,29 @@
 }
 ---
 
-## Learn
+## What actually changes at a router?
 
-Use a layer model to organize questions. Explain encapsulation. Identify what usually changes at a router and what usually stays end to end.
+**You'll learn** how encapsulation nests headers, how ARP finds the next hop, and what changes—or stays constant—across routers.
 
-## Build a useful model
+## Try it: whose MAC address goes on the frame?
 
-The OSI model names seven layers: physical, data link, network, transport, session, presentation and application. Internet practice often uses a smaller TCP/IP model. Neither model forces every real protocol into a perfect box. Use layers to narrow responsibility: signal, local delivery, routed delivery, application conversation and application meaning.
+::: {.vblock data-type="predict" data-id="l5-c2"}
+**Predict:** Your laptop sends an IPv4 packet to a remote web server across a router (no NAT). Whose MAC address goes in the first Ethernet frame's destination field?
 
-Encapsulation places one protocol's data inside another protocol's payload. An application may create an HTTP message, TLS may protect it, TCP may carry its bytes, IP may carry TCP and Ethernet may carry the IP packet. A VPN adds another envelope. Capture software decodes these nested structures, but encryption can prevent it from seeing inner application data.
+- Your default gateway (next-hop router)
+- The remote web server's MAC address
+- A random switch port
 
-A local Ethernet frame contains a source and destination MAC address. The IP packet inside contains source and destination IP addresses. For a remote destination, the sender normally uses the next-hop router's MAC address on its local link. It does not ARP for the remote server across every router.
+```json
+{"answer":0,"why":"Ethernet frames only cross one local link. For a remote IP, the host uses ARP to find the next-hop router's MAC address, while the IP header keeps the remote server's IP."}
+```
+:::
 
-At an ordinary routed hop without NAT or tunneling, the router removes the incoming link-layer framing and creates framing for its outgoing link. The IP source and destination stay the same. The IPv4 TTL or IPv6 Hop Limit decreases. Address translation, tunnel encapsulation and proxying are important exceptions that you must recognize in a real design.
+## Layers and encapsulation
 
-## What the headers contain
+The **OSI model** names 7 layers (physical, data link, network, transport, session, presentation, application), while **TCP/IP** uses fewer. Treat layers as a map to narrow responsibility, not rigid boxes.
 
-An Ethernet frame starts with a 14-byte header: a 6-byte destination MAC address, a 6-byte source MAC address and a 2-byte type field that says what the payload is. A 4-byte check sequence follows the payload. An IPv4 header is at least 20 bytes and holds the source and destination addresses, the time-to-live and a protocol number that says whether TCP, UDP or something else follows. An IPv6 header has a fixed length of 40 bytes with a Hop Limit field that plays the same role as the IPv4 time-to-live. A TCP header is at least 20 bytes and holds the source and destination ports, sequence and acknowledgement numbers and window information. The ports identify which application on each host the bytes belong to.
-
-When the pieces are added up, one web request on Ethernet carries 14 bytes of Ethernet header, 20 of IPv4 and 20 of TCP before the first byte of application data. Capture tools show each layer separately, and learning to read them top to bottom is a core skill.
+**Encapsulation** places one protocol's data inside another's payload. On Ethernet, one web request carries **14 B Ethernet** (+4 B check sequence) + **≥20 B IPv4** (or fixed **40 B IPv6**) + **≥20 B TCP** before the first application byte.
 
 ::: {.vdiagram data-kind="stack"}
 **Diagram: one web request on Ethernet, built from the inside out.** Each layer carries the one before it.
@@ -104,34 +111,82 @@ When the pieces are added up, one web request on Ethernet carries 14 bytes of Et
 5. Ethernet header: 14 bytes (destination MAC, source MAC and type), with a 4-byte check sequence after the payload
 :::
 
-## Finding the next hop
+::: {.vblock data-type="microcheck" data-id="l5-c3q"}
+Order the headers as a web request is encapsulated from the inside out.
 
-Before a host can send a frame it needs the MAC address of the next hop. For IPv4 on Ethernet it uses the Address Resolution Protocol: it broadcasts a request asking who owns the next-hop IP address and the owner replies with its MAC address. IPv6 does the same job with Neighbor Discovery. The host keeps the answer in a neighbor cache for a short time. Whether the destination is on the local subnet or far away, the host asks for the MAC address of the next hop, which is the destination itself when it is local and the default gateway when it is not.
+```json
+{"type":"order","items":["HTTP message","TCP header (ports)","IPv4 header (IPs, TTL)","Ethernet frame (MACs)"],"explanation":"Application data sits inside TCP, which sits inside IP, which sits inside the link-layer Ethernet frame."}
+```
+:::
 
-## Packet size
+## Step through a routed hop
 
-The largest payload an Ethernet link normally carries is 1,500 bytes, called the maximum transmission unit, or MTU. Subtracting 20 bytes of IPv4 header and 20 of TCP header leaves a maximum segment size of 1,460 bytes. For IPv6 the headers take 60 bytes, leaving 1,440. If a packet is larger than the MTU of a link along the path, IPv4 may fragment it where fragmentation is allowed, or a router may drop it and send back a message saying that it was too big. Tunnels such as VPNs add their own headers and reduce the usable MTU, which is why a VPN can make large transfers hang while small tests succeed.
+Before sending on Ethernet, a host finds the next hop's MAC using **ARP** (IPv4) or **Neighbor Discovery** (IPv6) and caches it. It asks for the destination's MAC when local, or the default gateway's MAC when remote—never ARPing across routers.
 
-## Time to live
+::: {.vblock data-type="steps" data-id="l5-c4"}
+1. Client A resolves the next hop's MAC using ARP (IPv4) or Neighbor Discovery (IPv6).
+2. Client A sends frame: Dst MAC = Router R, Dst IP = Server B.
+3. Router R strips the old frame, decrements TTL/Hop Limit, and drops the packet (sending ICMP Time Exceeded) if it hits zero.
+4. Router R builds a new frame: Dst MAC = Server B, Dst IP still = Server B.
+5. With NAT (exception), the NAT router also rewrites source IP and source port.
 
-Each router that forwards a packet decreases the IPv4 time-to-live, or the IPv6 Hop Limit, by one. A router that receives a packet whose value would reach zero discards it and sends back an ICMP Time Exceeded message. The `traceroute` tool uses this on purpose: it sends probes with a value of 1, then 2, then 3, and each router along the path reveals itself when it answers. The same mechanism prevents a routing loop from circulating a packet forever.
+```json
+{"steps":[{"title":"1. Find next-hop MAC","detail":"For a remote IPv4 destination on Ethernet, Client A broadcasts an ARP request for its default gateway's MAC (IPv6 uses Neighbor Discovery) and caches it.","check":"ip neigh"},{"title":"2. First link (A → R)","detail":"Frame destination MAC = Router R. IP destination = Server B. Both addresses do different jobs.","fail":"Missing gateway route means the packet never leaves A."},{"title":"3. Router R forwards","detail":"R removes incoming Ethernet framing, decrements IPv4 TTL (or IPv6 Hop Limit) by 1, and checks its routing table.","fail":"If TTL reaches 0, R discards the packet and sends ICMP Time Exceeded (how traceroute maps hops)."},{"title":"4. Second link (R → B)","detail":"R writes a fresh Ethernet frame with Src MAC = R, Dst MAC = B. Without NAT, IP source and destination stay unchanged."},{"title":"5. NAT exception","detail":"If R performs NAT, it also rewrites the source IP and source port—the main exception to end-to-end IP addresses."}]}
+```
+:::
 
-## Worked example
+**Takeaway:** Without NAT, MAC addresses change at every routed hop while IP addresses stay end to end.
 
-Client A and router R share the first Ethernet segment; R and server B share the second. On the first segment, the destination MAC identifies R while the destination IP identifies B. On the second segment, the destination MAC identifies B. A packet capture on each side shows different frame addresses around the same routed conversation. A packet with expired TTL is not forwarded to the next hop.
+## Time to live and traceroute
 
-Add NAT to the example. At the router that performs address translation, the source IP address and the source port are rewritten as well as the frame addresses, and the destination stays the same. That is the main exception to the rule that IP addresses stay constant end to end, and it is why a server sees your router's public address rather than your private one. The packet simulator in this app (open it from the sidebar) steps through this exact journey, one hop at a time, and highlights which fields change at each router. Try it with NAT switched off and on, with a starting TTL of 1, 2 and 3, and with the default gateway removed. Predict what you expect before each step.
+Every router that forwards a packet subtracts 1 from the IPv4 **TTL** (or IPv6 **Hop Limit**). If the value hits zero, the router discards the packet and sends back an **ICMP Time Exceeded** message.
 
-## Practice
+That rule stops routing loops from circulating packets forever—and `traceroute` uses it on purpose by sending probes with TTL 1, 2, and 3 so each hop reveals itself.
 
-Draw two nested sets of labeled boxes, one for each Ethernet segment in the course lab. Write the frame destination and IP destination in each. Add a tunnel to the drawing and explain which addresses belong to the outer packet. Use Infographic 02 as a check after drawing your own answer.
+**Takeaway:** Expired TTL stops loops and powers `traceroute`.
 
-On a Linux practice host you own, test the usable MTU with `ping -M do -s 1472` followed by a target address on your own network. The 1,472 bytes of payload plus 8 bytes of ICMP header and 20 bytes of IPv4 header make a 1,500-byte packet, and the option forbids fragmentation. If this succeeds and a larger size fails, you have measured the MTU of the path. Record the command, the result and the path you tested.
+## Packet size: MTU, MSS, and tunnels
 
-## Common mistake
+Ethernet's normal **MTU** is **1,500 bytes**. Subtracting 20 B IPv4 and 20 B TCP leaves a **1,460-byte TCP MSS** (1,440 B for IPv6's 40 B + 20 B headers).
 
-The layers are a diagnostic map, not proof that a fault occurs at only one level. A bad MTU can produce an application timeout while small ping packets succeed.
+VPN tunnels add outer headers and shrink usable MTU. Test path MTU on Linux with `ping -M do -s 1472 <host>` (1,472 + 8 ICMP + 20 IPv4 = 1,500 bytes, no fragmentation).
 
-## Evidence to keep
+::: {.vblock data-type="microcheck" data-id="l5-c5q"}
+What is the maximum TCP payload (MSS) in bytes for IPv4 on a 1,500-byte Ethernet MTU with no extra options?
 
-A packet journey with per-link MAC addresses and end-to-end IP addresses. Reading: S01, S07, S08.
+```json
+{"type":"typed","numeric":true,"answer":["1460"],"explanation":"1,500 MTU minus 20 bytes of IPv4 header minus 20 bytes of TCP header equals 1,460 bytes."}
+```
+:::
+
+## Lab: trace a packet & spot an MTU fault
+
+**No hardware needed.** Open the **Packet Simulator** in the sidebar and step through it with NAT off, NAT on, and starting TTL set to 1, 2, and 3. Check your drawing against **Infographic 02**.
+
+::: {.vblock data-type="fault-finder" data-id="l5-c6"}
+Over a new VPN tunnel, small pings succeed but large web downloads hang.
+
+- ARP stopped working across the internet
+- The VPN header shrank the usable MTU below 1,500 bytes
+- Ethernet switched from 14 bytes to 100 bytes
+
+```json
+{"symptom":"Small ICMP pings succeed across the VPN, while full-size TCP transfers stall.","faults":["ARP stopped working across the internet","The VPN header shrank the usable MTU below 1,500 bytes","Ethernet switched from 14 bytes to 100 bytes"],"answer":1,"fix":"Tunnels add outer headers that reduce usable MTU. Test with ping -M do -s <size> and adjust tunnel MTU or MSS clamping."}
+```
+:::
+
+## Common mistake → Quick fix
+
+**Mistake:** Treating layers as proof that a symptom belongs only to the layer where you noticed it.
+
+**Quick fix:** Use layers as a diagnostic map: a lower-layer MTU mismatch can show up as an application timeout while small pings still pass.
+
+## Cheat sheet
+
+::: {.vblock data-type="cheatsheet" data-id="l5-c8"}
+- **Per-hop (changes at routers):** link-layer framing / MAC addresses and **TTL / Hop Limit** (-1 per hop; 0 → drop + ICMP Time Exceeded).
+- **End-to-end (without NAT):** IP source and destination addresses.
+- **Next-hop lookup:** **ARP** (IPv4 on Ethernet) or **Neighbor Discovery** (IPv6).
+- **Headers:** Ethernet 14 B (+4 B FCS), IPv4 ≥20 B, IPv6 40 B, TCP ≥20 B.
+- **MTU / MSS:** 1,500 B Ethernet MTU → **1,460 B** IPv4 TCP MSS (**1,440 B** IPv6).
+:::

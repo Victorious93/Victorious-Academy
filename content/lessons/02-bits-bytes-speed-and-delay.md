@@ -3,7 +3,9 @@
   "id": 2,
   "title": "Bits bytes speed and delay",
   "level": 1,
-  "visual": null,
+  "format": "cards",
+  "hook": "Separate bandwidth from latency, convert bits and bytes accurately, and see why gigabit links top out near 949 Mb/s.",
+  "evidence": "desk-checked",
   "references": [
     "S03",
     "S04"
@@ -73,71 +75,118 @@
 }
 ---
 
-## Learn
+## Why does a faster plan not speed up every video call?
 
-Convert bits and bytes. Separate capacity, actual throughput, latency, jitter and loss. Estimate an ideal transfer time and explain its limits.
+**You'll learn** to convert bits and bytes cleanly, separate capacity from delay, and calculate realistic transfer times.
 
-## Measure the right thing
+## Try it: upgrade the link
 
-A bit is a binary digit. A byte is eight bits. Link rates commonly use decimal bits per second: 100 Mb/s means 100 million bits each second. File tools may use decimal megabytes or binary mebibytes; 1 MiB is 1,048,576 bytes. Always state the unit. Uppercase B and lowercase b are not interchangeable.
+::: {.vblock data-type="predict" data-id="l2-c2"}
+**Predict:** You upgrade your link from 100 Mb/s to 1 Gb/s. What happens to the minimum travel time across 1,000 km of fiber?
 
-Capacity is the rate a link can carry under its specified conditions. Throughput is the rate observed over an interval. Goodput counts the useful application data rather than all protocol overhead and retransmissions. A nominal 1 Gb/s interface will not deliver exactly 1 GB of file data each second. A path's useful rate also depends on the slowest link, congestion, storage and application behavior.
+- It drops tenfold
+- It stays at least 10 ms round trip because distance did not change
+- It drops to zero
 
-Latency is elapsed travel time. A round-trip time, or RTT, includes outward and return travel plus processing and waiting. Jitter is variation in delay. Loss means expected packets did not arrive at the observation point. Averages can hide bad experiences, so compare distributions and measurements during load. A low idle ping does not show what happens while an upload fills a queue.
+```json
+{"answer":1,"why":"A faster link shrinks serialization delay, not propagation delay. Light in fiber travels at ~200,000 km/s (5 µs/km each way), so 1,000 km always adds at least 10 ms round trip."}
+```
+:::
 
-Serialization delay is the time required to place bits onto a link. Propagation delay is the time the signal travels through the medium. Queueing delay depends on competition for service. A wider pipe reduces serialization time, but cannot remove distance. This is why bandwidth and latency answer different questions.
+## Bits, bytes, and prefixes
 
-## Prefixes: decimal and binary
+A **bit** (lowercase `b`) is one binary digit. A **byte** (uppercase `B`) is **8 bits**. Always state the exact unit so uppercase B and lowercase b are never mixed up.
 
-Networking rates use decimal prefixes: kilo is 1,000, mega is 1,000,000 and giga is 1,000,000,000. Memory and many operating-system tools use binary prefixes: kibi is 1,024, mebi is 1,048,576 (2 to the 20th power) and gibi is 1,073,741,824 (2 to the 30th power). The names look alike and the sizes differ, so always state which you mean.
+Link rates use decimal prefixes (`100 Mb/s` = 100,000,000 bits/s). Memory and OS tools often use binary prefixes: **1 MiB = 1,048,576 bytes** (2^20), and **1 GiB** (1,073,741,824 bytes) is about 7.4% larger than 1 GB.
 
-| Prefix | Symbol | Value in bytes |
-|---|---|---|
-| kilobyte | kB | 1,000 |
-| kibibyte | KiB | 1,024 |
-| megabyte | MB | 1,000,000 |
-| mebibyte | MiB | 1,048,576 |
-| gigabyte | GB | 1,000,000,000 |
-| gibibyte | GiB | 1,073,741,824 |
+**Takeaway:** Multiply decimal megabytes by 8 to get megabits before dividing by a link rate.
 
-One gibibyte is about 7.4 percent larger than one gigabyte. That is why a disk sold as 500 GB appears smaller in a tool that reports GiB, and why a 1 Gb/s link does not move one gibibyte per second.
+::: {.vblock data-type="microcheck" data-id="l2-c3q"}
+How many seconds does an ideal decimal 100 MB transfer take at 20 Mb/s? (100 MB = 800 Mb)
 
-## Where the capacity goes
+```json
+{"type":"typed","numeric":true,"answer":["40"],"explanation":"100 decimal MB is 800 Mb. Dividing 800 Mb by 20 Mb/s gives 40 seconds (and at 16 Mb/s actual rate, 50 seconds)."}
+```
+:::
 
-Even a perfect link cannot deliver its full rate as application data, because every frame carries headers and spacing. On Ethernet, each frame occupies 38 bytes of wire time beyond its IP packet: an 8-byte preamble, a 14-byte header, a 4-byte check sequence and a 12-byte inter-frame gap. A full-size 1,500-byte IP packet therefore occupies 1,538 bytes of wire time. Inside that packet, IPv4 and TCP headers take at least 40 bytes, leaving 1,460 bytes of TCP payload.
+## Capacity, throughput, goodput, and delay
 
-The best-case efficiency is 1,460 divided by 1,538, which is about 94.9 percent. On a 1 Gb/s Ethernet link that is roughly 949 Mb/s of TCP payload. With the common TCP timestamp option the payload shrinks to 1,448 bytes and the ceiling is about 941 Mb/s. Measurements of 930 to 945 Mb/s on gigabit Ethernet are therefore healthy, not a sign of a fault.
+**Capacity** is the maximum rate a link can carry, **throughput** is the total rate observed over an interval, and **goodput** counts only useful application data. **Latency** (RTT) is travel time, **jitter** is delay variation, and **loss** means packets did not arrive.
 
-## Delay has several parts
+::: {.vblock data-type="compare" data-id="l2-c4"}
+- **Capacity:** rated maximum a link can carry.
+- **Throughput:** total rate observed over an interval.
+- **Goodput:** useful application data after headers and retransmissions.
+- **Latency, jitter, loss:** travel time (RTT), delay variation, and missing packets.
 
-The delay between two hosts is the sum of several different effects. Serialization delay is the time to put a packet's bits on a link, and it falls as the link gets faster. Propagation delay is the time the signal spends travelling, which depends on distance and the medium. Light in optical fiber travels at roughly two thirds of its speed in a vacuum, about 200,000 kilometers per second, which is 5 microseconds per kilometer each way. A path of 1,000 km of fiber therefore adds at least 5 ms one way and 10 ms round trip, before any equipment is counted. Queueing delay is time spent waiting behind other traffic, and it is the part that grows when a link is busy. Processing delay is the time a device needs to examine and forward a packet.
+```json
+{"items":[{"name":"Capacity","summary":"The rate a link is specified to carry under ideal conditions.","specs":{"Example":"1 Gb/s Ethernet port","Includes overhead":"Yes"},"bestFor":"Knowing the hard ceiling of one link"},{"name":"Throughput","summary":"The total rate actually observed over a measurement interval.","specs":{"Depends on":"Slowest link, congestion, storage","Tool":"iperf3"},"bestFor":"Measuring real path delivery"},{"name":"Goodput","summary":"Useful application bytes delivered, excluding headers and retries.","specs":{"1 Gb/s TCP max":"~949 Mb/s (no options)","With timestamps":"~941 Mb/s"},"bestFor":"Estimating real file transfer time"},{"name":"Latency & Jitter","summary":"Elapsed travel time (RTT) and how much that delay varies.","specs":{"Parts":"Serialization, propagation, queueing, processing","Tool":"ping (idle vs loaded)"},"bestFor":"Explaining lag on calls and games"}]}
+```
+:::
 
-This breakdown explains a common surprise. Upgrading from 100 Mb/s to 1 Gb/s shortens serialization delay tenfold, but it leaves propagation delay untouched. A video call to another continent will not become faster because the plan became faster.
+**Takeaway:** Measure latency both idle and during a saturated upload—the jump is **queueing delay**.
 
-## Measuring honestly
+## Where Ethernet capacity goes
 
-`ping` sends ICMP echo requests and reports round-trip time and loss. It does not measure throughput. `iperf3` measures throughput between two hosts that you control: one runs `iperf3 -s` and the other runs `iperf3 -c` followed by the server's address, as described in the ESnet documentation. Run it only between machines you own or are authorized to test, state the direction, the duration and the number of parallel streams, and repeat the test, because one run is an anecdote.
+Even a perfect link loses wire time to framing. On Ethernet, every 1,500-byte IPv4 packet takes **38 extra wire bytes** (8-byte preamble, 14-byte header, 4-byte check sequence, 12-byte inter-frame gap) for **1,538 wire bytes** total.
 
-When you measure latency, measure it twice: once on an idle link and once while the link is saturated by an upload or download. The difference is the queueing delay that users feel as lag.
+Subtracting 40 bytes of IPv4 and TCP headers leaves **1,460 bytes** of TCP payload: 1,460 / 1,538 ≈ **94.9%**, or roughly **949 Mb/s** on 1 Gb/s Ethernet (~941 Mb/s with TCP timestamps).
 
-## Worked example
+**Takeaway:** Measuring 930–945 Mb/s on gigabit Ethernet is healthy, not a fault.
 
-A decimal 100 MB file contains 800 Mb. At an ideal constant 20 Mb/s goodput, transfer time is 40 seconds. If the observed useful rate is 16 Mb/s, it takes 50 seconds. These estimates exclude connection setup and do not predict future congestion. Show both the unit conversion and the assumption.
+## TCP window and bandwidth-delay product
 
-A 1,500-byte item serialized at 100 Mb/s takes 120 microseconds before considering framing overhead. That is not the full RTT. A 50 ms RTT and 100 Mb/s path have a bandwidth-delay product of 5 Mb, or 625,000 bytes. Transport behavior must keep enough data in flight to use such a path effectively.
+A TCP sender can keep only a limited window of unacknowledged bytes in flight. With a 65,535-byte window and a 50 ms RTT, the ceiling is 65,535 × 8 ÷ 0.05 ≈ **10.5 Mb/s**, no matter how fast the link is.
 
-A TCP sender can have only a limited amount of unacknowledged data in flight. Suppose the limit is 65,535 bytes and the RTT is 50 ms. The sender can deliver at most one window per round trip, so the ceiling is 65,535 times 8 divided by 0.05, which is about 10.5 Mb/s, regardless of how fast the link is. To fill a 100 Mb/s path with a 50 ms RTT the sender needs about 625,000 bytes in flight, the bandwidth-delay product. This is the relationship that RFC 6349 uses when it describes how to test TCP throughput properly.
+To fill a 100 Mb/s path with a 50 ms RTT, TCP needs the **bandwidth-delay product** in flight: 5 Mb, or **625,000 bytes** (RFC 6349).
 
-## Practice
+::: {.vblock data-type="microcheck" data-id="l2-c5q"}
+A TCP sender allows 65,535 unacknowledged bytes in flight and RTT is 50 ms. What is the throughput ceiling?
 
-Calculate the ideal time for a decimal 750 MB download at 50 Mb/s. Then calculate at 35 Mb/s useful rate. Answer: 120 seconds and about 171.4 seconds. Record why an actual download might take longer. Use the app calculator to check your arithmetic after doing it yourself.
+- About 10.5 Mb/s
+- 100 Mb/s
+- 949 Mb/s
 
-Convert 2.5 GiB to bytes and to decimal gigabytes. Answer: 2,684,354,560 bytes, or about 2.68 GB. Then calculate the Ethernet efficiency for a 576-byte IP packet: 576 divided by 614, about 93.8 percent for the whole packet, but only 536 of those bytes are TCP payload, so about 87.3 percent is TCP payload. Compare that with the large-packet case and explain why small packets are less efficient.
+```json
+{"answer":0,"explanation":"One window per RTT caps throughput at 65,535 × 8 / 0.05 ≈ 10.5 Mb/s. Filling a 100 Mb/s, 50 ms path needs 625,000 bytes in flight (RFC 6349)."}
+```
+:::
 
-## Common mistake
+## Lab: diagnose lag vs speed
 
-A speed-test number is a measurement to one service at one time. Keep the server, direction, interval and workload with the number.
+**No hardware needed.** Use `ping` for RTT and loss, and `iperf3 -s` / `iperf3 -c` only between hosts you own or are authorized to test.
 
-## Evidence to keep
+::: {.vblock data-type="fault-finder" data-id="l2-c6"}
+A gigabit Ethernet link hits 940 Mb/s in iperf3, yet ping jumps from 12 ms idle to 180 ms during an upload.
 
-Three unit conversions and one capacity-versus-latency explanation. Reading: S03, S04.
+- The Ethernet port is faulty because it did not hit 1,000 Mb/s
+- Queueing delay builds up while the upload saturates a buffer
+- Propagation delay doubled during the upload
+
+```json
+{"symptom":"Idle ping is 12 ms, upload ping is 180 ms, and gigabit iperf3 reaches 940 Mb/s.","faults":["The Ethernet port is faulty because it did not hit 1,000 Mb/s","Queueing delay builds up while the upload saturates a buffer","Propagation delay doubled during the upload"],"answer":1,"fix":"940 Mb/s is normal gigabit TCP goodput. The 168 ms jump under load is queueing delay, not a bad port or longer cable."}
+```
+:::
+
+::: {.vblock data-type="reveal" data-id="l2-c6a"}
+**Practice math check:** A decimal 750 MB download (6,000 Mb) takes **120 s** at 50 Mb/s and **~171.4 s** at 35 Mb/s. **2.5 GiB** equals **2,684,354,560 bytes** (~2.68 GB). A 576-byte IP packet on Ethernet carries 536 TCP payload bytes over 614 wire bytes (~87.3% efficiency).
+```json
+{"label":"Check practice math","hideLabel":"Hide practice math"}
+```
+:::
+
+## Common mistake → Quick fix
+
+**Mistake:** Quoting a single speed-test number as "the network's speed" without context.
+
+**Quick fix:** Record the server, direction, duration, parallel streams, and both idle and loaded latency, then repeat the test.
+
+## Cheat sheet
+
+::: {.vblock data-type="cheatsheet" data-id="l2-c8"}
+- **1 byte = 8 bits**; `B` is bytes, `b` is bits.
+- **1 MiB = 1,048,576 bytes** (2^20); **1 GiB ≈ 1.074 GB**.
+- **1 Gb/s Ethernet TCP ceiling:** ~949 Mb/s (1,460 / 1,538 bytes), ~941 Mb/s with timestamps.
+- **Throughput ceiling:** window (bits) ÷ RTT (seconds); BDP = bandwidth × RTT (RFC 6349).
+- **Four delays:** serialization, propagation (fiber ~5 µs/km one way), queueing, processing.
+:::

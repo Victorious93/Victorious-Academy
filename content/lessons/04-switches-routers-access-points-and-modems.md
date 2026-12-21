@@ -3,7 +3,9 @@
   "id": 4,
   "title": "Switches routers access points and modems",
   "level": 1,
-  "visual": null,
+  "format": "cards",
+  "hook": "Separate switching, routing, Wi-Fi, NAT, DHCP, and DNS—even when one home box runs all of them.",
+  "evidence": "simulated",
   "references": [
     "S05",
     "S07"
@@ -73,54 +75,118 @@
 }
 ---
 
-## Learn
+## One home box, six different jobs
 
-Identify device roles. Explain why a home gateway can perform several roles. Separate forwarding decisions from radio access and upstream conversion.
+**You'll learn** what switches, routers, access points, and modems each do, and how to extend a network without breaking it.
+
+## Try it: break the home path
+
+Tap each link to see where local switching ends and routed internet access begins.
+
+::: {.vblock data-type="topology" data-id="l4-c2"}
+Laptop connects to a switch/AP, which connects to the home router, modem, and internet. Breaking the router-to-modem link keeps local LAN traffic working while blocking the internet.
+
+```json
+{"instructions":"Disconnect a link to see which paths stay up on the LAN and which need the router and modem.","nodes":[{"id":"laptop","label":"Laptop"},{"id":"ap","label":"Switch / AP"},{"id":"nas","label":"Local NAS"},{"id":"router","label":"Home Router"},{"id":"modem","label":"Modem / ONT"},{"id":"web","label":"Internet"}],"links":[{"id":"l1","from":"laptop","to":"ap","label":"Wi-Fi / LAN","up":true},{"id":"l2","from":"ap","to":"nas","label":"Ethernet LAN","up":true},{"id":"l3","from":"ap","to":"router","label":"Gateway link","up":true},{"id":"l4","from":"router","to":"modem","label":"WAN / NAT","up":true},{"id":"l5","from":"modem","to":"web","label":"ISP uplink","up":true}],"tests":[{"from":"laptop","to":"nas","label":"Local LAN (Laptop → NAS)"},{"from":"laptop","to":"web","label":"Internet (Laptop → Web)"}]}
+```
+:::
 
 ## Devices have jobs
 
-A switch connects link-layer segments and commonly forwards Ethernet frames using learned MAC addresses within a VLAN. A router forwards IP packets between networks using a routing table. An access point connects wireless stations to a distribution network, often an Ethernet LAN. A modem or optical terminal terminates a provider access technology. A firewall applies traffic policy. These are functions; one physical box may implement many of them.
+A **switch** forwards Ethernet frames by learned MAC address inside a VLAN, flooding unknown or broadcast frames across that broadcast domain. A **VLAN** divides one physical switch into separate broadcast domains, and traffic between them must cross a router.
 
-A typical home "router" includes a switch, wireless access point, IP router, DHCP service, DNS forwarder and stateful firewall. Its combination of functions can hide where a failure occurred. A dedicated enterprise switch can also perform routing. Saying a device is "Layer 2" or "Layer 3" describes the behavior being discussed, not an unchangeable identity.
+A **router** has an interface in each network it connects, matches the most specific route, decrements IPv4 TTL (RFC 1812), and sends unmatched traffic to its default route (`0.0.0.0/0`).
 
-The default gateway is the next-hop router a host uses when no more specific route matches. It is not necessarily the DNS resolver, DHCP server or wireless access point, even when those roles share an address on a home appliance. You can change the Wi-Fi access point without changing the internet provider or the network's routing design.
+::: {.vblock data-type="compare" data-id="l4-c3"}
+- **Switch:** forwards Ethernet frames using learned MAC addresses within a VLAN.
+- **Router:** forwards IP packets between networks using a routing table.
+- **Access Point (AP):** bridges Wi-Fi clients onto the wired LAN.
+- **Modem / ONT & Firewall:** terminates the provider line; enforces traffic policy.
 
-An unmanaged switch offers limited configuration. A managed switch exposes controls such as VLAN membership and counters. Management access needs its own addressing and policy. A device can forward user traffic while its management interface is unreachable, or present a working management page while user forwarding is broken.
+```json
+{"items":[{"name":"Switch","summary":"Learns source MAC → port mappings and forwards frames inside a VLAN.","specs":{"Unknown / broadcast":"Floods all other ports in same VLAN","VLANs":"Split one switch into separate broadcast domains","Managed vs unmanaged":"Managed adds VLANs and counters"},"bestFor":"Connecting local devices on the same subnet"},{"name":"Router","summary":"Forwards IP packets between networks using the most specific route.","specs":{"Default route":"0.0.0.0/0 in IPv4","TTL rule (RFC 1812)":"Decrements IPv4 TTL; drops at 0","Default gateway":"Host's next-hop router for off-subnet traffic"},"bestFor":"Joining separate IP subnets or reaching the ISP"},{"name":"Access Point","summary":"Connects wireless clients to an existing Ethernet LAN.","specs":{"Wired AP":"Extends Wi-Fi on the same subnet","Same-radio repeater":"Cuts throughput by retransmitting frames","Mesh":"Works best with wired or dedicated backhaul"},"bestFor":"Adding Wi-Fi coverage without adding another subnet"},{"name":"Modem / Firewall","summary":"Modem/ONT terminates the ISP line; firewall enforces traffic policy.","specs":{"Home box":"Often bundles switch, AP, router, DHCP, DNS, firewall","Management plane":"Can fail separately from user forwarding"},"bestFor":"ISP handoff and access policy"}]}
+```
+:::
 
-## How a switch decides
+**Takeaway:** "Layer 2" or "Layer 3" describes forwarding behavior, not a permanent hardware label—and management access can fail separately from user traffic.
 
-A switch builds a table that maps the source MAC address of each frame it receives to the port it arrived on. When a frame arrives for a destination MAC address in the table, the switch sends it out of that single port. When the destination is unknown, or the frame is a broadcast, the switch floods it out of every other port in the same VLAN. All the ports that share a flooding domain form one broadcast domain. A VLAN divides one physical switch into several separate broadcast domains, and traffic between them must pass through a router. The Linux bridge documentation describes the same learning and forwarding behavior in software.
+## Services that share a home box
 
-## How a router decides
+A home gateway usually bundles **DHCP** (hands out IP, gateway, and resolver), a **DNS forwarder**, **NAT**, and a **stateful firewall**. Those are separate roles: your default gateway does **not** have to be your DNS server, and if devices get an IP but cannot resolve names, DHCP works while DNS does not.
 
-A router has an interface in each network it connects. When a packet arrives, the router examines the destination address, finds the most specific matching entry in its routing table and forwards the packet to the next hop that entry names. RFC 1812 specifies that an IPv4 router decrements the time-to-live field of each packet it forwards and discards a packet whose time-to-live reaches zero. A default route, written 0.0.0.0/0 in IPv4, matches everything and sends traffic that no more specific entry matches toward the provider.
+**NAT** translates private addresses (such as `192.168.0.0/16`) and ports to one public IP so many devices can share it. NAT is address conservation, not security—the accompanying stateful firewall is what blocks unsolicited inbound connections.
 
-## Network address translation
+::: {.vblock data-type="microcheck" data-id="l4-c4q"}
+Which statements about home gateways and routing are true? Select all that apply.
 
-Private addresses such as 192.168.0.0/16 are not routed on the public internet. A home gateway typically performs network address translation, NAT, on the way out: it replaces the private source address and port with its own public address and a port it chooses, and it remembers the mapping so that replies can be translated back. NAT lets many devices share one public address. It is an address-conservation technique, not a security feature, although the stateful firewall that usually accompanies it does block unsolicited inbound connections by default.
+- An Ethernet switch forwards frames using learned MAC addresses
+- Two private routed subnets need NAT to talk to each other
+- The default gateway does not have to be the DNS server
 
-## The services that share a box
+```json
+{"type":"multi","answer":[0,2],"explanation":"Switches forward by MAC address, and gateway and DNS are separate roles. Private routed subnets only need routes, not NAT."}
+```
+:::
 
-A home gateway usually also runs a DHCP server, which hands each device an address, a gateway address and a resolver address, and a DNS forwarder, which relays name lookups to an upstream resolver. These are separate services that happen to share hardware. If devices get an address but cannot resolve names, the DHCP service is working and the resolver path is not. If a device has a link and a valid address but cannot leave the network, look at the gateway and its upstream connection.
+## Private routing without NAT
 
-## Extending a network
+In the course lab, a laptop at `10.10.0.10/24` uses gateway `10.10.0.1` to reach a server at `10.20.0.10/24`. The router connects both subnets and forwards packets across, while the server uses `10.20.0.1` for its return route.
 
-Adding another access point with a cable to the existing network extends wireless coverage on the same subnet. A wireless repeater that receives and retransmits on the same radio can substantially reduce throughput because the radio has to carry each frame twice. Mesh systems reduce the problem when they use a dedicated wired or radio backhaul. A second router placed behind the first creates a second subnet and a second layer of NAT, often called double NAT, which can break services that need inbound connections. Decide whether you want more coverage, more ports or a separate network, then choose the device that does that job.
+No internet connection and no NAT are needed for that private routed conversation.
 
-## Worked example
+**Takeaway:** Two private subnets only need valid routes in both directions, never NAT.
 
-A laptop at 10.10.0.10/24 sends to a server at 10.20.0.10/24. In the course lab, the client uses gateway 10.10.0.1. The router connects the two subnets and forwards toward the server. The server needs a return route, here through 10.20.0.1. No internet connection and no address translation are required for this private routed conversation.
+## Extending a network without double NAT
 
-## Practice
+A wired **access point** extends Wi-Fi on the same subnet. A same-radio wireless repeater cuts throughput by carrying each frame twice; mesh systems reduce that penalty when they use a wired or dedicated radio backhaul.
 
-Label each function on a drawing of your own home gateway. Then redraw it as separate boxes: access point, switch, router and upstream termination. Mark where the local network ends. For an unfamiliar product, look for its actual forwarding and interface capabilities in documentation rather than assuming that "gateway" or "mesh" specifies one design.
+::: {.vblock data-type="fault-finder" data-id="l4-c5"}
+You plug a second home router (with factory defaults) into a LAN port of your first router to get stronger Wi-Fi upstairs.
 
-Write a table with the rows DHCP, DNS forwarding, NAT, wireless access, switching and routing, and for each row state which device in your home provides it and how you know. If you cannot tell, write down the test you would run to find out, such as checking which address devices receive as their gateway and resolver.
+- It acts as a transparent cable with zero side effects
+- It creates a second subnet and double NAT, which can break inbound services
+- It disables the ISP modem
 
-## Common mistake
+```json
+{"symptom":"Upstairs devices are on a different subnet and inbound port forwarding stopped working.","faults":["It acts as a transparent cable with zero side effects","It creates a second subnet and double NAT, which can break inbound services","It disables the ISP modem"],"answer":1,"fix":"Use a wired access point (or put the second box in AP/bridge mode) when you only want more Wi-Fi coverage on the same subnet."}
+```
+:::
 
-Adding a second home router with default settings can create another subnet and another NAT layer. That may be useful in a lab, but it is not the same as adding an access point. Decide the intended roles first.
+::: {.vblock data-type="microcheck" data-id="l4-c5q"}
+In a typical home network, which device performs NAT for outbound internet traffic?
 
-## Evidence to keep
+- The unmanaged Ethernet switch
+- The home router / gateway
+- The laptop's Wi-Fi adapter
 
-A function map with separate labels for gateway, resolver and wireless access. Reading: S05, S07.
+```json
+{"answer":1,"explanation":"The home router/gateway translates private source IPs and ports to its public WAN IP and remembers the mapping for replies."}
+```
+:::
+
+## Lab: map your gateway's roles
+
+**No hardware needed.** Redraw your home gateway as separate boxes—access point, switch, router, and upstream termination—then check off each role you can verify.
+
+::: {.vblock data-type="checklist" data-id="l4-c6"}
+- Identify which box is your default gateway (router)
+- Check which IP acts as your DNS resolver
+- Mark where your local broadcast domain (LAN) ends
+- Note which device provides DHCP and which provides Wi-Fi
+:::
+
+## Common mistake → Quick fix
+
+**Mistake:** Plugging in a second default home router when you only wanted better Wi-Fi coverage.
+
+**Quick fix:** Decide the role first: use a wired **access point** for same-subnet Wi-Fi, a **switch** for more ports, and a **router** only when you intentionally want another subnet.
+
+## Cheat sheet
+
+::: {.vblock data-type="cheatsheet" data-id="l4-c8"}
+- **Switch:** forwards Ethernet frames by learned **MAC** inside a VLAN (floods unknown/broadcast).
+- **Router:** forwards IP packets between **networks**; decrements IPv4 **TTL** (RFC 1812); default route `0.0.0.0/0`.
+- **Default gateway ≠ DNS server**—they just often share one home box.
+- **NAT** conserves public IPv4 addresses; private routed subnets do **not** require NAT.
+- **Second default router on LAN** = second subnet + **double NAT**.
+:::

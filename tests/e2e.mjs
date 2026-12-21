@@ -140,7 +140,7 @@ await check('status LED lab predicts current and detects an open return', async 
 });
 
 await check('every route renders and nothing overflows horizontally (desktop + phone, dim + dark)', async () => {
-  const routes = ['home', 'course', 'lesson/1', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/21', 'lesson/72', 'tracks', 'track/linux', 'track/linux/1', 'track/kali/3', 'track/a-plus/5', 'track/network-plus/3', 'track/ai/4', 'track/hak5/5', 'track/raspberry-pi/3', 'track/electronics', 'track/electronics/1', 'track/electronics/2', 'track/electronics/3', 'track/esp32/1', 'track/esp32/4', 'track/linux/lab', 'track/linux/exam', 'track/ai/lab', 'track/esp32/exam', 'track/computer-science/7', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'inventory', 'glossary', 'progress', 'guide', 'manual', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
+  const routes = ['home', 'course', 'lesson/1', 'lesson/2', 'lesson/3', 'lesson/4', 'lesson/5', 'lesson/6', 'lesson/7', 'lesson/8', 'lesson/9', 'lesson/10', 'lesson/11', 'lesson/12', 'lesson/21', 'lesson/72', 'tracks', 'track/linux', 'track/linux/1', 'track/kali/3', 'track/a-plus/5', 'track/network-plus/3', 'track/ai/4', 'track/hak5/5', 'track/raspberry-pi/3', 'track/electronics', 'track/electronics/1', 'track/electronics/2', 'track/electronics/3', 'track/esp32/1', 'track/esp32/4', 'track/linux/lab', 'track/linux/exam', 'track/ai/lab', 'track/esp32/exam', 'track/computer-science/7', 'labs', 'labs/1', 'atlas', 'videos', 'videos/02-subnetting', 'hardware', 'toolkit', 'inventory', 'glossary', 'progress', 'guide', 'manual', 'final', 'review', 'drills', 'simulator', 'search/subnet'];
   for (const [label, opts] of [['desktop', {}], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
     for (const theme of ['dark', 'dim']) {
       const page = await newPage(opts);
@@ -974,6 +974,7 @@ await check('lesson diagrams: animated, keyboard usable, text fallback, reduced 
   const remote = [];
   page.on('request', r => { if (!r.url().startsWith(base) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) remote.push(r.url()); });
   await go(page, '#lesson/5');
+  await page.click('[data-card-toggle]');
   await page.waitForSelector('.vdiagram[data-enhanced="true"] .vd-stage');
   assert.equal(await page.getAttribute('.vd-stage', 'aria-hidden'), 'true');
   assert.equal(await page.locator('.vd-stage .vd-layer').count(), 5);
@@ -1003,6 +1004,7 @@ await check('lesson diagrams: animated, keyboard usable, text fallback, reduced 
 
   const still = await newPage({ reducedMotion: 'reduce' });
   await go(still, '#lesson/5');
+  await still.click('[data-card-toggle]');
   await still.waitForSelector('.vdiagram[data-enhanced="true"]');
   await still.click('.vd-controls button:nth-child(1)');
   assert.match(await still.textContent('.vd-status'), /Animation is off/);
@@ -1013,6 +1015,7 @@ await check('lesson diagrams: animated, keyboard usable, text fallback, reduced 
   const noLib = await newPage();
   await noLib.route('**/vendor/anime/anime.esm.min.js', r => r.abort());
   await go(noLib, '#lesson/5');
+  await noLib.click('[data-card-toggle]');
   await noLib.waitForSelector('.vdiagram[data-enhanced="true"]');
   assert.ok(await noLib.locator('.vdiagram ol.vd-text li').first().isVisible(), 'without the library the text and a static diagram remain');
   await noLib.context().close();
@@ -1141,6 +1144,68 @@ await check('phase 0 style pilot: card view, Show all toggle, topology/predict/s
   assert.equal(await page.locator('form[data-tquiz] fieldset.question').count(), 6);
   await page.click('.vb-compare [data-idx="3"]');
   assert.match(await page.textContent('.vb-compare-card'), /ESP32-S2[\s\S]*None/);
+
+  assert.deepEqual(remote, [], 'no network request leaves the app');
+  assert.deepEqual(page.problems, [], page.problems.join(' | '));
+  await page.context().close();
+});
+
+await check('rewrite wave 1 batch 1 (core lessons 2-6): card view, widgets, and intact 6-question quizzes', async () => {
+  const page = await newPage({ viewport: { width: 390, height: 844 } });
+  const remote = [];
+  page.on('request', r => { if (!r.url().startsWith(base) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) remote.push(r.url()); });
+
+  // Lesson 2: typed numeric microcheck (40) + intact 6-question end quiz
+  await go(page, 'lesson/2');
+  await page.waitForSelector('.card-bar');
+  assert.equal(await page.locator('form[data-quiz="2"] fieldset.question').count(), 6);
+  await page.click('[data-card-toggle]'); // Show all
+  await page.fill('[data-id="l2-c3q"] .vb-input', '40');
+  await page.click('[data-id="l2-c3q"] .vb-check-btn');
+  assert.match(await page.textContent('[data-id="l2-c3q"] .vb-feedback'), /Correct\./);
+
+  // Lesson 3: compare tabs + fault-finder + intact 6-question end quiz
+  await go(page, 'lesson/3');
+  await page.waitForSelector('.card-bar');
+  assert.equal(await page.locator('form[data-quiz="3"] fieldset.question').count(), 6);
+  await page.click('[data-id="l3-c4"] [data-idx="1"]');
+  assert.match(await page.textContent('[data-id="l3-c4"] .vb-compare-card'), /Optical Fiber/);
+  await page.click('[data-id="l3-c6"] .vb-choice[data-opt="1"]');
+  assert.match(await page.textContent('[data-id="l3-c6"] .vb-feedback'), /Found it\./);
+
+  // Lesson 4: custom topology link toggle keeps LAN reachable while blocking Internet + intact 6-question quiz
+  await go(page, 'lesson/4');
+  await page.waitForSelector('.card-bar');
+  assert.equal(await page.locator('form[data-quiz="4"] fieldset.question').count(), 6);
+  await page.click('[data-id="l4-c2"] .vb-link-btn[data-link="3"]'); // disconnect WAN / NAT
+  const topoText = await page.textContent('[data-id="l4-c2"] .vb-topo-tests');
+  assert.match(topoText, /Local LAN[\s\S]*REACHABLE/);
+  assert.match(topoText, /Internet[\s\S]*BLOCKED/);
+
+  // Lesson 5: animated stack diagram + typed numeric MSS (1460) + steps + intact 6-question quiz
+  await go(page, 'lesson/5');
+  await page.waitForSelector('.card-bar');
+  assert.equal(await page.locator('form[data-quiz="5"] fieldset.question').count(), 6);
+  assert.ok((await page.locator('.vdiagram').count()) >= 1, 'lesson 5 keeps animated stack diagram');
+  await page.fill('[data-id="l5-c5q"] .vb-input', '1460');
+  await page.click('[data-id="l5-c5q"] .vb-check-btn');
+  assert.match(await page.textContent('[data-id="l5-c5q"] .vb-feedback'), /Correct\./);
+
+  // Lesson 6: checklist + predict + intact 6-question quiz
+  await go(page, 'lesson/6');
+  await page.waitForSelector('.card-bar');
+  assert.equal(await page.locator('form[data-quiz="6"] fieldset.question').count(), 6);
+  await page.click('[data-id="l6-c2"] .vb-choice[data-opt="1"]');
+  assert.match(await page.textContent('[data-id="l6-c2"] .vb-feedback'), /Spot on\./);
+  await page.click('[data-id="l6-c6b"] input[type="checkbox"][data-i="0"]');
+  assert.equal(await page.locator('[data-id="l6-c6b"] input[type="checkbox"]:checked').count(), 1);
+
+  // Verify dim theme stays dark (no white background) on rewritten lesson
+  await page.click('#menu-btn');
+  await page.click('#theme-btn');
+  const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const sum = bg.match(/\d+/g).slice(0, 3).reduce((a, b) => a + Number(b), 0);
+  assert.ok(sum < 240, 'dim theme body stays dark: ' + bg);
 
   assert.deepEqual(remote, [], 'no network request leaves the app');
   assert.deepEqual(page.problems, [], page.problems.join(' | '));

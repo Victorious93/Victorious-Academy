@@ -3,7 +3,9 @@
   "id": 3,
   "title": "Cables radios and interfaces",
   "level": 1,
-  "visual": null,
+  "format": "cards",
+  "hook": "See why a gigabit cable drops to 100 Mb/s, how negotiated PoE differs from passive injectors, and how to read Linux interface counters.",
+  "evidence": "desk-checked",
   "references": [
     "S05",
     "S06"
@@ -73,58 +75,123 @@
 }
 ---
 
-## Learn
+## Your gigabit port only links at 100 Mb/s. Why?
 
-Identify an interface and a link. Choose a suitable medium. Recognize that connectors and adapters do not guarantee electrical or protocol compatibility.
+**You'll learn** how interfaces, copper, fiber, Wi-Fi, and PoE behave—and how to isolate a physical fault one variable at a time.
 
-## Follow the physical path
+## Try it: one damaged pair
 
-An interface is a device's attachment to a network. A computer may have Ethernet, Wi-Fi, virtual interfaces and loopback at the same time. An interface has state, a medium and often addresses. The operating system selects an outgoing interface using routing and policy; the presence of several interfaces does not mean they all carry the same traffic.
+::: {.vblock data-type="predict" data-id="l3-c2"}
+**Predict:** You plug a Raspberry Pi into a gigabit switch, but it negotiates 100 Mb/s instead of 1 Gb/s. What is a common physical cause?
 
-Copper Ethernet uses electrical signaling. Fiber carries light and offers useful distance and interference advantages, but optics, fiber type, wavelength and connector must match. Wireless uses shared radio spectrum, where obstacles, competing transmitters and antenna placement affect behavior. Select a medium based on distance, environment, throughput, reliability and maintenance rather than appearance.
+- One of the four twisted pairs in the cable is damaged
+- DNS is misconfigured
+- The switch needs a crossover cable
 
-Twisted-pair cable category and installation quality constrain supported Ethernet operation. Avoid memorizing a single maximum distance as a universal rule: Ethernet variants and media have different specifications. A patch lead can show physical carrier yet produce errors under load. Inspect interface counters, replace suspect cables and test one variable at a time.
+```json
+{"answer":0,"why":"1000BASE-T uses all four pairs in both directions, while 100BASE-TX only needs two pairs. A cable with one bad pair can still link at 100 Mb/s."}
+```
+:::
 
-Power over Ethernet supplies power on supported Ethernet links using compatible equipment. Passive power injectors and standardized negotiated PoE are different. Check the endpoint's power requirements and the injector or switch specification before connecting. A USB-C connector similarly does not prove that a port supports a particular data mode, display output or power level.
+## Interfaces and Ethernet in practice
 
-On Linux, `ip -br link` lists interface names and state; `ip -s link` shows counters. Names such as `enp3s0` and `wlan0` are examples, not guaranteed names on your computer. Virtual interfaces are just as real to the network stack as physical ones, although their behavior depends on software.
+An **interface** is a device's attachment to a network—Ethernet, Wi-Fi, virtual, or loopback (`lo`, `127.0.0.1` / `::1`). The OS chooses an outgoing interface using routing and policy.
 
-## Ethernet in practice
+Most twisted-pair Ethernet variants (100BASE-TX, 1000BASE-T, 10GBASE-T) specify channels up to **100 meters** on the matching cable category. Ports use **autonegotiation** for speed and duplex and auto-detect wiring, so crossover cables are rarely needed.
 
-Most twisted-pair Ethernet variants, such as 100BASE-TX, 1000BASE-T and 10GBASE-T, are specified for a channel of up to 100 meters when the right category of cable is installed. Faster rates on lower-grade cable can have shorter limits, which is why the cable category and the speed you want both matter. The two ends use autonegotiation to agree on the highest speed and duplex they both support. 100BASE-TX uses two of the four pairs in the cable. 1000BASE-T uses all four pairs in both directions at once, so a cable with a damaged pair may still link at 100 Mb/s and fail at 1 Gb/s. That is a real and common cause of a link that works but is slower than expected.
+**Takeaway:** If a link negotiates slower than both ends support, suspect the cable, plugs, or wall wiring first.
 
-Modern Ethernet ports detect cable wiring automatically, so the crossover cables that older equipment needed are rarely required. If a link negotiates a rate lower than both ends support, suspect the cable, the connectors or the wall wiring first.
+## Copper, fiber, and Wi-Fi
 
-## Wireless is a shared medium
+Choose a medium for distance, environment, throughput, reliability, and maintenance—not appearance. **Wi-Fi** is a shared radio medium across **2.4, 5, and 6 GHz**, where one slow client consumes airtime and the displayed link rate is signalling speed, not file throughput.
 
-Wi-Fi devices on a channel take turns using the same radio spectrum, so one slow or distant device can consume a large share of the available airtime. Wi-Fi operates in the 2.4 GHz, 5 GHz and, on newer equipment, 6 GHz bands. Lower frequencies travel farther and pass through walls better but have fewer non-overlapping channels and are more crowded. Higher frequencies offer more channels and higher rates over a shorter range. The rate a client shows is a negotiated signalling rate, not a measurement of the data it can move, because airtime, interference and protocol overhead all take a share.
+::: {.vblock data-type="compare" data-id="l3-c4"}
+- **Copper Ethernet:** electrical signaling; cable category limits speed and distance.
+- **Optical fiber:** single-mode (long distance) or multimode (shorter runs); optics, fiber, wavelength, and connector must match.
+- **Wi-Fi:** shared radio spectrum across 2.4, 5, and 6 GHz; one slow client consumes airtime.
 
-## Fiber and safety
+```json
+{"items":[{"name":"Copper Ethernet","summary":"Twisted-pair electrical signaling up to 100 m on matching cable category.","specs":{"100BASE-TX":"2 pairs","1000BASE-T":"4 pairs, full duplex","Watch for":"Damaged pair dropping rate to 100 Mb/s"},"bestFor":"Reliable local runs under 100 m"},{"name":"Optical Fiber","summary":"Carries light with strong distance and interference immunity.","specs":{"Types":"Single-mode (long) vs multimode (short)","Rule":"Match transceiver, fiber, wavelength, connector","Safety":"Never look into fiber or ports (invisible IR laser)"},"bestFor":"Long links and noisy electrical spaces"},{"name":"Wi-Fi Radio","summary":"Shared wireless medium where devices take turns using airtime.","specs":{"2.4 GHz":"Longer range, crowded","5 / 6 GHz":"More channels, shorter range","Link rate":"Signalling rate, not actual throughput"},"bestFor":"Mobile devices where cabling is impractical"}]}
+```
+:::
 
-Optical fiber is either single-mode, which carries one light path over long distances, or multimode, which suits shorter runs. The transceiver, the fiber type, the wavelength and the connector must all match. Never look into the end of a fiber or into a transceiver port: the light is usually invisible infrared, and the laser can injure your eyes without any sensation of brightness. Cap unused ports and connectors.
+**Safety:** Never look into a fiber end or transceiver port—infrared lasers can injure your eyes without looking bright. Cap unused ports.
 
-## Power over Ethernet
+::: {.vblock data-type="microcheck" data-id="l3-c4q"}
+Which statements about Ethernet and Wi-Fi are true? Select all that apply.
 
-Standards-based PoE negotiates before it supplies power, so a device that does not support it is not harmed. The IEEE 802.3af, 802.3at and 802.3bt standards provide progressively more power; as a guide, 802.3af supplies up to about 15 W from the switch port, 802.3at up to about 30 W and 802.3bt up to 60 W or 90 W, with less available at the powered device after cable losses. Passive injectors, which put a fixed voltage on the cable without any negotiation, can damage equipment that was not designed for them. Check the specification of both the source and the device before connecting them.
+- 1000BASE-T uses all four pairs, so one damaged pair can drop a link to 100 Mb/s
+- A Wi-Fi client's displayed link rate equals its real file-transfer throughput
+- Fiber optics, fiber type, wavelength, and connector must match
 
-## Reading interface counters
+```json
+{"type":"multi","answer":[0,2],"explanation":"1000BASE-T needs all four pairs, and fiber components must match. Wi-Fi's displayed rate is a signalling rate before airtime sharing and overhead."}
+```
+:::
 
-`ip -s link show` lists each interface with its receive and transmit counters. Errors, dropped packets and carrier changes that increase while you run a test are evidence worth recording. Dropped packets can come from software queues as well as physical problems, so a nonzero value is a prompt to investigate, not a diagnosis. `ethtool` followed by the interface name, where installed, shows the negotiated speed and duplex. A loopback interface named `lo` is present on every Linux host; it carries traffic that never leaves the machine and has the address 127.0.0.1 for IPv4 and ::1 for IPv6.
+## Power over Ethernet and connectors
 
-## Worked example
+**Standards-based PoE** negotiates before supplying power: **IEEE 802.3af** (~15 W), **802.3at** (~30 W), and **802.3bt** (60 W or 90 W at the switch, less after cable losses).
 
-A Pi connects at a lower-than-expected Ethernet rate. Test the negotiated rate and error counters, swap a known-good cable, then change switch port. If the behavior follows the cable, that is useful evidence. If it follows the device, investigate device capabilities, power and driver behavior. Do not change MTU, DNS and cable simultaneously; doing so hides the cause.
+**Passive injectors** put a fixed voltage on the cable with no negotiation and can damage non-PoE gear. Likewise, a **USB-C** connector does not prove which data mode, display output, or power level a port supports.
 
-Wi-Fi gives a second pattern. A laptop shows a 866 Mb/s link rate but a download reaches only 180 Mb/s. Test from three positions, near the access point, in the next room and at the far end of the house, using the same file and the same server each time, and write down the signal level reported by the device. If the rate falls as the signal weakens, the limit is radio conditions. If it stays low even beside the access point, look at the upstream path and the server instead. Changing only the position keeps the experiment fair.
+**Takeaway:** Verify electrical and protocol compatibility on both ends before connecting power.
 
-## Practice
+::: {.vblock data-type="microcheck" data-id="l3-c5q"}
+Which kind of PoE negotiates safely before supplying power?
 
-Run `ip -br link` on a Linux practice host. Match each interface to a physical connector, wireless device or virtual purpose. Do not delete unknown interfaces. Photograph or sketch a safe cable path and label both ends. Find the relevant manufacturer specification for one cable, adapter or power supply you own.
+- Any passive 24 V injector
+- IEEE 802.3af, 802.3at, and 802.3bt
+- Any USB-C adapter
 
-## Common mistake
+```json
+{"answer":1,"explanation":"IEEE 802.3af, 802.3at, and 802.3bt negotiate before applying power so unsupported devices are not harmed."}
+```
+:::
 
-A "link up" indication proves only part of the physical and link-layer story. It does not establish usable addressing or application reachability.
+## Reading Linux counters & isolating faults
 
-## Evidence to keep
+Run `ip -br link` for interface names and state, `ip -s link` for receive/transmit error and drop counters, and `ethtool <iface>` for negotiated speed and duplex.
 
-An interface inventory with medium, role, state and known limitations. Reading: S05, S06.
+::: {.vblock data-type="fault-finder" data-id="l3-c6"}
+On a Linux host, `ip -s link` shows receive errors climbing only during large transfers.
+
+- Change DNS, MTU, and the cable all at once
+- Swap one component (cable or switch port) and repeat the same transfer
+- Ignore it because link state is UP
+
+```json
+{"symptom":"Link state is UP, but RX error counters rise during every large transfer.","faults":["Change DNS, MTU, and the cable all at once","Swap one component (cable or switch port) and repeat the same transfer","Ignore it because link state is UP"],"answer":1,"fix":"Test one variable at a time: swap a known-good cable first, then try another switch port. If the errors follow the cable, you found the fault."}
+```
+:::
+
+## Lab: inventory your interfaces
+
+**No hardware needed** beyond your own Linux practice host (or a sketch of your home setup).
+
+1. Run `ip -br link` and `ip -s link`.
+2. Match each interface to Ethernet, Wi-Fi, virtual, or loopback (`lo`).
+3. Do not delete unknown interfaces. Note any nonzero error or drop counters.
+
+::: {.vblock data-type="reveal" data-id="l3-c7a"}
+**Check your result:** Your inventory should list interface name, medium, state, and role—including `lo` (127.0.0.1 / ::1). Nonzero drops are a clue to investigate, not proof of a broken cable by themselves.
+```json
+{"label":"Check your result","hideLabel":"Hide result"}
+```
+:::
+
+## Common mistake → Quick fix
+
+**Mistake:** Assuming "link up" means the network works, or changing cable, MTU, and DNS at the same time.
+
+**Quick fix:** Treat "link up" as physical/link evidence only—still check addressing and the service path, and change one variable per test.
+
+## Cheat sheet
+
+::: {.vblock data-type="cheatsheet" data-id="l3-c9"}
+- `ip -br link` = interface state; `ip -s link` = RX/TX counters; `ethtool <iface>` = speed/duplex.
+- **1000BASE-T** uses 4 pairs; **100BASE-TX** uses 2 pairs (up to 100 m channel on matching category).
+- **Negotiated PoE:** IEEE 802.3af (~15 W), 802.3at (~30 W), 802.3bt (60/90 W). Passive injectors do not negotiate.
+- **Fiber safety:** never look into fiber ends or transceivers (invisible infrared laser).
+- **Loopback (`lo`):** `127.0.0.1` (IPv4) and `::1` (IPv6), never leaves the host.
+:::
