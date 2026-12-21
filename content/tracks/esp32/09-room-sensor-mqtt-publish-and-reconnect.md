@@ -6,6 +6,7 @@
   "format": "cards",
   "hook": "Publish room readings to a broker and recover when the broker restarts.",
   "evidence": "simulated",
+  "references": ["S106", "S334", "S335", "S414"],
   "quiz": [
     {
       "question": "In MQTT, who passes a published message on to the subscribers?",

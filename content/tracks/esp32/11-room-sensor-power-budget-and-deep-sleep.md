@@ -6,6 +6,7 @@
   "format": "cards",
   "hook": "Estimate battery life from awake and sleep currents with a worked example.",
   "evidence": "desk-checked",
+  "references": ["S102", "S336", "S412"],
   "quiz": [
     {
       "question": "A sensor wakes every minute for 2 s at 100 mA and sleeps at 0.1 mA. About what is the average current?",

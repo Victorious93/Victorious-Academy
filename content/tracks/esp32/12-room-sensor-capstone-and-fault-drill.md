@@ -6,6 +6,7 @@
   "format": "cards",
   "hook": "Build, break and fix the full ESP32 room sensor, then hand off to the Raspberry Pi dashboard.",
   "evidence": "simulated",
+  "references": ["S102", "S106", "S334", "S407", "S413"],
   "quiz": [
     {
       "question": "Which order matches the room sensor's path from measurement to dashboard?",

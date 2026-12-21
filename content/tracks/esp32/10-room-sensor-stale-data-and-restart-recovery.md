@@ -6,6 +6,7 @@
   "format": "cards",
   "hook": "Make missing readings show as stale, and prove the sensor recovers after a reboot.",
   "evidence": "simulated",
+  "references": ["S106", "S334", "S414"],
   "quiz": [
     {
       "question": "Why is showing an old reading as if it were current a problem?",

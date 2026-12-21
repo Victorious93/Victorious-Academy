@@ -6,6 +6,7 @@
   "format": "cards",
   "hook": "Pick safe pins, debounce a button, and avoid the ADC2 and Wi-Fi trap.",
   "evidence": "simulated",
+  "references": ["S102", "S408"],
   "quiz": [
     {
       "question": "Which GPIO numbers are input-only on the original ESP32?",

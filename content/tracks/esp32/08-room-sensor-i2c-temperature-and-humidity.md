@@ -6,6 +6,7 @@
   "format": "cards",
   "hook": "Wire SDA and SCL, scan for the sensor's address, and read temperature and humidity.",
   "evidence": "simulated",
+  "references": ["S102", "S336", "S407", "S411", "S413"],
   "quiz": [
     {
       "question": "Which two signal wires does an I²C sensor use besides power and ground?",

@@ -12,7 +12,7 @@ The home screen (PR #42) opens with **Build something that works.**, with **Star
 
 Lesson 22 has an interactive Konva NAT lab diagram (web/natlab.mjs); see "Lesson 22 interactive NAT lab (Konva)" below.
 
-**Counts on main [Certain]** (npm run assemble: "28 tracks (184 track lessons), 72 core lessons (88,803 words), 24 labs, 643 questions, 132 glossary terms", counted from build/course/course.json): 72 core lessons; 24 labs; 643 core questions = 613 lesson quiz questions + 30 final assessment questions; 28 tracks with 184 track lessons; 1,260 track lesson quiz questions and 466 track final assessment questions (1,726 track questions in all).
+**Counts on main [Certain]** (npm run assemble: "28 tracks (189 track lessons), 72 core lessons (88,503 words), 24 labs, 643 questions, 132 glossary terms", counted from build/course/course.json): 72 core lessons; 24 labs; 643 core questions = 613 lesson quiz questions + 30 final assessment questions; 28 tracks with 189 track lessons; 1,285 track lesson quiz questions and 472 track final assessment questions (1,757 track questions in all).
 
 
 ## 1. Status
@@ -286,5 +286,5 @@ Per-lesson audio, an in-app EPUB reader, Play Store packaging (AAB, store listin
 - ESP32 track lessons 2 and 3 were converted to the card format with interactive widgets (simulated serial boot log in lesson 2; debounce prediction and ADC2/Wi-Fi fault finder in lesson 3). Their end-of-lesson quizzes are unchanged (6 questions each, verbatim). **[Certain]**
 - Five new card-format lessons, ESP32 lessons 8 to 12 (Pro tier): I²C sensor reading, MQTT publish and reconnect, stale data and restart recovery, power budget and deep sleep, and the room-sensor capstone and fault drill. Each has 5 mixed-type quiz questions, an optional "If you want real parts" note, and a 100% offline path using bundled sample readings. **[Certain]**
 - The ESP32 lab adds the offline Room Sensor capstone with a troubleshooting exercise and answer key, labelled *desk-checked / simulated, not verified on physical ESP32 hardware*. The ESP32 final exam grew from 18 to 24 questions; the 18 existing questions are unchanged. Because saved track exam attempts are dropped when the exam length changes, a previously saved ESP32 final-exam score is reset. Lesson quiz scores are unaffected. **[Certain]**
-- Sources: reuses existing entries (S102, S106, S334, S335, S336). SOURCES_PLACEHOLDER
+- Sources: reuses existing entries (S102, S106, S334, S335, S336). New entries **S407–S414** (ESP32-DevKitC V4 user guide, ESP-IDF GPIO, esptool, Arduino-ESP32 docs, ESP-IDF I2C, ESP-IDF sleep modes, Bosch BME280 datasheet, Eclipse Mosquitto documentation) all returned HTTP 200 when checked on 2026-12-20. **[Certain]**
 - **Not run:** no physical ESP32, sensor, MQTT broker or battery measurement. The C++ snippets in earlier lessons were not recompiled. Not tested on a physical phone or with TalkBack. **[Certain]**

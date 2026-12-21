@@ -6,6 +6,7 @@
   "format": "cards",
   "hook": "Flash a first program and read boot and error lines in a simulated serial log.",
   "evidence": "simulated",
+  "references": ["S103", "S104", "S409", "S410"],
   "quiz": [
     {
       "question": "What does setup() do in an Arduino-style sketch?",
