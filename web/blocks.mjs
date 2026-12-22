@@ -12,6 +12,7 @@
 // Card position and micro-check state live under CARDS_KEY (separate from core & track quiz scores).
 import { escapeHtml as e } from './core.mjs';
 import { typeOf, answered, isCorrect, answerText, questionProblems } from './qtypes.mjs';
+import { mountCellular } from './cellular.mjs';
 import { ledLabWidget, bindLedLab } from './led-lab.mjs';
 
 export const CARDS_KEY = 'victorious-academy-cards-v1';
@@ -27,6 +28,7 @@ export const BLOCK_TYPES = [
   'checklist',
   'cheatsheet',
   'circuit-lab',
+  'cellular',
 ];
 
 export const BUILTIN_TOPOLOGIES = {
@@ -728,6 +730,7 @@ export function enhanceBlocks(root, { lessonKey = 'page', format = null } = {}) 
     else if (type === 'fault-finder') mountFaultFinder(el, id, cfg, state, lessonKey);
     else if (type === 'checklist') mountChecklist(el, id, cfg, state, lessonKey);
     else if (type === 'cheatsheet') mountCheatsheet(el);
+    else if (type === 'cellular') mountCellular(el, id);
     else if (type === 'circuit-lab') {
       const mount = document.createElement('div');
       mount.className = 'vb-widget vb-circuit-lab';
