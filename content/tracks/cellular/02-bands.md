@@ -53,10 +53,34 @@
       ],
       "answer": 2,
       "explanation": "A supported band may be absent locally."
+    },
+    {
+      "question": "How wide is the full n41 range from 2496 to 2690 MHz?",
+      "options": [
+        "100 MHz",
+        "41 MHz",
+        "194 MHz"
+      ],
+      "answer": 2,
+      "explanation": "Subtract the lower endpoint from the upper endpoint."
+    },
+    {
+      "question": "What is useful when checking a phone sold in several countries?",
+      "options": [
+        "Exact regional model number",
+        "Wallpaper version",
+        "Battery percentage"
+      ],
+      "answer": 0,
+      "explanation": "Radio support can vary by hardware variant."
     }
   ]
 }
 ---
+
+## In plain words
+
+A band label gives you a place to look on the radio dial. Read the letter first, then look up the number. If your screen says n71, read it as “5G radio, band seventy one.” The phone is not telling you that it is tuned to 71 MHz.
 
 ## Learn
 
@@ -82,6 +106,20 @@ One gigahertz equals 1,000 megahertz. Lower frequencies generally travel farther
 Imagine you walk from a sidewalk into a building. Outside you see n41 with a 100 MHz channel. Inside you see n71 with a 15 MHz channel. Which has the higher frequency? Which has the wider channel? Why might the phone switch?
 
 The outside channel sits near 2,500 MHz and is wider. Inside, the lower frequency may reach you more reliably. The switch alone cannot tell you the carrier's exact reason. Cell load and network priorities may also influence it.
+
+## Going deeper
+
+### How much of a band can one phone use?
+
+Subtract 2496 from 2690. The result is 194 MHz, the span of band n41. That number describes the standardized range. A carrier might hold rights to a smaller portion in one city, split that portion into several channels and configure your phone to use only one of those channels.
+
+Compare that with a diagnostic screen showing a 100 MHz channel. The remaining 94 MHz is not necessarily spare capacity waiting for you. Part of the band may belong to another operator. Even within a single channel the network shares time and frequency resources among connected devices.
+
+Try a second comparison. Look up B66 and n66. Matching frequency ranges tell you that the radios can use similar spectrum. They do not tell you whether the operator runs both technologies there. To check a phone before buying it, look up its exact regional model number and compare the manufacturer's supported technologies and bands with the carrier's local service.
+
+::: {.vblock data-type="cellular" data-id="radio-bands"}
+Compare B41 and n41. Both span 2496 to 2690 MHz. B41 uses LTE and n41 uses NR.
+:::
 
 ## Common mistake
 

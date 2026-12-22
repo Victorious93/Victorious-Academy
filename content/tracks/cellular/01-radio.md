@@ -53,10 +53,34 @@
       ],
       "answer": 1,
       "explanation": "The LTE anchor can remain the reported data type."
+    },
+    {
+      "question": "A scan lists n41 as a neighbor. What does this prove?",
+      "options": [
+        "The phone is using SA",
+        "The phone detected n41",
+        "The phone has two active radios"
+      ],
+      "answer": 1,
+      "explanation": "Neighbor measurements alone cannot establish a serving connection."
+    },
+    {
+      "question": "What should you match before combining two diagnostic screenshots?",
+      "options": [
+        "The screen brightness",
+        "The number of installed apps",
+        "The subscription and time"
+      ],
+      "answer": 2,
+      "explanation": "Separate subscriptions can have different network states."
     }
   ]
 }
 ---
+
+## In plain words
+
+When the screen says 5G, ask two questions. What is the phone connected to right now? What would it be allowed to use if a download started? The answers can change within seconds even while you sit still. A network can release an extra radio connection when traffic stops.
 
 ## Learn
 
@@ -79,6 +103,20 @@ Read this fictional log one line at a time. Decide when you first have evidence 
 3. The download ends. The modem releases the secondary connection. The badge stays visible.
 
 Line two gives the evidence. The badge can remain because the carrier allows Android to indicate 5G availability. Android can report LTE as the underlying network type throughout NSA operation. The two screens answer different questions.
+
+## Going deeper
+
+### Read the role before the band
+
+Compare two simulated reports that both mention n41. The first says “LTE primary, NR secondary active, n41.” The second says “NR serving cell, n41, registered on 5G core, standalone.” You can hear the same kind of radio signal in both cases. The role of that radio in the connection has changed.
+
+Now remove the registration details from the second report. Imagine all you have left is “n41 visible.” A visible neighboring cell can appear in a scan even though the phone is using a different cell. You need evidence that the phone is actually using that cell before you can classify the connection.
+
+On a dual SIM phone, check which subscription the report describes. A screenshot of one SIM's voice service and a screenshot of the other SIM's data service can look like a single mixed connection. Match the subscription and the time first. Keep private SIM identifiers out of shared notes.
+
+::: {.vblock data-type="cellular" data-id="radio-mode"}
+Compare the simulated reports. An LTE anchor with active NR indicates NSA. Registration through NR on a 5G core indicates SA. A badge alone leaves the answer open.
+:::
 
 ## Common mistake
 
