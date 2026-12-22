@@ -1,0 +1,122 @@
+[
+  {
+    "question": "An LTE primary cell and an active NR secondary cell appear together. Which arrangement fits?",
+    "options": [
+      "EN-DC",
+      "NR standalone alone",
+      "LTE aggregation alone"
+    ],
+    "answer": 0,
+    "explanation": "The primary and secondary connections use different radio technologies."
+  },
+  {
+    "question": "After a download the NR secondary cell disappears but the icon remains. What is confirmed?",
+    "options": [
+      "NR is still carrying traffic",
+      "The phone switched to SA",
+      "The icon remains visible"
+    ],
+    "answer": 2,
+    "explanation": "The icon can indicate network availability."
+  },
+  {
+    "question": "Which network core serves an SA registration over NR?",
+    "options": [
+      "4G EPC",
+      "5G core",
+      "Wi-Fi access point"
+    ],
+    "answer": 1,
+    "explanation": "Standalone NR uses the 5G core."
+  },
+  {
+    "question": "A phone lists B41 only. Can you infer n41 support?",
+    "options": [
+      "Yes, the numbers match",
+      "No, check its NR capabilities",
+      "Yes, if signal bars are full"
+    ],
+    "answer": 1,
+    "explanation": "A matching number does not establish NR support."
+  },
+  {
+    "question": "Which channel is widest?",
+    "options": [
+      "80 MHz on n77",
+      "15 MHz on n71",
+      "40 MHz on n41"
+    ],
+    "answer": 0,
+    "explanation": "Compare the widths expressed in MHz."
+  },
+  {
+    "question": "A carrier alternates transmit and receive slots on one channel. Which method is this?",
+    "options": [
+      "FDD",
+      "Carrier aggregation",
+      "TDD"
+    ],
+    "answer": 2,
+    "explanation": "Time separates directions in TDD."
+  },
+  {
+    "question": "A paired carrier has 10 MHz in each direction. How much downlink width is available?",
+    "options": [
+      "20 MHz",
+      "5 MHz",
+      "10 MHz"
+    ],
+    "answer": 2,
+    "explanation": "The uplink allocation is separate."
+  },
+  {
+    "question": "Two NR component carriers are aggregated on the same band. How many carriers count toward CA?",
+    "options": [
+      "One",
+      "Two",
+      "Zero"
+    ],
+    "answer": 1,
+    "explanation": "CA counts carriers even when their band labels match."
+  },
+  {
+    "question": "Which reading measures absolute reference power?",
+    "options": [
+      "RSRP in dBm",
+      "SINR in dB",
+      "RSRQ in dB"
+    ],
+    "answer": 0,
+    "explanation": "RSRP measures reference power."
+  },
+  {
+    "question": "SINR rises from 0 to 10 dB. How does the power ratio change?",
+    "options": [
+      "It increases tenfold",
+      "It doubles",
+      "It stays constant"
+    ],
+    "answer": 0,
+    "explanation": "Ten decibels corresponds to a factor of ten in power."
+  },
+  {
+    "question": "Which test better compares two rooms?",
+    "options": [
+      "Use a different phone in each room",
+      "Compare only the status icons",
+      "Alternate rooms with the same phone and server"
+    ],
+    "answer": 2,
+    "explanation": "Holding other factors steady makes the comparison more useful."
+  },
+  {
+    "question": "Strong RSRP accompanies slow data. What should you do next?",
+    "options": [
+      "Declare the site overloaded",
+      "Check quality and repeat a controlled test",
+      "Assume the fastest band is active"
+    ],
+    "answer": 1,
+    "explanation": "Power alone cannot identify the bottleneck."
+  }
+]

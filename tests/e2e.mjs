@@ -99,6 +99,26 @@ await check('home gives phone learners three clear paths without hiding the prim
   await page.context().close();
 });
 
+await check('cellular reports and band comparisons work on a phone', async () => {
+  const page = await newPage({ viewport: { width: 360, height: 800 }, isMobile: true, hasTouch: true });
+  await go(page, 'track/cellular/1');
+  const mode = page.locator('[data-id="radio-mode"]');
+  for (const [name, choice] of [['Download starts','NSA'], ['Registration','SA'], ['Idle phone','Unknown'], ['Neighbor scan','Unknown']]) {
+    await mode.locator('select').selectOption(name);
+    assert.equal(await mode.getByRole('status').textContent(), '');
+    await mode.getByRole('button', {name:choice, exact:true}).click();
+    assert.match(await mode.getByRole('status').textContent(), /^Correct/);
+  }
+  await go(page, 'track/cellular/2');
+  const bands = page.locator('[data-id="radio-bands"]');
+  assert.match(await bands.getByRole('status').textContent(), /Same frequency range/);
+  await bands.getByLabel('Second band').selectOption('n71');
+  assert.match(await bands.innerText(), /617–652 MHz/);
+  await bands.getByLabel('First band').selectOption('n71');
+  assert.match(await bands.getByRole('status').textContent(), /Choose a different/);
+  await page.close();
+});
+
 await check('hands-on electronics & PCB track embeds interactive LED lab in card view, grades preserved quiz, and renders KiCad 10.0 widgets', async () => {
   const page = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await go(page, 'track/electronics/1');
