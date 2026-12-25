@@ -82,7 +82,7 @@ function conceptC() {
   for (const p of [T, Rt, B, Lf]) s.push(...node(p[0], p[1], 4.6, C.cyan, C.panel, 2.2));
   s.push(...node(M[0], M[1], 5.2, C.mag, C.mag));
   // tassel = network cable from the centre hub to a plug node
-  s.push(...glowStroke(line([M, Rt, [87, 60]]), C.mag, 3.2, { cap: 'round', join: 'round' }));
+  s.push(...glowStroke(line([M, Rt, [87, 60]]), C.mag, 4, { cap: 'round', join: 'round' }));
   s.push(...node(87, 64, 4.6, C.mag, C.mag));
   return s;
 }
@@ -209,9 +209,9 @@ function fullSquareSvg(fg, scale) {
 
 export async function build(root, { previews = true } = {}) {
   const res = path.join(root, 'android/app/src/main/res');
-  const fg = conceptA(), sc = SCALE.A;
+  const fg = conceptC(), sc = SCALE.C;
   fs.mkdirSync(path.join(res, 'drawable'), { recursive: true });
-  fs.writeFileSync(path.join(res, 'drawable/ic_launcher_foreground.xml'), toVector(fg, 'Launcher icon foreground: the network V.', sc));
+  fs.writeFileSync(path.join(res, 'drawable/ic_launcher_foreground.xml'), toVector(fg, 'Launcher icon foreground: a graduation cap built from network nodes.', sc));
   fs.writeFileSync(path.join(res, 'drawable/ic_launcher_background.xml'), toVector(background(), 'Launcher icon background: dark panel with a faint grid.'));
   fs.writeFileSync(path.join(res, 'drawable/ic_launcher_monochrome.xml'), toVector(monoLayers(fg), 'Themed (monochrome) launcher icon for Android 13+.', sc));
   try { await loadResvg(); } catch { console.log('PNG output skipped: run `npm install --no-save @resvg/resvg-js` first.'); return; }
