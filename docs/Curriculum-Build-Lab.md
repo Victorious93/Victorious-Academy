@@ -41,3 +41,11 @@ Every shipped module should have an offline lesson, a lab, a short troubleshooti
 - [Espressif: ESP32-DevKitC hardware guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html)
 - [Raspberry Pi: board and GPIO documentation](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html)
 - [Cisco: CCNA 200-301 v1.1 blueprint](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf) (planning reference; recheck before publication)
+
+## Mobile AI lab · reading benchmark evidence
+
+Planned · 26 December 2026 · [Fleet comparison protocol](https://github.com/Victorious93/fleet-manifest/blob/main/docs/specs/MOBILE_AI.md)
+
+- [ ] Extend the AI track after lesson 12 with a guided comparison of two small models. Explain quantization, context memory and why a file’s disk size differs from runtime RAM.
+- [ ] Use the shared synthetic trial sheet. Ask learners to spot a fast model that missed the requested answer, distinguish unsupported from failed, and identify a missing sample. Compare like-for-like thermal and memory readings.
+- [ ] Add a privacy exercise on phone-only versus paired PC processing. Pass when the learner can explain why a forbidden route remains ineligible even with better timings. Provide an offline worksheet and answer key.
