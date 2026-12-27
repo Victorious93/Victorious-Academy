@@ -48,8 +48,8 @@ test('grading counts unanswered as wrong and reports weakest areas first', () =>
 
 test('stored results are validated', () => {
   const ok = { source: 'core', title: 'Networking course', score: 8, total: 10, minutes: 10, seconds: 300, day: 20000 };
-  const s = sanitizeResults({ results: [ok, { ...ok, score: 11 }, { ...ok, title: 5 }, null], name: 'Don' });
-  assert.deepEqual(s, { results: [ok], name: 'Don' });
+  const s = sanitizeResults({ results: [ok, { ...ok, score: 11 }, { ...ok, title: 5 }, null], name: 'Alex' });
+  assert.deepEqual(s, { results: [ok], name: 'Alex' });
   assert.deepEqual(sanitizeResults('junk'), { results: [], name: '' });
   assert.equal(clock(125), '2:05');
 });
@@ -62,10 +62,10 @@ test('practice labelling: never official, no objective mapping', () => {
 });
 
 test('certificate is a self-reported record built from local progress and escapes text', () => {
-  globalThis.localStorage = { getItem: () => JSON.stringify({ results: [], name: '<Don>' }), setItem() {} };
+  globalThis.localStorage = { getItem: () => JSON.stringify({ results: [], name: '<Alex>' }), setItem() {} };
   const p = freshProgress(); p.completed = [1, 2, 3]; p.final = { answers: [], score: 27, total: 30 };
   const html = certificateView({ course, progress: p, trackState: null });
-  assert.match(html, /&lt;Don&gt;/);
+  assert.match(html, /&lt;Alex&gt;/);
   assert.match(html, /3 of 72 core lessons marked read/);
   assert.match(html, /Final assessment: 27 of 30/);
   assert.match(html, /not an official certificate/);
